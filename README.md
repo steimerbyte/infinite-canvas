@@ -62,6 +62,7 @@ Everything below is an addition, change or fix on top of the base project. The f
 - **`install.sh`** — validates the repository checkout, checks Node.js ≥ 22 and pnpm 12.6.0 (via npx/pnpm/corepack), builds with `build:cli`, deploys a self-contained app to `~/.local/share/infinite-canvas/app`, installs the `~/.local/bin/infinite-canvas` launcher and an optional desktop entry/icon (`--no-desktop` skips it).
 - **Docker image** — a multi-stage root `Dockerfile` packages the CLI Local Edition as a non-root runtime with `/data` volume, port 17371 and a `/health` health check; Compose pulls `ghcr.io/steimerbyte/infinite-canvas:latest` and binds loopback only; `docker-compose.local.yml` builds locally.
 - **`--host` listen option** — added with default `127.0.0.1`; `0.0.0.0` is only needed for container port binding.
+- **Configurable allowed hosts** — additional LAN or reverse-proxy hostnames/IPs can be allowed through `allowedHosts` in `~/.infinite-canvas/canvas-mcp.json`, `--allowed-hosts` or `INFINITE_CANVAS_ALLOWED_HOSTS`; localhost addresses always stay allowed.
 - **Pure Web image** — moved to `Dockerfile.web` (port 3000, browser-only data), kept separate from the CLI Local Edition image.
 
 ## Screenshots
@@ -111,7 +112,7 @@ cd infinite-canvas
 
 - Default address: `http://localhost:17371`
 - Default workspace: `~/.infinite-canvas/workspace` — override with `--data-dir`
-- Options: `--port` to change the port, `--host` to change the listen address (default `127.0.0.1`; `0.0.0.0` is only needed for container port binding)
+- Options: `--port` to change the port, `--host` to change the listen address (default `127.0.0.1`; `0.0.0.0` is only needed for container port binding), `--allowed-hosts` to allow additional Host names/IPs (comma-separated; also `allowedHosts` in `~/.infinite-canvas/canvas-mcp.json` or `INFINITE_CANVAS_ALLOWED_HOSTS`)
 - For CLI options, MCP setup and workspace details, see [apps/cli/README.md](apps/cli/README.md).
 
 ### Docker (CLI Local Edition)

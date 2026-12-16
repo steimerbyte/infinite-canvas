@@ -19,7 +19,7 @@ import type { JobQueue } from "../jobs/queue.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
 import { AGENT_PROTOCOL_VERSION, CanvasRequestError, CanvasSession } from "../canvas/session.js";
-import { type ServerConfig } from "../config.js";
+import { allowedHostSet, isAllowedHost, isSameOrigin, type ServerConfig } from "../config.js";
 import { logger } from "../utils/logger.js";
 import { createCanvasMcpServer } from "./mcp.js";
 import { canvasToolError } from "@infinite-canvas/shared/canvas/tools/errors";
@@ -38,15 +38,16 @@ function requireQueryClientId(req: Request) {
 
 export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession, options?: { storage: FsStorage; tasks?: ModelTasks; web?: RequestHandler; plugins?: PluginManager; upscale?: UpscaleService; jobs?: JobQueue }) {
     const app = express();
+    const allowedHosts = allowedHostSet(config.allowedHosts);
     app.disable("x-powered-by");
     app.use((req, res, next) => {
-        if (!["127.0.0.1", "localhost", "[::1]"].includes(req.hostname)) return void res.sendStatus(403);
+        if (!isAllowedHost(req.headers.host, allowedHosts)) return void res.sendStatus(403);
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("X-Content-Type-Options", "nosniff");
         res.setHeader("X-Frame-Options", "DENY");
         res.setHeader("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
         const origin = req.headers.origin;
-        const sameOrigin = !origin || origin === `http://${req.headers.host}`;
+        const sameOrigin = isSameOrigin(origin, req.headers.host);
         const storageRequest = /^\/api\/(?:archive|jobs|storage|storage-inspection|assets|models|channels|network|workspace-config|plugins|quota|tools\/upscale)(?:\/|$)/i.test(req.path);
         if (storageRequest && !sameOrigin) return void res.sendStatus(403);
         res.setHeader("Vary", "Origin");
@@ -125,14 +126,15 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
 }
 
 // Push uses WebSocket: browsers allow at most 6 regular connections per address, long-lived polling can stall multiple open pages, and WebSocket does not count against that limit.
-export function mountEventSockets(http: Server, session: CanvasSession, storage: FsStorage) {
+export function mountEventSockets(http: Server, session: CanvasSession, storage: FsStorage, allowedHosts?: readonly string[]) {
     const sockets = new WebSocketServer({ noServer: true });
+    const hosts = allowedHostSet(allowedHosts);
     const clients = new Set<WebSocket>();
     const upgrade = (req: IncomingMessage, socket: Duplex, head: Buffer) => {
         const url = new URL(req.url!, "http://127.0.0.1");
         if (url.pathname !== "/events" && url.pathname !== "/api/storage/events") return;
-        // WebSocket is not subject to browser CORS restrictions, so only local addresses and same-origin pages are accepted.
-        if (!["127.0.0.1", "localhost", "[::1]"].includes(new URL(`http://${req.headers.host}`).hostname) || req.headers.origin !== `http://${req.headers.host}`) return void socket.destroy();
+        // WebSocket is not subject to browser CORS restrictions, so only allowed addresses and same-origin pages are accepted.
+        if (!isAllowedHost(req.headers.host, hosts) || !req.headers.origin || !isSameOrigin(req.headers.origin, req.headers.host)) return void socket.destroy();
         sockets.handleUpgrade(req, socket, head, (client) => {
             clients.add(client);
             client.once("close", () => clients.delete(client));

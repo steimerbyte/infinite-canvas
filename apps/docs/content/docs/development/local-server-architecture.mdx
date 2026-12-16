@@ -302,7 +302,7 @@ If headless editing or generation is truly needed in the future, add an independ
 
 ## Local Service Access Boundaries
 
-The local service is restricted to loopback access and validates Host. Storage, media, web connection and tool requests only accept same-origin pages and do not use passwords or session cookies; pure Web pages cannot connect to the local service.
+The local service binds to loopback by default and validates Host against localhost plus the optional `allowedHosts` list (config key `allowedHosts` in `~/.infinite-canvas/canvas-mcp.json`, `--allowed-hosts`, or `INFINITE_CANVAS_ALLOWED_HOSTS`). Storage, media, web connection and tool requests only accept same-origin pages and do not use passwords or session cookies; pure Web pages cannot connect to the local service.
 
 The local service exposes persistent background jobs under `/api/jobs`: `POST /api/jobs` accepts only the allowlisted `storage.orphan-audit` job, `GET /api/jobs` and `GET /api/jobs/:id` read job records and results, and `POST /api/jobs/:id/cancel` cancels a job. `storage.orphan-audit` is read-only: it reports unreferenced asset files and never deletes anything; requests are same-origin, validated and stored in `private/jobs/`.
 
@@ -310,7 +310,7 @@ File access maps to the workspace only through controlled project and asset iden
 
 The web page uses local capabilities through restricted business requests. Model scripts run in the selected execution environment; local scripts use the Node.js runner and currently have no independent sandbox; installing and running scripts should be treated as local code. Agent tools and node rendering remain on the web page. Detailed service diagnostics are separated from external messages; external messages use fixed error codes and business copy.
 
-LAN sharing, remote deployment, multi-user login and system keychain are not part of the current implementation. If network access is opened later, authentication and permissions should be redesigned, not just the listen address changed.
+LAN sharing, multiuser login and system keychain are not part of the current implementation. Opening network access requires an explicit `--host` and matching `allowedHosts` entry; it has no login protection, so never expose it publicly.
 
 ## Desktop Startup and Exit
 

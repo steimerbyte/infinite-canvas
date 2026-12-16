@@ -7,16 +7,77 @@ export const CONFIG_DIR = path.join(os.homedir(), ".infinite-canvas");
 export const CONFIG_FILE = path.join(CONFIG_DIR, "canvas-mcp.json");
 export const VERSION = readPackageVersion();
 export const AGENT_PROMPT = fs.readFileSync(new URL("../agent-instructions.md", import.meta.url), "utf8");
+export const LOCAL_HOSTNAMES = ["127.0.0.1", "localhost", "[::1]"] as const;
 
-export type ServerConfig = { url: string; mcp?: { command: string; args: string[] } };
+export type ServerConfig = { url: string; mcp?: { command: string; args: string[] }; allowedHosts?: string[] };
+
+function defaultUrl() {
+    return `http://127.0.0.1:${Number(process.env.PORT) || DEFAULT_PORT}`;
+}
+
+function normalizeHostname(value: string): string | null {
+    const raw = value.trim();
+    if (!raw) return null;
+    const candidate = raw.includes("://") ? raw : raw.startsWith("[") || raw.split(":").length > 2 ? `http://${raw.startsWith("[") ? raw : `[${raw}]`}` : `http://${raw}`;
+    try {
+        const url = new URL(candidate);
+        if (url.username || url.password || url.pathname !== "/" || url.search || url.hash) return null;
+        const hostname = url.hostname.toLowerCase();
+        return hostname === "*" ? null : hostname;
+    } catch {
+        return null;
+    }
+}
+
+/** Normalizes configured host names/IPs; schemes, ports and trailing slashes are accepted and ignored. */
+export function parseAllowedHosts(value: unknown): string[] {
+    const entries = Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : [];
+    const hosts = new Set<string>();
+    for (const entry of entries) {
+        if (typeof entry !== "string") continue;
+        const host = normalizeHostname(entry);
+        if (host) hosts.add(host);
+    }
+    return [...hosts];
+}
+
+export function allowedHostSet(value?: readonly string[]) {
+    return new Set<string>([...LOCAL_HOSTNAMES, ...parseAllowedHosts(value)]);
+}
+
+export function isAllowedHost(hostHeader: string | undefined, hosts: ReadonlySet<string>) {
+    if (!hostHeader) return false;
+    try {
+        const url = new URL(`http://${hostHeader}`);
+        if (url.username || url.password || url.pathname !== "/" || url.search || url.hash) return false;
+        return hosts.has(url.hostname.toLowerCase());
+    } catch {
+        return false;
+    }
+}
+
+export function isSameOrigin(origin: string | undefined, hostHeader: string | undefined) {
+    if (!origin) return true;
+    if (!hostHeader) return false;
+    try {
+        const originUrl = new URL(origin);
+        if (originUrl.protocol !== "http:" && originUrl.protocol !== "https:") return false;
+        const hostUrl = new URL(`${originUrl.protocol}//${hostHeader}`);
+        if (hostUrl.username || hostUrl.password || hostUrl.pathname !== "/" || hostUrl.search || hostUrl.hash) return false;
+        return originUrl.host === hostUrl.host;
+    } catch {
+        return false;
+    }
+}
 
 /** Reads the local service config, creating a default config if it does not exist. */
 export function loadConfig(create = false): ServerConfig {
     try {
-        const { url } = JSON.parse(fs.readFileSync(CONFIG_FILE, "utf8")) as ServerConfig;
-        return { url };
+        const data = JSON.parse(fs.readFileSync(CONFIG_FILE, "utf8")) as Partial<ServerConfig>;
+        const allowedHosts = parseAllowedHosts(data.allowedHosts);
+        return { url: typeof data.url === "string" ? data.url : defaultUrl(), ...(allowedHosts.length ? { allowedHosts } : {}) };
     } catch {
-        const config = { url: `http://127.0.0.1:${Number(process.env.PORT) || DEFAULT_PORT}` };
+        const config: ServerConfig = { url: defaultUrl() };
         if (create) saveConfig(config);
         return config;
     }

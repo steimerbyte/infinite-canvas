@@ -19,6 +19,8 @@ cd infinite-canvas
 
 The default directory is `~/.infinite-canvas/workspace`, and the default port is `17371`; pass `--port` if needed. Without `--open`, open the "Open address" shown in the terminal in a browser. The server binds to `127.0.0.1` by default; `--host` changes the listen address and is only needed for container port binding (`--host 0.0.0.0`). Because the local edition has no login protection, do not bind it to a public interface.
 
+The server accepts only localhost Host headers by default. Add LAN or reverse-proxy hostnames/IPs with `--allowed-hosts 192.168.1.10,canvas.example.com`, the `INFINITE_CANVAS_ALLOWED_HOSTS` environment variable, or `"allowedHosts": ["192.168.1.10", "canvas.example.com"]` in `~/.infinite-canvas/canvas-mcp.json`; restart the server after editing the config file. Schemes, ports and trailing slashes in entries are ignored; `localhost`, `127.0.0.1` and `[::1]` always stay allowed. HTTPS origins are accepted behind a TLS-terminating proxy that preserves the Host header.
+
 To start from source (in the repository root):
 
 ```bash

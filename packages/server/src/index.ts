@@ -11,13 +11,13 @@ import { UpscaleService } from "./server/upscale.js";
 import { createStaticWeb } from "./server/web.js";
 import { JobQueue } from "./jobs/queue.js";
 import { createOrphanAuditHandler, ORPHAN_AUDIT_JOB_TYPE } from "./jobs/handlers/orphan-audit.js";
-import type { ServerConfig } from "./config.js";
+import { parseAllowedHosts, type ServerConfig } from "./config.js";
 import { logger } from "./utils/logger.js";
 
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; host?: string; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"] }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; host?: string; allowedHosts?: string[]; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"] }) {
     const host = options.host ?? "127.0.0.1";
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
@@ -25,7 +25,8 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
     const upscale = new UpscaleService();
     let tasks: ModelTasks | undefined;
     let jobs: JobQueue | undefined;
-    const config: ServerConfig = { url: `http://127.0.0.1:${options.port}`, mcp: options.mcp };
+    const allowedHosts = parseAllowedHosts(options.allowedHosts);
+    const config: ServerConfig = { url: `http://127.0.0.1:${options.port}`, mcp: options.mcp, ...(allowedHosts.length ? { allowedHosts } : {}) };
     const http = createServer();
     let web: WebHost | undefined;
     let stopping: Promise<void> | undefined;
@@ -66,7 +67,7 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         const middleware = "directory" in options.web ? createStaticWeb(options.web.directory) : (web = await options.web.create(http)).middleware;
         const session = new CanvasSession();
         http.on("request", createCanvasHttpApp(config, session, { storage, web: middleware, plugins, tasks, upscale, jobs }));
-        events = mountEventSockets(http, session, storage);
+        events = mountEventSockets(http, session, storage, allowedHosts);
         await new Promise<void>((resolve, reject) => {
             http.once("error", reject);
             http.listen(options.port, host, () => { http.off("error", reject); resolve(); });

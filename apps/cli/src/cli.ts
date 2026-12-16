@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import open from "open";
 import { startLocalServer, type LocalWeb } from "@infinite-canvas/server";
 import { startMcpServer } from "@infinite-canvas/server/server/mcp";
-import { DEFAULT_PORT, saveConfig } from "@infinite-canvas/server/config";
+import { DEFAULT_PORT, loadConfig, parseAllowedHosts, saveConfig } from "@infinite-canvas/server/config";
 import { StorageError } from "@infinite-canvas/shared/storage-data";
 
 export async function runCli(web: LocalWeb, entryUrl: string) {
@@ -15,10 +15,10 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
     try {
         const { values, positionals } = parseArgs({
             allowPositionals: true,
-            options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".infinite-canvas", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, host: { type: "string", default: "127.0.0.1" }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
+            options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".infinite-canvas", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, host: { type: "string", default: "127.0.0.1" }, "allowed-hosts": { type: "string" }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
         });
         if (values.help) {
-            console.log("Usage: infinite-canvas serve [--data-dir <directory>] [--port <port>] [--host <address>] [--open] [--skip-plugins]\n      infinite-canvas mcp\n      infinite-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve starts the canvas and stores business data in the directory; mcp connects to an already running service.\n--skip-plugins skips starting third-party plugins for this run, preserving their data and enabled selections; re-enable them individually in plugin settings.\n--host sets the listen address (default 127.0.0.1). The local edition has no login protection; only change it for container port binding.\nRequires Node.js 22 or newer. Press Ctrl+C to stop the service.");
+            console.log("Usage: infinite-canvas serve [--data-dir <directory>] [--port <port>] [--host <address>] [--allowed-hosts <hosts>] [--open] [--skip-plugins]\n      infinite-canvas mcp\n      infinite-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve starts the canvas and stores business data in the directory; mcp connects to an already running service.\n--skip-plugins skips starting third-party plugins for this run, preserving their data and enabled selections; re-enable them individually in plugin settings.\n--host sets the listen address (default 127.0.0.1). The local edition has no login protection; only change it for container port binding.\n--allowed-hosts accepts additional Host names/IPs (comma-separated) for LAN or reverse-proxy addresses; defaults to allowedHosts in ~/.infinite-canvas/canvas-mcp.json or INFINITE_CANVAS_ALLOWED_HOSTS.\nRequires Node.js 22 or newer. Press Ctrl+C to stop the service.");
         } else if (positionals[0] === "plugin") {
             await runPluginCommand(positionals.slice(1), path.resolve(values["data-dir"]), values.registry);
         } else if (positionals.length === 1 && positionals[0] === "mcp") {
@@ -28,9 +28,11 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
             if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error("INVALID_PORT");
             const development = entryUrl.endsWith(".ts");
             const dataDirectory = path.resolve(values["data-dir"]);
+            const persistedConfig = loadConfig();
+            const allowedHosts = parseAllowedHosts(values["allowed-hosts"] ?? process.env.INFINITE_CANVAS_ALLOWED_HOSTS ?? persistedConfig.allowedHosts);
             const mcp = development ? { command: process.execPath, args: ["--import", import.meta.resolve("tsx"), fileURLToPath(entryUrl), "mcp"] } : { command: process.execPath, args: [fileURLToPath(entryUrl), "mcp"] };
             const urlFile = path.join(dataDirectory, ".canvas.url");
-            const service = await startLocalServer({ dataDirectory, web, port, host: values.host, skipThirdPartyPlugins: values["skip-plugins"], mcp: development ? mcp : undefined }).catch(async (error) => {
+            const service = await startLocalServer({ dataDirectory, web, port, host: values.host, allowedHosts, skipThirdPartyPlugins: values["skip-plugins"], mcp: development ? mcp : undefined }).catch(async (error) => {
                 // Reuse an existing service running on the same directory instead of starting a second process.
                 if (desktop || !(error instanceof StorageError && error.code === "WORKSPACE_LOCKED")) throw error;
                 const url = await readFile(urlFile, "utf8").catch(() => "");
@@ -44,7 +46,7 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
             }
             try {
                 await writeFile(urlFile, service.url);
-                saveConfig({ url: service.url });
+                saveConfig({ ...persistedConfig, url: service.url });
             } catch (error) {
                 await service.close();
                 throw error;
