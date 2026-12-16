@@ -15,10 +15,10 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
     try {
         const { values, positionals } = parseArgs({
             allowPositionals: true,
-            options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".infinite-canvas", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
+            options: { registry: { type: "string" }, "data-dir": { type: "string", default: path.join(homedir(), ".infinite-canvas", "workspace") }, port: { type: "string", default: String(DEFAULT_PORT) }, host: { type: "string", default: "127.0.0.1" }, open: { type: "boolean" }, "skip-plugins": { type: "boolean" }, help: { type: "boolean", short: "h" }, debug: { type: "boolean" } },
         });
         if (values.help) {
-            console.log("Usage: infinite-canvas serve [--data-dir <directory>] [--port <port>] [--open] [--skip-plugins]\n      infinite-canvas mcp\n      infinite-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve starts the canvas and stores business data in the directory; mcp connects to an already running service.\n--skip-plugins skips starting third-party plugins for this run, preserving their data and enabled selections; re-enable them individually in plugin settings.\nRequires Node.js 22 or newer. Press Ctrl+C to stop the service.");
+            console.log("Usage: infinite-canvas serve [--data-dir <directory>] [--port <port>] [--host <address>] [--open] [--skip-plugins]\n      infinite-canvas mcp\n      infinite-canvas plugin add|update|remove|enable|disable|list|registry\n\nserve starts the canvas and stores business data in the directory; mcp connects to an already running service.\n--skip-plugins skips starting third-party plugins for this run, preserving their data and enabled selections; re-enable them individually in plugin settings.\n--host sets the listen address (default 127.0.0.1). The local edition has no login protection; only change it for container port binding.\nRequires Node.js 22 or newer. Press Ctrl+C to stop the service.");
         } else if (positionals[0] === "plugin") {
             await runPluginCommand(positionals.slice(1), path.resolve(values["data-dir"]), values.registry);
         } else if (positionals.length === 1 && positionals[0] === "mcp") {
@@ -30,7 +30,7 @@ export async function runCli(web: LocalWeb, entryUrl: string) {
             const dataDirectory = path.resolve(values["data-dir"]);
             const mcp = development ? { command: process.execPath, args: ["--import", import.meta.resolve("tsx"), fileURLToPath(entryUrl), "mcp"] } : { command: process.execPath, args: [fileURLToPath(entryUrl), "mcp"] };
             const urlFile = path.join(dataDirectory, ".canvas.url");
-            const service = await startLocalServer({ dataDirectory, web, port, skipThirdPartyPlugins: values["skip-plugins"], mcp: development ? mcp : undefined }).catch(async (error) => {
+            const service = await startLocalServer({ dataDirectory, web, port, host: values.host, skipThirdPartyPlugins: values["skip-plugins"], mcp: development ? mcp : undefined }).catch(async (error) => {
                 // Reuse an existing service running on the same directory instead of starting a second process.
                 if (desktop || !(error instanceof StorageError && error.code === "WORKSPACE_LOCKED")) throw error;
                 const url = await readFile(urlFile, "utf8").catch(() => "");

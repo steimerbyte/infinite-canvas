@@ -1,11 +1,14 @@
 services:
   app:
-    image: ghcr.io/basketikun/infinite-canvas:latest
+    image: ghcr.io/steimerbyte/infinite-canvas:latest
     container_name: infinite-canvas
     ports:
-      - "3000:3000"
+      # Loopback only: the CLI local edition has no login protection. Never expose it publicly.
+      - "127.0.0.1:17371:17371"
+    volumes:
+      - infinite-canvas-data:/data
     restart: unless-stopped
-    # Analytics (optional, disabled by default). One independent variable per provider; fill in a provider to enable it; multiple providers can be enabled at once:
-    # environment:
-    #   ANALYTICS_GA4_ID: G-XXXXXXXXXX                    # Google Analytics 4 measurement ID
-    #   ANALYTICS_BAIDU_ID: xxxxxxxxxxxxxxxxxxxxxxxxxxxx   # Baidu Analytics site ID
+    # Analytics environment variables belong to the pure Web image (Dockerfile.web); the CLI local edition does not use them.
+
+volumes:
+  infinite-canvas-data:

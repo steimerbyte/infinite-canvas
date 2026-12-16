@@ -17,7 +17,8 @@ import { logger } from "./utils/logger.js";
 export type WebHost = { middleware: RequestHandler; close: () => Promise<void> };
 export type LocalWeb = { directory: string } | { create: (http: Server) => Promise<WebHost> };
 
-export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"] }) {
+export async function startLocalServer(options: { dataDirectory: string; web: LocalWeb; port: number; host?: string; skipThirdPartyPlugins?: boolean; mcp?: ServerConfig["mcp"] }) {
+    const host = options.host ?? "127.0.0.1";
     if ("directory" in options.web) await access(path.join(options.web.directory, "index.html"));
     const storage = await FsStorage.open(options.dataDirectory);
     const plugins = new PluginManager(storage, options.skipThirdPartyPlugins);
@@ -68,7 +69,7 @@ export async function startLocalServer(options: { dataDirectory: string; web: Lo
         events = mountEventSockets(http, session, storage);
         await new Promise<void>((resolve, reject) => {
             http.once("error", reject);
-            http.listen(options.port, "127.0.0.1", () => { http.off("error", reject); resolve(); });
+            http.listen(options.port, host, () => { http.off("error", reject); resolve(); });
         });
         config.url = `http://127.0.0.1:${(http.address() as { port: number }).port}`;
     } catch (error) {

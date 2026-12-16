@@ -1,4 +1,11 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M32 8L58 54H46L32 29L18 54H6L32 8Z" fill="currentColor"/>
-  <path d="M32 40L40 54H24L32 40Z" fill="currentColor"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="ic-aurora" x1="12" y1="24" x2="116" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset="0.5" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+  <path d="M 64 64 L 84 24 H 98 A 18 18 0 0 1 116 42 V 86 A 18 18 0 0 1 98 104 H 84 L 64 64 Z M 64 64 L 44 24 H 30 A 18 18 0 0 0 12 42 V 86 A 18 18 0 0 0 30 104 H 44 L 64 64 Z" stroke="url(#ic-aurora)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="10" fill="#FB7185"/>
 </svg>

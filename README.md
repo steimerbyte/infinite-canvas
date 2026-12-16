@@ -1,252 +1,142 @@
 <p align="center">
-  <img src="packages/workbench/public/logo.svg" width="96" alt="infinite-canvas logo">
+  <img src="packages/workbench/public/logo.svg" width="96" alt="Infinite Canvas logo">
 </p>
 
 <h1 align="center">Infinite Canvas</h1>
 
+<p align="center">An independent edition based on <a href="https://github.com/basketikun/infinite-canvas">infinite-canvas</a> by basketikun, used under the <a href="LICENSE">MIT License</a>. This README documents only the additions and changes maintained in this repository — it does not duplicate the base project's documentation.</p>
+
 <p align="center">
-  <a href="https://linux.do/"><img src="https://img.shields.io/badge/Linux.do-Community-2b6de8?style=flat-square" alt="Linux.do"></a>
-  <a href="https://render.com/deploy?repo=https://github.com/basketikun/infinite-canvas"><img src="https://img.shields.io/badge/Render-Deploy-46e3b7?style=flat-square&logo=render&logoColor=111111" alt="Deploy to Render"></a>
-  <a href="https://github.com/basketikun/infinite-canvas"><img src="https://img.shields.io/github/stars/basketikun/infinite-canvas?style=flat-square&logo=github" alt="GitHub stars"></a>
-  <a href="https://github.com/basketikun/infinite-canvas/tags"><img src="https://img.shields.io/github/v/tag/basketikun/infinite-canvas?style=flat-square&label=version" alt="Version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f97316?style=flat-square" alt="License"></a>
-  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-7-646cff?style=flat-square&logo=vite&logoColor=white" alt="Vite"></a>
-  <a href="https://reactrouter.com/"><img src="https://img.shields.io/badge/React_Router-7-ca4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f97316?style=flat-square" alt="License: MIT"></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%3E%3D22-5fa04e?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 22 or later"></a>
+  <a href="#install--run-new-in-this-edition"><img src="https://img.shields.io/badge/docker-compose-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose"></a>
 </p>
 
 <p align="center">
-<a href="https://trendshift.io/repositories/50077?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-50077" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/50077" alt="basketikun%2Finfinite-canvas | Trendshift" width="250" height="55"/></a>
+  <a href="#screenshots">Screenshots</a> · <a href="#whats-new-in-this-edition">What's New</a> · <a href="#install--run-new-in-this-edition">Install &amp; Run</a> · <a href="#credits--license">Credits &amp; License</a>
 </p>
 
-<p align="center">
-  <a href="apps/docs/content/docs/overview/quick-start.mdx">Quick Start</a> · <a href="apps/docs/content/docs/overview/features.mdx">Features</a> · <a href="apps/docs/content/docs/overview/render.mdx">Render Deployment</a> · <a href="apps/docs/content/docs/overview/docker.mdx">Docker Deployment</a> · <a href="apps/docs/content/docs/canvas/canvas-node-manual.mdx">Canvas Node Manual</a> · <a href="apps/docs/content/docs/canvas/canvas-shortcuts.mdx">Canvas Shortcuts</a> · <a href="SECURITY.md">Report a Vulnerability</a> · <a href="apps/docs/content/docs/progress/todo.mdx">Todo</a> · <a href="apps/cli/README.md">CLI Local Edition</a> · <a href="agent-plugins/infinite-canvas">Codex / ZCode Plugin</a>
-</p>
+## What's New in This Edition
 
-Infinite Canvas is an open-source workbench for image creation. It brings canvas orchestration, AI image generation, reference image editing, a chat assistant, a prompt library, and asset management into a single interface, ideal for exploring visual directions and iterating on images continuously.
+Everything below is an addition, change or fix on top of the base project. The full itemized history lives in [CHANGELOG.md](CHANGELOG.md).
 
-This repository is an independent project based on [infinite-canvas](https://github.com/basketikun/infinite-canvas) by basketikun, used under the [MIT License](LICENSE).
+### Canvas & Image Workflows
 
-> [!CAUTION]
-> The project is still under development and does not guarantee backward compatibility of stored data. Local storage formats may change without notice; stay tuned for future updates.
->
-> If you need a stable branch of your own, we recommend forking and developing independently. For derivative work and PRs, please retain the original author information and frontend page branding.
+- **Processing node** — applies 3D `.cube` LUTs (10 curated presets, custom `.cube` import, 0–100 % mix) and image adjustments (Brightness, Contrast, Saturation, Temperature, Tint, Grayscale, Sepia, Vignette) in one stack, with live worker preview, Compare original, and Apply/Reset as single undo steps. Existing LUT-only nodes keep working unchanged.
+- **Signature node** — upload a handwritten signature PNG with a transparency checkerboard preview, store the original byte-identical, download or remove it (with undo), and feed it downstream as an image resource.
+- **Tags node** — generates a comma-separated tag list from a connected image with the configured text model, with a copy button and text-resource support for downstream Text, Agent and export use; an image toolbar action creates a connected Tags node and starts generation.
+- **Non-destructive image transforms** — Rotate left/right, Flip horizontal/vertical and Reset transform are applied on download, export, processing and editor actions without modifying or duplicating the stored original.
+- **Export dialog** — PNG, JPEG and WebP with quality, 100/50/25 % or custom aspect-locked scaling, background color when saving transparent images as JPEG, filename editing, size estimation and a visible 8192 px / 40 MP limit; processed transform results wait for full-resolution or mid-tier stages.
+- **Batch export** — multi-selection “Export images” downloads checked Image, Processing and Signature nodes as a ZIP of oriented, source-format images with unique filenames, reusing the export limits; asset batch ZIPs use clean archive names and only relevant folders.
+- **Canvas editing** — Align and Distribute for multi-selections, `Ctrl/Cmd+D` duplicate (36 px offset, one undo step), Group “Fit group” / “Fit to contents”, connection “Reverse direction” keeping the connection ID, and image “Swap asset” from My Assets preserving node ID, position, connections and group.
+- **Quick open** — `Ctrl/Cmd+K` or `/` searches nodes by title, type, text content and prompt, and runs core view, edit and selection commands.
+- **Onboarding & canvas chrome** — onboarding empty state, Shortcuts dialog, Fit all (`F`), Fit selection (`Shift+F`), 100 % zoom button, persisted minimap with adaptive bounds, background context menu (new `canvas.backgroundContext` plugin location), Node Info, automatic panning to reveal off-screen panels, and a Multi-select toolbar toggle with marquee drag (Shift/Cmd adds, Esc exits).
+- **Image node toolbar** — Download, Retry, Delete and batch count badge share one wrapping row, Download falls back to the node resource in the error state, and Clear removes generated images undoably.
 
-## Sponsors
+### AI & Local Tools
+
+- **Optional local AI upscale** — the Upscale dialog adds an “AI (local)” engine backed by an externally installed Upscayl binary (model selection, 2×/4×, PNG/WebP); the fast browser upscaler stays the default and the AI option is hidden in Pure Web.
+- **Timeouts & recovery** — stalled model requests and result downloads time out; generation results still land on the canvas while you click, pan or switch nodes; pending generations recover from completed server tasks after reload.
+- **Call-script parameters** — call scripts can declare their own parameters, and the image settings panel shows those controls instead of the generic quality/size/background options (for MiniMax H3: size, aspect ratio, area, output format, compression, prompt enhancement, response format).
+- **Create & prompt workflow** — a first-run hint in the Create composer opens Settings when no local channel has a model for the active creation type; “Edit with AI” opens a dialog to describe the prompt change before rewriting; generation progress is shown in the image frame rather than the prompt field.
+- **Usage status widget** — a bottom-right widget shows API calls, tokens and failures recorded by the API statistics plugin.
+
+### Local Server, Reliability & Security
+
+- **Persistent Jobs API** — includes the read-only `storage.orphan-audit` job, which reports unreferenced files without deleting anything.
+- **Asset delivery** — local asset responses support ETag/304 conditional requests, byte ranges and immutable cache headers; missing image previews are backfilled while the browser is idle.
+- **Hardening** — CSP and `X-Frame-Options` headers, same-origin CORS checks, JSON/plugin/archive size limits, request validation and typed errors (`INVALID_REQUEST`, `INVALID_ARGUMENTS`, `CANVAS_DISCONNECTED`, `UNKNOWN_TOOL`).
+- **Resilience** — failed saves retry automatically when the connection returns, the tab becomes visible or the page is hidden; corrupt project, task and job records are isolated with a notice instead of deleted; server shutdown closes WebSocket clients promptly.
+- **Plugin SDK & accessibility** — node metadata fields, contexts, layouts and commands; ARIA roles and keyboard focus handling for menus, tabs and the settings dialog; built-in node menus and side-panel entries come from the node registry.
+- **Front-end polish** — theme and font apply before first paint, routes and the Agent chat panel are code-split, and canvas overlays use shared layering, status color and shadow tokens.
+
+### Rendering & Performance
+
+- **Progressive rendering** — the 768 px preview appears immediately and upgrades to higher-resolution overlays after zoom settles, with per-image preview subscriptions and decode budgets.
+- **Worker pool** — thumbnails, mid-tiers, LUT/adjustment previews and baking, export encoding and orientation bakes run off the main thread, with fallback to a free worker when an affinity slot is busy.
+- **Caches & culling** — culling, a local mid-tier cache and image/preview caches avoid repeated decodes and downloads; panning, zooming and the minimap stay smooth on large images.
+- **Interaction details** — undo/redo preserve selection for surviving nodes and connections, consecutive prompt/text typing coalesces into one undo step, and floating/selection toolbars stay clamped inside the canvas.
+
+### Install & Deployment
+
+- **`install.sh`** — validates the repository checkout, checks Node.js ≥ 22 and pnpm 12.6.0 (via npx/pnpm/corepack), builds with `build:cli`, deploys a self-contained app to `~/.local/share/infinite-canvas/app`, installs the `~/.local/bin/infinite-canvas` launcher and an optional desktop entry/icon (`--no-desktop` skips it).
+- **Docker image** — a multi-stage root `Dockerfile` packages the CLI Local Edition as a non-root runtime with `/data` volume, port 17371 and a `/health` health check; Compose pulls `ghcr.io/steimerbyte/infinite-canvas:latest` and binds loopback only; `docker-compose.local.yml` builds locally.
+- **`--host` listen option** — added with default `127.0.0.1`; `0.0.0.0` is only needed for container port binding.
+- **Pure Web image** — moved to `Dockerfile.web` (port 3000, browser-only data), kept separate from the CLI Local Edition image.
+
+## Screenshots
+
+All screenshots use dark theme and synthetic demo data rendered in an isolated workspace.
 
 <table>
   <tr>
-    <td width="190" align="center">
-      <a href="https://kunrouai.com/?utm_source=infinite-canvas" target="_blank" rel="noopener noreferrer"><img src="assets/kunrouai.svg" width="163" alt="Kunrou AI"></a>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/canvas.png" alt="Canvas workspace “Aurora Visual Lab” with seven connected nodes and a Tags node" width="100%">
+      <sub><strong>Canvas — “Aurora Visual Lab”.</strong> Seven nodes linked by six connections: three source images converge on a composited image, a connected Tags node shows the generated text resource, and two stylised results sit downstream. The left side panel lists nodes, while the minimap and bottom toolbar (including the new multi-select toggle) frame the 48 % zoomed canvas.</sub>
     </td>
-    <td>
-      <a href="https://kunrouai.com/?utm_source=infinite-canvas" target="_blank" rel="noopener noreferrer">Kunrou AI</a> is a one-stop AI visual creation platform that combines AI image generation, video generation, collaborative multi-user canvases, and Agent/MCP connectivity. It suits both individual creators and teams, and also offers source-code sales and private deployment services for enterprises—business inquiries are welcome! It also provides an <a href="https://api.kunrouai.com/?utm_source=infinite-canvas" target="_blank" rel="noopener noreferrer">API Open Platform</a> with rich AI model API endpoints for quick integration, open to developers and enterprises.
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://modelgo.ai/?utm_source=infinite-canvas&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=infinite-canvas&amp;ad_group_id=readme" target="_blank" rel="noopener noreferrer"><img src="assets/modelgo.svg" width="163" alt="ModelGo"></a>
-    </td>
-    <td>
-      <strong><a href="https://modelgo.ai/?utm_source=infinite-canvas&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=infinite-canvas&amp;ad_group_id=readme" target="_blank" rel="noopener noreferrer">ModelGo</a> | One API Key for Multiple AI Models</strong> 🎁 New users get up to $25 in recharge credits! 🎨 Choose from image models such as GPT-Image-2, Nano Banana 3, and Seedream 5.5 for text-to-image and reference-image editing; 🎬 Generate creative videos quickly with Seedance 2.5, MiniMax H3, and other video models; 💡 Seedream 5.0 Flash text-to-image is limited-time $0.0105/image, about 95 images per $1; 💰 Seedance 2.0 Mini is 68% off for a limited time, with 720P video assets around $0.02/sec; 🧧 Enterprise invoicing supported, with WeChat Pay, Alipay, and other payment methods. <strong>🔔 Try it now: <a href="https://modelgo.ai/?utm_source=infinite-canvas&amp;utm_medium=sponsorship&amp;utm_content=readme&amp;campaign_id=infinite-canvas&amp;ad_group_id=readme" target="_blank" rel="noopener noreferrer">ModelGo website</a></strong>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/library.png" alt="Canvas library listing six synthetic demo projects with node and connection counts" width="100%">
+      <sub><strong>Library — project overview.</strong> Six synthetic demo projects (Aurora Visual Lab, Solar Bloom Campaign, Tidal Interfaces, Glass Garden Studies, Paper &amp; Ink Editorial, Coral Atlas) display their node and connection counts with per-card download, duplicate, edit and delete actions. Import canvas, New canvas and Delete all sit in the header above the grid.</sub>
     </td>
   </tr>
   <tr>
-    <td width="190" align="center">
-      <a href="https://go.apimart.ai/gh-infinite-canvas" target="_blank" rel="noopener noreferrer"><img src="assets/apimart.png" width="163" alt="APIMart"></a>
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/create.png" alt="Create view with prompt composer, model selector and suggestion chips" width="100%">
+      <sub><strong>Create — prompt composer.</strong> A demo editorial-poster prompt is entered in the composer with mode tabs (Agent, Image, Video, Audio), a model selector, aspect-ratio/output controls and suggestion chips above. The first-run settings hint and “Edit with AI” prompt dialog live in this workflow.</sub>
     </td>
-    <td>
-      Thanks to <strong><a href="https://go.apimart.ai/gh-infinite-canvas" target="_blank" rel="noopener noreferrer">APIMart</a></strong> for sponsoring this project! <strong><a href="https://go.apimart.ai/gh-infinite-canvas" target="_blank" rel="noopener noreferrer">APIMart</a></strong> is a low-cost API platform focused on AI image/video generation, with GPT-Image-2 as low as <strong>$0.006/image</strong>—<strong>$1</strong> generates <strong>160+ images</strong>. One async API covers both images and videos: submit tasks and get IDs, fetch results via callback; batch runs of tens of thousands never time out, and switching models requires no code changes. Pay-as-you-go with no monthly fee—register via <strong><a href="https://go.apimart.ai/gh-infinite-canvas" target="_blank" rel="noopener noreferrer">this registration link</a></strong> to get started.
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://www.atlascloud.ai/zh?utm_source=github&utm_medium=link&utm_campaign=infinite-canvas" target="_blank" rel="noopener noreferrer"><img src="assets/atlascloud.svg" width="163" alt="Atlas Cloud"></a>
-    </td>
-    <td>
-      <a href="https://www.atlascloud.ai/zh?utm_source=github&utm_medium=link&utm_campaign=infinite-canvas" target="_blank" rel="noopener noreferrer">Atlas Cloud</a> is a full-modal AI inference platform that gives developers a single AI API to access video generation, image generation, and LLM APIs. Instead of managing multiple vendor integrations, you connect once and get unified access to 300+ curated models across all modalities. Check out <a href="https://www.atlascloud.ai/console/coding-plan" target="_blank" rel="noopener noreferrer">Atlas Cloud's new coding plan promotion</a> for more budget-friendly API access.
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://metaso.cn/minimax-h3/?s=infinite" target="_blank" rel="noopener noreferrer"><img src="assets/metaso.jpg" width="163" alt="Metaso"></a>
-    </td>
-    <td>
-      <strong>MiniMax H3 Video Generation API | Metaso</strong> Metaso offers cost-effective MiniMax H3 video generation: 1 cent per second of video, backed by 8,000 GPUs, <strong>768P as low as CNY 0.01/sec, 1080P as low as CNY 0.016/sec</strong>. Supports direct 30-second video output; the API is <strong>OpenAI-compatible</strong> and also supports <strong>ComfyUI</strong>, cheaper than local deployment. <strong>[HappyWan] Limited-time discount: 42% off!</strong> 🎁 Register via the <a href="https://metaso.cn/minimax-h3/?s=infinite" target="_blank" rel="noopener noreferrer">exclusive link</a> to receive bonus credits and exclusive offers.
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://88api.net/sign-up?aff=zbs9" target="_blank" rel="noopener noreferrer"><img src="assets/88api.png" height="80" alt="88API"></a>
-    </td>
-    <td>
-      <strong>88API | Infinite Canvas Deep-Optimized Branch</strong>
-      Stronger integration of mainstream model capabilities, with a massive built-in prompt library and full parameters at full power!
-      🎨&nbsp;Supports image models such as GPT-Image, Gemini, and Grok; native 124K all at the same price!
-      🎬&nbsp;Supports video models such as Seedance, H3, Kling, Wan, Grok, Veo, and omni;
-      🎙️&nbsp;Supports speech capabilities such as Whisper, TTS, and STT.
-      From copywriting, image generation, and image editing to video generation and voiceover, one canvas links the entire creative workflow. More than model aggregation, it lets different models truly collaborate in the same workflow. 👉&nbsp;Try it now 🎁&nbsp;Register via the <a href="https://88api.net/sign-up?aff=zbs9" target="_blank" rel="noopener noreferrer">Infinite Canvas exclusive link</a> to receive bonus credits and exclusive offers.
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://www.infistar.cc/register?aff=4X3V9NA9&ref_source=link" target="_blank" rel="noopener noreferrer"><img src="assets/infistar.png" width="163" alt="Infistar AI"></a>
-    </td>
-    <td>
-      <strong>Infinite Canvas × Infistar AI | Built-in Native Canvas · All-in-One Multimodal API</strong> 💡 Native integration, ready on click: Infistar AI is now natively available in Infinite Canvas! It also offers stable API relay services at up to 90% off official pricing, with fully transparent model multipliers and usage details. 🎨 Multimodal image/video generation: fully supports top image and video models such as Seedance, FLUX, Midjourney, Sora, Runway, Luma, and Kling. 🧠 Full lineup of language models: covers OpenAI, Claude, Gemini, Grok, DeepSeek, Qwen, GLM, and other mainstream models, compatible with the standard OpenAI API. ⚡ Dynamic scheduling: multi-route supply ensures high availability and avoids dropped connections. 🎁 Exclusive perks: register via the <a href="https://www.infistar.cc/register?aff=4X3V9NA9&ref_source=link" target="_blank" rel="noopener noreferrer">exclusive link</a> to enjoy bonus credits, exclusive discounts, and first-deposit benefits right away!
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_infinite-canvas" target="_blank" rel="noopener noreferrer"><img src="assets/compshare.svg" width="163" alt="CompShare"></a>
-    </td>
-    <td>
-      <strong>H3 Video Generation API | CompShare</strong> CompShare offers cost-effective H3 video generation, covering <strong>text-to-video, first/last frame, and all-in-one reference</strong>. Supports videos up to <strong>30s</strong> and <strong>4K</strong> quality, with <strong>768P at just CNY 0.08/sec</strong>. Supports API calls, high-concurrency enterprise use, and self-service invoicing. 🎁 Register via the <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_infinite-canvas" target="_blank" rel="noopener noreferrer">Infinite Canvas exclusive link</a> to claim free bonus credits.
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://www.packyapi.com/register?aff=34VV" target="_blank" rel="noopener noreferrer"><img src="assets/packycode.png" width="163" alt="PackyCode"></a>
-    </td>
-    <td>
-      <strong>Infinite Canvas × PackyCode | Stable, Efficient API Relay Provider</strong>
-      💡&nbsp;PackyCode is a stable, efficient API relay provider offering relay services for Claude Code, Codex, Gemini, and more, making AI coding a true productivity tool.
-      ⚡&nbsp;Stable and efficient: features automatic failover, smart routing, unlimited concurrency, and more to keep calls reliable.
-      🎁&nbsp;Exclusive perks: register via the <a href="https://www.packyapi.com/register?aff=34VV" target="_blank" rel="noopener noreferrer">exclusive link</a> and start using it right away!
-    </td>
-  </tr>
-  <tr>
-    <td width="190" align="center">
-      <a href="https://heyroute.ai/basketikun" target="_blank" rel="noopener noreferrer"><img src="assets/heyroute.svg" width="163" alt="HeyRoute"></a>
-    </td>
-    <td>
-      <strong>Infinite Canvas × HeyRoute | All-in-One Multimodal API Provider</strong>
-      💡&nbsp;HeyRoute integrates deeply with Infinite Canvas, combining ideation, image generation, video production, and content development so every idea can be realized quickly.
-      🎨&nbsp;Multimodal creation: supports AI image and video generation, image editing, and content generation, compatible with mainstream models such as Seedance, MiniMax-H3, Image-2, Grok Video, Flux Klein, and Gemini.
-      🧠&nbsp;Rich model ecosystem: covers language models including OpenAI, Claude, Gemini, Grok, DeepSeek, Qwen, and GLM, compatible with the standard OpenAI API.
-      ⚡&nbsp;Reliable, efficient calls: flexible scheduling across multiple models and routes, with clear, transparent call records for daily creation, app development, and batch production.
-      🎁&nbsp;Exclusive perks: register via the <a href="https://heyroute.ai/basketikun">exclusive link</a> to receive a $15 trial credit for new users!
+    <td width="50%" valign="top">
+      <img src="assets/screenshots/assets.png" alt="Assets view showing folder “Default assets” with eight curated thumbnails" width="100%">
+      <sub><strong>Assets — local library.</strong> The folder view “My Assets / Default assets” shows eight curated demo thumbnails (six in the first row, two in the second) with type labels and item menus. Search, type and sort filters, Batch select, New folder and Import assets sit above the grid.</sub>
     </td>
   </tr>
 </table>
 
-## Core Features
+## Install & Run (New in This Edition)
 
-- Infinite Canvas: multi-canvas projects, node drag & zoom, connections, minimap, undo/redo, import/export.
-- AI Creation: uses the model channels you configure, supporting text-to-image, image-to-image, reference image editing, text Q&A, and audio and video generation.
-- Canvas Assistant: chat and generate images around selected nodes and upstream nodes, inserting results back into the canvas.
-- MCP Canvas Tools: the CLI Local Edition exposes canvas operations to external Agents such as Codex and Claude Code; the right-side chat uses channel text models to call the same set of tools directly.
-- Codex App Plugin: automatically registers MCP and starts the local canvas after installation.
-- Plugin System: includes a built-in plugin marketplace for one-click installation, updates, and management of plugins, and also supports uploading plugin packages. To develop your own workbench pages, navigation, layouts, or canvas nodes, start from the [minimal plugin template](plugins/template/).
-- Custom API Calls: customize how image/video APIs are called to flexibly adapt to various relay services and self-hosted services.
-- Prompt Library: includes 7 open-source prompt sources built in and supports custom standard JSON sources, fetched directly by the browser and cached locally.
+These are the installation and deployment paths added by this edition.
 
-For full feature details, see [Features](apps/docs/content/docs/overview/features.mdx).
+> [!CAUTION]
+> The CLI Local Edition has no login protection. Anyone who can reach its port can view your works, use your model keys and run code on this machine. It binds to `127.0.0.1` by default — never expose it publicly.
 
-If you're worried about not having a suitable image generation API, check out this free image generation project: [chatgpt2api](https://github.com/basketikun/chatgpt2api)
-
-## Quick Start
-
-The project offers three ways to run it:
-
-- **CLI Local Edition (Recommended)**: full-featured; projects and channel credentials are stored in a local directory, supports plugin CLI management, and lets AI assistants such as Codex and Claude Code operate the canvas via MCP.
-- **Pure Web Edition**: a pure static site with data stored in the browser; does not support external AI assistant connections, suitable for deploying a static site or for derivative development.
-- **Desktop Edition**: opens the CLI Local Edition in an Electron window with the same features as the CLI, suitable for building and distributing yourself. The project does not provide desktop installers; you need to build it yourself.
-
-### Start Locally
-
-> The CLI Local Edition is intended for personal local use only. Do not deploy it to a server or expose it to others. The local edition has no login protection; once exposed, anyone who can access it can view your works, use your model keys, and run code on this computer. For multi-user access, develop your own or deploy the Pure Web Edition.
-
-Requires Node.js 22 or later:
+### CLI Local Edition via `install.sh`
 
 ```bash
-npx -y @basketikun/infinite-canvas@latest serve --open
-```
-
-After starting, open the address shown in the terminal (default `http://localhost:17371`). Projects are saved in `~/.infinite-canvas/workspace` by default; use `--data-dir` to specify another directory. To connect AI assistants, copy the MCP configuration from "Settings → Agent Configuration" on the page.
-
-### Local Development
-
-```bash
-git clone git@github.com:basketikun/infinite-canvas.git
+git clone https://github.com/steimerbyte/infinite-canvas.git
 cd infinite-canvas
-pnpm install --frozen-lockfile
-pnpm dev --open
+./install.sh
+~/.local/bin/infinite-canvas serve --open
 ```
 
-By default this starts the CLI local workbench with source hot reload, no build needed first. Desktop Edition uses `pnpm dev:desktop`, sharing the workspace and plugins with the CLI; Pure Web uses `pnpm dev:web`. For CLI options and data directory, see [Local Development docs](apps/docs/content/docs/development/local-development.mdx).
+`install.sh` runs from a repository checkout and verifies the toolchain (Node.js ≥ 22, pnpm 12.6.0 resolved via npx/pnpm/corepack), installs dependencies, builds with `build:cli` and deploys a self-contained application to `~/.local/share/infinite-canvas/app` (`$XDG_DATA_HOME/infinite-canvas/app` when set). It creates the `~/.local/bin/infinite-canvas` launcher and installs a desktop entry and icon; pass `--no-desktop` to skip those. It creates no system services or autostart entries. To update, pull the repository and run `./install.sh` again.
 
-### Build Desktop Edition
+- Default address: `http://localhost:17371`
+- Default workspace: `~/.infinite-canvas/workspace` — override with `--data-dir`
+- Options: `--port` to change the port, `--host` to change the listen address (default `127.0.0.1`; `0.0.0.0` is only needed for container port binding)
+- For CLI options, MCP setup and workspace details, see [apps/cli/README.md](apps/cli/README.md).
 
-```bash
-pnpm install --frozen-lockfile
-pnpm build:desktop
-```
-
-Packages the app for the current system and architecture into `apps/desktop/dist/`, sharing the `~/.infinite-canvas/workspace` workspace with the CLI. Signing, installers, and auto-update must be handled by yourself; see [Desktop Edition notes](apps/desktop/README.md) for details.
-
-### Docker (Pure Web Edition)
+### Docker (CLI Local Edition)
 
 ```bash
-git clone git@github.com:basketikun/infinite-canvas.git
+git clone https://github.com/steimerbyte/infinite-canvas.git
 cd infinite-canvas
 docker compose up -d
 ```
 
-The default port is 3000 after startup, accessible at `http://localhost:3000`.
+The Compose file pulls `ghcr.io/steimerbyte/infinite-canvas:latest`, maps `127.0.0.1:17371:17371` (loopback only) and persists the workspace in the `infinite-canvas-data` volume mounted at `/data`. Inside the container the server runs `serve --data-dir /data --port 17371 --host 0.0.0.0`; `--host 0.0.0.0` exists solely so Docker port mapping works — keep the published host port on `127.0.0.1`. The image includes a health check against `/health`.
 
-On first open, go to the configuration in the top-right corner and enter your OpenAI-compatible `Base URL` and `API Key`.
+To build the image from the current source instead:
 
-If the default OpenAI API call format differs from your API, you can customize the image/video script calls.
+```bash
+docker compose -f docker-compose.local.yml up -d --build
+```
 
-## Screenshots
+This builds the root `Dockerfile` (multi-stage, non-root runtime, `/data` volume, port 17371, `/health` check) as `infinite-canvas:local` with the same loopback binding and volume. The Pure Web Edition is a separate browser-only image built from `Dockerfile.web` (port 3000, data in the browser) and is not part of the CLI Local Edition image.
 
-<table width="100%">
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/TDFvGWDT/image.png" alt="image" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/zVwJq3YS/image.png" alt="image" border="0"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/PvY3qhhK/image.png" alt="image" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/7D04LwN/image.png" alt="image" border="0"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/bj30FtS5/5.png" alt="5" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/hxRvjw51/image.png" alt="image" border="0"></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="https://i.ibb.co/jkWsF8q1/image.png" alt="image" border="0"></td>
-    <td width="50%"><img src="https://i.ibb.co/XrnfXHx7/image.png" alt="image" border="0"></td>
-  </tr>
-</table>
+> [!WARNING]
+> Never expose the CLI Local Edition container publicly or change the host binding to a public interface. The local edition has no authentication.
 
-## Contact
+## Credits & License
 
-For custom development / image generation API inquiries, feel free to reach out.
+This is an independent project based on [infinite-canvas](https://github.com/basketikun/infinite-canvas) by basketikun, used under the [MIT License](LICENSE). The original copyright notice (© 2026 basketikun) in `LICENSE` remains unchanged; the additions and changes described above are maintained in this repository.
 
-Email: 1844025705@qq.com · QQ: 1844025705
-
-## Sponsorship
-
-This project is open to long-term advertising sponsorship. Brands and products are welcome to advertise; your support keeps updates going!
-
-For advertising sponsorship inquiries, please contact us via the contact details above.
-
-## Community Support
-
-Learn AI at Linux.do: [LinuxDO](https://linux.do/)
-
-Click the link to join the group chat [Open Source Infinite Canvas (Group 2)]: https://qm.qq.com/q/HRt2kUnYiG
-
-## License
-
-This project uses the [MIT License](LICENSE). Anyone is free to use, copy, modify, distribute, sublicense, and commercially use this project, including in closed-source products.
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=basketikun%2Finfinite-canvas&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=basketikun/infinite-canvas&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=basketikun/infinite-canvas&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=basketikun/infinite-canvas&type=date&legend=top-left" />
- </picture>
-</a>
+The project uses the [MIT License](LICENSE). Anyone is free to use, copy, modify, distribute, sublicense and commercially use it, including in closed-source products.

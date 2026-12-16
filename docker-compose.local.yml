@@ -4,6 +4,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    container_name: infinite-canvas
     ports:
-      - "3000:3000"
+      # Loopback only: the CLI local edition has no login protection. Never expose it publicly.
+      - "127.0.0.1:17371:17371"
+    volumes:
+      - infinite-canvas-data:/data
     restart: unless-stopped
+
+volumes:
+  infinite-canvas-data:

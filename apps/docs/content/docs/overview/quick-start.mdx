@@ -20,15 +20,22 @@ Infinite Canvas has three ways to run:
 Requires Node.js 22 or later:
 
 ```bash
-npx -y @basketikun/infinite-canvas@latest serve --open
+git clone https://github.com/steimerbyte/infinite-canvas.git
+cd infinite-canvas
+./install.sh
+~/.local/bin/infinite-canvas serve --open
 ```
 
+`install.sh` builds the CLI local edition and installs it self-contained into `~/.local/share/infinite-canvas/app`, creates the `~/.local/bin/infinite-canvas` launcher, and adds a desktop entry and icon (`--no-desktop` skips the desktop entry and icon). To update, update the repository and run `./install.sh` again.
+
 The default address is `http://localhost:17371`, works are stored in `~/.infinite-canvas/workspace`, and you can use `--data-dir` to specify another directory and `--port` to specify the port. Press Ctrl+C to stop. To connect Codex, Claude Code, and other external Agents, copy the MCP configuration from "Settings → Agent Configuration" on the page.
+
+To run the same CLI local edition with Docker, see [Docker deployment](/docs/overview/docker). The published Compose file binds the port to `127.0.0.1` only, because the local edition has no login protection.
 
 Start from source:
 
 ```bash
-git clone git@github.com:basketikun/infinite-canvas.git
+git clone https://github.com/steimerbyte/infinite-canvas.git
 cd infinite-canvas
 pnpm install --frozen-lockfile
 pnpm dev --open
@@ -47,7 +54,8 @@ Packaged for the current system and architecture into `apps/desktop/dist/`. Sign
 
 - Source development: `pnpm dev:web`, visit `http://localhost:3000`.
 - Vercel: import the repository; the root `vercel.json` builds `apps/web/`.
-- [Docker deployment](/docs/overview/docker), [Render deployment](/docs/overview/render).
+- Pure Web Docker image: build from `Dockerfile.web` (see [Docker deployment](/docs/overview/docker#pure-web-edition)); the optional analytics variables apply only to this image.
+- [Render deployment](/docs/overview/render).
 
 ## First-Time Tips
 

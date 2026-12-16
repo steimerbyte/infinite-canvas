@@ -9,10 +9,15 @@ The CLI is the complete local workbench, with its own UI entry point, routes, an
 Requires Node.js 22 or later:
 
 ```bash
-npx -y @basketikun/infinite-canvas@latest serve --data-dir ~/Canvas --open
+git clone https://github.com/steimerbyte/infinite-canvas.git
+cd infinite-canvas
+./install.sh
+~/.local/bin/infinite-canvas serve --data-dir ~/Canvas --open
 ```
 
-The default directory is `~/.infinite-canvas/workspace`, and the default port is `17371`; pass `--port` if needed. Without `--open`, open the "Open address" shown in the terminal in a browser.
+`install.sh` builds the CLI local edition and installs it self-contained into `~/.local/share/infinite-canvas/app`, creates the `~/.local/bin/infinite-canvas` launcher, and adds a desktop entry and icon (`--no-desktop` skips the desktop entry and icon). To update, update the repository and run `./install.sh` again.
+
+The default directory is `~/.infinite-canvas/workspace`, and the default port is `17371`; pass `--port` if needed. Without `--open`, open the "Open address" shown in the terminal in a browser. The server binds to `127.0.0.1` by default; `--host` changes the listen address and is only needed for container port binding (`--host 0.0.0.0`). Because the local edition has no login protection, do not bind it to a public interface.
 
 To start from source (in the repository root):
 
@@ -34,12 +39,30 @@ Channel, model key, WebDAV, and object storage configurations are saved in the w
 Built-in chat does not need MCP. External agents use "Settings → Agent Configuration" in the page or the MCP configuration printed in the terminal: the `mcp` subcommand reads `~/.infinite-canvas/canvas-mcp.json` and connects to an already started server.
 
 ```bash
-npx -y @basketikun/infinite-canvas@latest mcp
+~/.local/bin/infinite-canvas mcp
 ```
+
+Use `infinite-canvas mcp` when `~/.local/bin` is in your `PATH`.
 
 When running from source, the configuration printed in the terminal uses absolute paths to the current Node, tsx, and entry point. You can also use the HTTP MCP address `http://127.0.0.1:17371/mcp`. The plain Web version does not support external agent connections.
 
 Canvas tools require the target page to stay open. After the first read, keep `clientId` and `projectId` and pass them in subsequent calls; when switching projects or disconnecting, the tools will not hand over to another canvas.
+
+## Docker
+
+The repository root `Dockerfile` builds this CLI local edition and runs `serve --data-dir /data --port 17371 --host 0.0.0.0` inside the container.
+
+```bash
+docker compose up -d
+```
+
+Then open `http://localhost:17371`. The Compose file uses `ghcr.io/steimerbyte/infinite-canvas:latest`, binds the host port to `127.0.0.1:17371` only, and keeps the workspace in the `infinite-canvas-data` volume mounted at `/data`. To build the image locally:
+
+```bash
+docker compose -f docker-compose.local.yml up -d --build
+```
+
+The local edition has no login protection; never expose the container port publicly. The health endpoint is `/health`.
 
 ## Packaging
 
