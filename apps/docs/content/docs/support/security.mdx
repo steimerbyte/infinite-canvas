@@ -1,0 +1,36 @@
+---
+title: Vulnerability Reporting
+description: Security vulnerability reporting and responsible disclosure
+---
+
+# Vulnerability Reporting
+
+For the original English security policy, see [SECURITY.md](https://github.com/basketikun/infinite-canvas/blob/main/SECURITY.md).
+
+Please do not publicly post vulnerability details, exploit code, private API keys, sensitive information in screenshots, or real user data in public Issues.
+
+## Reporting Process
+
+Prefer GitHub's private vulnerability reporting or Security Advisory. If the repository does not have that entry point enabled, please email [1844025705@qq.com](mailto:1844025705@qq.com), ideally with this subject:
+
+```text
+[infinite-canvas security]
+```
+
+If you cannot use a private channel for the time being, you can open a public Issue asking maintainers for a private contact method, but do not include vulnerability details in the Issue.
+
+## Suggested Information
+
+- The affected version, commit, branch, or deployment method.
+- Clear reproduction steps.
+- Vulnerability impact, attack scenario, and trigger conditions.
+- Redacted logs, screenshots, or PoC.
+- Whether it involves browser local storage, API keys, WebDAV sync, AI channel configuration, or API requests.
+
+## Scope
+
+The project prioritizes XSS, sensitive information disclosure, file handling, import/export, WebDAV sync, access control, and supply chain risks caused by this repository's code or default configuration.
+
+Call scripts and workbench plugins are treated as code that users choose to trust; they run on the user's local machine with no sandbox and can access the keys, network, and workspace data of the channels in use. The impact of malicious scripts users import or malicious plugins they install is outside this project's vulnerability scope.
+
+Third-party model services, hosting platforms, browser extensions, API keys leaked by users themselves, security header suggestions without an actual exploit path, pure social engineering phishing, or account recovery issues are generally outside this project's vulnerability scope.

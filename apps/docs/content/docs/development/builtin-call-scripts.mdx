@@ -1,0 +1,156 @@
+---
+title: Built-in call modes
+description: Protocols, channel setup, and limits covered by the built-in call scripts
+---
+
+# Built-in call modes
+
+This page explains which services the built-in call scripts connect to, how to configure channels, and what limitations apply. To write your own call script, see [Call script development](/docs/development/call-scripts).
+
+## Choosing a call mode
+
+A channel stores the shared service address; each group under a channel independently stores its name, API Key, and model list, and each model selects its own purpose and call script. Fetching models within a group uses only that group's Key; models with the same name can exist in multiple groups, and the selector displays "Channel / Group" to distinguish them.
+
+Select a script in the channel model's "Call mode". Built-in scripts are named by "protocol name + purpose", for example "Responses protocol image generation" and "Responses protocol text"; each script applies to only one of image generation, video, text, or audio. Fetching and adding models fills in the type and call mode automatically: Gemini and Nano Banana image generation choose Gemini, Grok image generation and video choose the corresponding Grok scripts, other image generation chooses Images, video chooses Videos (including Veo), text chooses Responses, and audio chooses Chat Completions. Regular Gemini text models are still recognized as text, existing manual selections are preserved, and changing the type in the channel editor re-selects the corresponding script. The selection panel defaults to the current model type and can switch to other types; clicking a script card updates both the model type and call mode, taking effect after the channel is saved. Switching only the type and then canceling does not change the original settings.
+
+Card descriptions retain only the request method, actual path, and necessary model requirements or limits; image generation, reference image editing, and video task queries are listed separately. For example, "Images protocol image generation" uses `POST /v1/images/generations`, and reference image editing uses `POST /v1/images/edits`; "Agnes protocol image generation" uses `POST /v1/images/generations` throughout. You can search paths directly to find a call mode. "Description and call paths" supports multi-line editing; when modifying call paths in the source code, update the description accordingly. Shared packages preserve this content.
+
+Built-in scripts are duplicated as custom copies via "Save as copy", leaving the original unchanged. Custom scripts can continue to be edited. The editor selects one type and maintains one source; when adding a new script it defaults to the model type in the selection panel. Switching the type updates the unmodified initial template while edited source is preserved; use "Reset to initial template" when you need to replace it. Saving immediately affects all models referencing the script; canceling keeps the original content. After editing the type of an existing script, if it no longer matches the purpose of models referencing it, you need to reselect the call mode for those models.
+
+Video scripts use local `packages/workbench/public/icons/` brand icons. The Doubao, Kling, Vidu, and Hailuo icons come from [Lobe Icons](https://github.com/lobehub/lobe-icons/tree/8a1b2821bb768c484fe8da20c5e1838b6bf551a9/packages/static-svg/icons), and the license is saved alongside the assets in `LICENSE-lobe-icons.txt`; the Wan icon uses the site icon from the [Wan website](https://wan.video/), and Grok reuses existing project assets and inverts colors in dark theme.
+
+Scripts of each type can be edited, restored, and deleted independently without affecting other types of the same service. If a script in use is deleted, models keep the original selection and show it as unavailable; hidden built-in scripts can be shown again via "Restore hidden built-in scripts", and full configuration backups preserve the hidden state. Submitted tasks continue to use the script snapshot from submission time.
+
+## OpenAI-compatible calls and Anthropic text
+
+Choose the script according to the call path provided by the service; model names still use the value configured in the channel:
+
+| Type | Call script | Request path |
+| --- | --- | --- |
+| Image generation | Images protocol image generation | `POST /v1/images/generations`; `POST /v1/images/edits` when reference images are present |
+| Image generation | Chat Completions protocol image generation | `POST /v1/chat/completions` |
+| Image generation | Responses protocol image generation | `POST /v1/responses`, calls the `image_generation` tool |
+| Text | Responses protocol text | `POST /v1/responses` |
+| Text | Chat Completions protocol text | `POST /v1/chat/completions` |
+| Text | Messages protocol text | `POST /v1/messages` |
+| Audio | Speech protocol audio | `POST /v1/audio/speech` |
+| Audio | Chat Completions protocol audio | `POST /v1/chat/completions` |
+
+Chat Completions image generation is for compatible services that support chat-based image generation; it sends `messages` and `modalities: ["text", "image"]`. Aspect ratio and resolution are passed via `image_config.aspect_ratio` and `image_config.image_size`; these are service extension fields, and the supported range depends on the channel. If the channel documentation uses other fields, you can edit the script directly. Results support `image_url` in `message.images` and `message.content`, as well as Markdown image links in the text body; returning only plain text does not count as a successful image generation. This script does not send Images-specific pixel size, quality, or transparent background fields.
+
+Responses image generation calls `image_generation` with the configured main model, so you must select a main model that supports the tool; it will not automatically replace the model based on its name. Reference images go into `input_image`, and size, quality, and transparent background go into the image tool; output is PNG. The tool uses the service's default image generation model; you can explicitly set `model` in the script's `tool` object. Both Chat Completions and Responses image generation scripts send requests according to the generation count and inherit the existing image request 10-minute timeout; reference images keep public links and data URLs, and only browser temporary images are converted to Base64. Responses tool parameters are based on the [OpenAI image tool documentation](https://developers.openai.com/api/docs/guides/tools-image-generation).
+
+Both Chat Completions and Messages text scripts support streaming text, multi-turn conversations, system prompts, and image input, and can also read full JSON responses. Chat Completions does not send `reasoning_effort` when the reasoning level is "Auto", while other choices are passed as-is. Anthropic moves system messages to `system`, uses `x-api-key`, `anthropic-version: 2023-06-01`, and the request headers needed for direct browser access; the output limit is fixed at the verified `max_tokens: 16384`, and thinking mode uses the service default. When the output limit is reached or the streaming connection ends early, it prompts "Text generation is incomplete" and does not automatically continue; thinking content is not displayed; on service failure, the service's error explanation is preserved. Formats are based on the [OpenAI Chat Completions documentation](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), [Anthropic Messages documentation](https://platform.claude.com/docs/en/api/messages/create), and [streaming events documentation](https://platform.claude.com/docs/en/build-with-claude/streaming).
+
+Chat Completions audio requires a model that supports audio output. The script requests `modalities: ["text", "audio"]`, passes voice and format, and reads `message.audio.data` to save audio; PCM corresponds to `pcm16`. Audio content is generated from reading instructions, with style instructions and speaking rate written into the system message; speaking rate precision depends on the model; use the Speech script when an exact `speed` parameter is needed. Available voices and formats depend on the selected model and channel, based on the [OpenAI audio chat documentation](https://developers.openai.com/api/docs/guides/audio-chat-completions).
+
+Compatible services may also return Markdown audio links in `message.content`, for example `[Generated audio](<https://example.com/result.mp3>)`. The script reads audio data first, then extracts HTTP(S) audio addresses from the body via `utils.markdownLinks`, identifying them by MP3, WAV, Opus, Ogg, AAC, FLAC, PCM, M4A, or WebM suffixes in the path, unaffected by query parameters. Downloads use the current proxy configuration and cancellation signal and do not carry channel secrets; when there is no audio it prompts explicitly, and download failures, empty content, and HTML / JSON content are not saved as audio. This return format is handled as a compatible service example and is not a unified format for all audio models.
+
+The script continues to use the selected channel's address and group key, supporting local proxy and cancellation. Anthropic channels can use `https://api.anthropic.com` or a compatible service address; model list fetching supports only OpenAI / Gemini formats, and Anthropic models can be added manually.
+
+## Using Grok
+
+Set the channel address to `https://api.x.ai` (with or without `/v1`), the key to your xAI API Key, and the model list format to OpenAI. After adding a Grok image or video model, the corresponding Grok call mode is preselected; manual selections for existing models remain as-is and can be changed in "Call mode".
+
+| Purpose | Model examples | Call mode |
+| --- | --- | --- |
+| Text-to-image, single-image and multi-image editing | `grok-imagine-image-2.0` | Grok protocol image generation |
+| Text-to-video, image-to-video | `grok-imagine-video-1.5`, `grok-imagine-video-1.5-lite` | Grok protocol video |
+| First/last frame, multi-image reference video | `grok-imagine-video-1.5` | Grok protocol video |
+
+Image generation uses `POST /v1/images/generations`, and editing with reference images uses `POST /v1/images/edits`; both submit JSON. Single-image editing uses `image`, multi-image editing uses `images`; public links and data URLs keep original values, and local images are converted to Base64. The script also receives image URLs and hands them to the app's existing image saving flow. It does not submit generic Images fields such as `size`, `output_format`, or transparent background.
+
+Recommended image settings are 1K or 2K and quality Auto/Low/Medium; `quality` is only used by `grok-imagine-image-2.0`, which supports it. Generation count is 1–10, and editing uses at most 5 reference images. Aspect ratio and resolution are submitted separately as `aspect_ratio` and lowercase `resolution`; user-selected tiers are not silently lowered and reference images are not truncated; other settings depend on the selected model. References: [Image generation](https://docs.x.ai/developers/model-capabilities/images/generation), [Image editing](https://docs.x.ai/developers/model-capabilities/images/editing), [Multi-image editing](https://docs.x.ai/developers/model-capabilities/images/multi-image-editing), and [Image REST documentation](https://docs.x.ai/developers/rest-api-reference/inference/images).
+
+Video keeps only the generation entry and uses `POST /v1/videos/generations`. Creation returns `request_id`, then queries via `GET /v1/videos/{request_id}`; `pending` keeps waiting, `done` returns video only if the result passes moderation, and failure or expiry ends the task. The app handles polling and refresh recovery; the script does not set its own polling timeout or automatic retries.
+
+Video "First/last frame" mode places images into `image` and `last_frame` in order, and "Omni reference" mode uses `reference_images`. Connecting audio does not change the first/last frame purpose, and audio goes into `reference_audios`; using custom audio file references requires additional permission from the service, and the current panel does not provide preset voice or intermediate keyframe time settings. Public links and data URLs are used directly, while local images and audio are converted to Base64, with no object storage required.
+
+Video generation duration is 1–15 seconds; 1.5 models support native 1080p for text-to-video and image-to-video, while multi-image reference maxes out at 720p. The audio toggle uses `generate_audio`; the watermark toggle is not sent. See [Video capabilities overview](https://docs.x.ai/developers/model-capabilities/video/overview), [Video generation](https://docs.x.ai/developers/model-capabilities/video/generation), and [Reference assets and first/last frames](https://docs.x.ai/developers/model-capabilities/video/reference-to-video) for model differences and asset requirements.
+
+Image generation requires the channel to support the JSON editing format above.
+
+## Using Grok2API
+
+When connecting to [chenyme/grok2api](https://github.com/chenyme/grok2api), set the channel address to the deployed service root or an address with `/v1`, the key to the service's client API Key, and model names to the actual names in its model list. Manually select "Grok2API protocol video" in the video model's "Call mode"; a Grok model with the same name may automatically preselect the official script, so change it yourself.
+
+The script submits JSON via `POST /v1/videos/generations`, sending `model`, `prompt`, `duration`, `aspect_ratio`, and `resolution`. Without reference images it performs text-to-video; "First/last frame" mode supports only a single first frame via `image`; "Omni reference" mode uses `reference_images`, preserving image order. Public links and data URLs are used as-is, and local images are converted to Base64. Image-to-video and multi-image reference require corresponding Build or Console video model support in the service; Web sources currently support only text-to-video.
+
+This version strictly validates video fields and does not accept `generate_audio`, `watermark`, or `last_frame`. Sound and watermark are decided by the service, so panel toggles have no effect; when connecting an end frame, video, or audio file, the script explicitly reports that it is unsupported. The service's `reference_audios` uses preset `voice_id`, so the current canvas's audio file references do not apply. Duration, aspect ratio, and resolution are submitted as-is and validated by the service according to model capabilities; the script does not rewrite them.
+
+After creation, save `request_id` and query via `GET /v1/videos/{request_id}`: `pending` keeps waiting, `done` with `video.respect_moderation` true returns `video.url`, and other failures or states without output end the task. It reuses the app's existing cancellation, polling, and refresh recovery flow. Request and response structures are based on the [Grok2API video implementation](https://github.com/chenyme/grok2api/blob/e2fd7ab481a30a1965bb61395d437154cf247c92/backend/internal/transport/http/inference/handler.go#L179).
+
+## Using Agnes
+
+Set the channel address to `https://apihub.agnes-ai.com` (with or without `/v1`) and the key to your Agnes API Key. After adding a model, choose the corresponding purpose and set "Call mode" to "Agnes protocol image generation", "Agnes protocol video", or "Agnes protocol text", for example:
+
+| Model | Purpose |
+| --- | --- |
+| `agnes-image-2.5-flash` | Image generation and reference image editing |
+| `agnes-video-2.5` / `agnes-video-2.5-flash` | Video |
+| `agnes-3.0-flash` | Text |
+
+Image generation requires an explicit size. Preset resolutions are submitted by tier and aspect ratio; final pixel dimensions are decided by the service. Video reference images, videos, and audio must be publicly accessible links; local files or browser temporary links cannot be submitted directly; image editing does support local reference images.
+
+Video automatically chooses text-to-video, first/last frame, or multi-asset reference mode based on the assets. Standard video models support 4–12 seconds; Flash video supports only 720P and does not support reference video. The script submits parameters as selected by the user and does not silently change duration, resolution, or remove reference assets. Video tasks save `video_id` and continue querying the same task after refresh.
+
+References: [Agnes image documentation](https://wiki.agnes-ai.com/en/docs/agnes-image-25-flash), [Video documentation](https://wiki.agnes-ai.com/en/docs/agnes-video-25), [Flash video documentation](https://wiki.agnes-ai.com/en/docs/agnes-video-25-flash), [Text model documentation](https://wiki.agnes-ai.com/en/docs/agnes-30-flash).
+
+## Video protocols
+
+Built-in video offers 11 independent scripts whose source is in `packages/model-runtime/src/call-scripts/`. Generation modes of the same protocol are merged into one entry and selected by model and reference assets; each entry can be edited and exported independently, and exported source can run standalone.
+
+| Protocol | Creation path (native) | Asset and model requirements |
+| --- | --- | --- |
+| Seedance | `/api/v3/contents/generations/tasks` | Doubao / Volcengine Ark; text-to-video, first/last frame, image/video/audio reference; model: Model ID or `ep-...` |
+| Wan | `/api/v1/services/aigc/{video-generation,image2video}/video-synthesis` | One script selects text-to-video, image-to-video, first/last frame, audio-driven, or multi-asset formats by model |
+| Kling | `/v1/videos/text2video`, `/v1/videos/image2video` | Text-to-video without images, image-to-video with images; supports first frame and optional last frame; group key holds the issued JWT |
+| Vidu | `/ent/v2/text2video`, `img2video`, `start-end2video`, `reference2video` | Path selected by image count and reference mode; Token authentication |
+| MiniMax | `/v1/video_generation` | Hailuo 01 / 02 / 2.3; first/last frame capability depends on the model and does not apply to H3 v2 path |
+| Grok generation | `/v1/videos/generations` | Text-to-video, image-to-video, multi-image reference; first/last frame requires `grok-imagine-video-1.5`, and audio file reference requires extra permission |
+
+Wan only selects "Wan protocol video": `kf2v` models use first/last frame fields, `s2v` models use image and audio fields; Wan 3.0 and Wan 2.7 `i2v` / `r2v` use `input.media`, where `r2v` images are submitted as reference assets. Wan 2.7 `t2v` uses resolution and aspect ratio, while other text-to-video variants use size fields. The script does not replace the selected model. For formats see [Wan 3.0](https://help.aliyun.com/zh/model-studio/wan3-video-generation-api-reference), [Wan 2.7 image-to-video](https://www.alibabacloud.com/help/en/model-studio/image-to-video-general-api-reference), [text-to-video](https://www.alibabacloud.com/help/en/model-studio/text-to-video-api-reference), and [first/last frame](https://help.aliyun.com/zh/model-studio/legacy-image-to-video-by-first-and-last-frame-api-reference) documentation.
+
+Kling only selects "Kling protocol video", with the creation path determined by whether an image is connected. The task identifier returned to the app stores the creation type and encoded task ID; recovery queries use the saved type and do not depend on reference images or generation settings at that time.
+
+Additional general or dedicated entries:
+
+- `Grok2API protocol video`: `POST /v1/videos/generations`, for chenyme/grok2api; text-to-video, single first frame, or multi-image reference, queried via `GET /v1/videos/{request_id}`.
+- `Videos protocol video`: `POST /v1/videos`, uploads one reference image via standard `input_reference`; query via `GET /v1/videos/{id}`, and download from `/{id}/content` when necessary. For services that offer this format.
+- `Videos extended protocol video`: also `/v1/videos`, using extended file fields such as `first_frame`, `image[]`, `video[]`, and `audio[]`, only for services that explicitly support these fields.
+- Retains Gemini native Veo and Agnes video scripts; Agnes local reference assets can likewise be converted to public links via object storage.
+
+Native queries follow their own conventions: Seedance appends `/{id}` to the creation path; Wan uses `/api/v1/tasks/{id}`; Kling appends `/{id}` to the corresponding creation path; Vidu uses `/ent/v2/tasks/{id}/creations`; Grok uses `/v1/videos/{id}`; MiniMax first queries `/v1/query/video_generation?task_id={id}`, then obtains a download link via `/v1/files/retrieve?file_id=...` on success.
+
+Channels use the service root address, for example Ark `https://ark.cn-beijing.volces.com` and Bailian `https://dashscope.aliyuncs.com`; deployment subdirectories are supported. Generic model fetching defaults to `/v1/models`; if the service lacks this list, you can enter the model ID manually in the model selection window and choose the call mode supported by the service.
+
+Duration, aspect ratio, resolution, and asset combinations are filled according to the selected model. The script does not replace the model on its own, downgrade automatically, or retry creation requests; no new polling timeout is added. Unknown, failed, canceled, expired, or output-less terminal states are not treated as successful generation. Dedicated parameters that generic video settings cannot express can be adjusted in an independent script according to service documentation.
+
+See the [Volcengine Ark video generation documentation](https://console.volcengine.com/ark/region%3Acn-beijing/docs/create-video-generation-task-api) for Seedance parameters.
+
+## Providing public links for local reference assets
+
+In "Settings → Object Storage", fill in the S3-compatible upload address, region, bucket, Access Key ID, Secret Access Key, public access address, and bucket addressing style. S3-compatible services are supported; TOS should use its S3-compatible endpoint, R2 region should be filled with `auto` per service requirements, and MinIO should use its actual region and address.
+
+`utils.toPublicUrl(source)` behavior:
+
+1. Existing public HTTP(S) links are returned as-is, preserving signature parameters, without downloading or re-uploading; whether a domain is actually reachable is guaranteed by the service configured by the user, and no DNS probing is performed.
+2. Blob, File, data URL, browser temporary links, and intranet links are read and uploaded to `references/` in the bucket, using a random filename and media type, and returning the same object path under the public access address.
+3. Signs PUT with `aws4fetch`; it does not automatically set ACL, create buckets, change public read permissions, or generate temporary links with a fixed expiry. The user must configure the bucket or CDN read policy; the public access address must allow access from model services.
+4. If not configured, it prompts to configure object storage; upload failures use a fixed message; canceling generation aborts reading or uploading without automatic retry. Services that support data URLs can still use `utils.toDataUrl()` directly without uploading.
+
+Pure Web signing and asset uploading happen in the browser, using the global proxy and cancellation signal; for direct connections, the storage service must allow cross-origin PUT from the current site and the `Authorization`, `Content-Type`, `X-Amz-Date`, and `X-Amz-Content-Sha256` request headers. With local proxy enabled, requests are forwarded through the proxy. In local mode, the service reads workspace configuration and signs/uploads; model requests and video task snapshots do not carry object storage credentials. Pure Web configuration is saved in browser localforage, while local mode saves it in workspace `private/config/`; full configuration backups include these secrets, and script ZIPs do not include secrets.
+
+The public access address must point to the directory where objects are stored; for example, if the upload bucket is `media` and the public address is `https://cdn.example.com`, the uploaded address is `https://cdn.example.com/references/filename`. Upload success only guarantees a successful write; public read permission and whether models can read it still require actual verification. Canceling or finishing generation does not delete already uploaded files; asset cleanup is managed by the user in the storage service.
+
+## Channel storage and execution location
+
+Channels are read and written through adapters in `packages/workbench/src/services/channels/`; browser preference storage does not include channels. Pure Web uses independent localforage storage; local mode uses a private workspace directory, and the web page does not read back saved API Keys. Secrets are saved when the input loses focus and can be explicitly cleared; model lists are also read by the corresponding adapter using the selected group.
+
+Model selection values use `groupId::modelName`. When a group or model becomes invalid, the original selection is preserved with a prompt to reselect, and another group's Key is not used automatically. Model calls are made only after the channel and script are saved; the local service verifies the request against the saved script, reads the secret, and executes, returning a reference after generated assets are written to disk. Video queries bind the group, model, address, and script snapshot at submission time.
+
+The shared runner is in `packages/model-runtime/` and receives asset reading and upload capabilities from the host. Pure Web scripts run in the browser, local scripts run in Node.js, and there is currently no independent sandbox. Agent scripts use `utils.runTextAgent(protocol)` to enter the web tool loop; in local mode only model requests are handed to the service; custom scripts should not rely on the web page being able to read stored secrets.
+
+## Error descriptions
+
+The runner recognizes `error.message`, string `error`, or top-level `message`; HTTP 200 error objects and streaming error events are likewise treated as failures. A video query receiving an HTTP 200 error object ends the task, while HTTP request failures are still handled as query failure. Both modes are uniformly mapped by `toModelError` in `packages/model-runtime/src/execute.ts`: it displays the model service's error explanation, plain-text response, and request failure reason (for example `Network Error`) in order, showing a fixed message only when none are available; local program addresses, stack traces, and internal exceptions are not displayed. Connection failures or streams missing a terminal state do not switch execution modes and do not automatically retry submission.

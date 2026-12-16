@@ -1,0 +1,11 @@
+services:
+  app:
+    image: ghcr.io/basketikun/infinite-canvas:latest
+    container_name: infinite-canvas
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # Analytics (optional, disabled by default). One independent variable per provider; fill in a provider to enable it; multiple providers can be enabled at once:
+    # environment:
+    #   ANALYTICS_GA4_ID: G-XXXXXXXXXX                    # Google Analytics 4 measurement ID
+    #   ANALYTICS_BAIDU_ID: xxxxxxxxxxxxxxxxxxxxxxxxxxxx   # Baidu Analytics site ID

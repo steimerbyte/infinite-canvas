@@ -1,0 +1,321 @@
+---
+title: Web and CLI Product Architecture
+description: Independent Web and CLI product entries sharing the workbench and business adapters
+---
+
+# Web and CLI Product Architecture
+
+Web and CLI are two independent products. Web is a pure static site with data stored in the browser, suitable for deployment and secondary development; CLI is the main product for the full workbench and local plugins, launching a service from the command line and using its own interface in the browser. Desktop reuses the CLI interface and service, adding only window and system integration.
+
+Both ends maintain their own entry, routes, navigation and build outputs, reusing the canvas, business pages, components, state and adapters through `packages/workbench`; they do not reference source across app directories, and CLI does not read Web's dist. `shared` centrally maintains pure data contracts and the canvas document and tool logic in `canvas/`.
+
+## Products and Data Ownership
+
+| Product | Entry and outputs | Business data location |
+| --- | --- | --- |
+| Web | `apps/web/src` → `apps/web/dist` | localforage of the current browser |
+| CLI | `apps/cli/ui/src` → `apps/cli/ui/dist` → distribution package `dist/ui` | workspace specified at startup |
+| Desktop | Electron window reuses the CLI interface and local service | same directory format as CLI |
+
+```text
+apps/web                       apps/cli
+  homepage, routes, nav        ui/ routes, nav, workbench
+  browser entry                local entry + command launch
+        \                       /
+          packages/workbench
+      shared canvas, pages, components, business adapters
+            |                 |
+      browser impl         HTTP impl
+            |                 |
+       localforage       packages/server
+                              |
+                          disk workspace
+```
+
+No generic feature registration framework is added; product differences are explicitly assembled in each route and entry, and shared pages do not scatter product conditionals. The web page initiates generation and executes canvas tools. Pure Web executes requests from the page, while CLI and Desktop can submit local generation by task.
+
+## Business Adapters and Startup Entries
+
+`apps/web/src/main.tsx` always initializes `workbench/startup/browser`; `apps/cli/ui/src/main.tsx` always initializes `workbench/startup/local`. After initialization, each loads its own routes and interface, and navigation is provided by the Context at the product root. CLI and Desktop share the local entry and service.
+
+| Entry | Business storage | Model invocation | Channel configuration | External resource requests |
+| --- | --- | --- | --- | --- |
+| browser | BrowserStorage, browser localforage | BrowserModels, browser executes scripts | BrowserChannels, separate localforage store | BrowserNetwork, direct connection or a separate user-enabled proxy |
+| local | HttpStorage, same-origin service writes to workspace disk | HttpModels, local service executes scripts | HttpChannels, service stores keys, web page only reads configured status | LocalNetwork, same-origin service sends requests automatically |
+
+The model interface is located in `packages/workbench/src/services/api/models/types.ts` and covers image, audio, plain text, video submission, video query and Agent model requests; `runtime.ts` holds the implementation injected by the entry. `packages/model-runtime` shares the script runner, built-in scripts and media conversion, and the host provides capabilities such as asset reading. The generation service prepares request parameters and saves results; the page does not choose the execution environment itself. The original video polling rules are retained; queries use the model identifier and script source saved at submission time.
+
+The initialization order is: in local mode, complete session authentication and project read checks first; the entry initializes storage and workspace configuration implementations and loads configuration, then initializes network, channel and model implementations, and finally loads the shared interface. The script library that the model implementation depends on reads storage at import time, so it cannot be statically imported earlier. On connection failure, keep the current mode and prompt to retry.
+
+Channel configuration reads, saves and fetches models through ChannelAdapter in `services/channels/`. The plugin management adapter follows the plugin marketplace implementation. Asset persistence continues to use StorageAdapter; cropping, previews and node rendering stay in the interface layer. Do not pre-build empty interfaces for future capabilities, and do not add wrapper layers that only forward calls.
+
+WorkspaceConfigAdapter in `services/workspace-config/` reads and writes WebDAV and object storage configuration; the contract and defaults are in `shared/workspace-config`, and pages use the separate `use-workspace-config-store`. The browser implementation uses localforage, while the local implementation saves to a private collection via `/api/workspace-config`; saves are submitted in order, and later saves take effect. CLI and Desktop coalesce consecutive edits to the same settings over 1 second, saving channels separately and coalescing WebDAV and object storage saves. Closing settings or performing an operation that depends on new configuration commits earlier. Failure to read at startup does not overwrite the default configuration, and save failures prevent operations that depend on that configuration. Browser preferences do not duplicate workspace configuration storage.
+
+StorageInspectionAdapter in `services/storage-inspection/` provides usage, category listing, content reading and existing previews. Shared contracts are in `shared/storage-inspection`; the browser implementation reads IndexedDB only, and the local implementation reads FsStorage category metadata via `/api/storage-inspection` and reuses storage and asset paths to open content on demand. Pages do not use physical table names or file paths. Workspace file size and available disk space are displayed separately; private configuration, plugin data and remaining files only count toward categorized usage. Images continue to use existing browser previews; statistics and listings do not download originals, nor do they create or clean up business data.
+
+NetworkAdapter in `services/network/` handles request addresses for WebDAV, remote assets, prompt sources, plugin downloads and version queries. Pure Web can configure a separate proxy; local mode uses `/api/network` with same-origin authentication, ignores browser proxy settings, hides the corresponding settings page, and does not start a separate proxy process. Same-origin assets, blobs and data URLs stay unchanged. The service forwards business request headers as needed, preserves binary transfer and cancellation, and does not write external cookies into the local session. Models and channels still use their own dedicated interfaces.
+
+`shared/model-execution` stores per-call configuration and request data; `shared/model-http` defines local execution requests, asset references, streaming events and fixed error codes. Neither references AiConfig, DOM or AI SDK tool functions. The web ModelAdapter interface retains AbortSignal, callbacks and Blob, converted by concrete implementations. HTTP requests only carry the group, model, script snapshot and input, not channel keys or addresses; the service verifies the saved script, then reads channel credentials. Temporary assets are saved first, and assets generated by the service are written to disk first before returning stable references.
+
+Built-in chat continues to run the AI SDK tool loop in the web page. Text scripts use that capability via `utils.runTextAgent(protocol)`; local mode only hands model requests to the service, and tool functions do not cross processes. Failures do not silently fall back to browser execution. Local video tasks save the third-party ID, group, model, address and script snapshot, and the service continues querying them. Each query uses the credentials of the current workspace.
+
+## CLI Responsibilities and Lifecycle
+
+CLI is responsible for parsing startup arguments, opening the data directory, starting the service, printing the access address, and opening a browser when explicitly requested. Business reads and writes are done by the service; canvas operations are still performed through the web page.
+
+The installed entry is as follows; for source development, run `pnpm dev --data-dir ~/Canvas --open` directly without a prior build:
+
+```bash
+npx -y @basketikun/infinite-canvas@latest serve --data-dir ~/Canvas --open
+```
+
+| Argument or entry | Behavior |
+| --- | --- |
+| `serve` | Starts static hosting, storage and web connection services; the process runs in the foreground |
+| `--data-dir` | Specifies the workspace directory, default `~/.infinite-canvas/workspace`; prints the actual absolute path after startup |
+| `--port` | Specifies the port, default `17371` |
+| `--open` | Opens the browser once the service is ready; when omitted, only prints the access address |
+| `--skip-plugins` | Skips third-party plugins for this run and pauses related tasks, retaining install/opt-in intent and business data; individual plugins can be re-enabled in Settings |
+| `mcp` | Standard MCP entry point for external Agents, connecting to the service and locating the web page without running an Agent process |
+
+The release package must contain the web build output; users do not need to clone the repository, install web development dependencies or run Vite at startup. Development and release use the same set of business modules; the dev server is not a runtime dependency of the release build. The source entry `apps/cli/src/dev.ts` injects Vite as the page hosting implementation into the server, and the hot-update connection reuses the same HTTP port; the release entry `src/index.ts` injects static hosting for `dist/ui`. The server is only responsible for page hosting integration and lifecycle, and does not depend on Vite.
+
+One service process binds one workspace directory. A directory already occupied by another service should refuse to open again, preventing two processes from each holding different versions. If the port is occupied or the directory is not writable, exit explicitly; do not automatically switch data directories, clear content or fall back to browser storage. Listen on a fixed loopback address, with default port `17371`, overridable via `--port`. The directory uses a system file lock that is released automatically when the process ends; the `.canvas.lock` file persists and does not indicate the directory is still occupied, and should not be manually deleted.
+
+On normal shutdown, stop accepting new writes and wait for accepted writes to finish before releasing the directory lock. Modifications not yet submitted by the browser are not data accepted by the service; the web page must distinguish "editing", "saving" and "saved", and must not treat updated memory as successfully saved.
+
+## Module and Dependency Boundaries
+
+Use pnpm workspace: `apps/` holds independent products, `packages/` holds reusable capabilities. Products choose their own routes, navigation and startup adapters and do not depend on each other's source or build outputs.
+
+```text
+apps/
+  web/src/               pure Web entry, homepage, routes and navigation
+  cli/
+    src/                 command parsing, service startup and MCP integration
+    ui/src/              local workbench entry, routes and navigation
+  proxy/                 optional standalone request forwarder for pure Web
+packages/
+  workbench/src/         shared canvas, business pages, components, store, client adapters
+  shared/src/            public data contracts for storage, models, channels, plugins, etc.
+    canvas/              canvas schema, pure document operations, tool definitions
+  model-runtime/src/     model script execution, built-in scripts and media processing
+  server/src/            HTTP, WebSocket push, MCP, disk storage, model execution and channel management
+  plugin-sdk/src/        node plugin SDK
+plugins/                 workbench plugins and minimal plugin template (template)
+agent-plugins/           external Agent client plugins, stored separately by plugin name
+docs/                    documentation site
+```
+
+`workbench` is the business package containing React and browser interactions; `shared` maintains a pure data and pure logic boundary. Independent products do not mean duplicating all business code: Web can trim features directly in its own routes, navigation and entry, and CLI can add its own pages and local capabilities.
+
+```text
+apps/web ──────────────► packages/workbench ─► shared / model-runtime
+apps/cli/ui ───────────► packages/workbench
+apps/cli/src ──────────► packages/server ────► shared / model-runtime
+packages/plugin-sdk ──► shared
+```
+
+Desktop reuses CLI's local workbench and `server`; the Electron entry is in `apps/desktop`. Maintain a single root pnpm lockfile, and declare workspace dependencies explicitly between packages.
+
+### shared
+
+`packages/shared` is a public contract and pure logic package independent of the runtime environment. It currently holds runtime configuration, generic storage interfaces and request schemas, storage records and errors, model purposes and invocation script types, per-call model invocation data and text events, plugin metadata and installation records, and the base canvas code in `canvas/`. Web, the local service, CLI and plugin SDK import from specific modules as needed, not through stores or old file paths.
+
+shared may use pure data processing libraries such as Zod, and does not reference React, DOM, Node, page state or concrete storage implementations. Canvas domain rules live in `shared/src/canvas/`; node components and host callbacks remain in the workbench or plugin SDK and are not moved into shared.
+
+shared does not decide execution location. The script runner lives in `model-runtime`, with browser and service providing their own host implementations.
+
+### Canvas Module in shared
+
+`packages/shared/src/canvas/` focuses on canvas document schema, node and edge rules, tool definitions and pure document operations; it may depend on pure data processing libraries such as Zod, and does not depend on React, DOM, Node APIs or other business app packages. Shared document contracts do not reference components, stores, temporary URLs or browser file handles; when binary data must be expressed across environments, use byte data and media metadata.
+
+This module contains tool definitions and pure logic shared by the web page and local service, as well as the document schema required for service validation. Do not move business page types, tools or the node rendering registry wholesale into shared.
+
+Document operations are separated from other operations:
+
+| Operation | Layer |
+| --- | --- |
+| Node and edge create/update/delete, grouping rules | Pure document operations in `packages/shared/src/canvas/ops/` |
+| Select nodes, move viewport, open panels, page navigation | Web interaction layer |
+| Initiate generation, query tasks, cancel requests | Web calls through ModelAdapter; local service executes accepted generation tasks |
+| Write disk, send HTTP, push changes | server |
+
+When extracting `applyOps(doc, ops)`, operations should carry already-determined data such as IDs so identical inputs yield identical results. Node default data and React rendering registration need to be separated; shared must not load components just to obtain node dimensions. Shared document functions must not implicitly trigger generation.
+
+Pure document operations have been extracted into deterministic `applyOps`; the web `CanvasSession` calls them uniformly and manages graph history, selection, viewport and save coordination; UI, plugins and existing Agent tools share the command entry. Document commits and actual saves notify separately; generation task submission and result write-back are separate; the web page continues to hold live editing state. The service does not execute canvas operations directly, and no headless generation capability has been added.
+
+Dependency constraints should cover both restricted imports and global objects such as `window` and `document`; shared's type configuration does not load DOM and Node global types. The React runtime in the plugin SDK remains in the SDK; shared does not reference the SDK in reverse.
+
+### workbench and Product Interfaces
+
+Shared components, business pages, hooks, stores and adapters live in `packages/workbench/`; Web and CLI each own their entry, routes and navigation. Document data structures live in shared's canvas module, while editing sessions, selection, hover, drag, panels and undo history remain in the interface layer.
+
+Saved viewport and interface preferences are managed separately from shared document content, avoiding one tab zooming the canvas overwriting another tab's view. When adjusting field ownership, preserve the interaction where "reopening a project restores its own view"; do not stuff all state into the shared document.
+
+### server
+
+The server handles same-origin static resources, project and asset reads/writes, saved versions, change notifications, model execution, channel credentials and existing MCP web connections. HTTP request handling, MCP and Desktop calls use the same storage service and do not each implement file-writing flows.
+
+It executes generation tasks submitted by the web page and continues saving results after the page leaves. Agent sessions and canvas tools are still managed by the web page.
+
+## Storage Interfaces and Mode Selection
+
+### Define Storage Capabilities by Business Need
+
+Interfaces are defined in `packages/shared/src/storage.ts`; storage write request schemas, version records, change events and error definitions are in `packages/shared/src/storage-data.ts`. Use small record collection contracts to express read, write, delete, iterate and optional change subscription; projects are saved independently by ID, and media is uploaded independently. Zustand selectors, loading state and functions are not persisted content.
+
+| Adapter capability | Actual content |
+| --- | --- |
+| projects | One canvas document with schemaVersion per ID; the HTTP implementation applies last-write-wins and retains deletion records |
+| images / media | Raw images and audio/video; the web side uses Blob, the service side streams into separate files |
+| state | Persisted slices of asset library, invocation scripts and plugin manifest; HTTP maps them to the three logical collections library, scripts and plugins |
+| imageRecords / videoRecords | Updatable, deletable generation records |
+| chats | Saved by session ID; content includes the owning project ID |
+| pluginData(pluginId) | Serializable private plugin data |
+| preferences | Viewport and display preferences of the current browser, not sent to the service |
+
+HTTP uses `/api/storage/:collection/:key` to read and write logical records, submitting `{ value, clientId }`; `/api/assets/:collection/:key` separately uploads or reads binary data, and `/api/storage/events` pushes change notifications over WebSocket. The interface does not expose IndexedDB database names. Creation and release of media preview URLs remain the web media service's responsibility.
+
+HttpAdapter sends writes serially, and the service commits in order without validating read versions or blocking overwrites. shared's storage contract does not use Blob, file handles or Node types.
+
+### Initialization and Storage Selection
+
+The Web entry always uses the browser implementation, and the CLI interface entry always uses the server implementation; each is built independently, and no storage mode configuration is injected to switch the same web page.
+
+Mode selection must complete before project loading, Zustand hydration and chat history reading. Data reads that currently execute immediately when modules load should instead start after storage is ready, avoiding reading browser data before switching to disk data.
+
+When the server cannot connect, keep server mode and prompt to retry; do not automatically switch to BrowserAdapter. The health check only determines whether the service is available, not the user's data location. Switching data directories at runtime is also not implemented by replacing the global adapter.
+
+Storage implementations are provided uniformly by the app entry and used directly by business modules from that entry. There is no need to convert all global stores to Context or pass storage layer by layer to components for this change.
+
+### Data Ownership
+
+| Data | Web mode | CLI and Desktop mode |
+| --- | --- | --- |
+| Canvas documents, My Assets, raw media, generation records, chat history | browser localforage | workspace disk directory |
+| Invocation scripts, plugin installation info and persistable business data | browser localforage | workspace disk directory |
+| Reconstructible content such as thumbnails and public prompt cache | browser cache | browser cache, not as the sole business copy |
+| Selection, undo history, drag state | page memory | page memory |
+| Device preferences such as theme, panel width, project viewport | current browser | current browser or Desktop window environment |
+| Channel configuration and API Key | separate browser localforage store | workspace `private/channels/`; keys are not returned when read by the web page |
+| Generation tasks | browser video generation records may save third-party task IDs | canvas and workbench save local `taskId`; full task records live in `private/task/` |
+| WebDAV and object storage configuration, last sync time | separate browser localforage store | workspace `private/config/`; model execution reads disk configuration without writing it into task snapshots |
+
+Channel, WebDAV and object storage configuration for the same workspace can continue to be used after a new browser connects. Theme, panel width and default model selection still belong to the current browser. Authenticated pages read WebDAV and object storage credentials into memory for editing, syncing and configuration backup; these configurations are no longer written to browser preferences, while full configuration backups still include the corresponding credentials.
+
+Local channel keys are stored in workspace files with restricted permissions and are not yet integrated with the system keychain; a whole-workspace backup includes these keys. Generic storage HTTP paths cannot read private collections. Browser configuration preferences do not store channels; configuration files accept only current version 7, and exported full configuration includes sync connections saved separately per plugin package.
+
+## Workspace Disk Format
+
+The workspace can be backed up as a whole; the current actual layout is as follows:
+
+```text
+Canvas/
+  workspace.json                 workspace ID and schemaVersion
+  .canvas.lock                   system file lock carrier; occupancy released automatically when process ends
+  projects/<project-id>.json      canvas document; records retained after deletion
+  assets/
+    images/<key-hash>.json        image metadata and raw file identifier
+    previews/<key-hash>.json      generated 768 px preview thumbnails (reconstructible)
+    media/<key-hash>.json         audio/video metadata and raw file identifier
+    files/<file-id>               raw binary files
+  library/<key-hash>.json         My Assets slice
+  scripts/<key-hash>.json         invocation script slice
+  records/image/<key-hash>.json   image generation records
+  records/video/<key-hash>.json   video records
+  chats/<key-hash>.json           session records, including projectId
+  private/
+    config/<key-hash>.json        WebDAV, object storage and last sync time
+    channels/<key-hash>.json      channels, models and keys
+    task/<key-hash>.json          status, results and video query snapshots keyed by taskId
+    jobs/<key-hash>.json          persistent background job records
+    model-diagnostics.log         model failure diagnostics (append-only, not rotated yet)
+  plugins/
+    registry/<key-hash>.json      plugin manifest
+    data/<plugin-hash>/<key-hash>.json
+```
+
+JSON records use `{ key, value }`; deletions leave tombstones with `value: null` and `deletedAt` so WebDAV can sync deletion records. The hash in filenames only encodes the logical key, and does not indicate media content deduplication. Project IDs are restricted to controlled identifiers; other keys are hashed and mapped to fixed directories, and HTTP does not accept file paths.
+
+Raw media is shared within the workspace; projects, asset entries, generation records and chat attachments hold stable asset identifiers. No content-addressed deduplication is done; if hashing is introduced later, reference rules and cleanup behavior must be defined together, not just filenames replaced.
+
+Persisted documents do not store `blob:` URLs or duplicate media Base64. Accessible remote asset links may be kept as external references, but cannot be marked as already on disk; only successfully written files have local asset references.
+
+The write order is to save assets first, then commit the document referencing them; a failed document commit may leave files behind, but must not commit a local reference to an incomplete write. Neither mode automatically cleans up media; users actively clean up files not referenced by any record in "Settings → Local Storage", and browser and local share the same reference scan.
+
+ZIP import/export and WebDAV sync reuse these document and asset references, reading and writing through the selected storage interface. Export is still triggered by the web page; no command-line export feature is added. Cross-mode migration uses an explicit import/export flow and does not silently copy browser content to the service directory.
+
+Documents carry `schemaVersion` to indicate format version and no longer store revision fields for overwrite blocking. 1.0 is incompatible with 0.x data, and no historical migration framework is established in advance; on encountering a format version without a corresponding upgrade path, stop reading explicitly rather than overwriting with an empty document.
+
+## Backup and restore
+
+The workspace is a self-contained directory (`--data-dir`, default `~/.infinite-canvas/workspace`), so a backup is a full copy of that directory taken while the service is stopped.
+
+1. Stop the service (Ctrl+C in the terminal, or stop the Desktop app / its user service) and wait for the process to exit. Edits that the browser has not saved yet exist only in the page and are not part of the on-disk workspace; save or flush them first.
+2. Copy the entire data directory to protected storage, including `workspace.json`, `projects/`, `assets/` (`images/`, `previews/`, `media/`, `files/`), `library/`, `scripts/`, `records/`, `chats/`, `private/` (`config/`, `channels/`, `task/`, `jobs/`, `model-diagnostics.log`) and `plugins/`. Prefer copying a stopped directory or a filesystem snapshot; copying while the service is running can capture a record mid-write.
+3. Do not delete `.canvas.lock`. It is a persistent lock carrier; occupancy is released automatically when the process exits, and its presence does not mean the directory is still in use. If a backup or archive contains it, leave it in place.
+4. To restore, copy or extract the backup into a directory and start the CLI with `serve --data-dir <restored-directory>` (Desktop uses the same workspace rules). The service refuses to open a directory already bound by another running process, so never point a second service at the same restored directory. Browser preferences for pure Web mode are stored in the browser profile, not in this directory, and are backed up separately through the full configuration backup/export.
+
+The `private/` directory can contain channel API keys, WebDAV and object-storage credentials, task and job records, and model diagnostics; treat workspace backups as sensitive credentials (restricted permissions, encrypted storage) and do not share or publish them. On normal shutdown the service stops accepting new writes, finishes accepted writes, closes WebSocket clients and releases the workspace lock. Normal log output goes to the terminal or user-service journal; running with `--debug` also writes a daily log under `~/.infinite-canvas/logs/`, outside the workspace.
+
+## Project Saving and Multi-Window Usage
+
+The page holds live editing state, and the project store handles persistence. Save states include pending save, saving, saved and failed; no overwrite blocking or conflict merging is provided.
+
+The server mode uses the following flow:
+
+1. When entering a project, read the document and resolve assets by reference for display.
+2. Edits happen in this page's memory; the current project is autosaved at the existing cadence, without uploading the entire project list or re-uploading raw media.
+3. Saving submits the current content directly; the service writes serially and later saves take effect. New content is first written to a temporary file, then atomically replaces the target file; the workspace is still held by a single local service.
+4. After committing, notify project changes via WebSocket; notifications do not carry raw media or channel credentials. This page's own save does not trigger a duplicate reload.
+5. When updates from other windows arrive, projects without unsaved edits silently load the new content and reset undo history; projects being edited or saved continue using this page's content, without conflict prompts or blocking subsequent saves. After reconnecting, re-read the project list and content.
+
+The asset library, scripts, generation records, chats, configuration and plugin data similarly follow last-write-wins; ordinary update notifications do not show dialogs requiring a reload. Actual read or save failures continue to show fixed error prompts; the canvas can retry saving, save a copy or discard changes and reload.
+
+BrowserAdapter continues to use browser storage directly, with no cross-tab sync or overwrite protection added.
+
+This plan does not add autosave intervals, request timeouts, retry counts, asset size or concurrency limits; if these behaviors truly need adjustment during implementation, determine scope and failure handling separately.
+
+## Generation and MCP Execution Boundaries
+
+Both modes share the generation flow and web tools; the startup entry selects the model request:
+
+```text
+Built-in chat ──► web tool execution ──► update editing state ──► selected storage interface
+External Agent ──► MCP service ──► target web tool ──► the same save path
+Web generation ──► ModelAdapter ──► browser or local service ──► model service
+Model results ──► selected storage interface ──► asset references and documents
+```
+
+After CLI starts, even if no web page is open, the service can host pages and manage persisted data, but MCP canvas tools still require a target web page. When the target closes or switches projects, follow the explicit project binding and failure semantics: do not redirect requests to another project, and do not add a service that directly edits disk canvas documents.
+
+Pure Web users can still use the current MCP web connection method; local data mode integrates connection capability into the same service process. External connection entries remain under "Agent Configuration" in the top Settings, and no second connection panel is added for CLI.
+
+The workbench and canvas first save the local `taskId` and result location, then submit to `POST /api/models/task`. The service first writes the workspace `task` collection, then executes the model call. Duplicate submissions with the same identifier and request return the original task; different request content returns 409. The page reads results via `GET /api/models/task/:taskId`, the workbench waits for revision changes across multiple tasks at once via `POST /api/models/task/changes`, and querying progress by ID reads the snapshot directly. Streaming text saves the latest cumulative content, and media is saved as asset references. After the page reopens, results are displayed according to the original record, project, node and batch positions.
+
+When the service exits, videos with saved third-party IDs can resume querying on the next startup. When a query fails or reaches the original query count limit, it pauses; the original video can be queried again via `POST /api/models/task/:taskId/resume`. Other generations that have not yet obtained results are marked as unconfirmed, and the user decides whether to regenerate. `POST /api/models/task/:taskId/cancel` actively stops local execution or querying. Closing the web page only ends page waiting; whether the third party continues execution depends on its service.
+
+MCP document writes need to distinguish applied-to-page from saved; when server mode reports a successful save externally, it must be based on a persistence receipt. Generation tools still only report submission status; completion is obtained through task queries.
+
+If headless editing or generation is truly needed in the future, add an independent execution capability separately and have it reuse canvas operations in shared and the same save entry; do not include future needs in this CLI's acceptance scope.
+
+## Local Service Access Boundaries
+
+The local service is restricted to loopback access and validates Host. Storage, media, web connection and tool requests only accept same-origin pages and do not use passwords or session cookies; pure Web pages cannot connect to the local service.
+
+The local service exposes persistent background jobs under `/api/jobs`: `POST /api/jobs` accepts only the allowlisted `storage.orphan-audit` job, `GET /api/jobs` and `GET /api/jobs/:id` read job records and results, and `POST /api/jobs/:id/cancel` cancels a job. `storage.orphan-audit` is read-only: it reports unreferenced asset files and never deletes anything; requests are same-origin, validated and stored in `private/jobs/`.
+
+File access maps to the workspace only through controlled project and asset identifiers; HTTP requests cannot specify arbitrary disk paths. The workspace stores user data and is not responsible for publicly hosting arbitrary directories.
+
+The web page uses local capabilities through restricted business requests. Model scripts run in the selected execution environment; local scripts use the Node.js runner and currently have no independent sandbox; installing and running scripts should be treated as local code. Agent tools and node rendering remain on the web page. Detailed service diagnostics are separated from external messages; external messages use fixed error codes and business copy.
+
+LAN sharing, remote deployment, multi-user login and system keychain are not part of the current implementation. If network access is opened later, authentication and permissions should be redesigned, not just the listen address changed.
+
+## Desktop Startup and Exit
+
+Desktop runs CLI in Electron's Node mode. After CLI reports service readiness through inter-process communication, the window accesses the authenticated local workbench. On window exit, unsaved prompts are handled first, then the child process connection is closed, waiting for the service to shut down and release the workspace.
+
+It uses the same document format, HTTP contract and CLI local workbench artifacts, does not duplicate business code, and does not bypass the service to read or write files directly. When CLI and Desktop open the same directory at the same time, they must follow workspace mutual exclusion rules and cannot each start an independent writer.
+
+Desktop artifacts are packaged for the current operating system and architecture; the project does not provide installers, and signing, installation and updates are handled by whoever distributes them.

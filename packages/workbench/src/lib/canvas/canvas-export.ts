@@ -1,0 +1,138 @@
+import { saveAs } from "file-saver";
+import { serializeStorageData } from "@infinite-canvas/shared/storage-data";
+import type { ReadonlyCanvasNode } from "@infinite-canvas/plugin-sdk";
+import type { ReadonlySnapshot } from "@infinite-canvas/plugin-sdk/readonly-snapshot";
+import { isIdentityImageTransform, normalizeImageTransform } from "@infinite-canvas/shared/canvas/image-ops/transform";
+import type { ImageTransform } from "@infinite-canvas/shared/canvas/image-ops/types";
+
+import { createZip } from "@workbench/lib/zip";
+import { readMediaBlob } from "@workbench/services/file-storage";
+import { readImageBlob } from "@workbench/services/image-storage";
+import { exportImageBlob, defaultExportBaseName, type ImageExportSource } from "./image-export";
+import { exportProjectArchive } from "./work-archive";
+import type { CanvasProject } from "@workbench/stores/canvas/use-canvas-store";
+import type { readNodeResource } from "./node-registry";
+
+export async function exportCanvasProjects(projects: readonly ReadonlySnapshot<CanvasProject>[], fileName = "Infinite Canvas", signal = new AbortController().signal) {
+    signal.throwIfAborted();
+    const zip = await exportProjectArchive(projects, signal);
+    signal.throwIfAborted();
+    saveAs(zip, `${safeFileName(fileName)}.zip`);
+}
+
+export async function exportCanvasNodes(targets: readonly { node: ReadonlyCanvasNode; resource: ReturnType<typeof readNodeResource> }[], signal: AbortSignal) {
+    signal.throwIfAborted();
+    const used = new Set<string>();
+    const uniqueName = (base: string, ext: string) => {
+        const safe = safeFileName(base) || "element";
+        let name = `${safe}.${ext}`;
+        for (let i = 1; used.has(name); i += 1) name = `${safe}-${i}.${ext}`;
+        used.add(name);
+        return name;
+    };
+
+    const results = await Promise.allSettled(targets.map(async ({ node, resource }) => {
+        signal.throwIfAborted();
+        const title = node.title || node.type;
+        if (!resource) return { title, ext: "json", data: JSON.stringify(serializeStorageData(node), null, 2) };
+        if (resource.kind === "text") return { title, ext: "txt", data: resource.text! };
+        const blob = resource.kind === "image"
+            ? await readImageBlob(resource.storageKey, resource.url, { signal })
+            : await readMediaBlob(resource.storageKey, resource.url, { signal });
+        return { title, ext: fileExtension(blob.type, resource.storageKey ?? ""), data: blob };
+    }));
+    signal.throwIfAborted();
+    const files = results.map((result) => {
+        if (result.status === "rejected") throw result.reason;
+        const { title, ext, data } = result.value;
+        return { name: uniqueName(title, ext), data };
+    });
+    const zip = await createZip(files);
+    signal.throwIfAborted();
+    saveAs(zip, `canvas-elements-${targets.length}.zip`);
+}
+
+export type CanvasImageExportTarget = {
+    node: ReadonlyCanvasNode;
+    resource: { storageKey?: string; url?: string };
+};
+
+type NodeMetadata = NonNullable<ReadonlyCanvasNode["metadata"]>;
+
+/** Active node orientation applies only when the export resource is the node's own stored image; batch roots stay unrotated. */
+function metadataForResource(node: ReadonlyCanvasNode, resource: { storageKey?: string; url?: string }): NodeMetadata | undefined {
+    const metadata = node.metadata;
+    if (!metadata) return undefined;
+    if (resource.storageKey) return resource.storageKey === metadata.storageKey ? metadata : undefined;
+    return resource.url === metadata.content ? metadata : undefined;
+}
+
+function nodeTransformForEdit(node: ReadonlyCanvasNode): ImageTransform | undefined {
+    if ((node.metadata?.images?.length ?? 0) > 1) return undefined;
+    const transform = node.metadata?.imageTransform;
+    if (!transform || isIdentityImageTransform(transform)) return undefined;
+    return normalizeImageTransform(transform);
+}
+
+function imageExportSourceFor(node: ReadonlyCanvasNode, resource: { storageKey?: string; url?: string }): ImageExportSource {
+    const metadata = metadataForResource(node, resource);
+    return {
+        storageKey: resource.storageKey,
+        url: resource.url,
+        transform: nodeTransformForEdit(node),
+        mimeType: metadata?.mimeType,
+        naturalWidth: metadata?.naturalWidth,
+        naturalHeight: metadata?.naturalHeight,
+    };
+}
+
+export async function exportCanvasImages(targets: readonly CanvasImageExportTarget[], signal: AbortSignal) {
+    signal.throwIfAborted();
+    const usedBases = new Set<string>();
+    const uniqueBase = (title: string | undefined, fallback: string) => {
+        const safe = safeFileName(defaultExportBaseName(title || fallback)) || "image";
+        let name = safe;
+        for (let i = 1; usedBases.has(name); i += 1) name = `${safe}-${i}`;
+        usedBases.add(name);
+        return name;
+    };
+    const usedNames = new Set<string>();
+    const uniqueName = (base: string, ext: string) => {
+        const safe = safeFileName(base) || "image";
+        let name = `${safe}.${ext}`;
+        for (let i = 1; usedNames.has(name); i += 1) name = `${safe}-${i}.${ext}`;
+        usedNames.add(name);
+        return name;
+    };
+    const files: { name: string; data: Blob }[] = [];
+    for (const { node, resource } of targets) {
+        signal.throwIfAborted();
+        const filename = uniqueBase(node.title, node.type);
+        const exported = await exportImageBlob(imageExportSourceFor(node, resource), { filename }, { signal });
+        signal.throwIfAborted();
+        const dot = exported.filename.lastIndexOf(".");
+        const base = dot > 0 ? exported.filename.slice(0, dot) : exported.filename;
+        const ext = dot > 0 ? exported.filename.slice(dot + 1) : "png";
+        files.push({ name: uniqueName(base, ext), data: exported.blob });
+    }
+    const zip = await createZip(files);
+    signal.throwIfAborted();
+    saveAs(zip, `canvas-images-${files.length}.zip`);
+}
+
+function safeFileName(value: string) {
+    return value.replace(/[\\/:*?"<>|]/g, "_");
+}
+
+function fileExtension(mimeType: string, storageKey: string) {
+    if (mimeType.includes("png")) return "png";
+    if (mimeType.includes("jpeg")) return "jpg";
+    if (mimeType.includes("webp")) return "webp";
+    if (mimeType.includes("gif")) return "gif";
+    if (mimeType.includes("mp4")) return "mp4";
+    if (mimeType.includes("webm")) return "webm";
+    if (mimeType.includes("mpeg") || mimeType.includes("mp3")) return "mp3";
+    if (mimeType.includes("wav")) return "wav";
+    if (mimeType.includes("ogg")) return "ogg";
+    return storageKey.startsWith("image:") ? "png" : "bin";
+}

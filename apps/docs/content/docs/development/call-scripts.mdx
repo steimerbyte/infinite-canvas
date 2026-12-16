@@ -1,0 +1,347 @@
+---
+title: Call Script Development
+description: Write a call script from scratch to connect any model service to Infinite Canvas
+---
+
+# Call Script Development
+
+A call script decides "how a generation request is sent to the model service and how the result is read back." Built-in scripts cover common protocols such as OpenAI-compatible, Gemini, Grok, and Seedance (see [Built-in Call Methods](/docs/development/builtin-call-scripts)). For relay services with different fields, self-hosted services, or new providers, write a script to integrate them without changing the project code.
+
+## How it works
+
+```text
+channel (service URL)
+  └─ group (API Key)
+       └─ model (name + purpose + call method)  ← the call method is a call script
+```
+
+When starting a generation, the app handles the UI, parameter collection, reference asset preparation, video polling, and result saving; scripts do only two things:
+
+1. Translate `params` (model, prompt, reference assets, generation settings) into the request the service expects;
+2. Translate the content returned by the service into a result the app can recognize.
+
+Each script corresponds to exactly one purpose: `image` (image generation), `video` (video), `text` (text), or `audio` (audio). When the same service has multiple purposes, write a separate script for each.
+
+### Where scripts run
+
+| Mode | Script runs in | Notes |
+| --- | --- | --- |
+| Pure Web | Current page | The browser requests the model service directly; the service must allow CORS, or enable local proxy in Settings |
+| CLI / Desktop | Local service process (Node.js) | The service reads keys and sends requests; no CORS restrictions |
+
+Source is executed via `new Function`: you cannot use `import`, `require`, or Node-specific APIs; only standard JavaScript and the capabilities provided by `params`. Scripts are not sandboxed and can read the selected channel's keys and access the network; only run scripts you trust.
+
+## Quick start
+
+1. Open Settings → Channels, add a channel and enter the service URL, enter the API Key in a group, add a model, and choose its purpose.
+2. Click a model's "Call method" to open the selection panel, then click "New script". To modify a built-in script, select it and click "Save as copy".
+3. In the editor, fill in the name and description (including the request method and path), and choose a purpose. The source area is pre-filled with the starter template for that purpose; comments list all available parameters, generation settings, helper methods, and return requirements.
+4. Write the call logic in `main(params)`, remove `throw new Error("SCRIPT_NOT_IMPLEMENTED")` from the template, and save.
+5. Select this script for the model, save the channel, then go to the creation page or canvas and trigger a generation to verify.
+
+If you don't know how to write it, click "Copy guide" in the editor and send the guide together with the service's API documentation to your AI to generate a script from the template.
+
+After saving, all models using the script take effect immediately. If you change a script's purpose, models with a mismatched purpose need to select the call method again.
+
+## Script structure
+
+Source defines only one async function `main`, which the app passes parameters to and calls:
+
+```js
+async function main(params) {
+    const { model, prompt, options, utils } = params;
+    // Call the service and return the result
+}
+```
+
+- Do not call `main` yourself at the end of the file, and do not write top-level `return`, `import`, or Markdown code fences.
+- Destructure only the fields you need; when the app adds parameters later, existing scripts need no changes.
+- On failure, just `throw new Error("reason")`; the app converts it uniformly into a user-facing message.
+
+## Common parameters
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `capability` | `string` | Current purpose: `image`, `video`, `text`, `audio` |
+| `model` | `string` | Model name, without the channel prefix |
+| `baseUrl` | `string` | Channel service URL, passed through as-is |
+| `apiKey` | `string` | Key of the selected group; do not hard-code in source |
+| `prompt` | `string` | Prompt for this request; for image generation it is already merged into the system prompt. Empty string for text purpose; read `messages` instead |
+| `systemPrompt` | `string` | Original system prompt |
+| `reasoningEffort` | `string` | Text reasoning effort; `auto` means decided by the service |
+| `images` / `videos` / `audios` | `string[]` | Original URLs of reference assets, in input order; may be HTTP URLs, `blob:`, or `data:` URLs; empty array when none |
+| `messages` | `Array` | Text chat messages, already including the system message |
+| `tools` | `object \| undefined` | Text purpose only: present during canvas chat; see "Canvas chat support" below |
+| `taskId` | `string \| undefined` | Video only: empty when creating, the `id` returned by creation when polling |
+| `signal` | `AbortSignal` | Cancellation signal; requests issued by `utils` include it automatically |
+| `options` | `object` | Generation settings for the current purpose, see the table below; empty during video polling |
+| `utils` | `object` | Helper methods, see "Helper methods" |
+
+Reference assets are not downloaded or converted in advance. When a file is needed, call `await utils.toBlob(url)`; for Base64, call `await utils.toDataUrl(url)`; when the service only accepts public URLs, call `await utils.toPublicUrl(url)`.
+
+## Generation settings by purpose
+
+Unset fields are `undefined`; scripts convert or ignore them according to the service's capabilities.
+
+**image**
+
+| Field | Description |
+| --- | --- |
+| `size` | Pixel dimensions, e.g. `1024x1024`; unset when "Auto" is selected |
+| `ratio` | Original aspect ratio, e.g. `16:9` |
+| `resolution` | Preset tier, e.g. `1K`, `2K`, `4K`; unset for custom dimensions |
+| `quality` | Image quality |
+| `count` | Number of generations |
+| `background` | `transparent` means transparent background |
+
+**video**
+
+| Field | Description |
+| --- | --- |
+| `mode` | `frames` first/last frames; `reference` multiple reference assets |
+| `seconds` | Duration (seconds, as a string) |
+| `size` | Pixel dimensions; `null` when auto |
+| `resolution` | E.g. `720p`, `1080p` |
+| `ratio` | E.g. `16:9` |
+| `generateAudio` | Whether to generate audio |
+| `watermark` | Whether to add a watermark |
+
+**audio**
+
+| Field | Description |
+| --- | --- |
+| `voice` | Voice |
+| `format` | Audio format |
+| `speed` | Speech rate |
+| `instructions` | Speaking style instructions |
+
+**text** has no `options`; use `messages`, `systemPrompt`, and `reasoningEffort`. Each entry in `messages` is `{ role, content }`, where `content` is a string or an array of `{ type: "text", text }` and `{ type: "image_url", image_url: { url } }`.
+
+## Helper methods
+
+All requests automatically use the channel proxy settings and cancellation signal.
+
+| Method | Usage |
+| --- | --- |
+| `utils.http.post(path, body, options)` | Automatically adds `Authorization: Bearer <apiKey>`, joins relative paths onto `baseUrl` and appends `/v1`, returns the response content; `options` supports `headers`, `params`, `responseType` |
+| `utils.http.get(path, options)` | Same as above, GET request |
+| `utils.http.url(path)` | Builds the full URL with `/v1`; does not append again if `baseUrl` already ends with `/v1` |
+| `utils.request(options)` | Set authentication yourself: `{ method, url, headers, data, params, responseType, timeout }`; relative URLs do not get `/v1` appended |
+| `utils.stream(options, onEvent)` | POST and read SSE or JSON events one by one: `{ url, headers, data }`; set authentication yourself; events containing `error` are treated as failures automatically |
+| `utils.onDelta(text)` | For text purpose, pushes the **full** text so far (not a delta) |
+| `utils.poll(request, extract, options)` | Repeatedly requests; continues while `extract` returns `null`, `undefined`, or `false`; `options` supports `intervalMs` (default 2500) and `timeoutMs` (default 300000) |
+| `utils.sleep(ms)` | Cancellable wait |
+| `utils.toBlob(source)` | Convert a URL, data URL, or File to a Blob |
+| `utils.toDataUrl(source)` | Convert a URL, Blob, or File to a data URL |
+| `utils.toPublicUrl(source)` | Returns public URLs as-is; uploads other assets to the S3-compatible storage configured in Settings → Object Storage and returns a public URL |
+| `utils.markdownImages(text)` | Extract image links from Markdown |
+| `utils.markdownLinks(text)` | Extract regular links from Markdown |
+| `utils.runTextAgent(protocol, settings)` | Text purpose only, used during canvas chat; see below |
+
+## Return values
+
+| Purpose | Return |
+| --- | --- |
+| image | Array whose elements are URLs, data URLs, or `{ url }` / `{ b64_json }`; at least one |
+| text | Full text string; during canvas chat, returns the result of `utils.runTextAgent` |
+| audio | Blob, URL, data URL, Base64, or `{ url }` / `{ b64_json }` |
+| video | Create: `{ id }`; Poll: `{ status: "pending" }`, `{ status: "failed", message }`, or `{ status: "completed", result: { url } }`; when the service completes synchronously, may also return a URL, Blob, or `{ url }` directly |
+
+If the return value is empty or has the wrong type, the UI reports that the generation result could not be read.
+
+## Example: Images
+
+Integrate an OpenAI Images-style service, using the edit endpoint when reference images are present:
+
+```js
+async function main(params) {
+    const { model, prompt, images, apiKey, options, utils } = params;
+    const { size, count } = options;
+    let data;
+    if (images.length) {
+        const form = new FormData();
+        form.set("model", model);
+        form.set("prompt", prompt);
+        form.set("n", String(count));
+        for (const image of images) {
+            form.append("image[]", await utils.toBlob(image), "ref.png");
+        }
+        data = await utils.request({
+            method: "post",
+            url: utils.http.url("/images/edits"),
+            headers: {
+                Authorization: "Bearer " + apiKey,
+            },
+            data: form,
+            timeout: 600000,
+        });
+    } else {
+        data = await utils.http.post("/images/generations", {
+            model,
+            prompt,
+            n: count,
+            ...(size ? { size } : {}),
+            response_format: "b64_json",
+        });
+    }
+    return data.data;
+}
+```
+
+`data.data` is `[{ b64_json }]` or `[{ url }]` and can be returned directly.
+
+## Example: Streaming text
+
+Integrate a Chat Completions-style service that displays text as it is generated:
+
+```js
+async function main(params) {
+    const { model, messages, apiKey, utils } = params;
+    let text = "";
+    await utils.stream(
+        {
+            url: utils.http.url("/chat/completions"),
+            headers: {
+                Authorization: "Bearer " + apiKey,
+            },
+            data: {
+                model,
+                messages,
+                stream: true,
+            },
+        },
+        (event) => {
+            const delta = event.choices?.[0]?.delta?.content;
+            if (delta) {
+                text += delta;
+                utils.onDelta(text);
+            }
+        },
+    );
+    if (!text) {
+        throw new Error("The model returned no content");
+    }
+    return text;
+}
+```
+
+- When `utils.stream`'s `url` is a relative path, it is joined directly onto `baseUrl` without appending `/v1`, so the example uses `utils.http.url` to generate the full URL.
+- Images in messages may be `blob:` URLs; if the service does not accept them, convert them first with `utils.toDataUrl`.
+- If the service does not support streaming, use `utils.http.post` to get the full result and `return` it directly.
+
+### Canvas chat support
+
+Canvas sidebar chat and the creation page Agent call text scripts in "tool mode"; at that time `params.tools` is present and `messages` uses the AI SDK message format. Do not construct tool calls yourself; leave them to `utils.runTextAgent`:
+
+```js
+async function main(params) {
+    if (params.tools) {
+        return params.utils.runTextAgent("chat-completions");
+    }
+    // Regular text generation...
+}
+```
+
+Protocol can be `responses`, `chat-completions`, `anthropic`, or `gemini`. The second argument can pass `{ providerOptions, maxOutputTokens }` to set protocol-specific options. If you do not need canvas chat support, you can ignore this branch, but chat using that model will not be able to operate the canvas.
+
+## Example: Asynchronous video
+
+Video is an asynchronous task. The app calls the script once to create the task, then repeatedly calls the script to poll at intervals until it completes or fails; polling continues after refreshing the page or restarting the local service.
+
+```js
+async function main(params) {
+    const { model, prompt, images, taskId, options, utils } = params;
+    if (taskId) {
+        const task = await utils.http.get("/videos/" + taskId);
+        if (task.status === "completed") {
+            return {
+                status: "completed",
+                result: {
+                    url: task.video_url,
+                },
+            };
+        }
+        if (task.status === "failed") {
+            return {
+                status: "failed",
+                message: task.error?.message || "Video generation failed",
+            };
+        }
+        return { status: "pending" };
+    }
+    const created = await utils.http.post("/videos", {
+        model,
+        prompt,
+        seconds: options.seconds,
+        size: options.size || undefined,
+        ...(images.length ? { image: await utils.toDataUrl(images[0]) } : {}),
+    });
+    return { id: created.id };
+}
+```
+
+- When `taskId` is present, poll only once; do not loop and wait inside the script—polling is handled by the app.
+- The `id` returned by creation must be a non-empty string; if polling needs extra information, encode it into `id`.
+- During polling, `options` is empty; encode any needed information into `id` at creation time.
+
+## Example: Audio
+
+```js
+async function main(params) {
+    const { model, prompt, options, utils } = params;
+    return utils.http.post(
+        "/audio/speech",
+        {
+            model,
+            input: prompt,
+            voice: options.voice,
+            response_format: options.format,
+            speed: Number(options.speed),
+        },
+        {
+            responseType: "blob",
+        },
+    );
+}
+```
+
+## Error handling
+
+- To fail intentionally, just `throw new Error("reason")`.
+- When a request issued by `utils` fails, the app tries to display the raw error returned by the service: it takes the error description, plain-text response, and request failure reason (e.g. `Network Error`) in order, showing a fixed message only when none is available.
+- When the service returns an `error` object with HTTP 200, `utils.stream` treats it as a failure; for regular requests the script must detect it and throw itself.
+- When the user cancels generation, `signal` aborts in-flight requests; scripts need no extra handling.
+
+## Debugging
+
+- Install the "Call stats" plugin and enable "Record request and response content", then view the URL, headers, request body, and response the script sent to the service under "Actual request" in the call details; keys are masked.
+- In pure Web mode, `console.log` output goes to the browser developer tools; in local mode it goes to the terminal that started the service.
+- A `Network Error` when pure Web connects directly is most likely because the service disallows CORS; enable local proxy in Settings, or switch to the local CLI version.
+
+## Formatting guidelines
+
+For multi-field objects such as request configs and request bodies, put each field on its own line and indent nested content hierarchically; expand long conditions, loops, and chained operations instead of compressing source to reduce line count. Built-in scripts, starter templates, and "Copy guide" all follow this formatting.
+
+## Sharing and distribution
+
+- Export a script package and send it to others; see [Script Packages and Sharing](/docs/development/call-script-packages).
+- Distribute with a plugin (users can select it in the "Plugins" category after enabling the plugin); see "Contribute call scripts" in [Plugin Development](/docs/development/plugin-development).
+
+## Adding built-in scripts
+
+When contributing a built-in script to the repository:
+
+1. Add a definition file under `packages/model-runtime/src/call-scripts/`, filling in unique `id`, `name`, `description`, `logo`, `capability`, and `source` according to the `CallScript` type.
+2. Generate `source` with `createCallScriptSource(purpose, functionBody)`, which automatically includes the full parameter comments and the `main(params)` entry point; video protocols can use `createVideoProtocolScript`.
+3. Add it to the list in `builtin.ts` in the same directory. The request layer and selection panel do not need provider-specific checks.
+4. Add fixtures to `packages/workbench/tests/call-scripts.test.ts`.
+
+### Input/output tests
+
+`call-scripts.test.ts` covers all built-in scripts, executing the actual `main(params)` source directly; network responses, streaming events, and asset conversion use fixed fixtures, so no API Key is required and no quota is consumed:
+
+```bash
+pnpm --dir packages/workbench exec node --import tsx --test tests/call-scripts.test.ts
+```
+
+Fixtures are looked up by script ID: `input` is the input passed to the script, `steps` is the expected request sequence (`data` is the request body, `response` is the simulated response), and `result` is the result the script should return. Video creation, polling, and download fixtures are grouped in `videoFixtures`. When adding or removing built-in scripts, the coverage check requires fixtures to be maintained accordingly. Passing fixtures only shows that input and output match expectations; real account permissions, CORS, and generation results still need actual verification.

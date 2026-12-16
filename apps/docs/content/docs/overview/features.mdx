@@ -1,0 +1,187 @@
+---
+title: Features
+description: Main features currently implemented in this project
+---
+
+# Features
+
+This document lists the main features implemented in 1.0. The CLI local edition, desktop edition, and Web-only edition share the same workbench; see "Runtime Mode Differences" at the end for the differences.
+
+## Home
+
+- Opens on the Home page by default, with a "Create / Canvas" toggle below the title: Create shows the same input box as the Create page, while Canvas shows recent canvases and a new canvas entry.
+- "Create" in the sidebar opens a standalone creation page that shows only the title and input box, does not display assets, and does not automatically open the most recent conversation.
+- The bottom of the Home page shows prompt library assets, four per row on desktop, with no search or categories; click to view details, copy, or add to My Assets.
+- Desktop uses an expandable/collapsible left vertical navigation bar; once collapsed, click the logo or bottom button to expand it. The navigation includes Canvas, Create, Assets, Prompt Library, recent creation conversations, and canvas history. Creation conversations can be renamed or deleted via "...". The + on the right of the two groups opens the Create page and creates a new canvas respectively. The top bar fully reserves space for announcement information on the left; narrow screens use top navigation.
+
+## Canvas Projects
+
+- Supports creating multiple canvas projects, renaming, deleting, batch selection, and batch deletion.
+- Supports exporting and importing canvases as ZIP archives, individually or in batch.
+- Exported ZIP archives can be kept as backups and imported later to restore or move canvases between devices.
+- When a canvas is unsaved, you can retry, save the current content as a new canvas, or reload the last saved content; when a deletion is incomplete, you can retry the deletion.
+- On narrow screens, navigation can be opened from the top and closed by selecting a page, clicking the overlay, or pressing Escape; the navigation list scrolls on short screens.
+
+## Infinite Canvas
+
+- Supports panning the canvas, wheel zooming, a zoom slider, and resetting the view.
+- Supports minimap positioning and toggling the minimap.
+- Supports three backgrounds: dots, grid lines, and blank.
+- Supports light and dark themes.
+- Supports marquee selection, multi-selection, select all, deselect, and delete selected.
+- Supports copying and pasting nodes and edges between nodes.
+- Supports undo and redo for changes to canvas nodes and edges. Viewport, background mode, and image info display are device preferences, and assistant chats are not part of the canvas document.
+- Supports node connections and highlights upstream/downstream nodes and edges related to the current node.
+- Supports a keyboard shortcut help panel covering zoom, marquee selection, select all, copy/paste, undo/redo, delete, exiting selection, and dropping images.
+
+## Nodes
+
+Built-in nodes:
+
+- Text node: stores prompts and descriptive copy, and can also generate text directly.
+- Image node: displays uploaded, generated, or asset-sourced images, and can generate images directly.
+- Video node: uploads or generates video, previewed with the native player.
+- Audio node: uploads or generates audio.
+- Group: groups multiple nodes together, can be moved as a whole, and can be used as generation references.
+
+Plugins can register more node types; see "Plugins".
+
+Nodes support:
+
+- Drag to move.
+- Corner resizing.
+- Image nodes: toggle between proportional scaling and free-form resizing.
+- View basic node info and JSON.
+- Delete, copy, and paste.
+- Establish upstream/downstream relationships via left and right connection ports.
+
+## Image Workflow
+
+- Supports uploading images to new nodes.
+- Supports dragging image files onto the canvas.
+- Supports replacing the content of an existing image node.
+- Supports downloading image nodes.
+- Supports saving image nodes to "Assets".
+- Supports image cropping and generating the crop result as a new image node.
+- Supports local multi-angle transforms and generating the result as a new image node.
+- Supports retrying after a failed generation.
+- Batch generation of multiple images first appears as an image group node, supporting stacked card preview, expanding to view all results, and setting the primary image.
+
+## AI Generation
+
+In the Web-only edition, the browser makes requests using configured channels and models, and a local proxy can be enabled in Settings; the CLI and desktop editions call models through their own local service.
+
+- Supports text, image, video, and audio generation; models are configured by purpose.
+- Each model selects one invocation method: built-in invocation methods cover common protocols such as OpenAI-compatible, or you can write, import, and export custom call scripts, or use invocation methods provided by plugins. See [Call Script Development](/docs/development/call-scripts).
+- Configurable default model, plus generation preferences such as image quality, aspect ratio, count, and video aspect ratio, resolution, duration, audio, and watermark. Image and video sizes are saved separately.
+- On generation failure, displays the raw error returned by the model service whenever possible.
+
+The input box below a node supports `@` to reference connected image, text, video, and audio resources; referenced images are shown as thumbnails directly, and on send they are automatically numbered based on the current connections and passed to the model.
+
+Video generation can read the prompt from a text node and reference images from image nodes. On success, the video is inserted into the canvas as a video node and previewed with the native player.
+
+The "Create" page combines image and video generation in a single conversation, with the bottom input box switching between image creation and video creation. Results are retained per conversation; you can create, switch, and delete creation records on the left. Each result supports preview, adding to the asset library, and downloading; images can also be added directly as reference images.
+
+## Canvas Assistant and External Agents
+
+The assistant on the right side of the canvas uses text models from your channels and directly calls canvas tools to read and write the current canvas; it is available in both the Web-only and local editions.
+
+The CLI local and desktop editions can also copy the MCP configuration in "Settings → Agent Configuration" so external agents such as Codex and Claude Code can operate the current canvas; the Web-only edition does not support external agent connections. See [MCP Connection and Canvas Chat](/docs/development/canvas-mcp) for details.
+
+The assistant panel on the right side of the canvas supports:
+
+- Text Q&A.
+- Image generation.
+- Reading the currently selected nodes as references.
+- Automatically including upstream nodes of selected nodes as references.
+- Pasting images into the assistant input box and inserting them into the canvas.
+- When viewing multiple images in a message or draft, switch between them and zoom individually; closing returns to the original chat position.
+- Conversation history.
+- Deleting single or multiple conversations. If deleting a single conversation fails, you can retry in that conversation while other conversations can continue chatting.
+- Retrying a response.
+- Inserting assistant-generated text into the canvas.
+- Inserting assistant-generated images into the canvas.
+- Collapsing the assistant panel lets the current response continue. Re-expanding returns to the latest message, or stops the current response in that conversation.
+- The input box grows with content; Shift+Enter inserts a newline and Enter sends. Confirming candidate text in the Chinese input method does not send the message.
+
+## Plugins
+
+Plugins can extend pages, navigation, settings, layout, themes, canvas nodes, invocation methods, and sync methods:
+
+- "Settings → Plugins" includes a built-in plugin marketplace with one-click install, update, enable, disable, and uninstall, and also supports uploading plugin packages. The CLI can also manage plugins with the `infinite-canvas plugin` command.
+- Official plugins: Themes, Call Statistics, WebDAV Sync, Multi-format Renderer (HTML, Markdown, SVG), 3D Panorama Node, and 3D Director Desk.
+- Provides a TypeScript plugin SDK, [Plugin Development Docs](/docs/development/plugin-development), and a [Minimal Plugin Template](https://github.com/basketikun/infinite-canvas/tree/main/plugins/template); the CLI local edition also supports single-file plugins placed directly in the workspace `plugins/` directory.
+- The plugin panel displays plugin versions and notifies when plugins can be upgraded.
+- When a canvas plugin menu action fails, a short message in English appears at the top. You can reopen the menu to continue; switching canvases or disabling the plugin clears errors from old actions.
+- After plugin management actions complete, a success message appears at the top, styled according to the workbench theme and auto-dismissing after about 3 seconds.
+- The canvas plugin sidebar follows the workbench theme and supports narrow screens and the Director Desk fullscreen layout; dropdown menus can be navigated with arrow keys, Escape closes layers one by one, and closing the sidebar returns focus to the opener.
+- Hovering over buttons at the bottom of the canvas or in the node toolbar shows action tooltips. Disabled buttons also support hover and keyboard focus tooltips; toolbar content provided by plugins can use the same tooltips.
+
+For installation and usage of the Codex App plugin, see [Codex App Plugin](/docs/overview/codex-app-plugin).
+
+## Assets (Prompt Library)
+
+- On the Web home page, you can open sample images and switch within the group, supporting rotate, flip, drag, wheel, and pinch zoom.
+
+The front-end prompt library supports:
+
+- Search by title or body.
+- Filter by category; when multiple tags are selected, shows prompts matching any selected tag.
+- Filter by source.
+- View prompt details.
+- View cover and result images.
+- Copy prompts.
+- Add prompts to "Assets".
+
+Prompt management supports:
+
+- 7 built-in sources can be independently enabled, viewed, and fetched, and can also be batch-updated on a configured schedule.
+- Add, edit, and delete custom standard JSON sources. On save failure, input is preserved and can be retried in place; canceling editing keeps the original source configuration.
+- When viewing a single source, 10 items per page; expand details, copy prompts, or add to My Assets; after adding, you can continue editing from the Assets page.
+- On refresh failure, keeps the last successful cache for that source; the list shows each source's status and last success time. Editing the source URL refetches using the new URL.
+- Search prompts across enabled sources, filter by tag, view details, copy prompts, or insert into the canvas.
+
+The 7 built-in sources are Banana Prompt Quicker, DavidWu GPT Image 2, Freestylefly GPT Image 2, Awesome GPT Image, Awesome GPT-4o, YouMind GPT Image 2, and YouMind Nano Banana Pro. The app reads standard JSON from the unified [Image Prompts](https://github.com/yukkcat/image-prompts) repository, fetched directly by the browser frontend and cached in IndexedDB. For all sources, see [Third-Party Prompt Sources](/docs/overview/third-party-prompt-repositories).
+
+## Assets
+
+The "Assets" page stores your own text, image, video, and audio assets and supports:
+
+- Importing image, video, and audio files. Text assets are added from prompt sources, canvas text output, or generated content and can be edited in the asset editor.
+- Creating, renaming, moving, and deleting folders.
+- Batch selection, moving, and deletion of assets.
+- Importing and exporting assets as ZIP archives, including batch export of selected assets and their relevant folders; exported archives can be kept as backups.
+- Editing asset titles and text content.
+- Keyword search, filtering by type, and sorting by recently added, oldest uploaded, or name.
+- Infinite scrolling through large asset libraries.
+- Copying text assets.
+- Downloading image, video, and audio assets.
+- Adding assets from the prompt library and canvas nodes.
+- Inserting assets into the canvas.
+
+## Configuration and Sync
+
+- The local storage overview in Settings shows usage by category. On Web, it shows site storage information provided by the browser; the local workspace additionally lists the capacity of the disk it resides on. Categories that support browsing can be opened to view contents; private configuration shows only a summary.
+- Storage details can be searched by category, paginated, and show file usage locations. Browsing lists use existing previews and can play or download original files on demand.
+- Clicking the version number at the top shows release notes and checks for updates. Manual checks report success or failure; if fetching fails, notes bundled with the app remain readable.
+
+- After copying the configuration description or connection JSON, the top of the workbench shows the type of content copied; longer tips wrap on narrow screens.
+
+- No account login required.
+- Settings supports multiple model channels, default models, and generation preferences.
+- Channels and groups can be switched from a list on desktop and from a dropdown on narrow screens. When deleting with the keyboard, the confirmation dialog focuses "Cancel" first; Tab can also be used to select "Confirm".
+- Each group stores its API key independently. On Web, saved keys can be toggled visible; the CLI shows whether one is set, and you can enter a new value to replace it or click "Clear Key".
+- Channel groups allow manually adding or fetching models, filtering by name, and configuring purposes and call scripts. Searching for other names preserves existing selections; switching groups clears the selection.
+- On Web-only, you can copy the startup command, set the address, and test the connection in "Local Proxy". The toggle and address take effect after saving successfully and can be used for model requests, WebDAV, and remote assets. The CLI and desktop workbench automatically use their own service.
+- Reference assets that need public links can be uploaded to a configured S3-compatible object store. Supports two bucket addressing styles; existing public links can be used directly. Files are only sent after saving the upload configuration.
+
+## Runtime Mode Differences
+
+| | CLI Local / Desktop | Web-only |
+| --- | --- | --- |
+| Works and assets | Local directory selected at startup | Current browser |
+| Model keys | Stored by local service; page only shows whether set | Current browser; browser requests model services directly |
+| External Agent (MCP) | Supported | Not supported |
+| Local Proxy | Not needed; automatically uses its own service | Optional, for model requests, WebDAV, and remote assets |
+
+Neither mode offers cloud sync, and 1.0 does not read browser data left by 0.x versions. The canvas is better suited to desktop use; touch experience on mobile is not yet systematically polished.

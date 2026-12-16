@@ -1,0 +1,21 @@
+import { StorageError } from "@infinite-canvas/shared/storage-data";
+
+let error: StorageError | null = null;
+const listeners = new Set<() => void>();
+export function reportStorageError(reason: unknown): StorageError {
+    const nextError = reason instanceof StorageError ? reason : new StorageError("STORAGE_UNAVAILABLE");
+    error = nextError;
+    listeners.forEach((listener) => listener());
+    return nextError;
+}
+export function clearStorageError(reason?: StorageError) {
+    if (!error) return;
+    if (reason !== undefined && error !== reason) return;
+    error = null;
+    listeners.forEach((listener) => listener());
+}
+export function getStorageError() { return error; }
+export function subscribeStorageError(listener: () => void) {
+    listeners.add(listener);
+    return () => { listeners.delete(listener); };
+}

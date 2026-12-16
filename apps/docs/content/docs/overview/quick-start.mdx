@@ -1,0 +1,55 @@
+---
+title: Quick Start
+description: Get Infinite Canvas running in the fewest steps
+---
+
+# Quick Start
+
+Infinite Canvas has three ways to run:
+
+| Mode | Best for | Data location |
+| --- | --- | --- |
+| CLI local edition (recommended) | Daily use, full features, supports external Agents operating the canvas via MCP | Local directory selected at startup |
+| Desktop edition | Build and distribute yourself; same features as the CLI; no installers provided by the project | Shares workspace with the CLI |
+| Pure Web edition | Deploying a static site or secondary development; external Agent connections not supported | Current browser |
+
+## CLI Local Edition
+
+> The CLI local edition is only for personal use on the local machine; do not deploy it to a server or open it to others. The local edition has no login protection; once opened, anyone who can access it can view works, use your model keys, and run code on this computer. For multi-user access, develop your own solution or deploy the pure Web edition.
+
+Requires Node.js 22 or later:
+
+```bash
+npx -y @basketikun/infinite-canvas@latest serve --open
+```
+
+The default address is `http://localhost:17371`, works are stored in `~/.infinite-canvas/workspace`, and you can use `--data-dir` to specify another directory and `--port` to specify the port. Press Ctrl+C to stop. To connect Codex, Claude Code, and other external Agents, copy the MCP configuration from "Settings → Agent Configuration" on the page.
+
+Start from source:
+
+```bash
+git clone git@github.com:basketikun/infinite-canvas.git
+cd infinite-canvas
+pnpm install --frozen-lockfile
+pnpm dev --open
+```
+
+## Desktop Edition
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build:desktop
+```
+
+Packaged for the current system and architecture into `apps/desktop/dist/`. Signing, installers, and automatic updates must be handled by yourself.
+
+## Pure Web Edition
+
+- Source development: `pnpm dev:web`, visit `http://localhost:3000`.
+- Vercel: import the repository; the root `vercel.json` builds `apps/web/`.
+- [Docker deployment](/docs/overview/docker), [Render deployment](/docs/overview/render).
+
+## First-Time Tips
+
+- Open Settings in the top-right corner first, add a channel and enter the service address, then add groups for different `API Key`s, fetch or add models in each group, and choose the calling method.
+- To sync canvases, assets, and generation records across devices, enable the WebDAV sync plugin and enter the connection info in "Settings → Plugins → WebDAV Sync".

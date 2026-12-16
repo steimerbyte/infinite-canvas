@@ -1,0 +1,42 @@
+---
+title: TODO
+description: Development items not yet implemented
+---
+
+# TODO
+
+## Release
+
+- Automatically publish the CLI to npm: `@basketikun/infinite-canvas` has not been published yet, and the `npx` command in "Agent Configuration" on the web version will only work after publishing.
+- Windows desktop release package pending verification: startup, CLI and desktop edition handing off the same work, releasing the directory lock on close, and `--skip-plugins` recovery.
+- Verify the static asset paths for Docker deployment and confirm pages and assets load from the actual entry point.
+
+## Features
+
+- The sponsor list on the channel add page is currently sample data; replace it with real sponsors' names, service URLs, descriptions, and icons.
+- The asset folder tree is currently stored only in the browser or local workspace; WebDAV asset sync does not yet carry the folder structure, and sync merge rules will be added later.
+- Connect the prompt source list, enable/disable state, and refresh interval to the existing workspace configuration. Download cache remains in the browser.
+
+## Code Cleanup
+
+Only move and merge code; do not change page behavior.
+
+- Unify canvas parameter dialogs: merge the four settings dialogs for image, video, audio, and text into one generic dialog with the corresponding parameter panel per mode (`components/canvas/canvas-*-settings-popover.tsx`).
+- Unify reference assets: merge the three sets of reference asset logic in the creation page, Agent chat, and canvas into one module (`hooks/use-reference-images.ts`, `components/agent/use-agent-images.ts`, `lib/canvas/media-import.ts`).
+- Unify result saving: unify creation page result saving and canvas result-to-image into one function returning the storage key, dimensions, duration, and related info (`pages/create/*-result.ts`, `lib/canvas/canvas-session*.ts`).
+- Split large files: `pages/canvas/project.tsx` and `pages/canvas/hooks/use-node-generation.ts`.
+- Check for duplicate conversation loops and tool registration between the creation page Agent and canvas chat, and merge if there is substantial duplication.
+- Clean up workbench type-check errors and `lint:boundaries` errors.
+
+## Deferred (Needs Confirmation or Follow-up)
+
+- Spatial image effects in the Processing stack (Blur, Sharpen, convolution/kernel effects, Glow, Depth of Field); radius and kernel limits are new boundary values and need user approval.
+- Overlay/Watermark node: a separate image compositor with PNG overlay (and later text watermark); the Signature node remains a pure asset producer.
+- Canvas snapping/guides, Tidy grid layout, expanded touch/keyboard gestures, and a side-panel overlay below the 768 px (`md`) breakpoint (768 px is a new responsive breakpoint and needs approval).
+- Export follow-ups: raising the 8192 px edge / 40 MP export limit (currently mirrored from Signature limits; a 16384 px / 100 MP proposal needs approval and must never silently clamp), batch export format/quality UI for ZIP and composed selection export (PNG/PDF), and export actions on Processing/Signature nodes.
+- Limit approvals: automatic save retry (proposal: 3 attempts with 1 s/4 s/10 s backoff only for `STORAGE_UNAVAILABLE`), 30 s HTTP storage request timeout, distinct 413/quota error classes, undo history above 50 entries, `private/model-diagnostics.log` rotation (for example 5 MB × 3 files), optional JobQueue handler timeout, and mid-tier cache orphan GC.
+- Upscayl distribution: the local AI upscaler is not bundled (`upscayl-bin` is AGPL-3.0 and models may carry separate licenses); packaging/distribution and a future server job type for upscaling need a decision.
+- Loopback and upload hardening: loopback authentication token for the local service (current design relies on Host/Origin checks), call-script network sandbox risk, and asset upload size limits.
+- EXIF metadata: decide whether download/export should strip or preserve EXIF data and whether the export dialog shows a note.
+- Performance measurements pending: long task after the first zoom reset (measure with `?rendering-metrics=1` and `window.__canvasRenderingMetrics` before changing code), and removal of the remaining Streamdown `@source` directive in `globals.css` only after an A/B CSS-size check.
+- Undo history stays in page memory (reload/tab-switch persistence was rejected; keep 50 entries unless approved).

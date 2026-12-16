@@ -1,0 +1,466 @@
+---
+title: Plugin Development
+description: Build, debug, package, and publish a workbench plugin from scratch
+---
+
+# Plugin Development
+
+Plugins can add canvas nodes, node buttons, menus, panels, pages, settings, themes, layouts, model call methods, sync methods, and Agent tools to the workbench. The official theme, call statistics, WebDAV sync, multi-format renderer, 3D panorama, and 3D director desk are all plugins; their source code is under `plugins/` in the repository and can serve as a reference.
+
+## Two approaches
+
+| | Single-file plugin | Built plugin |
+| --- | --- | --- |
+| Form | A single `client.js`, no build required | TypeScript + React project, built with the SDK into `dist/client.js` |
+| Best for | Lightweight features such as a menu, node button, call script, or theme | Complex UI, commands, Agent tools, custom extension points |
+| Available capabilities | All extension points except `commands` and `agentTools`; UI can only be written with `React.createElement` | All extension points, SDK UI controls, `lucide-react` icons |
+| Installation | Place in the CLI workspace's `plugins/<plugin-id>/` | Plugin marketplace, upload `.tgz`, `infinite-canvas plugin add` |
+| Runtime mode | CLI local and desktop versions only | Available in both pure Web and local versions |
+
+## Plugin identity and files
+
+A plugin is a directory, and the directory name is the plugin id.
+
+| Content | Location and rules |
+| --- | --- |
+| Plugin id | Lowercase letters, numbers, and hyphens; `data`, `files`, `builtin`, and `plugin-manager` are unavailable. For npm packages, the id is the package name with the `@scope/` and `canvas-plugin-` prefixes removed, e.g. `@acme/canvas-plugin-video` → `video` |
+| Entry | `dist/client.js`, falling back to `client.js` in the root |
+| Name and version | `plugin.json`: `{ "name": "Display name", "description": "One-sentence description", "version": "1.0.0", "author": "Author" }`; shown in "Settings → Plugins" even when not enabled. Falls back to `version`, `description`, and `author` in `package.json` when absent |
+| Icon | `icon.svg`, `icon.png`, or `icon.webp` |
+| Guide | `GUIDE.md` or `README.md`, shown in plugin details |
+
+Every contribution `id` must start with `"<plugin-id>:"`; for example, a contribution from the `polish` plugin is written as `polish:button`.
+
+## Quick start: single-file plugin
+
+Suitable for the CLI local version. Example: "Add a polish button to text nodes":
+
+1. Start the workbench with the CLI and note the data directory shown in the terminal (default `~/.infinite-canvas/workspace`).
+2. Create `<data-directory>/plugins/polish/client.js`:
+
+```js
+const React = globalThis.InfiniteCanvasRuntime.React;
+
+export default {
+    contributions: [
+        {
+            point: { id: "builtin:node-tools" },
+            id: "polish:button",
+            value: {
+                resolve(ctx) {
+                    if (ctx.node.type !== "text") {
+                        return null;
+                    }
+                    return {
+                        title: "Polish Text",
+                        label: "Polish",
+                        icon: React.createElement("span", null, "P"),
+                        async run() {
+                            const result = await ctx.models.generateText({
+                                prompt: "Please polish the following text and return only the result:\n" + ctx.node.metadata.content,
+                            });
+                            await ctx.updateMetadata({ content: result.text });
+                        },
+                    };
+                },
+            },
+        },
+    ],
+};
+```
+
+3. In the same directory, write `plugin.json` and `GUIDE.md`:
+
+```json
+{
+  "name": "One-Click Polish",
+  "description": "Adds a polish button to text nodes",
+  "version": "1.0.0",
+  "author": "Your Name"
+}
+```
+
+4. Open "Settings → Plugins", click "Reload Local Plugins" in the top-right corner, and enable "One-Click Polish" in the list.
+5. Select a text node; a "Polish" button appears in the hover toolbar.
+
+Rules for single-file plugins:
+
+- The default export object may only have the three fields `contributions`, `setup`, and `css`; extra fields cause loading to fail. Put the name and description in `plugin.json`.
+- Files are loaded as standalone ES modules; they cannot `import` relative paths, npm packages, or the SDK, and cannot use JSX. Build UI with `createElement` and hooks from `globalThis.InfiniteCanvasRuntime.React`.
+- Contributions use the form `{ point: { id: "builtin:<extension-point>" }, id: "<plugin-id>:<name>", value }`; the host finds the extension point by `point.id` and validates `value`. Contributions with incorrect fields are skipped, and the browser console logs messages prefixed with `[plugins]`.
+- After modifying files, click "Reload Local Plugins" to apply the changes.
+
+If you don't want to write it by hand, open "Settings → Plugins" and click "Let AI Write a Plugin for Me", then send it to your AI and describe the desired features; it will write `client.js`, `plugin.json`, and `GUIDE.md` according to the full specification.
+
+## Quick start: built plugin
+
+### Developing inside the repository
+
+1. Copy `plugins/template/` to `plugins/<plugin-id>/`, and update `name` in `package.json` (e.g. `canvas-plugin-<plugin-id>`), `plugin.json`, and `GUIDE.md`.
+2. Run `pnpm install` in the repository root.
+3. In one terminal, run the workbench: `pnpm dev` (CLI) or `pnpm dev:web` (pure Web).
+4. In another terminal, run `pnpm --dir plugins/<plugin-id> dev` to watch source files and build continuously.
+5. Open "Settings → Plugins" and enable the plugin; after each change, click the "Reload" button on that plugin's row (shown only in source development mode) to see the result.
+
+If the same plugin is already installed via npm, the workbench prefers the installed version; uninstall it before developing.
+
+### Developing outside the repository
+
+Copy `plugins/template/` to any directory and use Node.js 22+ and pnpm. The SDK is not yet published to public npm; first pack the SDK and shared packages from the repository root:
+
+```bash
+mkdir -p /tmp/canvas-sdk
+pnpm --dir packages/shared pack --pack-destination /tmp/canvas-sdk
+pnpm --dir packages/plugin-sdk pack --pack-destination /tmp/canvas-sdk
+```
+
+Put the tarballs into the plugin directory's `packages/` and create `pnpm-workspace.yaml`:
+
+```yaml
+packages: ["."]
+overrides:
+  '@infinite-canvas/plugin-sdk': file:./packages/infinite-canvas-plugin-sdk-1.0.0.tgz
+  '@infinite-canvas/shared': file:./packages/infinite-canvas-shared-1.0.0.tgz
+```
+
+Then run `pnpm install`, `pnpm build`, and `pnpm pack`, open "Settings → Plugins", and click "Upload Plugin Package" to select the generated `.tgz` and install it.
+
+### Project structure
+
+```text
+plugins/<plugin-id>/
+  package.json        package name, version, files (must include dist, plugin.json, icon, GUIDE.md)
+  plugin.json         name, description, version, author
+  icon.svg
+  GUIDE.md
+  build.mjs           import { buildPlugin } from "@infinite-canvas/plugin-sdk/build"; await buildPlugin(import.meta.url);
+  src/
+    plugin.ts         entry, containing only imports and export default definePlugin({...})
+    setup.ts          startup and cleanup logic (optional)
+    nodes/            canvas nodes
+    nodeTools/        node toolbar buttons
+    commands/         commands
+    pages/ settings/ layouts/ ...   create directories for the extension points actually used
+    api/              extension points and capability contracts provided to other plugins (optional)
+```
+
+`pnpm dev` watches and builds, `pnpm build` bundles, and `pnpm pack` generates an installable `.tgz`. `pnpm lint:plugins` in the repository root checks that the entry file contains only imports and `definePlugin({...})`.
+
+## Entry: definePlugin
+
+```ts
+import { contribute, definePlugin } from "@infinite-canvas/plugin-sdk";
+import { nodes, settings } from "@infinite-canvas/plugin-sdk/builtin";
+import { note } from "./nodes/note";
+import { overview } from "./settings/overview";
+import { setup } from "./setup";
+
+export default definePlugin({
+    setup,                 // Optional: (ctx) => cleanup function | void, run when the plugin is enabled
+    contributions: [
+        contribute(nodes, { id: note.type, value: note }),
+        contribute(settings, { id: overview.id, value: overview }),
+    ],
+});
+```
+
+| Field | Description |
+| --- | --- |
+| `contributions` | Static contribution list, `contribute(extensionPoint, { id, value })` |
+| `setup(ctx)` | Runs when enabled; may return a cleanup function called when disabled |
+| `css` | Style string; built plugins can simply `import "./styles/xxx.css"` |
+| `extensionPoints` | Extension points this plugin exposes to other plugins |
+
+Enabling loads the plugin; disabling revokes all contributions. To register conditionally, use `ctx.extensions.contribute(point, { id, value })` in `setup` and return a revoke function; contributions are revoked automatically when the plugin is disabled. Contributions whose validation fails or whose callback throws are skipped and logged without affecting other contributions.
+
+## Extension points
+
+Import from `@infinite-canvas/plugin-sdk/builtin`. In a single-file plugin, `point.id` is `builtin:` plus the name in parentheses.
+
+### UI mounts
+
+| Extension point | Contribution value |
+| --- | --- |
+| `nodes` (`nodes`) | Canvas node definition, see below |
+| `nodeTools` (`node-tools`) | `{ resolve(ctx) => { title, label, icon, run, active?, danger?, disabled?, defaultVisible? } \| null }`, a button in the node hover toolbar; return `null` for nodes where it does not apply |
+| `nodeResources` (`node-resources`) | `{ resolve(node, slotId?) => { kind, text?, url?, storageKey? } \| null }`, the content output to downstream nodes when a custom node serves as an upstream source |
+| `panels` (`panels`) | `{ id, title, Content }`, a panel opened from the canvas bottom-bar extensions menu; `Content` receives `{ ctx, canvas, onClose }` |
+| `canvasSideTabs` (`canvas-side-tabs`) | `{ title, icon?, hidden?, Content }`, a canvas left-side panel tab; `Content` receives `{ ctx, view }` |
+| `pages` (`pages`) | `{ id, title, icon?, navigation?, Content }`, a standalone page; enters the main navigation when `navigation: true` |
+| `settings` (`settings`) | `{ id, title, Content }`, shown in "Settings → Plugins → Plugin Details"; multiple contributions become multiple tabs |
+
+### List transforms
+
+`transform` must be a synchronous pure function that returns a new array; it can append, hide (`hidden: true`), and reorder items. If it throws, the transform is skipped.
+
+| Extension point | Contribution value |
+| --- | --- |
+| `menus` (`menus`) | `{ id, locations, transform({ ctx, canvas, target, items }) => items }` |
+| `navigation` (`navigation`) | `{ transform({ ctx, items }) => items }`, items `{ id, title, hidden? }` |
+| `applicationActions` (`application-actions`) | `{ transform({ ctx, target, items }) => items }`, item types are `action`, `route`, `external`, or `content` |
+
+Menu locations: `canvas.projectMenu`, `canvas.toolbar`, `canvas.extensions` (bottom-bar extensions menu, the preferred plugin entry), `canvas.zoomControls`, `canvas.nodeToolbar`, `canvas.selectionToolbar`, `canvas.create`, `canvas.connectionCreate`, `canvas.nodeContext`, `canvas.connectionContext`, `canvas.backgroundContext`. `target.location` identifies the current location; node-related locations carry `nodeId` or `nodeIds`, and creation and context-menu locations carry canvas coordinates `position` (`canvas.backgroundContext` is the right-click menu on empty canvas).
+
+Menu items: `{ id, type: "action", title, icon?, description?, tooltip?, disabled?, danger?, run }`, `{ id, type: "separator" }`, or `{ id, type: "content", title, Content }`.
+
+### User choices
+
+Once registered, they appear in "Settings → Appearance" for the user to choose.
+
+| Extension point | Contribution value |
+| --- | --- |
+| `themes` (`themes`) | `{ id, name, description, mode, background, panel, surface, text, muted, border, accent, accentText, canvasTheme? }`, where `id` matches the contribution ID |
+| `layouts` (`layouts`) | `{ id, name, description, Frame }`, where `Frame` receives navigation items, `Link`, `brand`, `actions`, `navigation`, and `children` |
+
+### Services and data
+
+| Extension point | Contribution value |
+| --- | --- |
+| `callScripts` (`call-scripts`) | `{ name, description, capability, source, logo?, invertInDark? }`, model call script |
+| `commands` | `{ command, title, locations?, enabled?, run }`, this plugin's commands (built plugins only) |
+| `agentTools` | `{ description, command, readOnly? }`, provides tools to canvas chat and external MCP (built plugins only) |
+| `syncTransports` (`sync-transports`) | `{ title, defaultDirectory?, fields, test(context), open(context) }`, sync connection method; see `plugins/webdav-sync` |
+| `projectData` (`project-data`) | `{ id, dataVersion }`, declares a project data domain that can be stored via `ctx.projectData` |
+
+## Custom canvas nodes
+
+```tsx
+import { FileText } from "lucide-react";
+import type { CanvasNodeDefinition } from "@infinite-canvas/plugin-sdk";
+import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
+
+export const note: CanvasNodeDefinition = {
+    type: "template:note",                 // Same as the contribution ID
+    title: "Template Note",
+    icon: <FileText size={16} />,
+    description: "Edit text that can be connected downstream",
+    defaultSize: { width: 240, height: 120 },
+    defaultMetadata: { content: "" },
+    Content: ({ ctx }) => <p style={{ color: ctx.theme.node.text }}>{ctx.node.metadata?.content || "Double-click to edit note"}</p>,
+    Panel: ({ ctx, onClose }) => <div data-canvas-no-zoom>
+        <Textarea value={ctx.node.metadata?.content ?? ""} onChange={({ currentTarget }) => void ctx.updateMetadata({ content: currentTarget.value })} />
+        <button type="button" onClick={onClose}>Done</button>
+    </div>,
+    onDoubleClick: (ctx) => { ctx.openPanel(); return true; },
+};
+```
+
+- `Content` is the node body and `Panel` is the panel below the node; set `hidePanel: true` when no panel is needed.
+- `useBuiltinPanel: { mode: "image" | "video" | "text" | "audio" }` reuses the built-in generation panel.
+- Node state is stored in `metadata` and modified with `ctx.updateMetadata(patch)`; changes enter undo history and are saved with the canvas.
+- Use `ctx.theme` for colors (e.g. `ctx.theme.node.text`, `ctx.theme.node.muted`, `ctx.theme.node.stroke`); do not hard-code black and white, so both light and dark themes work properly.
+- Other optional fields: `showInCreateMenu`, `connectionCreateTitle`, `connectionCreateDescription`, `sidePanelFilter`, `hasSourceHandle`, `minimapColor`, etc. See the `CanvasNodeDefinition` type in the SDK. `connectionCreateTitle` adds the node to the connection-create menu, and `sidePanelFilter` adds a node-type filter entry in the side panel.
+
+The node context `ctx` provides: `node`, `theme`, `isSelected`, `updateMetadata`, `updateNode({ title, width, height })`, `transact(ops)`, `getUpstream()`, `getDownstream()`, `getNodes()`, `openPanel()`, `closePanel()`, `models`, `storage`.
+
+To make node content available as a reference to downstream nodes, contribute a `nodeResources` as well:
+
+```ts
+import type { NodeResourceContribution } from "@infinite-canvas/plugin-sdk";
+
+export const noteResource: NodeResourceContribution = {
+    resolve: (node) => node.type === "template:note" ? { kind: "text", text: node.metadata?.content } : null,
+};
+```
+
+## Menu example
+
+Add an item to the bottom-bar extensions menu that appends a signature to the end of the selected text node:
+
+```ts
+import type { PluginMenu } from "@infinite-canvas/plugin-sdk";
+
+export const signMenu: PluginMenu = {
+    id: "sign:menu",
+    locations: ["canvas.extensions"],
+    transform: ({ canvas, items }) => [
+        ...items,
+        {
+            id: "sign:append",
+            type: "action",
+            title: "Append Signature",
+            run: async () => {
+                const ids = canvas.getSelectedIds();
+                await canvas.transact(canvas.getNodes()
+                    .filter((node) => ids.includes(node.id) && node.type === "text")
+                    .map((node) => ({ type: "update_node", id: node.id, metadata: { content: node.metadata?.content + "\n— Signature" } })));
+            },
+        },
+    ],
+};
+```
+
+In `plugin.ts`, use `contribute(menus, { id: signMenu.id, value: signMenu })`.
+
+## Operating the canvas
+
+The `canvas` received by menus, the `canvas` received by panels, and the node context can all read and write the current canvas: `getNodes()`, `getConnections()`, `getSelectedIds()`, `getSnapshot()`, `transact(ops)`, `undo()`, `redo()`, `setSelection({ nodeIds, connectionId })`, `setViewport({ x, y, k })`. There is no current canvas during `setup`; do not call `ctx.canvas()` directly there.
+
+The node structure is `{ id, type, title, position: { x, y }, width, height, metadata }`, where `type` is `text`, `image`, `video`, `audio`, `group`, or a plugin-defined type. Text content is in `metadata.content`.
+
+`transact(ops)` commits multiple operations at once; if any fails, none take effect, and it returns the snapshot after commit; **subsequent operations that depend on this write must wait for it to complete**.
+
+| Operation | Form |
+| --- | --- |
+| Add node | `{ type: "add_node", node: { id, type: "text", title, position, width, height, metadata: { content, status: "success" } } }` |
+| Update node | `{ type: "update_node", id, patch?: { title?, position?, width?, height? }, metadata? }`, where `metadata` only merges the passed fields |
+| Move | `{ type: "move_nodes", items: [{ id, x?, y?, dx?, dy? }] }` |
+| Delete | `{ type: "delete_node", ids }` |
+| Connect | `{ type: "connect_nodes", connection: { id, fromNodeId, toNodeId } }` |
+| Delete connections | `{ type: "delete_connections", ids, all? }` |
+| Group | `{ type: "group_nodes", ids, id, title }`, `{ type: "ungroup_nodes", ids }`, `{ type: "set_group_members", groupId, nodeIds }` |
+
+Generate new node `id`s yourself and ensure they are unique; first use `getNodes()` to find empty space and avoid overlapping existing nodes.
+
+Built plugins can also call public commands via `ctx.commands.execute(command, input, { scope, signal })` (imported from `builtin`): `canvasApply`, `canvasUndo`, `canvasRedo`, `canvasSelect`, `canvasViewport`, `canvasFocusNode`, `canvasDeleteNodes`, `canvasClear`, `canvasGroupNodes`, `canvasUngroupNodes`, `canvasInsertAsset`, `canvasImportMedia`, `nodeCreate`, `nodeDuplicate`, `nodeGenerate`, `nodeRetry`, `nodeStop`, `nodeSetTextContent`, `nodeOpenPanel`, `nodePreviewImage`.
+
+## Calling models
+
+`ctx.models` uses the channels and keys already configured in the host; plugins do not need to and should not store keys. Each method takes an object argument:
+
+| Method | Description |
+| --- | --- |
+| `generateText({ prompt, system?, model?, onDelta? })` | Returns `{ text }` |
+| `generateImage({ prompt, references?, count?, size?, model? })` | Returns `{ images }` |
+| `generateVideo(...)` / `submitVideo(...)` | Generates a video, or only submits a task |
+| `listModels({ capability? })` | List of available models |
+| `defaultModel({ capability })` | Default model ID |
+
+When the user has not configured a model, an error is thrown; use `try/catch` to display a hint.
+
+## Saving data
+
+| Member | Purpose |
+| --- | --- |
+| `ctx.storage` | `get / set / remove`, plugin-private JSON data |
+| `ctx.files` | `read / write / remove`, plugin-private files (Blob) |
+| `ctx.images`, `ctx.media` | `images.store / preview / read`, `media.read`, store and retrieve assets by `storageKey` |
+| `ctx.projectData` | Data saved per canvas project; you must first contribute `projectData` to declare the data domain |
+| Node `metadata` | The node's own state, saved and undone with the canvas |
+
+Pure Web stores data in the browser, while the local version stores it in the workspace. Do not directly access the host's internal store, DOM structure, or `localStorage`.
+
+## Events
+
+`ctx.on(event, handler)` returns a cancel function; subscriptions are canceled automatically when the plugin is disabled.
+
+| Event | Payload |
+| --- | --- |
+| `document.committed` | `{ projectId, revision, source, operation, removedNodeIds? }` |
+| `document.saved` / `document.saveFailed` | Save succeeded or failed (including `code`) |
+| `selection.changed` | `{ projectId, selection, source }` |
+| `viewport.changed` | `{ projectId, viewport, source }` |
+| `result.applied` | Generation result written to nodes `{ projectId, kind, nodeIds, taskId? }` |
+| `model.call.started` / `model.call.finished` | Model call start and end, including type, model, duration, and usage summary; `upstream` in the finished event is the actual request with keys masked |
+
+When writing to the canvas in event callbacks, avoid triggering loops; use `source` to distinguish origins.
+
+## Contributing call scripts
+
+Plugins can include model call scripts. After the user enables the plugin, they can select it in the "Plugin" category under the channel's "Call Method". Script authoring is identical to [Call Script Development](/docs/development/call-scripts):
+
+```ts
+import { contribute, definePlugin } from "@infinite-canvas/plugin-sdk";
+import { callScripts } from "@infinite-canvas/plugin-sdk/builtin";
+
+const source = `async function main(params) {
+    const { model, prompt, options, utils } = params;
+    const data = await utils.http.post("/images/generations", {
+        model,
+        prompt,
+        n: options.count,
+    });
+    return data.data;
+}`;
+
+export default definePlugin({
+    contributions: [
+        contribute(callScripts, {
+            id: "acme:image",
+            value: {
+                name: "Acme Image Generation",
+                description: "POST /v1/images/generations",
+                capability: "image",
+                source,
+            },
+        }),
+    ],
+});
+```
+
+- The contribution ID is the script ID; multiple scripts can be contributed.
+- Plugin scripts are read-only in "Call Method"; users can use "Save As Copy" to create their own script.
+- After the plugin is disabled, models referencing it report that the call method is unavailable; it recovers when the plugin is re-enabled.
+
+## Commands and Agent tools
+
+Built plugins can register commands and expose them to canvas chat and external MCP:
+
+```ts
+import { z } from "zod";
+import { defineCommand } from "@infinite-canvas/plugin-sdk";
+import type { PluginAgentTool, PluginCommand } from "@infinite-canvas/plugin-sdk";
+
+export const countNodes = defineCommand({
+    id: "stats:count-nodes",
+    scope: "project",
+    input: z.object({}).strict(),
+    output: z.object({ count: z.number() }).strict(),
+});
+
+export const countCommand: PluginCommand<{}, { count: number }> = {
+    command: countNodes,
+    title: "Count Nodes",
+    run: (_, { canvas }) => ({ count: canvas!.getNodes().length }),
+};
+
+export const countTool: PluginAgentTool = {
+    command: countNodes,
+    readOnly: true,
+    description: "Returns the number of nodes in the current canvas.",
+};
+```
+
+The second argument to `run` provides `scope`, `signal`, and the current canvas `canvas` (only commands with `scope` set to `project` have a canvas). In `plugin.ts`, call `contribute(commands, { id: countNodes.id, value: countCommand })` and `contribute(agentTools, { id: countNodes.id, value: countTool })` respectively. See `plugins/director-desk` for a complete example. `description` is given to the model to read, so clearly describe what the tool does and what must be called first.
+
+## Exposing your own extension points
+
+Plugins can let other plugins extend them; for example, the director desk exposes "Shot Layout":
+
+```ts
+import { defineExtensionPoint } from "@infinite-canvas/plugin-sdk";
+
+export const tips = defineExtensionPoint<{ text: string }>({ id: "example:tips", schema });
+```
+
+Declare it in `definePlugin({ extensionPoints: [tips] })`, read it with `ctx.extensions.query(tips, ctx.scope)`, and listen for changes with `subscribe`. Other plugins extend it with `contribute(tips, ...)`; while the provider is not enabled, those contributions remain dormant and take effect automatically once it is enabled. Keep public contracts in `src/api/`.
+
+## Debugging
+
+- Load or validation failure messages are output to the browser console, prefixed with `[plugins]`.
+- If plugin loading stalls local startup, stop the service, restart with `--skip-plugins`, and then enable plugins one by one in "Settings → Plugins" to isolate the issue.
+- After each rebuild, click the plugin's "Reload" button to ensure the latest build is used.
+- Check `ctx.signal` in asynchronous operations; once the plugin is disabled, no further writes occur.
+
+## Packaging and publishing
+
+1. Use `canvas-plugin-<plugin-id>` or `@scope/canvas-plugin-<plugin-id>` for `name` in `package.json`; `files` must include `dist`, `plugin.json`, the icon, and `GUIDE.md`.
+2. Run `pnpm pack` to generate a `.tgz`.
+
+Distribution methods:
+
+| Method | Action |
+| --- | --- |
+| Send files directly | In "Settings → Plugins", the user clicks "Upload Plugin Package" and selects the `.tgz` |
+| npm | After publishing to npm, the user runs `infinite-canvas plugin add <package-name>@<version>` in the CLI |
+| Registry | Self-hosted plugin registry: place `index.json` at the root of a static directory, listing plugins, package paths for each version, checksums, supported app version `host`, and plugin API version `pluginApi`; users enter it in "Settings → Plugins → Download Source Settings" or via `infinite-canvas plugin registry <url>` |
+
+The official plugin registry is the repository's `plugins-dist-v1` branch, built by the "Publish Plugins" workflow and updated via `scripts/publish-plugin-index.mjs`; the same version number cannot be published twice. Package lifecycle scripts are not run during installation, and plugins are extracted into the workspace at `plugins/<plugin-id>/`.
+
+## Guidelines
+
+- User-facing copy uses fixed English business language and avoids technical terms such as "API" and "backend".
+- Failure messages: if the upstream service returns an error description, display it directly; otherwise show fixed copy. Do not display local program addresses, stack traces, or internal exceptions.
+- Use `lucide-react` for icons; do not use emoji or text symbols as icons (except in single-file plugins).
+- Import UI controls from `@infinite-canvas/plugin-sdk/ui/<component-name>`; colors follow the theme.
+- Plugin code and call scripts are treated as user-trusted code without sandbox isolation; do not write any keys into source code.

@@ -1,0 +1,5 @@
+{
+  "name": "Call Statistics",
+  "description": "View model call counts, success rates, latency, and chat usage, and expand individual calls to see request parameters, the actual request sent to the model service, and the response",
+  "author": "Infinite Canvas"
+}

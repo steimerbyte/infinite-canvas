@@ -1,0 +1,12 @@
+{
+  "title": "Docs",
+  "root": true,
+  "pages": [
+    "overview",
+    "canvas",
+    "development",
+    "progress",
+    "business",
+    "support"
+  ]
+}

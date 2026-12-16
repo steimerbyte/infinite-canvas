@@ -1,0 +1,83 @@
+---
+title: Canvas Node Manual
+description: Main uses and workflows for current canvas nodes
+---
+
+# Canvas Node Manual
+
+At the bottom of the canvas you can create text, image, video, audio, and group nodes. The first four node types receive results in their own generation panels. Groups are used to organize nodes and can also be connected to generation nodes to provide references.
+
+## Text Node
+
+Text nodes store prompts, drafts, descriptive copy, and AI-generated text results. They can serve as standalone text content or as generation references for other nodes.
+
+### Edit Text Content
+
+- Double-click the content area of a text node to edit its text directly.
+- Select a text node and click "Edit Text" in the top toolbar to enter text editing mode.
+- The "Zoom Out" and "Zoom In" buttons in the top toolbar adjust the text node font size.
+
+### Generate or Revise Text with the Dialog Below
+
+- Select a text node and click "Edit" in the top toolbar to open the dialog below the node.
+- The dialog below a text node is only for generating or rewriting text; it does not generate images.
+- When the text node is empty, the input box is for entering the text you want to generate; after you click send, the result is filled back into the current text node.
+- When the text node already has content, the input box is for describing how you want the text revised; after you click send, the rewritten result replaces the current node's text. To keep the original, you can copy the node first.
+- You can type the input yourself or choose from the prompt library.
+- The input box supports `@` references to connected image, text, video, and audio assets; referencing an image with `@` shows its actual thumbnail directly in the input box, and on send it is automatically numbered according to the current connection and passed to the model.
+- The model dropdown in the dialog comes from the fetched model list in the global configuration; the selection applies only to the current node and does not change other nodes or the global default model.
+- If there are no models in the dropdown, open the configuration dialog first to fetch the model list and set the default image generation model and default text model.
+
+### Generate Images from a Text Node
+
+- First prepare the text content you want to use for image generation in the text node.
+- Click the "Generate Image" button in the text node's top toolbar.
+- An image node is created on the right, with the text connected to it as a reference.
+- In the image node below, select the model, resolution, aspect ratio, and count, then click "Generate". The result is displayed in that image node.
+
+### Continue Generating Images from an Image Node
+
+- Select an empty image node and click "Generate" to generate the result directly in the current node.
+- When the count is `1`, the generated result is filled back into the current image node directly.
+- When the count is greater than `1`, you can expand the batch within the same image node to view and select the main image.
+- If the image node already has content, the existing image is used as a reference image to generate a new batch of images.
+- Each generated image node records the prompt, generation type, model, size, quality, count, and reference image references under its own `metadata` for later retries.
+- If a reference image has been lost or cannot be restored during a retry, the system notifies you directly to avoid mistakenly sending an empty image-to-image request.
+- Use "Swap asset" in the image node toolbar to replace the image with one from My Assets; the node keeps its ID, position, connections, and group, and undo restores the previous image, prompt, and transform.
+
+### Video Node
+
+- You can create a video node from the toolbar, or drag in or upload a local video file.
+- Video nodes display content with the native player, so you can play, pause, and scrub directly within the node.
+- Enter a prompt below the video node and click "Generate"; the new video is filled back into the current node.
+- A video node reads upstream text as the prompt, upstream images as reference images, upstream videos as reference videos, and upstream audio as reference audio, and displays these references in the input preview. When no call script is configured, the built-in OpenAI and Gemini requests use the same fields as the insertion template; custom video call scripts can read these reference files via the `videos` and `audios` variables.
+- Video settings use `480p` / `720p` / `1080p` and `1:1`, `3:4`, `4:3`, `16:9`, `9:16`, `21:9`, or automatic aspect ratio calculation, with a 4–30 second duration slider. Two modes are also supported: "First/Last Frame" and "Omni Reference". In First/Last Frame mode, 1 image is sent as the first frame and 2 images are sent as first and last frames in dedicated fields; with more than 2 images, it is sent as Omni Reference even if First/Last Frame is selected. Both built-in requests and call scripts use the parsed `frames` or `reference`.
+- OpenAI-style endpoints use `POST /v1/videos`, `GET /v1/videos/{id}`, and `GET /v1/videos/{id}/content`, sending `first_frame` / `last_frame` or `image[]` depending on the mode, optionally with `video[]` / `audio[]`. Models using the Gemini protocol call `models/{model}:predictLongRunning` and poll the operation, sending `image` / `lastFrame` or `referenceImages` depending on the mode.
+- After creating a remote task, the task ID is written to the video node; after refreshing the page, task status queries resume automatically, and you can also click "Get Task Status" to fetch manually until generation succeeds, the task fails, or the query request errors.
+
+### Audio Node
+
+Enter text below the audio node or connect a text reference, select an audio model and voice, then click "Generate". Generating again updates the audio in the same node.
+
+## Group Node
+
+Group nodes collect multiple nodes into one block so they can be moved together, and can also serve as generation input to reference all resources inside the group at once.
+
+- After box-selecting or Shift/Ctrl/Cmd-clicking multiple nodes, a rounded dashed frame enclosing all selected nodes appears, with "Group" above it.
+- Click "Group" or press `Ctrl / Cmd` + `G` to create a new group node enclosing those items; the nodes stay in their original positions.
+- With a group selected, use "Ungroup" in the top toolbar, the context menu, or `Ctrl / Cmd` + `Shift` + `G` to ungroup.
+- You can also create an empty group from the toolbar first and then drag nodes into it; dragging a node out of the group automatically removes its membership.
+- Select a group and choose "Fit group" in its hover toolbar or "Fit to contents" in the selection toolbar or context menu to resize and move the group frame so it wraps its member nodes; all selected groups are fitted in one undo step.
+- After connecting a group to a generation node, image, video, audio, text, and referenceable extension nodes with content inside the group are all used as input.
+
+## Connections
+
+- Right-click a connection and choose "Reverse direction" to swap its source and target while keeping the same connection. The action is disabled when the original source is a group or the reverse connection already exists.
+
+## Recommended Workflow
+
+1. Create a new text node and write down your image creation idea.
+2. Open the dialog below the text node and let AI optimize or expand the prompt.
+3. The rewritten result is filled back into the current text node.
+4. After confirming the text node content, click "Generate Image" in the top toolbar.
+5. Adjust parameters in the automatically created image node and click "Generate".

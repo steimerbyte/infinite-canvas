@@ -1,0 +1,9 @@
+{
+  "title": "Support & Security",
+  "root": true,
+  "defaultOpen": true,
+  "pages": [
+    "security",
+    "sponsor"
+  ]
+}

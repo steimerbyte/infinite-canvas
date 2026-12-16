@@ -1,0 +1,79 @@
+---
+title: Local Development
+description: pnpm workspace, Web and local service development
+---
+
+# Local Development
+
+Use Node.js 22+ and pnpm, and install dependencies from the repository root; the whole workspace maintains only the root `pnpm-lock.yaml`.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev --data-dir ~/Canvas --open
+```
+
+`pnpm dev` develops the CLI local workbench by default. It runs source directly without building first: changes to `apps/cli/ui/src` or `packages/workbench/src` hot-reload the page, and changes to service source are restarted automatically by tsx watch. Pages, hot reload, and API requests share `127.0.0.1:17371`; just open the URL shown in the terminal. Do not let two processes write to the same workspace at the same time.
+
+## Desktop development
+
+```bash
+pnpm dev:desktop --data-dir ~/Canvas
+```
+
+Electron opens the CLI's local UI in a separate window. Exit the CLI using the same workspace first; after closing Desktop you can open it with the CLI again. Both support `--data-dir` and `--port`. Build the desktop app for the current system with `pnpm build:desktop`, output to `apps/desktop/dist/`.
+
+## Pure Web development
+
+```bash
+pnpm dev:web
+```
+
+Pure Web defaults to `http://localhost:3000`; business data, channels, and credentials are stored in the current browser. AI requests are sent by the browser; external Agent connections are not supported.
+
+## Plugin preview and installation acceptance
+
+Copy `plugins/template/` from the repository to outside the repo to develop your own plugin; see the README in that directory for steps, or refer to existing plugins under `plugins/`.
+
+When modifying client plugins, run `pnpm --dir plugins/themes dev` or `pnpm --dir plugins/api-stats dev` in a separate terminal. Open "Settings → Plugins" on the workbench dev page, enable the plugin, and use "Reload" to see changes. If the same plugin is already installed via npm, the workbench prefers the installed version.
+
+The plugin source is the repository's `plugins-dist-v1` branch (always a single commit); the root `index.json` lists plugins, package paths for each version, checksums, applicable app version `host`, and plugin API version `pluginApi`. The "Publish Plugins" workflow builds the six plugins and updates this branch via `scripts/publish-plugin-index.mjs`; the same version number cannot be published twice. When testing installation, updates, and uninstallation, you can change "Settings → Plugins → Download source settings" to a static server serving a local directory with the same structure as above; you can also run `pnpm pack` and click "Upload plugin package" in "Settings → Plugins" to select the generated `.tgz` directly, with no publishing needed.
+
+## Local data and packaging
+
+Channels and model keys for the local workbench are saved under `private/channels/` in the chosen directory; the web page only reads whether keys are configured. WebDAV and object storage configs are saved in `private/config/`; UI preferences remain in the browser. When the service is unavailable it does not fall back to browser storage.
+
+Local mode does not show "Local proxy" and does not require starting `@basketikun/canvas-proxy`. Model requests use a dedicated service, while WebDAV, remote assets, and resource downloads go through the same-origin network entry; the browser proxy toggle only affects pure Web.
+
+```bash
+pnpm build:cli
+pnpm build:web
+```
+
+The two products build independently: CLI output is in `apps/cli/dist`, including its own `ui/` interface and local service; Web static output is in `apps/web/dist`. Building is only needed for packaging or deployment; CLI source development does not read any `dist`. For detailed options see [CLI Documentation](https://github.com/basketikun/infinite-canvas/blob/main/apps/cli/README.md).
+
+## Docs and tests
+
+```bash
+pnpm dev:docs
+pnpm test
+pnpm lint:boundaries
+```
+
+Tests use the Node.js native test runner. Shared imports and global dependencies are enforced by the root ESLint config; TypeScript config does not load DOM or Node global types; pure canvas operation tests run via `pnpm --filter @infinite-canvas/shared test`.
+
+## Code locations
+
+| Change | Location |
+| --- | --- |
+| Shared pages, components, hooks, store, adapter | `packages/workbench/src/` |
+| Web entry, home page, routes, navigation | `apps/web/src/` |
+| CLI UI entry, routes, navigation | `apps/cli/ui/src/` |
+| Runtime config, storage contracts, model script types, plugin metadata | `packages/shared/src/` |
+| Shared script runner, built-in call scripts, media and object storage handling | `packages/model-runtime/src/` |
+| Document schema, pure document ops, tool definitions | `packages/shared/src/canvas/` |
+| Local HTTP, WebSocket push, MCP, disk storage, model execution and channel management | `packages/server/src/` |
+| Command parsing and startup | `apps/cli/src/` |
+| Node plugin SDK | `packages/plugin-sdk/` |
+| Docs site | `apps/docs/` |
+
+For the overall architecture, see [Web and CLI Product Architecture](/docs/development/local-server-architecture).

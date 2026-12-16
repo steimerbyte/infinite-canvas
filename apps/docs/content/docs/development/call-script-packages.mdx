@@ -1,0 +1,85 @@
+---
+title: Script Packages and Sharing
+description: Export, import, and manually package call scripts
+---
+
+# Script Packages and Sharing
+
+A script package is a ZIP file used to share call scripts across browsers, workspaces, or users. It contains only the scripts themselves, not configuration such as channel URLs or API Keys. To write scripts, see [Call Script Development](/docs/development/call-scripts).
+
+## Export and import
+
+1. Open Settings → Channels, and under any model's "Call method", open the script selection panel.
+2. Click "Export" on a card to share a single script, or "Export all" to share the whole script library.
+3. The recipient clicks "Import script package" in the same panel, confirms the source is trustworthy, and selects the ZIP.
+4. After importing, select the imported script for the model and save the channel to use it.
+
+Import rules:
+
+- Importing always creates an independent copy; duplicate names are numbered automatically and existing scripts are never overwritten.
+- Importing only reads the file; scripts execute only when a model is selected and a generation is started. Execution uses the credentials of the selected group and the service URL of the channel it belongs to.
+- If the format is invalid, the whole package is rejected and existing scripts remain unchanged.
+- Only format version 3 is accepted: each script corresponds to exactly one purpose, and source uses the `main(params)` form.
+
+## Security notice
+
+Call scripts do not run in a sandbox: pure Web runs them in the page, local mode in the local service process. Scripts can read the selected channel's keys and access the network; local mode can also access local files. Only import script packages from trusted sources; the UI warns again before importing.
+
+When sharing your own scripts, source code should read keys via `params.apiKey`; do not hard-code personal keys in source code.
+
+## Manual packaging
+
+No tools or compilation required. The ZIP root must contain `manifest.json`, and other files are placed according to the paths in the manifest:
+
+```text
+manifest.json
+scripts/my-image/main.js
+scripts/my-text/main.js
+scripts/logo.svg
+```
+
+```json
+{
+  "format": "infinite-canvas-call-scripts",
+  "version": 3,
+  "scripts": [
+    {
+      "id": "my-image",
+      "name": "My Image",
+      "description": "Image generation: POST /v1/images/generations",
+      "logo": { "path": "scripts/logo.svg", "mimeType": "image/svg+xml" },
+      "capability": "image",
+      "source": "scripts/my-image/main.js"
+    },
+    {
+      "id": "my-text",
+      "name": "My Text",
+      "description": "POST /v1/chat/completions",
+      "capability": "text",
+      "source": "scripts/my-text/main.js"
+    }
+  ]
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `format`, `version` | Fixed to `infinite-canvas-call-scripts` and `3` |
+| `id` | Unique identifier within the package; importing generates a new script ID |
+| `name` | Name shown in the selection panel |
+| `description` | Card description; include the request method and path; may be multiple lines |
+| `logo` | Optional; image path and MIME type within the package; monochrome logos can add `"invertInDark": true` to invert in dark theme |
+| `capability` | One of `image`, `video`, `text`, `audio` |
+| `source` | Source file path within the package; file content is a complete `async function main(params) { ... }` |
+
+A package can contain multiple scripts with different purposes.
+
+## Difference from configuration backup
+
+| | Script package | Full configuration backup |
+| --- | --- | --- |
+| Entry | Call method selection panel | "Import" / "Export" at the top of the Settings window |
+| Contents | Scripts only | Channels, key groups, script library, object storage, and sync connections |
+| Keys | Not included | Included in pure Web; local mode does not export stored model keys, which must be re-entered after importing into another workspace |
+
+Pure Web stores scripts in the browser; local mode stores them in the workspace. To distribute scripts with a plugin, see "Contribute call scripts" in [Plugin Development](/docs/development/plugin-development).

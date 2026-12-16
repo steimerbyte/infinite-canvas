@@ -1,0 +1,84 @@
+---
+title: Codex App Plugin
+description: Install and use the Infinite Canvas plugin in the Codex App
+---
+
+# Codex App Plugin
+
+Infinite Canvas provides a Codex App plugin that connects Codex to the local canvas. After installation, you can tell Codex "open Infinite Canvas" directly to have it open the canvas, read nodes, create nodes, and trigger generation flows.
+
+The plugin source is located in the repository's `agent-plugins/infinite-canvas/` directory.
+
+## Installation
+
+Run in a terminal:
+
+```bash
+codex plugin marketplace add basketikun/infinite-canvas --sparse .agents/plugins --sparse agent-plugins/infinite-canvas
+codex plugin add infinite-canvas@infinite-canvas-local
+```
+
+No need to clone the repository manually; Codex only pulls the directories the plugin needs. After installation, it is recommended to start a new Codex conversation so the new skill and MCP tools load completely.
+
+### Local Development and Debug Installation from This Repository
+
+If you are developing the plugin in the Infinite Canvas repository, you can use the repository's bundled marketplace directly:
+
+```bash
+cd /path/to/infinite-canvas
+codex plugin marketplace add "$(pwd)"
+codex plugin add infinite-canvas@infinite-canvas-local
+```
+
+The repository's `.agents/plugins/marketplace.json` already points to `./agent-plugins/infinite-canvas`, suitable for local developer debugging.
+
+## Using the Plugin
+
+After starting a new Codex conversation, you can say:
+
+```text
+Open Infinite Canvas, create a new canvas, and connect Codex
+```
+
+The plugin starts the local service, then opens the canvas page served by the service on the right and automatically creates a new canvas; MCP tools operate directly on this page. Only when you explicitly ask to use the local project will the plugin run `pnpm dev` in the repository.
+
+Once the canvas is open, you can keep asking Codex to operate the canvas:
+
+```text
+Read the current canvas and summarize the node structure
+Create a set of image generation prompts based on the selected nodes
+Organize these nodes into a generation flow
+```
+
+## Updating the Plugin
+
+Regular business code changes usually do not require updating the plugin. Only when you change the following should you reinstall or refresh the plugin:
+
+- `agent-plugins/infinite-canvas/.codex-plugin/plugin.json`
+- `agent-plugins/infinite-canvas/.mcp.json`
+- Skill documentation under `agent-plugins/infinite-canvas/skills/`
+- MCP, app, or entry scripts exposed by the plugin
+
+Run `codex plugin marketplace upgrade infinite-canvas-local` to pull the latest plugin. After updating, it is recommended to start a new conversation to avoid the old conversation continuing to use cached skills and MCP tools.
+
+## Manual Troubleshooting
+
+By default, the plugin connects to the local service through the following MCP command:
+
+```bash
+npx -y @basketikun/infinite-canvas@latest mcp
+```
+
+For manual troubleshooting, start the local service first:
+
+```bash
+npx -y @basketikun/infinite-canvas@latest serve
+```
+
+Take the service address from the "Open URL" shown in the startup output, then open:
+
+```text
+<Open URL>/canvas?mode=new
+```
+
+`mode=new` makes the web page automatically create a concrete canvas; no need to manually click "New Canvas".

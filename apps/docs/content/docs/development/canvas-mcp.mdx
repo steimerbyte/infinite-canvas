@@ -1,0 +1,124 @@
+---
+title: MCP connection and canvas chat
+description: External Agents and channel text models share canvas tools
+---
+
+# MCP connection and canvas chat
+
+The CLI starts the same-origin web page, disk storage, and MCP connection service. The MCP part provides tools and web page connections for external Agents and does not run Codex, Claude Code, or other Agent processes. The chat on the right side of the canvas uses the text model configured in channel settings and executes tools directly in the web page. Both entry points share the same tool definitions and canvas execution logic; built-in chat does not require a local service.
+
+## Call paths
+
+```text
+built-in chat → channel text model → AI SDK ToolLoopAgent → web canvas tools
+external Agent → stdio MCP → local /api/tools → CanvasSession → web canvas tools
+
+Both paths share the tool definitions and orchestration logic in packages/shared/src/canvas/tools/
+```
+
+The right-side chat is shown only on `/canvas/:id` and keeps chat, history, and new conversation. External connections are all under "Settings → Agent configuration" at the top, which directly shows manual configuration steps and a "Copy configuration instructions" entry so the full instructions can be given to an AI to help connect. The home page and other pages do not show the chat panel; an already established web page connection can still serve external Agents for page navigation, asset, and workbench tools.
+
+## Starting
+
+When using only built-in chat, install the web dependencies, start the web app, and configure a channel text model that supports tool calling:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev:web
+```
+
+When connecting an external Agent, use the local edition instead (requires Node.js 22 or higher):
+
+```bash
+pnpm dev --open
+```
+
+The web page hosted by the local service connects to the same service automatically, with a default address of `http://127.0.0.1:17371`. External Agents can only operate the web page opened by the local service; pure Web "Settings → Agent configuration" only prompts to switch to the local edition.
+
+External clients register the stdio MCP:
+
+```json
+{
+  "mcpServers": {
+    "infinite-canvas": {
+      "command": "npx",
+      "args": ["-y", "@basketikun/infinite-canvas@latest", "mcp"]
+    }
+  }
+}
+```
+
+When developing from source, copy the complete JSON configuration printed by `pnpm dev`; the command uses the Node path from when the service was started, and the arguments contain the absolute paths of the local tsx and `src/dev.ts`, so it can start from any working directory. The installed edition prints the absolute path of the installed entry point. Each client only needs to connect a standard MCP; there is no need to implement a forwarding adapter for Codex, Claude Code, or WorkBuddy.
+
+After starting the local service, the Codex / ZCode plugin opens `<open address>/canvas?mode=new`.
+
+## Tool execution and project ownership
+
+The web page establishes a WebSocket connection through same-origin `/events`; the push channel does not occupy the browser's normal connection quota for the same address, so multiple open pages do not block each other. `/canvas/state` only syncs `{ snapshot: { projectId, title } }`, and is `{ snapshot: null }` when no specific canvas is open; it does not send nodes, media content, or full snapshots. This locator information is updated only when the project or title changes. Each tool call is sent directly to the target web page, which reads live state, validates the project, transforms and executes the operation, and returns the result through `/canvas/result`; a call needs only one web page round trip and does not depend on node state cached by the local service.
+
+- `canvas_get_state` returns `projectId`, which subsequent external Agent calls should pass; tools always act on the most recently focused canvas and provide no cross-project, multi-page targeting, or page navigation tools. The web page checks the live project before execution and cannot redirect to a project after a switch.
+- When no web page is specified, the most recently focused connected page is used. If an explicitly specified page is disconnected, the call is rejected and the request is not forwarded to another canvas.
+- External Streamable HTTP MCP can also use `/mcp`, fixing the target through `x-canvas-client-id` and `x-canvas-project-id`. Model parameters cannot override the fixed target; the local service passes the fixed identifiers, and the web page validates the live project.
+- Built-in chat binds directly to the project that initiated the conversation and checks the current project before every model request and tool execution; switching projects cancels subsequent processing and does not redirect operations to another canvas.
+- Results must be returned by the target web page. Generation submission and generation completion are handled separately; use `generation_get_status` to query the actual status. The `taskId` returned by the workbench locates the saved generation record. Batch image generation uses one numbered query for the whole batch, and the `taskIds` in the result list the associated local calls. After reopening the same workspace in the CLI or Desktop, it can reconnect and query.
+- Tool failures return a fixed `code` and a human-readable `message`, distinguishing target disconnection, project switch, missing node, invalid group member, and similar cases; detailed diagnostics stay in the web page console and local service, and raw internal errors are not passed through. The MCP manifest marks read tools with `readOnlyHint`.
+
+The local service listens only on loopback addresses, and web page connections and tool requests accept only same-origin pages. The service address is saved to `~/.infinite-canvas/canvas-mcp.json`; normal startup writes it and stdio MCP reads it. The file stores only the service address, not model keys, chat history, or Agent working directories.
+
+## Compact reads and operation receipts
+
+The tool manifest is reduced to 13 tools, oriented only to the current canvas with no duplicate entry points; adding, deleting, updating, moving, grouping, connecting, viewport, and submitting generation are all handled by `canvas_apply_ops`. `canvas_get_state` returns at most 200 nodes at a time, paged with `offset`; `canvas_get_nodes` accepts at most 50 IDs. By default, `canvas_get_state` returns layout, state, group members, text previews with truncation markers, selection, viewport, and connections, and supports combined filtering by `ids`, `types`, `selectedOnly`, `groupId`, and `keyword`; `includeConnections: false` omits connections. `canvas_get_nodes` returns full text and generation parameters for explicit IDs and lists `missingIds`. Both output only allowed fields and do not return media encodings, temporary URLs, raw errors, execution scripts, or the entire metadata.
+
+Write operations return only the project ID and changed fields: `createdNodeIds`, changed `nodes`, `deletedNodeIds`, `addedConnections`, `deletedConnectionIds`, selection, viewport, and `submittedNodeIds`. Existing nodes not returned do not mean deletion; submitted generation does not mean success either, so query `generation_get_status` by node. Changes in group membership are also reflected in the summaries of the related groups.
+
+`canvas_list_models` queries models by purpose and keyword and returns only callable IDs, purposes, tags, and default selections, without keys or channel addresses. The asset list returns summaries by default; pass `includeContent: true` by ID to return the original text or the image storage identifier and dimensions. Generation status omits repeated prompts and raw errors; chat image references are deduplicated by storage identifier.
+
+## Group node protocol
+
+A group is a real node with `type: "group"`. `canvas_get_state` and `canvas_get_nodes` return a group's `memberIds`; a member's `metadata.groupId` points to its group. Both groups and members use absolute canvas coordinates, not parent-relative coordinates, and nested groups are not supported.
+
+| `canvas_apply_ops` operation | Inputs | Behavior |
+| --- | --- | --- |
+| `group_nodes` | `ids`, optional `title`, `id` | Groups existing nodes, automatically enclosing at least two members; passing a group expands its members and merges them, the new group ID is in `createdNodeIds`, and `id` can also be specified for reference by subsequent operations in the same batch |
+| `ungroup_nodes` | `ids` | Dissolves specified groups, or moves specified members out of their groups |
+| `set_group_members` | `groupId`, `nodeIds` | Replaces the full member list, allowing transfers across groups; an empty list keeps the target group frame |
+| `add_node` | `nodeType: "group"` plus position, size, etc. | Creates an empty group frame, filled afterward through member operations |
+
+Grouping and adjusting members preserves member content, absolute positions, sizes, and connections between members; merged old groups and original groups emptied by transfers are removed along with their connections, while unrelated empty groups are kept. `move_nodes` or updating a group's `position` moves members in sync; if members are explicitly specified in the same `move_nodes`, the member parameters take precedence without stacking the group offset. Resizing a group changes only the group frame. Deleting or dissolving a group preserves its members; deleting content requires explicitly listing member IDs.
+
+Groups can be used as `referenceNodeIds` or connection sources for generation tools, expanding valid assets within them and deduplicating by existing rules; groups cannot be connection targets. `canvas_apply_ops` also supports `group_nodes`, `ungroup_nodes`, `set_group_members`, and `move_nodes`; `group_nodes` can specify `id` for reference by subsequent operations in the same batch, and moving a group and its members in the same batch should be placed in one `move_nodes` operation.
+
+These tools are shared by the built-in assistant and external MCP. After updating the source, restart the local service, reload the client MCP, and refresh the web page.
+
+## Built-in chat
+
+`agent-chat.ts` handles sessions, streaming display, cancellation, and history persistence; `text-agent.ts` uses the AI SDK `ToolLoopAgent` to manage consecutive model requests and tool execution, with no hand-written loop. Tools are created by `packages/workbench/src/lib/agent/canvas-tools.ts` and call web page operations directly, without reading the MCP manifest or connecting to the local service. The right-side chat only operates the current canvas and provides no cross-project navigation or workbench tools.
+
+The AI SDK handles streaming tool parameters and message structures for Responses, Chat Completions, Anthropic, and Gemini; Agnes uses Chat Completions. Existing normal text generation keeps its original script path; when receiving a `params.tools` tool object, the built-in text script calls `params.utils.runTextAgent(protocol)` and returns `{ text, messages }`. `messages` contains the tool calls and results for all completed turns, and custom text scripts can use the same helper. Tools still execute serially, keeping the behavior of no extra turn limit; it ends when the model stops calling tools, and the user can stop it at any time.
+
+In pure Web, model keys are stored in the browser, and the browser requests channels directly, honoring existing request-forwarding settings if enabled. In local mode, the same-origin service reads workspace keys and sends model requests; the AI SDK tool loop and canvas tools still execute in the web page, passing only serializable model messages and tool descriptions. Canvas operations can be executed only when a model and calling method that support tool calling are selected.
+
+Chat is saved item by item by project and session through StorageAdapter: pure Web uses localforage's `agent_chat`, and local mode writes to the workspace `chats/`. Each session contains displayable messages and model context. Streaming increments are kept in memory and flushed to disk after complete tool turns; refreshing stops the current reply, and saved sessions can be continued from history. When reading fails, creating and sending are disabled, and original data is not overwritten with empty history. Different sessions are saved separately to prevent multiple tabs from overwriting the whole record.
+
+Each `finish-step` event saves the AI SDK-standardized input, output, reasoning, and cache-hit tokens, and usage is saved locally with the message. The chat area accumulates the usage returned so far for the current session, including model requests during tool calls; the cache rate is calculated as cumulative cache hits divided by cumulative input, without averaging per-turn percentages, and reasoning or cache is not double-counted into output and input. Unknown fields stay unknown and are not replaced with zero; after interruption, usage already returned is kept and the missing part is not extrapolated.
+
+Assistant settings are saved in `agentSettings` of the specific channel model, including a manually entered context Token limit, reasoning effort, and auto-compression toggle; capacity is not guessed from the model name. Normal node generation does not use the assistant's reasoning effort. Built-in chat uses the SDK reasoning options of the selected protocol; which levels are actually supported is determined by the channel model, and Gemini does not offer the very high level.
+
+`contextTokens` uses the input plus output usage returned by the latest step, separate from the session cumulative usage. Auto-compression checks in `prepareStep` whether 80% of the entered limit has been reached, including between consecutive tool calls; without usage it cannot decide automatically, and differences from new content and model switches are not estimated. `agent-context.ts` summarizes earlier messages with the same model, keeping the last two user turns and their corresponding tool calls and results; current new input also counts as a turn. The full history is kept in `messages`, while the summary and retained originals are written separately to `contextMessages`; manual compression reuses the same flow without adding a user message. It stops without replacing the original context if the summary is empty, incomplete, did not shrink, was cancelled, or the call failed; compression usage is saved in the notification entry.
+
+`canvas_list_references` returns image references in the current project's chat. `canvas_insert_media` looks up images by `storageKey` in the chat history of the same project, or reads text, images, videos, and audio from "My assets" by `assetId`, creating aspect-ratio-preserving nodes with the dimensions in the record. `canvas_view_image` returns an image with a long edge within 1024 pixels by node or `storageKey`: external MCP returns it as image content, while built-in chat reads it only when sending to the model and does not write it to the conversation history. Tools check the project and cancellation state after chat history is ready and after canvas writing completes; switching canvases will not write nodes to the new project. If a reference for this project cannot be found, insertion fails.
+
+Insertion uses only reference information. The image is read only when opening the original preview or generating with that node; if the original file is missing, a prompt appears during that operation. When the chat model sends an image, it reads the `image:` address referenced by the SDK file part through `experimental_download`. Image understanding requires the selected model to support image input. These canvas tools are shared by built-in chat and external MCP.
+
+Clicking stop or switching projects interrupts the current request; disconnecting external MCP does not affect built-in chat. Completed canvas changes and submitted generation tasks are not rolled back; when continuing the conversation, the canvas state should be reconfirmed.
+
+## Extending tools
+
+1. Maintain tool descriptions and Zod inputs in `packages/shared/src/canvas/tools/schemas.ts`.
+2. Convert node tools into `canvas_apply_ops` in `operations.ts` in the same directory; built-in chat and external MCP both call the shared module from the web page's `canvas-tools.ts`, and the local service only forwards requests.
+3. Implement web page operations in `packages/workbench/src/lib/canvas/canvas-agent-ops.ts` or `packages/workbench/src/lib/agent/agent-site-tools.ts`.
+4. Add input/output cases to existing tests, and add user-perceivable changes to the test checklist and changelog.
+
+The shared modules do not depend on Node.js or React. When the CLI is published, esbuild bundles them into `dist/index.js`, so the npm package does not need to carry the web project. Do not add Agent-specific sessions, process launching, or legacy compatibility layers. External Agents' tool approval is managed by their clients.
+
+Protocol references: [MCP TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/); built-in chat reference: [AI SDK ToolLoopAgent](https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent).

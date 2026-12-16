@@ -1,0 +1,93 @@
+---
+title: Docker Deployment
+description: Deploy Infinite Canvas with Docker Compose
+---
+
+# Docker Deployment
+
+The Docker image contains only the pure Web edition: nginx serves the static pages, data is stored in the visitor's browser, and external Agent connections are not supported. For full features, use the [CLI local edition](/docs/overview/quick-start) on your own computer; the CLI local edition is for personal use on the local machine only, so do not deploy it to a server.
+
+> Upgrading from v0.20.0 or earlier: 1.0 is not compatible with old browser data; after upgrading, existing works will not appear in the new workbench. If you need to keep using old data, change the image in `docker-compose.yml` to `ghcr.io/basketikun/infinite-canvas:v0.20.0`.
+
+## Using the Published Image
+
+```bash
+git clone git@github.com:basketikun/infinite-canvas.git
+cd infinite-canvas
+docker compose up -d
+```
+
+After starting, visit:
+
+```text
+http://localhost:3000
+```
+
+## Building the Image Locally
+
+If you need to build an image from the current source:
+
+```bash
+docker compose -f docker-compose.local.yml up -d --build
+```
+
+## Documentation Site Image
+
+The documentation site is located in the `apps/docs/` directory and is built separately as a Next.js standalone app; it is not included in the main app image.
+
+Using the published image:
+
+```bash
+cd apps/docs
+docker compose up -d
+```
+
+Building locally from the current source:
+
+```bash
+cd apps/docs
+docker compose -f docker-compose.local.yml up -d --build
+```
+
+## Data Notes
+
+The main app image only serves static pages. Canvases, assets, generation records, and API Keys are stored in the visitor's browser; the prompt library is fetched directly by the browser, so no data directory needs to be mounted.
+
+## Analytics (Optional)
+
+The project **enables no analytics by default**: when the following environment variables are not set, the page loads no analytics scripts and sends no external requests. If you want to view traffic on your own deployment, set the corresponding environment variables—no code changes or image rebuilds are needed; the image generates runtime configuration from them at startup.
+
+Analytics are configured as "one independent variable per provider": **whichever is filled in is enabled, and multiple providers can be enabled at once** (for example, GA4 + Baidu together). Only GA4 and Baidu are supported; both accept only an ID, and the script URLs are assembled by fixed code—arbitrary script URLs or inline JS are not accepted.
+
+| Variable | Description |
+| --- | --- |
+| `ANALYTICS_GA4_ID` | Google Analytics 4 measurement ID (`G-XXXX`) |
+| `ANALYTICS_BAIDU_ID` | Baidu Analytics site ID (the hash after `hm.js?`) |
+
+Configure it in the `environment` section of `docker-compose.yml` (the file includes a commented example); the example below enables both GA4 and Baidu:
+
+```yaml
+services:
+  app:
+    image: ghcr.io/basketikun/infinite-canvas:latest
+    ports:
+      - "3000:3000"
+    environment:
+      ANALYTICS_GA4_ID: G-XXXXXXXXXX
+      ANALYTICS_BAIDU_ID: e8263761cc5c32f5f7a855b8203b965a
+```
+
+Or use `docker run`:
+
+```bash
+docker run -d -p 3000:3000 \
+  -e ANALYTICS_GA4_ID=G-XXXXXXXXXX \
+  -e ANALYTICS_BAIDU_ID=e8263761cc5c32f5f7a855b8203b965a \
+  ghcr.io/basketikun/infinite-canvas:latest
+```
+
+Route changes in the single-page app automatically report pageviews to all enabled analytics providers.
+
+<Callout type="warn">
+Only configure analytics IDs on your own site, and do not commit IDs to the repository; users who fork or self-host this project will not generate any analytics by default.
+</Callout>
