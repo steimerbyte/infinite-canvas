@@ -3,7 +3,7 @@ import { Input } from "@infinite-canvas/plugin-sdk/ui/input";
 import { ExternalLink, Plus, Trash2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@infinite-canvas/plugin-sdk/ui/select";
 import { toast } from "sonner";
-import type { ModelChannel } from "@infinite-canvas/shared/channels";
+import { channelBaseUrlOrigin, type ModelChannel } from "@infinite-canvas/shared/channels";
 import { channelSponsors, type ChannelSponsor } from "@workbench/constant/channel-sponsors";
 import { createModelChannel, createModelGroup, normalizeChannelModels, updateChannels, useConfigStore } from "@workbench/stores/use-config-store";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
@@ -38,8 +38,9 @@ export function ConfigChannels({ signal }: { signal: AbortSignal }) {
     const applySponsor = (sponsor: ChannelSponsor) => {
         if (!selectedChannel) return;
         const current = useConfigStore.getState().config.channels.find((channel) => channel.id === selectedChannel.id) ?? selectedChannel;
-        updateChannel({ ...current, name: sponsor.name, baseUrl: sponsor.baseUrl });
-        toast.success(`Switched to the ${sponsor.name} sponsor channel`, { ...workbenchMessageOptions.success, id: "channel-sponsor" });
+        const destinationChanged = channelBaseUrlOrigin(current.baseUrl) !== channelBaseUrlOrigin(sponsor.baseUrl);
+        updateChannel({ ...current, name: sponsor.name, baseUrl: sponsor.baseUrl, groups: destinationChanged ? current.groups.map((group) => ({ ...group, apiKey: "", hasApiKey: false })) : current.groups });
+        toast.success(destinationChanged ? `Switched to the ${sponsor.name} sponsor channel. Enter an API key for this channel.` : `Switched to the ${sponsor.name} sponsor channel`, { ...workbenchMessageOptions.success, id: "channel-sponsor" });
     };
     const addGroup = (channel: ModelChannel) => {
         const group = createModelGroup({ name: `Group ${channel.groups.length + 1}` });

@@ -65,6 +65,11 @@ export function modelConnectionFingerprint(token: string, channel: ModelChannel,
     return sha256(new TextEncoder().encode(JSON.stringify([token, channel.id, channel.baseUrl, group.id, group.apiKey])).buffer);
 }
 
+/** Scheme, host, and port of a service address; invalid or relative addresses compare verbatim. */
+export function channelBaseUrlOrigin(baseUrl: string) {
+    try { return new URL(baseUrl).origin; } catch { return baseUrl; }
+}
+
 export const channelsSchema = z.array(z.object({
     id: z.string(), name: z.string(), baseUrl: z.string(),
     groups: z.array(z.object({
@@ -74,4 +79,8 @@ export const channelsSchema = z.array(z.object({
             agentSettings: z.object({ contextWindow: z.number().optional(), reasoningEffort: z.enum(["auto", "low", "medium", "high", "xhigh"]).optional(), autoCompact: z.boolean().optional() }).optional(),
         })),
     })),
-}));
+})).refine((channels) => new Set(channels.map((channel) => channel.id)).size === channels.length, "DUPLICATE_CHANNEL_ID")
+    .refine((channels) => {
+        const groupIds = channels.flatMap((channel) => channel.groups.map((group) => group.id));
+        return new Set(groupIds).size === groupIds.length;
+    }, "DUPLICATE_GROUP_ID");

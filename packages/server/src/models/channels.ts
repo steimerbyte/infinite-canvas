@@ -1,4 +1,4 @@
-import type { ModelChannel } from "@infinite-canvas/shared/channels";
+import { channelBaseUrlOrigin, type ModelChannel } from "@infinite-canvas/shared/channels";
 import { StorageError } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
 
@@ -8,11 +8,15 @@ export function publicChannels(channels: ModelChannel[]): ModelChannel[] {
 
 export async function saveChannels(storage: FsStorage, channels: ModelChannel[], clientId: string) {
     const previous = await storage.read<ModelChannel[]>("privateChannels", "channels");
-    const value = channels.map((channel) => ({ ...channel, groups: channel.groups.map((group) => {
-        const saved = previous?.value?.find((item) => item.id === channel.id)?.groups.find((item) => item.id === group.id);
-        if (!group.apiKey && group.hasApiKey && !saved?.apiKey) throw new StorageError("STORAGE_INVALID");
-        return { ...group, apiKey: group.apiKey || (group.hasApiKey ? saved!.apiKey : ""), hasApiKey: undefined };
-    }) }));
+    const value = channels.map((channel) => {
+        const savedChannel = previous?.value?.find((item) => item.id === channel.id);
+        const sameDestination = savedChannel !== undefined && channelBaseUrlOrigin(savedChannel.baseUrl) === channelBaseUrlOrigin(channel.baseUrl);
+        return { ...channel, groups: channel.groups.map((group) => {
+            const saved = savedChannel?.groups.find((item) => item.id === group.id);
+            if (!group.apiKey && group.hasApiKey && sameDestination && !saved?.apiKey) throw new StorageError("STORAGE_INVALID");
+            return { ...group, apiKey: group.apiKey || (group.hasApiKey && sameDestination && saved?.apiKey ? saved.apiKey : ""), hasApiKey: undefined };
+        }) };
+    });
     await storage.save("privateChannels", "channels", value, clientId);
     return { channels: publicChannels(value) };
 }
