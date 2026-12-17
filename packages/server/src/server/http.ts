@@ -24,6 +24,7 @@ import { logger } from "../utils/logger.js";
 import { createCanvasMcpServer } from "./mcp.js";
 import { canvasToolError } from "@infinite-canvas/shared/canvas/tools/errors";
 import { z } from "zod";
+import { AuthService, type UpgradeAuthState } from "./auth.js";
 
 const canvasStateRequestSchema = z.object({
     snapshot: z.object({ projectId: z.string().min(1), title: z.string() }).strict().nullable(),
@@ -36,22 +37,31 @@ function requireQueryClientId(req: Request) {
     return parsed.data;
 }
 
-export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession, options?: { storage: FsStorage; tasks?: ModelTasks; web?: RequestHandler; plugins?: PluginManager; upscale?: UpscaleService; jobs?: JobQueue }) {
+export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession, options?: { storage: FsStorage; tasks?: ModelTasks; web?: RequestHandler; plugins?: PluginManager; upscale?: UpscaleService; jobs?: JobQueue; auth?: AuthService }) {
     const app = express();
     const allowedHosts = allowedHostSet(config.allowedHosts);
+    const auth = options?.auth ?? new AuthService();
     app.disable("x-powered-by");
     app.use((req, res, next) => {
         if (!isAllowedHost(req.headers.host, allowedHosts)) return void res.sendStatus(403);
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("X-Content-Type-Options", "nosniff");
         res.setHeader("X-Frame-Options", "DENY");
+        res.setHeader("Referrer-Policy", "same-origin");
         res.setHeader("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+        next();
+    });
+    app.get("/login", auth.loginPage);
+    app.post("/login", express.urlencoded({ extended: false, limit: "8kb" }), auth.login);
+    app.use(auth.gate);
+    app.post("/api/auth/logout", auth.logout);
+    app.use((req, res, next) => {
         const origin = req.headers.origin;
         const sameOrigin = isSameOrigin(origin, req.headers.host);
         const storageRequest = /^\/api\/(?:archive|jobs|storage|storage-inspection|assets|models|channels|network|workspace-config|plugins|quota|tools\/upscale)(?:\/|$)/i.test(req.path);
         if (storageRequest && !sameOrigin) return void res.sendStatus(403);
         res.setHeader("Vary", "Origin");
-        res.setHeader("Access-Control-Allow-Headers", "content-type,x-canvas-client-id,x-canvas-project-id,mcp-protocol-version,mcp-session-id");
+        res.setHeader("Access-Control-Allow-Headers", "content-type,x-canvas-client-id,x-canvas-project-id,mcp-protocol-version,mcp-session-id,x-csrf-token");
         res.setHeader("Access-Control-Allow-Methods", "GET,POST,DELETE,OPTIONS");
         if (origin && sameOrigin) res.setHeader("Access-Control-Allow-Origin", origin);
         if (req.method === "OPTIONS" && (req.headers["access-control-request-method"] || !/^\/api\/network\/sync\/?$/i.test(req.path))) return void res.sendStatus(204);
@@ -126,18 +136,47 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
 }
 
 // Push uses WebSocket: browsers allow at most 6 regular connections per address, long-lived polling can stall multiple open pages, and WebSocket does not count against that limit.
-export function mountEventSockets(http: Server, session: CanvasSession, storage: FsStorage, allowedHosts?: readonly string[]) {
+export function mountEventSockets(http: Server, session: CanvasSession, storage: FsStorage, allowedHosts?: readonly string[], auth?: AuthService) {
     const sockets = new WebSocketServer({ noServer: true });
     const hosts = allowedHostSet(allowedHosts);
+    const eventAuth = auth ?? new AuthService();
     const clients = new Set<WebSocket>();
+    const socketStates = new Map<WebSocket, UpgradeAuthState>();
+    const closeSessionSockets = (key: string) => {
+        for (const [client, state] of socketStates) {
+            if (state.kind !== "session" || state.key !== key) continue;
+            socketStates.delete(client);
+            client.close(1008, "Session ended");
+        }
+    };
+    const unsubscribeSessionEnd = eventAuth.onSessionEnd(closeSessionSockets);
+    const revalidationTimer = setInterval(() => {
+        for (const [client, state] of socketStates) {
+            if (state.kind !== "session") continue;
+            if (eventAuth.isSessionActive(state.key)) continue;
+            socketStates.delete(client);
+            client.close(1008, "Session ended");
+        }
+    }, eventAuth.revalidationIntervalMs);
+    revalidationTimer.unref?.();
     const upgrade = (req: IncomingMessage, socket: Duplex, head: Buffer) => {
         const url = new URL(req.url!, "http://127.0.0.1");
         if (url.pathname !== "/events" && url.pathname !== "/api/storage/events") return;
         // WebSocket is not subject to browser CORS restrictions, so only allowed addresses and same-origin pages are accepted.
         if (!isAllowedHost(req.headers.host, hosts) || !req.headers.origin || !isSameOrigin(req.headers.origin, req.headers.host)) return void socket.destroy();
+        const authState = eventAuth.authorizeUpgradeState(req);
+        if (!authState) {
+            socket.write("HTTP/1.1 401 Unauthorized\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+            socket.destroy();
+            return;
+        }
         sockets.handleUpgrade(req, socket, head, (client) => {
             clients.add(client);
-            client.once("close", () => clients.delete(client));
+            socketStates.set(client, authState);
+            client.once("close", () => {
+                clients.delete(client);
+                socketStates.delete(client);
+            });
             if (url.pathname === "/api/storage/events") return watchStorage(client, storage);
             const clientId = url.searchParams.get("clientId");
             if (!clientId) return void client.close(1008);
@@ -148,9 +187,12 @@ export function mountEventSockets(http: Server, session: CanvasSession, storage:
     return {
         /** Terminates open event sockets so http.close() does not wait for upgraded connections. */
         close() {
+            clearInterval(revalidationTimer);
+            unsubscribeSessionEnd();
             http.off("upgrade", upgrade);
             for (const client of clients) client.terminate();
             clients.clear();
+            socketStates.clear();
             sockets.close();
         },
     };

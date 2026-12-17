@@ -62,7 +62,7 @@ function formatDetails(details: unknown) {
 
 /** Strips sensitive data and non-serializable references from log content. */
 function sanitize(value: unknown, key = "", seen = new WeakSet<object>()): unknown {
-    if (/token|authorization|api.?key|dataurl/i.test(key)) return "[REDACTED]";
+    if (/token|authorization|api.?key|dataurl|password|passwd|cookie|csrf|session|body|headers/i.test(key)) return "[REDACTED]";
     if (typeof value === "string" && value.startsWith("data:")) return `[DATA URL ${value.length} chars]`;
     if (value instanceof Error) return {name: value.name, message: value.message, stack: value.stack};
     if (!value || typeof value !== "object") return value;

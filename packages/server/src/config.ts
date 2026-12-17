@@ -9,7 +9,7 @@ export const VERSION = readPackageVersion();
 export const AGENT_PROMPT = fs.readFileSync(new URL("../agent-instructions.md", import.meta.url), "utf8");
 export const LOCAL_HOSTNAMES = ["127.0.0.1", "localhost", "[::1]"] as const;
 
-export type ServerConfig = { url: string; mcp?: { command: string; args: string[] }; allowedHosts?: string[] };
+export type ServerConfig = { url: string; mcp?: { command: string; args: string[] }; allowedHosts?: string[]; auth?: { passwordHash?: string }; trustedProxies?: string[] };
 
 function defaultUrl() {
     return `http://127.0.0.1:${Number(process.env.PORT) || DEFAULT_PORT}`;
@@ -39,6 +39,18 @@ export function parseAllowedHosts(value: unknown): string[] {
         if (host) hosts.add(host);
     }
     return [...hosts];
+}
+
+/** Normalizes configured trusted proxy IPs/CIDR ranges; values are validated when the auth service is created. */
+export function parseTrustedProxies(value: unknown): string[] {
+    const entries = Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : [];
+    const proxies = new Set<string>();
+    for (const entry of entries) {
+        if (typeof entry !== "string") continue;
+        const proxy = entry.trim();
+        if (proxy) proxies.add(proxy);
+    }
+    return [...proxies];
 }
 
 export function allowedHostSet(value?: readonly string[]) {
@@ -75,7 +87,14 @@ export function loadConfig(create = false): ServerConfig {
     try {
         const data = JSON.parse(fs.readFileSync(CONFIG_FILE, "utf8")) as Partial<ServerConfig>;
         const allowedHosts = parseAllowedHosts(data.allowedHosts);
-        return { url: typeof data.url === "string" ? data.url : defaultUrl(), ...(allowedHosts.length ? { allowedHosts } : {}) };
+        const trustedProxies = parseTrustedProxies(data.trustedProxies);
+        const passwordHash = typeof data.auth?.passwordHash === "string" ? data.auth.passwordHash.trim() : "";
+        return {
+            url: typeof data.url === "string" ? data.url : defaultUrl(),
+            ...(allowedHosts.length ? { allowedHosts } : {}),
+            ...(passwordHash ? { auth: { passwordHash } } : {}),
+            ...(trustedProxies.length ? { trustedProxies } : {}),
+        };
     } catch {
         const config: ServerConfig = { url: defaultUrl() };
         if (create) saveConfig(config);

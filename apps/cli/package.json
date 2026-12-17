@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@node-rs/argon2": "2.2.2",
     "axios": "^1.16.0",
     "express": "^5.1.0",
     "fs-native-extensions": "^1.5.3",
