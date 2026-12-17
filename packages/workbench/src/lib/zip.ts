@@ -1,4 +1,6 @@
-import { unzipSync, zipSync } from "fflate";
+import { zipSync } from "fflate";
+import { WORK_ARCHIVE_MAX_COMPRESSED_BYTES, WORK_ARCHIVE_MAX_ENTRIES, WORK_ARCHIVE_MAX_UNCOMPRESSED_BYTES } from "@infinite-canvas/shared/work-archive";
+import { unzipWithLimits } from "@infinite-canvas/shared/zip";
 
 type ZipFile = {
     name: string;
@@ -20,6 +22,13 @@ export async function createZip(files: ZipFile[]) {
 }
 
 export async function readZip(file: Blob) {
-    const entries = unzipSync(new Uint8Array(await file.arrayBuffer()));
-    return new Map(Object.entries(entries).map(([name, data]) => [name, new Blob([data])]));
+    if (file.size > WORK_ARCHIVE_MAX_COMPRESSED_BYTES) throw new Error("ZIP archive exceeds compressed size limit");
+    const entries = unzipWithLimits(new Uint8Array(await file.arrayBuffer()), {
+        maxCompressedBytes: WORK_ARCHIVE_MAX_COMPRESSED_BYTES,
+        maxUncompressedBytes: WORK_ARCHIVE_MAX_UNCOMPRESSED_BYTES,
+        maxEntries: WORK_ARCHIVE_MAX_ENTRIES,
+    });
+    const files = new Map<string, Blob>();
+    for (const [name, data] of entries) files.set(name, new Blob([data]));
+    return files;
 }

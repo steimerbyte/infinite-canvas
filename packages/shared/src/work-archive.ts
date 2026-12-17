@@ -1,10 +1,11 @@
-import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { strFromU8, strToU8, zipSync } from "fflate";
 import { z } from "zod";
 import { archiveThreadSchema, chatImageKeys, formatChatImagePrompt, isChatImageFile, type ArchiveThread } from "./chat.js";
 import { canvasDocumentSchema, pluginStandaloneWorkSchema } from "./canvas/schema/canvas.js";
 import { mapCanvasResources, mapWorkResources } from "./canvas/ops/archive-resources.js";
 import { applyOps } from "./canvas/ops/apply.js";
 import { StorageError } from "./storage-data.js";
+import { unzipWithLimits } from "./zip.js";
 
 export type { ArchiveThread } from "./chat.js";
 
@@ -136,29 +137,15 @@ function decode<T extends { files: z.infer<typeof fileSchema>[] }>(bytes: Uint8A
     const maxCompressedBytes = limits?.maxCompressedBytes ?? WORK_ARCHIVE_MAX_COMPRESSED_BYTES;
     const maxUncompressedBytes = limits?.maxUncompressedBytes ?? WORK_ARCHIVE_MAX_UNCOMPRESSED_BYTES;
     const maxEntries = limits?.maxEntries ?? WORK_ARCHIVE_MAX_ENTRIES;
-    if (bytes.byteLength > maxCompressedBytes) throw new StorageError("STORAGE_INVALID");
-    const seen = new Set<string>();
-    let entryCount = 0;
-    let declaredBytes = 0;
-    const zip = unzipSync(bytes, { filter: (file) => {
-        if (seen.has(file.name)) throw new StorageError("STORAGE_INVALID");
-        seen.add(file.name);
-        entryCount += 1;
-        declaredBytes += file.originalSize;
-        if (entryCount > maxEntries || declaredBytes > maxUncompressedBytes) throw new StorageError("STORAGE_INVALID");
-        return true;
-    } });
-    let unpackedBytes = 0;
-    for (const data of Object.values(zip)) {
-        unpackedBytes += data.byteLength;
-        if (unpackedBytes > maxUncompressedBytes) throw new StorageError("STORAGE_INVALID");
-    }
-    if (!zip[name]) throw new StorageError("STORAGE_INVALID");
-    const data = JSON.parse(strFromU8(zip[name])) as T;
-    if (!schema.safeParse(data).success || seen.size !== data.files.length + 1) throw new StorageError("STORAGE_INVALID");
+    const zip = unzipWithLimits(bytes, { maxCompressedBytes, maxUncompressedBytes, maxEntries });
+    const metadata = zip.get(name);
+    if (!metadata) throw new StorageError("STORAGE_INVALID");
+    const data = JSON.parse(strFromU8(metadata)) as T;
+    if (!schema.safeParse(data).success || zip.size !== data.files.length + 1) throw new StorageError("STORAGE_INVALID");
     const files = data.files.map(({ resource, path, bytes, mime }, index) => {
-        if (path !== `files/${index}` || zip[path]?.length !== bytes) throw new StorageError("STORAGE_INVALID");
-        return { resource, blob: new Blob([zip[path]], { type: mime }) };
+        const content = zip.get(path);
+        if (path !== `files/${index}` || !content || content.length !== bytes) throw new StorageError("STORAGE_INVALID");
+        return { resource, blob: new Blob([content], { type: mime }) };
     });
     return { data, files };
 }
