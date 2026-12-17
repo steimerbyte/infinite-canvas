@@ -5,7 +5,8 @@ export function openLocalSocket(path: string, onMessage: (type: string, data: an
     let timer: ReturnType<typeof setTimeout>;
     let closed = false;
     const connect = () => {
-        socket = new WebSocket(`ws://${location.host}${path}`);
+        const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+        socket = new WebSocket(`${protocol}//${location.host}${path}`);
         socket.onmessage = (event) => {
             const message = JSON.parse(event.data) as { type: string; data: unknown };
             onMessage(message.type, message.data);

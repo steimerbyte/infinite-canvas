@@ -58,6 +58,7 @@
 + [Added] Password login for the local/CLI edition with Argon2id, secure cookie sessions, CSRF protection, login rate limiting, logout, and CLI password management.
 + [Fixed] Loopback login bypass now rejects proxied or trusted-proxy requests, cross-site browser requests without Origin on storage and network routes are rejected, `/api/network` cannot target the server itself, and direct loopback `/health` checks keep working when loopback bypass is disabled.
 + [Fixed] The local proxy only allows explicitly configured browser origins, rejects loopback targets, and no longer forwards browser cookies; the Local Proxy settings start command includes the current site origin.
++ [Fixed] The workbench WebSocket uses `wss://` when the page is served over HTTPS.
 
 ## v1.0.0 - 2026-11-24
 
