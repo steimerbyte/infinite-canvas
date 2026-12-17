@@ -74,12 +74,47 @@ export function isSameOrigin(origin: string | undefined, hostHeader: string | un
     try {
         const originUrl = new URL(origin);
         if (originUrl.protocol !== "http:" && originUrl.protocol !== "https:") return false;
+        if (originUrl.username || originUrl.password || originUrl.pathname !== "/" || originUrl.search || originUrl.hash) return false;
         const hostUrl = new URL(`${originUrl.protocol}//${hostHeader}`);
         if (hostUrl.username || hostUrl.password || hostUrl.pathname !== "/" || hostUrl.search || hostUrl.hash) return false;
         return originUrl.host === hostUrl.host;
     } catch {
         return false;
     }
+}
+
+type OriginHeaders = {
+    host?: string;
+    origin?: string | string[];
+    referer?: string | string[];
+    "sec-fetch-site"?: string | string[];
+};
+
+function headerText(value: string | string[] | undefined): string | undefined {
+    return Array.isArray(value) ? value.join(",") : value;
+}
+
+/** Allows browser requests only when any Origin, Referer or Sec-Fetch-Site context proves same-origin; headerless CLI/MCP requests pass. */
+export function isSameOriginRequest(headers: OriginHeaders): boolean {
+    const secFetchSite = headerText(headers["sec-fetch-site"]);
+    if (secFetchSite !== undefined) {
+        const site = secFetchSite.trim().toLowerCase();
+        if (site !== "same-origin" && site !== "none") return false;
+    }
+    const origin = headerText(headers.origin);
+    if (origin !== undefined) return origin !== "" && isSameOrigin(origin, headers.host);
+    const referer = headerText(headers.referer);
+    if (referer !== undefined) {
+        try {
+            const refererUrl = new URL(referer);
+            if (refererUrl.protocol !== "http:" && refererUrl.protocol !== "https:") return false;
+            if (refererUrl.username || refererUrl.password) return false;
+            return isSameOrigin(refererUrl.origin, headers.host);
+        } catch {
+            return false;
+        }
+    }
+    return true;
 }
 
 /** Reads the local service config, creating a default config if it does not exist. */

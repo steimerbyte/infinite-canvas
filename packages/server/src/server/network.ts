@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Request } from "express";
 import type { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import axios from "axios";
@@ -7,13 +7,28 @@ const requestHeaders = new Set(["accept", "accept-language", "authorization", "c
 const responseHeaders = ["content-type", "content-range", "accept-ranges", "etag", "last-modified"];
 const failure = { error: { code: "NETWORK_REQUEST_FAILED", message: "Request did not complete. Check the target address, credentials, or network connection and try again." } };
 
+function isSelfTarget(req: Request, target: URL): boolean {
+    const targetPort = target.port || (target.protocol === "https:" ? "443" : "80");
+    if (req.socket.localPort && String(req.socket.localPort) === targetPort) return true;
+    const host = req.headers.host;
+    if (!host) return false;
+    try {
+        const httpHostUrl = new URL(`http://${host}`);
+        if (httpHostUrl.username || httpHostUrl.password || httpHostUrl.pathname !== "/" || httpHostUrl.search || httpHostUrl.hash) return false;
+        const hostPort = httpHostUrl.port || new URL(`https://${host}`).port;
+        return target.host === httpHostUrl.host || (hostPort !== "" && hostPort === targetPort);
+    } catch {
+        return false;
+    }
+}
+
 export function mountNetwork(app: Express) {
     app.all(["/api/network", "/api/network/sync"], async (req, res) => {
         const scoped = /^\/api\/network\/sync\/?$/i.test(req.path);
         if (scoped) res.setHeader("x-canvas-sync-proxy", "1");
         if (typeof req.query.url !== "string" || !URL.canParse(req.query.url)) return void res.status(400).json(failure);
         const target = new URL(req.query.url);
-        if (!["http:", "https:"].includes(target.protocol) || target.username || target.password || target.origin === `http://${req.headers.host}`) return void res.status(400).json(failure);
+        if (!["http:", "https:"].includes(target.protocol) || target.username || target.password || isSelfTarget(req, target)) return void res.status(400).json(failure);
         const controller = new AbortController();
         req.on("aborted", () => controller.abort());
         res.on("close", () => { if (!res.writableEnded) controller.abort(); });

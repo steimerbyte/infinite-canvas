@@ -3,7 +3,7 @@ import type { IncomingMessage } from "node:http";
 import { BlockList, isIP } from "node:net";
 import type { Request, RequestHandler, Response } from "express";
 import { hash as argon2Hash, verify as argon2Verify } from "@node-rs/argon2";
-import { LOCAL_HOSTNAMES, type ServerConfig } from "../config.js";
+import { LOCAL_HOSTNAMES, isSameOriginRequest, type ServerConfig } from "../config.js";
 
 export type AuthOptions = {
     passwordHash?: string;
@@ -221,62 +221,15 @@ function isLocalHostHeader(hostHeader: string | undefined): boolean {
     }
 }
 
-function parseHttpUrl(value: string): URL | null {
-    try {
-        const url = new URL(value);
-        if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-        if (url.username || url.password) return null;
-        return url;
-    } catch {
-        return null;
-    }
-}
-
-function hostUrlFor(protocol: string, hostHeader: string | undefined): URL | null {
-    if (!hostHeader) return null;
-    try {
-        const url = new URL(`${protocol}//${hostHeader}`);
-        if (url.username || url.password || url.pathname !== "/" || url.search || url.hash) return null;
-        return url;
-    } catch {
-        return null;
-    }
-}
-
-function originMatchesHost(origin: string, hostHeader: string | undefined): boolean {
-    if (!origin || origin === "null") return false;
-    const originUrl = parseHttpUrl(origin);
-    if (!originUrl) return false;
-    const hostUrl = hostUrlFor(originUrl.protocol, hostHeader);
-    return hostUrl !== null && originUrl.host === hostUrl.host;
-}
-
-function refererMatchesHost(referer: string, hostHeader: string | undefined): boolean {
-    if (!referer) return false;
-    const refererUrl = parseHttpUrl(referer);
-    if (!refererUrl) return false;
-    const hostUrl = hostUrlFor(refererUrl.protocol, hostHeader);
-    return hostUrl !== null && refererUrl.host === hostUrl.host;
-}
-
 /** Requires Origin (preferred) or Referer to prove a same-origin request. */
 function isRequestSameOrigin(req: Pick<Request, "headers">): boolean {
-    const host = req.headers.host;
-    const origin = req.headers.origin;
-    if (origin !== undefined) return originMatchesHost(origin, host);
-    const referer = req.headers.referer;
-    if (referer !== undefined) return refererMatchesHost(referer, host);
-    return false;
+    if (req.headers.origin === undefined && req.headers.referer === undefined) return false;
+    return isSameOriginRequest(req.headers);
 }
 
-/** Checks Origin/Referer only when one is present (local CLI/MCP requests omit both). */
+/** Checks browser origin context only when present (local CLI/MCP requests omit those headers). */
 function isSameOriginIfProvided(req: Pick<Request, "headers">): boolean {
-    const host = req.headers.host;
-    const origin = req.headers.origin;
-    if (origin !== undefined) return originMatchesHost(origin, host);
-    const referer = req.headers.referer;
-    if (referer !== undefined) return refererMatchesHost(referer, host);
-    return true;
+    return isSameOriginRequest(req.headers);
 }
 
 /** Restricts post-login redirects to local absolute paths. */
@@ -481,10 +434,23 @@ export class AuthService {
         return true;
     }
 
+    private hasForwardingHeaders(headers: IncomingMessage["headers"]): boolean {
+        return headers["x-forwarded-for"] !== undefined
+            || headers["x-forwarded-host"] !== undefined
+            || headers["forwarded"] !== undefined
+            || headers["x-real-ip"] !== undefined;
+    }
+
+    private isDirectLoopbackRequest(req: Pick<Request, "socket" | "headers"> | IncomingMessage): boolean {
+        if (!isLoopbackAddress(req.socket?.remoteAddress)) return false;
+        if (!isLocalHostHeader(req.headers.host)) return false;
+        return !this.hasForwardingHeaders(req.headers);
+    }
+
     private isLoopbackRequest(req: Pick<Request, "socket" | "headers"> | IncomingMessage): boolean {
         if (!this.loopbackBypass) return false;
-        if (!isLoopbackAddress(req.socket?.remoteAddress)) return false;
-        return isLocalHostHeader(req.headers.host);
+        if (!this.isDirectLoopbackRequest(req)) return false;
+        return !this.trustedProxies.isTrusted(req.socket?.remoteAddress ?? "");
     }
 
     private failureRetryAfter(key: string, now: number): number | undefined {
@@ -615,6 +581,7 @@ export class AuthService {
         }
         if (sessionCookie !== undefined && !sessionValid) this.clearSessionCookie(res);
         if (!state && this.isLoopbackRequest(req)) state = { kind: "loopback" };
+        if (!state && req.method === "GET" && /^\/health\/?$/i.test(req.path) && this.isDirectLoopbackRequest(req)) return void next();
         if (!state) {
             const accept = req.headers.accept;
             const acceptsHtml = typeof accept === "string" && accept.toLowerCase().includes("text/html");

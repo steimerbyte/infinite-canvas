@@ -19,7 +19,7 @@ import type { JobQueue } from "../jobs/queue.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
 import { AGENT_PROTOCOL_VERSION, CanvasRequestError, CanvasSession } from "../canvas/session.js";
-import { allowedHostSet, isAllowedHost, isSameOrigin, type ServerConfig } from "../config.js";
+import { allowedHostSet, isAllowedHost, isSameOrigin, isSameOriginRequest, type ServerConfig } from "../config.js";
 import { logger } from "../utils/logger.js";
 import { createCanvasMcpServer } from "./mcp.js";
 import { canvasToolError } from "@infinite-canvas/shared/canvas/tools/errors";
@@ -57,7 +57,7 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
     app.post("/api/auth/logout", auth.logout);
     app.use((req, res, next) => {
         const origin = req.headers.origin;
-        const sameOrigin = isSameOrigin(origin, req.headers.host);
+        const sameOrigin = isSameOriginRequest(req.headers);
         const storageRequest = /^\/api\/(?:archive|jobs|storage|storage-inspection|assets|models|channels|network|workspace-config|plugins|quota|tools\/upscale)(?:\/|$)/i.test(req.path);
         if (storageRequest && !sameOrigin) return void res.sendStatus(403);
         res.setHeader("Vary", "Origin");

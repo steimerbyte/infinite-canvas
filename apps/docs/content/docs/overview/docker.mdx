@@ -23,7 +23,7 @@ Set `INFINITE_CANVAS_AUTH_PASSWORD_HASH` to the printed value in your shell or i
 
 Locally without Docker, `infinite-canvas auth set-password` writes the hash to `~/.infinite-canvas/canvas-mcp.json` (mode `0600`); `INFINITE_CANVAS_AUTH_PASSWORD_HASH` overrides that configuration. Open `/login` to sign in; sessions end after 30 minutes idle or 12 hours total, and logout is available from the workbench.
 
-Session cookies are `Secure`, so browser login requires HTTPS except on `localhost`. For public access, keep the container port on loopback and put a reverse proxy with HTTPS in front. Set `INFINITE_CANVAS_TRUSTED_PROXIES` (comma-separated IPs/CIDRs, for example `192.168.179.153/32`) so login rate limiting can evaluate `X-Forwarded-For` for connections coming from those proxies. `INFINITE_CANVAS_AUTH_LOOPBACK_BYPASS=false` requires login on loopback too; by default loopback requests with a local Host header bypass login so local CLI, MCP and desktop keep working.
+Session cookies are `Secure`, so browser login requires HTTPS except on `localhost`. For public access, keep the container port on loopback and put a reverse proxy with HTTPS in front. Set `INFINITE_CANVAS_TRUSTED_PROXIES` (comma-separated IPs/CIDRs, for example `192.168.179.153/32`) so login rate limiting can evaluate `X-Forwarded-For` for connections coming from those proxies. `INFINITE_CANVAS_AUTH_LOOPBACK_BYPASS=false` requires login on loopback too; by default loopback requests with a local Host header bypass login so local CLI, MCP and desktop keep working, except requests carrying proxy forwarding headers (`X-Forwarded-For`, `X-Forwarded-Host`, `Forwarded`, `X-Real-IP`) or from an address listed in `INFINITE_CANVAS_TRUSTED_PROXIES`. A same-host reverse proxy must forward `X-Forwarded-For` or list itself in `INFINITE_CANVAS_TRUSTED_PROXIES` so proxied traffic never inherits the loopback bypass.
 
 ## Using the Published Image
 
@@ -85,7 +85,7 @@ Both examples require the password hash because the container binds `0.0.0.0`.
 
 ## Health Check
 
-`GET /health` returns `200` while the server is running; the image includes a `HEALTHCHECK` that requests `http://127.0.0.1:17371/health` inside the container.
+`GET /health` returns `200` during direct loopback health checks with a local Host header and no proxy forwarding headers, even when `INFINITE_CANVAS_AUTH_LOOPBACK_BYPASS=false`; remote or proxied unauthenticated requests still return `401`. The image includes a `HEALTHCHECK` that requests `http://127.0.0.1:17371/health` inside the container.
 
 ## Pure Web Edition
 

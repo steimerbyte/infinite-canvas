@@ -512,13 +512,32 @@ test("loopback bypass requires socket loopback and a local Host header, ignoring
     const { port } = await startApp(t);
     assert.equal((await request(port, { path: "/api/storage/projects", host: `127.0.0.1:${port}` })).status, 200);
     assert.equal((await request(port, { path: "/api/storage/projects", host: `localhost:${port}` })).status, 200);
+    for (const headers of [
+        { "x-forwarded-for": "127.0.0.1" },
+        { "X-Forwarded-Host": "localhost" },
+        { forwarded: "for=127.0.0.1" },
+        { "x-real-ip": "127.0.0.1" },
+    ]) {
+        const proxied = await request(port, { path: "/api/storage/projects", host: `127.0.0.1:${port}`, headers });
+        assert.equal(proxied.status, 401, JSON.stringify(headers));
+    }
+    assert.equal((await request(port, { path: "/health", host: `127.0.0.1:${port}`, headers: { "x-forwarded-for": "203.0.113.5" } })).status, 401);
+    assert.equal((await request(port, { method: "POST", path: "/api/auth/logout", host: `127.0.0.1:${port}`, headers: { "sec-fetch-site": "cross-site" } })).status, 403);
     const spoofed = await request(port, { path: "/api/storage/projects", host: "canvas.test", headers: { "x-forwarded-for": "127.0.0.1", "x-forwarded-host": "localhost" } });
     assert.equal(spoofed.status, 401);
     const staleOnLoopback = await request(port, { path: "/api/storage/projects", host: `127.0.0.1:${port}`, headers: { cookie: `${SESSION_COOKIE}=stale-on-loopback` } });
     assert.equal(staleOnLoopback.status, 200);
     assert.match(findSetCookie(staleOnLoopback.setCookies, SESSION_COOKIE) ?? "", /Max-Age=0/);
+    const trustedLoopback = await startApp(t, { auth: { trustedProxies: ["127.0.0.1/32"] } });
+    assert.equal((await request(trustedLoopback.port, { path: "/api/storage/projects", host: `127.0.0.1:${trustedLoopback.port}` })).status, 401);
+    assert.equal((await request(trustedLoopback.port, { path: "/health", host: `127.0.0.1:${trustedLoopback.port}` })).status, 200);
     const strict = await startApp(t, { auth: { loopbackBypass: false } });
     assert.equal((await request(strict.port, { path: "/api/storage/projects", host: `127.0.0.1:${strict.port}` })).status, 401);
+    assert.equal((await request(strict.port, { path: "/health", host: `127.0.0.1:${strict.port}` })).status, 200);
+    assert.equal((await request(strict.port, { path: "/health", host: `localhost:${strict.port}` })).status, 200);
+    assert.equal((await request(strict.port, { path: "/health", host: "canvas.test" })).status, 401);
+    assert.equal((await request(strict.port, { path: "/health", host: `127.0.0.1:${strict.port}`, headers: { "x-forwarded-for": "203.0.113.5" } })).status, 401);
+    assert.equal((await request(strict.port, { method: "POST", path: "/health", host: `127.0.0.1:${strict.port}` })).status, 401);
 
     assert.equal(isLoopbackAddress("127.0.0.1"), true);
     assert.equal(isLoopbackAddress("127.42.0.1"), true);

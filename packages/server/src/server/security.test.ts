@@ -61,6 +61,24 @@ test("cross-origin config reads stay CORS-free, framed routes are denied, and st
     assert.deepEqual(await ownStorage.json(), []);
 });
 
+test("cross-site browser requests and self-targets are rejected on storage and network routes", async (t) => {
+    const { base, port } = await startApp(t);
+    const selfTarget = encodeURIComponent(`${base}/api/storage/projects`);
+    const withHeaders = (url: string, headers: Record<string, string>) => fetch(url, { headers });
+    assert.equal((await withHeaders(`${base}/api/network?url=${selfTarget}`, { "sec-fetch-site": "cross-site" })).status, 403);
+    assert.equal((await withHeaders(`${base}/api/storage/projects`, { "sec-fetch-site": "cross-site" })).status, 403);
+    assert.equal((await withHeaders(`${base}/api/network?url=${selfTarget}`, { "sec-fetch-site": "same-site" })).status, 403);
+    assert.equal((await withHeaders(`${base}/api/network?url=${selfTarget}`, { origin: "https://evil.example" })).status, 403);
+    assert.equal((await withHeaders(`${base}/api/network?url=${selfTarget}`, { referer: "https://evil.example/page" })).status, 403);
+    assert.equal((await withHeaders(`${base}/api/network?url=${selfTarget}`, { origin: base, "sec-fetch-site": "cross-site" })).status, 403);
+    assert.equal((await fetch(`${base}/api/network?url=${encodeURIComponent(`http://localhost:${port}/api/storage/projects`)}`)).status, 400);
+    assert.equal((await fetch(`${base}/api/network?url=${encodeURIComponent(`http://[::1]:${port}/api/storage/projects`)}`)).status, 400);
+    assert.equal((await withHeaders(`${base}/api/network?url=${selfTarget}`, { origin: base, "sec-fetch-site": "same-origin" })).status, 400);
+    const ownStorage = await withHeaders(`${base}/api/storage/projects`, { origin: base, "sec-fetch-site": "same-origin" });
+    assert.equal(ownStorage.status, 200);
+    assert.deepEqual(await ownStorage.json(), []);
+});
+
 test("JSON bodies above the 30 MB limit are rejected with 413 REQUEST_TOO_LARGE", async (t) => {
     const { base } = await startApp(t);
     const body = Buffer.alloc(30 * 1024 * 1024 + 1, 0x20);

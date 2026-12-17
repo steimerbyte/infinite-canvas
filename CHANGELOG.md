@@ -55,6 +55,7 @@
 + [Added] A multi-stage Docker image for the CLI local edition (persistent `/data` volume, port 17371, non-root runtime, health check, loopback-only Compose port binding and local build Compose file) publishes to `ghcr.io/steimerbyte/infinite-canvas`, adds a configurable `--host` listen address (default `127.0.0.1`), and moves the pure Web image to `Dockerfile.web`.
 + [Fixed] Model calls and image generation work again on Node versions that only provide the `--permission` flag (such as 24.24.0), and failed image or text generations keep the real model error message instead of the generic plugin error.
 + [Added] Password login for the local/CLI edition with Argon2id, secure cookie sessions, CSRF protection, login rate limiting, logout, and CLI password management.
++ [Fixed] Loopback login bypass now rejects proxied or trusted-proxy requests, cross-site browser requests without Origin on storage and network routes are rejected, `/api/network` cannot target the server itself, and direct loopback `/health` checks keep working when loopback bypass is disabled.
 
 ## v1.0.0 - 2026-11-24
 
