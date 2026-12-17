@@ -8,24 +8,39 @@ description: Run the Infinite Canvas CLI local edition with Docker Compose
 The default `Dockerfile` builds the **CLI local edition**: the full local workbench with its own server, UI, MCP endpoint, and plugin support. Workspace data is stored in a persistent volume at `/data`.
 
 <Callout type="warn">
-The CLI local edition has no login protection: anyone who can reach the port can view your works, use your model keys, and run code in the container. The included Compose files bind the host port to `127.0.0.1` only. Never expose this image publicly or change the host port binding to `0.0.0.0`.
+The CLI local edition requires a password login. Because the container listens on `0.0.0.0`, it refuses to start (`AUTH_NOT_CONFIGURED`) unless `INFINITE_CANVAS_AUTH_PASSWORD_HASH` is set; the included Compose files require this variable and have no default password. The host port is bound to `127.0.0.1` only by default—keep it that way unless a reverse proxy with HTTPS sits in front of the container.
 </Callout>
+
+## Password Login
+
+Generate an Argon2id password hash with `infinite-canvas auth hash` (same version; prompts for a password of 8–256 characters, hidden on a TTY) or from the image:
+
+```bash
+docker run --rm -i ghcr.io/steimerbyte/infinite-canvas:latest auth hash
+```
+
+Set `INFINITE_CANVAS_AUTH_PASSWORD_HASH` to the printed value in your shell or in a `.env` file next to the Compose file; in `.env`, wrap it in single quotes so `$` stays literal. Both Compose files stop with a clear message when the variable is unset.
+
+Locally without Docker, `infinite-canvas auth set-password` writes the hash to `~/.infinite-canvas/canvas-mcp.json` (mode `0600`); `INFINITE_CANVAS_AUTH_PASSWORD_HASH` overrides that configuration. Open `/login` to sign in; sessions end after 30 minutes idle or 12 hours total, and logout is available from the workbench.
+
+Session cookies are `Secure`, so browser login requires HTTPS except on `localhost`. For public access, keep the container port on loopback and put a reverse proxy with HTTPS in front. Set `INFINITE_CANVAS_TRUSTED_PROXIES` (comma-separated IPs/CIDRs, for example `192.168.179.153/32`) so login rate limiting can evaluate `X-Forwarded-For` for connections coming from those proxies. `INFINITE_CANVAS_AUTH_LOOPBACK_BYPASS=false` requires login on loopback too; by default loopback requests with a local Host header bypass login so local CLI, MCP and desktop keep working.
 
 ## Using the Published Image
 
 ```bash
 git clone https://github.com/steimerbyte/infinite-canvas.git
 cd infinite-canvas
+export INFINITE_CANVAS_AUTH_PASSWORD_HASH='$argon2id$...'
 docker compose up -d
 ```
 
-After starting, visit:
+After starting, visit and sign in at `/login`:
 
 ```text
 http://localhost:17371
 ```
 
-The Compose file uses `ghcr.io/steimerbyte/infinite-canvas:latest`, maps `127.0.0.1:17371:17371`, and stores data in the `infinite-canvas-data` volume mounted at `/data`.
+The Compose file uses `ghcr.io/steimerbyte/infinite-canvas:latest`, maps `127.0.0.1:17371:17371`, stores data in the `infinite-canvas-data` volume mounted at `/data`, and requires `INFINITE_CANVAS_AUTH_PASSWORD_HASH` from the shell or a `.env` file.
 
 ## Building the Image Locally
 
@@ -50,6 +65,7 @@ The container listens on `0.0.0.0` so Docker port mapping works; keep the publis
 ```bash
 docker run -d \
   -p 127.0.0.1:17372:17371 \
+  -e INFINITE_CANVAS_AUTH_PASSWORD_HASH='$argon2id$...' \
   -v infinite-canvas-data:/data \
   ghcr.io/steimerbyte/infinite-canvas:latest
 ```
@@ -59,10 +75,13 @@ To change the port or data directory inside the container, pass a full command:
 ```bash
 docker run -d \
   -p 127.0.0.1:17400:17400 \
+  -e INFINITE_CANVAS_AUTH_PASSWORD_HASH='$argon2id$...' \
   -v infinite-canvas-data:/data \
   ghcr.io/steimerbyte/infinite-canvas:latest \
   serve --data-dir /data --port 17400 --host 0.0.0.0
 ```
+
+Both examples require the password hash because the container binds `0.0.0.0`.
 
 ## Health Check
 

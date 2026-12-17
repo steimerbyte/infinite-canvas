@@ -97,7 +97,7 @@ All screenshots use dark theme and synthetic demo data rendered in an isolated w
 These are the installation and deployment paths added by this edition.
 
 > [!CAUTION]
-> The CLI Local Edition has no login protection. Anyone who can reach its port can view your works, use your model keys and run code on this machine. It binds to `127.0.0.1` by default — never expose it publicly.
+> The CLI Local Edition requires a password login (Argon2id). Without a configured password hash the server refuses to start (`AUTH_NOT_CONFIGURED`) when it listens beyond loopback (`--host 0.0.0.0`), allows non-local `--allowed-hosts`, or sets `INFINITE_CANVAS_AUTH_LOOPBACK_BYPASS=false`. Loopback requests with a local Host header still bypass login by default so local CLI, MCP and desktop keep working; set `INFINITE_CANVAS_AUTH_LOOPBACK_BYPASS=false` to require login on localhost too. Keep the default `127.0.0.1` binding and use a reverse proxy with HTTPS for public access.
 
 ### CLI Local Edition via `install.sh`
 
@@ -113,17 +113,21 @@ cd infinite-canvas
 - Default address: `http://localhost:17371`
 - Default workspace: `~/.infinite-canvas/workspace` — override with `--data-dir`
 - Options: `--port` to change the port, `--host` to change the listen address (default `127.0.0.1`; `0.0.0.0` is only needed for container port binding), `--allowed-hosts` to allow additional Host names/IPs (comma-separated; also `allowedHosts` in `~/.infinite-canvas/canvas-mcp.json` or `INFINITE_CANVAS_ALLOWED_HOSTS`)
+- Password login: run `infinite-canvas auth set-password` (stores an Argon2id hash in `~/.infinite-canvas/canvas-mcp.json`, mode `0600`; password length 8–256 characters) or set `INFINITE_CANVAS_AUTH_PASSWORD_HASH` from `infinite-canvas auth hash`. `INFINITE_CANVAS_AUTH_PASSWORD_HASH` overrides the config value, and `INFINITE_CANVAS_TRUSTED_PROXIES` (comma-separated IPs/CIDRs) allows `X-Forwarded-For` for login rate limiting behind a reverse proxy
 - For CLI options, MCP setup and workspace details, see [apps/cli/README.md](apps/cli/README.md).
 
 ### Docker (CLI Local Edition)
 
+The container listens on `0.0.0.0`, so it requires a password hash. Generate one with `infinite-canvas auth hash` (same version) or from the image with `docker run --rm -i ghcr.io/steimerbyte/infinite-canvas:latest auth hash`, then set it before starting Compose (or put it in a `.env` file next to the Compose file as a single-quoted value, since `$` is otherwise interpolated):
+
 ```bash
 git clone https://github.com/steimerbyte/infinite-canvas.git
 cd infinite-canvas
+export INFINITE_CANVAS_AUTH_PASSWORD_HASH='$argon2id$...'
 docker compose up -d
 ```
 
-The Compose file pulls `ghcr.io/steimerbyte/infinite-canvas:latest`, maps `127.0.0.1:17371:17371` (loopback only) and persists the workspace in the `infinite-canvas-data` volume mounted at `/data`. Inside the container the server runs `serve --data-dir /data --port 17371 --host 0.0.0.0`; `--host 0.0.0.0` exists solely so Docker port mapping works — keep the published host port on `127.0.0.1`. The image includes a health check against `/health`.
+Compose stops with a clear message if `INFINITE_CANVAS_AUTH_PASSWORD_HASH` is unset; there is no default password. The Compose file pulls `ghcr.io/steimerbyte/infinite-canvas:latest`, maps `127.0.0.1:17371:17371` (loopback only) and persists the workspace in the `infinite-canvas-data` volume mounted at `/data`. Inside the container the server runs `serve --data-dir /data --port 17371 --host 0.0.0.0`; `--host 0.0.0.0` exists solely so Docker port mapping works — keep the published host port on `127.0.0.1`. Open `http://localhost:17371` and sign in at `/login`. Session cookies are `Secure`, so browser login requires HTTPS except on `localhost`; for public access use a reverse proxy with HTTPS and set `INFINITE_CANVAS_TRUSTED_PROXIES` (comma-separated IPs/CIDRs) so rate limiting can evaluate `X-Forwarded-For`. The image includes a health check against `/health`.
 
 To build the image from the current source instead:
 
@@ -131,10 +135,10 @@ To build the image from the current source instead:
 docker compose -f docker-compose.local.yml up -d --build
 ```
 
-This builds the root `Dockerfile` (multi-stage, non-root runtime, `/data` volume, port 17371, `/health` check) as `infinite-canvas:local` with the same loopback binding and volume. The Pure Web Edition is a separate browser-only image built from `Dockerfile.web` (port 3000, data in the browser) and is not part of the CLI Local Edition image.
+This builds the root `Dockerfile` (multi-stage, non-root runtime, `/data` volume, port 17371, `/health` check) as `infinite-canvas:local` with the same loopback binding, volume and required password hash. The Pure Web Edition is a separate browser-only image built from `Dockerfile.web` (port 3000, data in the browser) and is not part of the CLI Local Edition image.
 
 > [!WARNING]
-> Never expose the CLI Local Edition container publicly or change the host binding to a public interface. The local edition has no authentication.
+> Keep the container's published host port on `127.0.0.1` unless a reverse proxy with HTTPS sits in front of it. Password login is enabled, but the local edition is single-user and session cookies only work over HTTPS in browsers (except `localhost`).
 
 ## Credits & License
 

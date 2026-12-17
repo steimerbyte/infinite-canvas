@@ -54,6 +54,7 @@
 + [Added] `install.sh` installs the self-contained CLI local edition from a repository checkout into `~/.local/share/infinite-canvas/app`, adds the `~/.local/bin/infinite-canvas` launcher and an optional desktop entry, and checks Node.js 22+ and pnpm 12.6.0.
 + [Added] A multi-stage Docker image for the CLI local edition (persistent `/data` volume, port 17371, non-root runtime, health check, loopback-only Compose port binding and local build Compose file) publishes to `ghcr.io/steimerbyte/infinite-canvas`, adds a configurable `--host` listen address (default `127.0.0.1`), and moves the pure Web image to `Dockerfile.web`.
 + [Fixed] Model calls and image generation work again on Node versions that only provide the `--permission` flag (such as 24.24.0), and failed image or text generations keep the real model error message instead of the generic plugin error.
++ [Added] Password login for the local/CLI edition with Argon2id, secure cookie sessions, CSRF protection, login rate limiting, logout, and CLI password management.
 
 ## v1.0.0 - 2026-11-24
 

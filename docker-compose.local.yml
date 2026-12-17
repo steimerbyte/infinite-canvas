@@ -6,8 +6,10 @@ services:
       dockerfile: Dockerfile
     container_name: infinite-canvas
     ports:
-      # Loopback only: the CLI local edition has no login protection. Never expose it publicly.
+      # Loopback only by default: login is required, but keep the port off public interfaces and use a reverse proxy with HTTPS for public access.
       - "127.0.0.1:17371:17371"
+    environment:
+      INFINITE_CANVAS_AUTH_PASSWORD_HASH: ${INFINITE_CANVAS_AUTH_PASSWORD_HASH:?run infinite-canvas auth hash and set INFINITE_CANVAS_AUTH_PASSWORD_HASH}
     volumes:
       - infinite-canvas-data:/data
     restart: unless-stopped
