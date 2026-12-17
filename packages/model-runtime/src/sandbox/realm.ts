@@ -207,7 +207,7 @@ var __icConsole = {};
 globalThis.console = __icConsole;
 `;
 
-/** Bootstrap evaluated with `node --experimental-permission --input-type=module -e`. */
+/** Bootstrap evaluated with the Node permission flag and `--input-type=module -e`. */
 export const NODE_REALM_SOURCE = `${NODE_PRELUDE}${CODEC_SOURCE}${REALM_BODY}`;
 
 /** Bootstrap loaded into a Blob-URL Web Worker. */

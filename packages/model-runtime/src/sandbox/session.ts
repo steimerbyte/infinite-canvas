@@ -32,7 +32,7 @@ type NodeChild = {
     on: (event: string, handler: (...values: unknown[]) => void) => unknown;
     kill: (signal?: string) => boolean;
 };
-type NodeProcess = { execPath: string; versions?: { node?: string } };
+type NodeProcess = { execPath: string; versions?: { node?: string }; allowedNodeEnvironmentFlags?: { has(flag: string): boolean } };
 
 /** Node globals are read through this declaration: the package ships no Node types and is also bundled for the browser. */
 declare const process: NodeProcess | undefined;
@@ -51,10 +51,12 @@ async function createRealm(options: RealmOptions): Promise<Realm> {
         if (kind === "node") {
             // The shape is checked by the Node runtime that owns this module; the cast only replaces missing types.
             const childProcess = await nodeImport("node:child_process") as { spawn: (command: string, args: string[], options: Record<string, unknown>) => NodeChild };
-            // --experimental-permission without any --allow-* flag denies fs and child_process; the bootstrap arrives
-            // through -e, so the realm needs neither. An empty environment keeps inherited NODE_OPTIONS from widening
-            // the permissions. Node 22 has no network permission, which stays a residual risk.
-            const child = childProcess.spawn(process!.execPath, ["--experimental-permission", "--input-type=module", "-e", NODE_REALM_SOURCE], {
+            // Node 22.13+ and 24 use --permission; older Node 22 releases use --experimental-permission. Without any
+            // --allow-* flag both deny fs and child_process; the bootstrap arrives through -e, so the realm needs
+            // neither. An empty environment keeps inherited NODE_OPTIONS from widening the permissions. Network access
+            // has no permission flag, which stays a residual risk.
+            const permissionFlag = process!.allowedNodeEnvironmentFlags?.has("--permission") ? "--permission" : "--experimental-permission";
+            const child = childProcess.spawn(process!.execPath, [permissionFlag, "--input-type=module", "-e", NODE_REALM_SOURCE], {
                 stdio: ["ignore", "ignore", "ignore", "ipc"],
                 serialization: "advanced",
                 env: {},
