@@ -1,10 +1,11 @@
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
-import { BookOpen, Bot, Keyboard, Settings2 } from "lucide-react";
+import { BookOpen, Bot, Keyboard, LogOut, Settings2 } from "lucide-react";
 import { applicationActions } from "@infinite-canvas/plugin-sdk/builtin";
 import { AnimatedThemeToggler } from "@workbench/components/ui/animated-theme-toggler";
 import { DOCS_URL } from "@workbench/constant/env";
 import { canvasThemes } from "@workbench/lib/canvas-theme";
 import { hostActions } from "@workbench/lib/canvas/host-actions";
+import { network } from "@workbench/services/network/runtime";
 import { builtinPlugin } from "@workbench/lib/plugins/registry";
 import { useConfigStore } from "@workbench/stores/use-config-store";
 import { useAgentStore } from "@workbench/stores/use-agent-store";
@@ -39,6 +40,13 @@ export function registerBuiltinApplicationActions() {
                     }} className={applicationActionClassName} style={style} aria-label={themeTitle} title={themeTitle} /> },
                     { id: "builtin:version", type: "content", title: "View release notes", content: <VersionReleaseModal style={style} /> },
                     { id: "builtin:github", type: "content", title: "GitHub", content: <GitHubLink className="size-7 bg-transparent text-base hover:bg-transparent dark:hover:bg-transparent" style={style} /> },
+                    { id: "builtin:logout", type: "action", title: "Log out", icon: <LogOut className="size-4" />, hidden: network.kind !== "server", run: async () => {
+                        try {
+                            await fetch("/api/auth/logout", { method: "POST" });
+                        } finally {
+                            location.assign("/login");
+                        }
+                    } },
                     ...items,
                     ...(canvasScope ? [
                         { id: "builtin:shortcuts", type: "action" as const, title: "Shortcuts", icon: <Keyboard className="size-4" />, run: () => hostActions.canvasOpenShortcuts(undefined, ctx.signal) },

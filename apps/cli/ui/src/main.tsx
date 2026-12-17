@@ -1,4 +1,7 @@
 import { startLocal } from "@infinite-canvas/workbench/startup/local";
+import { installAuthFetch } from "./http";
+
+installAuthFetch();
 
 void startLocal().then(() => import("./bootstrap")).catch((error) => {
     console.error("[workbench] startup failed", error);
