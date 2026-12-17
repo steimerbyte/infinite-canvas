@@ -1,0 +1,120 @@
+Sketch Node Deploy — Live Verification Evidence
+================================================
+Date: 2026-12-17
+Target: https://canvas.steimercloud.xyz
+Host: pve-docker
+Stack: /home/docker/infinite-canvas
+Container: infinite-canvas
+
+Git
+----
+- Base: 30347ea (Sketch documentation)
+- Fix: 2736f588ed (fix(workbench): use secure websocket on https)
+- Evidence commit: HEAD after docs(deploy): record sketch node live verification
+- No push.
+
+Images / Build
+--------------
+- Final image: infinite-canvas:2736f588ed, built from clean worktree 2736f588ed
+  with global lock /tmp/omp-global-build.lock and max 2 CPUs.
+- Local image ID: sha256:6301db685009… (464519677 B, containerd index); on pve-docker
+  sha256:e0bcdcb2f94b3333… (314663338 B, overlay2 config digest, identical content, 8 layers).
+- Entrypoint: node /app/dist/index.js; Cmd: serve --data-dir /data --port 17371 --host 0.0.0.0.
+- Predecessor image infinite-canvas:30347ea was the first rollout; replaced
+  because of the live Mixed-Content blocker (ws:// under HTTPS); remains on host.
+
+Container End State (read-only ssh pve-docker, checked after rollout)
+---------------------------------------------------------------------
+- docker inspect infinite-canvas --format '{{.Config.Image}}|{{.State.Health.Status}}|{{.RestartCount}}|{{.Image}}'
+  infinite-canvas:2736f588ed|healthy|0|sha256:e0bcdcb2f94b333380ebaca58a45917001fd60945b33d450944eb2548fd820de
+- docker ps --filter name=^/infinite-canvas$ --format '{{.Status}}|{{.Ports}}'
+  Up 4 minutes (healthy)|192.168.179.78:17371->17371/tcp
+- grep -n '^ *image:' compose.yaml
+  3:    image: infinite-canvas:2736f588ed
+- cmp -s .env backups/20261217-215138/.env && echo env_unchanged
+  env_unchanged
+- Mounts: data:/data, config:/home/node/.infinite-canvas
+
+Preflight Tests (before first rollout, on 30347ea)
+-------------------------------------------------
+- Workbench tests/sketch.test.ts tests/signature.test.ts: 29 pass / 0 fail / 0 skipped.
+- Server 10 test files (src/jobs/queue, models/channels, models/tasks,
+  plugins/manager, server/{auth,canvas,jobs,security,storage,upscale}.test.ts):
+  60 pass / 0 fail.
+- Fix 2736f588ed changed only local-socket.ts (WS protocol) + CHANGELOG;
+  final behavior proven by live browser test.
+
+Backup / Rollback
+-----------------
+- Backup: /home/docker/infinite-canvas/backups/20261217-215138 (982M; data 851
+  files / 982M; config 2 files / 5.5K; .env 600 root:root; compose.yaml;
+  cmp/diff OK; byte sum data 1.026.767.435 identical).
+- Rollback tag infinite-canvas:rollback-d08821b = infinite-canvas:d08821b =
+  ea4ef5f2ee9f (315MB).
+- Compose backups (host-verified contents): compose.yaml.bak-20261217-215529
+  contains image infinite-canvas:d08821b; compose.yaml.bak-20261217-215855
+  contains image infinite-canvas:30347ea. (Older backup compose.yaml.bak-20261217-210635
+  contains ghcr.io/steimerbyte/infinite-canvas:99230d4.)
+- .env unchanged (cmp -s to backup, 600 root:root); compose.yaml diff against
+  backup compose.yaml is only the image line (d08821b -> 2736f588ed).
+- Rollback one-liner:
+  ssh pve-docker 'cd /home/docker/infinite-canvas && cp -a backups/20261217-215138/compose.yaml compose.yaml && cp -a backups/20261217-215138/.env .env && docker compose -f compose.yaml --project-name infinite-canvas up -d --force-recreate && for i in $(seq 1 40); do s=$(docker inspect -f "{{.State.Health.Status}}" infinite-canvas); [ "$s" = healthy ] && break; sleep 3; done && docker inspect -f "{{.Config.Image}} {{.State.Health.Status}} {{.RestartCount}}" infinite-canvas'
+  Target: infinite-canvas:d08821b, healthy; Data volume remains; backup data
+  under backups/20261217-215138/data is available for data restore.
+
+DNS / NPM
+---------
+- cloudflareddns: managed_records=["canvas.steimercloud.xyz"], proxied=false, last_ip=93.128.156.63,
+  canvas_id=bbfed7510d63b0d7664454cb91c1a75d; dig @kira and @mustafa -> 93.128.156.63.
+- NPM Proxy Host #41: Domain canvas.steimercloud.xyz, Scheme http, Forward
+  192.168.179.78:17371, Cache Assets off, Block Common Exploits on, Websockets
+  on, Custom Locations empty, Cert *.steimercloud.xyz (Let's Encrypt), Force SSL
+  on, HTTP/2 on, HSTS on, HSTS Subdomains on, Access Public, Status Online
+  (read from Settings dialog, not saved).
+
+URL / TLS / Headers
+-------------------
+- https://canvas.steimercloud.xyz/login -> 200, ssl=0.
+- http://canvas.steimercloud.xyz/login -> 301 -> https://canvas.steimercloud.xyz/login.
+- https://canvas.steimercloud.xyz/api/projects unauthenticated -> 401, ssl=0.
+- openssl: subject CN=*.steimercloud.xyz, issuer Let's Encrypt CN=YE2,
+  Verify return code: 0 (ok).
+- HTTP/2 200; server: openresty; HSTS: max-age=63072000;includeSubDomains; preload;
+  x-frame-options: DENY; x-content-type-options: nosniff.
+- Container-internal /health: 200 {"ok":true,"protocolVersion":12,"clients":0,"hasCanvas":false}.
+- Public /health: 401 expected (AUTH_LOOPBACK_BYPASS=false).
+
+Auth (final image)
+------------------
+- GET /login -> 200 + _csrf; POST /login -> 303, Location: /; __Host-ic_session
+  HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=43200; __Host-ic_csrf Secure; SameSite=Lax; Path=/; Max-Age=43200.
+- Authenticated GET /api/storage/projects -> 200; GET / -> 200.
+- Logout without x-csrf-token -> 403 CSRF_FAILED; wrong Origin + token -> 403;
+  session remains valid.
+- wss://canvas.steimercloud.xyz/events?clientId=deploy-verify -> open.
+- Logout with token -> 303 /login; both cookies Max-Age=0; WS close 1008 "Session ended"
+  in <1500 ms; replaying session -> API 401, / -> 302 /login.
+- No cookie values documented.
+
+Live Browser Sketch Verification
+--------------------------------
+- Details: docs/evidence/sketch-node-deploy/browser-evidence.md
+- Screenshots: docs/evidence/sketch-node-deploy/live-empty-light.png, live-underlay-light.png,
+  live-workbench-error.png (inside docs/evidence/sketch-node-deploy/).
+- Sketch outer node 560x360, paper 556x312; pointer/pen/touch/mouse counts
+  0 -> 1 -> 1 -> 2 -> 3 -> 4.
+- 9 elements + 1 underlay preserved after reload (blob 360x250).
+- SVG export Sketch-556x312.svg 8784 B; PNG export Sketch-1112x624.png
+  47496 B, 1112x624, pixel (10,10)=[251,250,247,255], 693888/693888 pixels
+  opaque.
+- 207 requests, no 4xx/5xx; console=0, errors=0.
+- Test project deleted after persistence proof; owner tabs untouched.
+
+Resolved Incident
+-----------------
+- First rollout 30347ea showed Mixed Content under HTTPS (ws://.../api/storage/events
+  blocked, workbench error page).
+- Fix 2736f588ed: packages/workbench/src/lib/local-socket.ts uses wss: under HTTPS;
+  rebuild + rollout.
+- Screenshot of incident: docs/evidence/sketch-node-deploy/live-workbench-error.png.
+- After fix, workbench/drawing/reload pass without errors.
