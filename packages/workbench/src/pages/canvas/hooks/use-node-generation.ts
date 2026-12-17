@@ -539,7 +539,6 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
                     );
                     if (failedReceipt) throw failedReceipt.reason;
                     if (hasFailure) toast.error(resultAccepted ? "Some images failed to generate" : firstError || "Generation failed", workbenchMessageOptions.error);
-                    if (!resultAccepted) throw new PluginError("PLUGIN_OPERATION_FAILED");
                     return;
                 }
 
@@ -663,14 +662,13 @@ export function useNodeGeneration(session: CanvasSession, { setDialogNodeId, cap
                                     texts: models.tasks ? node.metadata?.texts : completedTexts,
                                     primaryTextId: primaryText?.id,
                                     status: primaryText ? NODE_STATUS_SUCCESS : NODE_STATUS_ERROR,
-                                    errorDetails: primaryText ? undefined : "Generation failed",
+                                    errorDetails: primaryText ? undefined : failedTexts[0]?.errorDetails || "Generation failed",
                                 },
                             };
                         }
                         return node;
                     }),
                 );
-                if (!firstText) throw new PluginError("PLUGIN_OPERATION_FAILED");
             } catch (error) {
                 if (webVideoSubmissionId) {
                     releaseWebSubmission(rootId, webVideoSubmissionId);

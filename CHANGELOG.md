@@ -53,6 +53,7 @@
 + [Added] Canvas adds a Tags node that generates a comma-separated tag list from a connected image with the configured text model, with an "E.g.: rose, watercolor, painting, fanart, tutorial" placeholder, a copy button, text-resource support for downstream Text, Agent, and export use, and a "Generate tags" action in the image toolbar that creates a connected Tags node and starts generation.
 + [Added] `install.sh` installs the self-contained CLI local edition from a repository checkout into `~/.local/share/infinite-canvas/app`, adds the `~/.local/bin/infinite-canvas` launcher and an optional desktop entry, and checks Node.js 22+ and pnpm 12.6.0.
 + [Added] A multi-stage Docker image for the CLI local edition (persistent `/data` volume, port 17371, non-root runtime, health check, loopback-only Compose port binding and local build Compose file) publishes to `ghcr.io/steimerbyte/infinite-canvas`, adds a configurable `--host` listen address (default `127.0.0.1`), and moves the pure Web image to `Dockerfile.web`.
++ [Fixed] Model calls and image generation work again on Node versions that only provide the `--permission` flag (such as 24.24.0), and failed image or text generations keep the real model error message instead of the generic plugin error.
 
 ## v1.0.0 - 2026-11-24
 
