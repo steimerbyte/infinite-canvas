@@ -40,6 +40,7 @@ export function visitNodeMedia(node: CanvasNodeData, visit: (resource: NodeMedia
     for (const file of meta.attachments ?? []) visit({ collection: "media", key: file.storageKey }, file);
     for (const image of meta.images ?? []) if (image.storageKey) visit({ collection: "images", key: image.storageKey }, image);
     for (const ref of meta.references ?? []) if ("storageKey" in ref) visit({ collection: ref.kind === "image" ? "images" : "media", key: ref.storageKey }, ref);
+    if (node.type === CanvasNodeType.Sketch && meta.sketch?.underlay?.storageKey) visit({ collection: "images", key: meta.sketch.underlay.storageKey }, meta.sketch.underlay);
 }
 
 export function canvasNodeMedia(nodes: readonly CanvasNodeData[]): NodeMedia[] {

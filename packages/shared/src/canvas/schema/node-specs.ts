@@ -36,6 +36,10 @@ export const NODE_SPECS = {
         width: 340, height: 240, title: "Signature",
         metadata: { content: "", status: "idle", mediaKind: "image" },
     },
+    [CanvasNodeType.Sketch]: {
+        width: 560, height: 360, title: "Sketch",
+        metadata: { content: "", status: "idle" },
+    },
     [CanvasNodeType.Tags]: {
         width: 340, height: 220, title: "Tags",
         metadata: { content: "", status: "idle" },

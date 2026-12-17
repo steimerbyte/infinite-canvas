@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { pluginJsonSchema, projectDomainDeclarationSchema, type PluginJsonValue } from "../../plugins.js";
 import { canvasLutReferenceSchema, imageOpsSchema, imageTransformSchema } from "../image-ops/types.js";
+import { sketchMetadataSchema } from "../sketch/schema.js";
 export { canvasLutReferenceSchema };
 export type { CanvasLutReference, ImageAdjustOp, ImageLutOp, ImageOp, ImageRotation, ImageTransform } from "../image-ops/types.js";
 
 export enum CanvasNodeType {
-    Image = "image", Text = "text", Video = "video", Audio = "audio", Group = "group", Processing = "processing", Signature = "signature", Tags = "tags",
+    Image = "image", Text = "text", Video = "video", Audio = "audio", Group = "group", Processing = "processing", Signature = "signature", Sketch = "sketch", Tags = "tags",
 }
 export type CanvasNodeTypeId = CanvasNodeType | (string & {});
 export const positionSchema = z.object({ x: z.number().finite(), y: z.number().finite() });
@@ -94,6 +95,7 @@ export const nodeMetadataSchema = z.object({
     lutMix: z.number().min(0).max(1).optional(),
     imageOps: imageOpsSchema.optional(),
     imageTransform: imageTransformSchema.optional(),
+    sketch: sketchMetadataSchema.optional(),
     processingSignature: z.string().optional(),
 }).passthrough();
 export type CanvasNodeMetadata = z.infer<typeof nodeMetadataSchema>;
