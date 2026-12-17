@@ -6,9 +6,13 @@ The proxy only forwards: it does not rewrite request bodies, does not validate A
 
 ## Usage
 
+Start the proxy with the origin of the Infinite Canvas web page you use:
+
 ```bash
-npx @basketikun/canvas-proxy@latest
+npx @basketikun/canvas-proxy@latest --allow-origin http://localhost:3000
 ```
+
+Use the page's exact origin (scheme, host and port, for example `https://canvas.example.com`). The copy button under "Settings → Local Proxy" includes the current site origin automatically.
 
 It listens on `http://127.0.0.1:23210` by default. Enter this address in Infinite Canvas under "Settings → Local Proxy" and turn it on.
 
@@ -17,10 +21,10 @@ Include `@latest` because npx caches downloaded versions; without it, you may ke
 Optional arguments:
 
 ```bash
-npx @basketikun/canvas-proxy@latest --port 23210 --host 127.0.0.1
+npx @basketikun/canvas-proxy@latest --port 23210 --host 127.0.0.1 --allow-origin http://localhost:3000 --allow-origin https://canvas.example.com
 ```
 
-The `PORT` / `HOST` environment variables are also supported.
+`--allow-origin` may be repeated or given a comma-separated list. The `PORT`, `HOST` and `ALLOWED_ORIGINS` (comma-separated origins) environment variables are also supported. Without configured allowed origins, browser requests carrying an `Origin` header are rejected with `403` and no CORS headers are returned; wildcards such as `*` are not supported.
 
 ## Forwarding Rules
 
@@ -31,11 +35,15 @@ http://127.0.0.1:23210/https://api.openai.com/v1/models
         └─── proxy address ──┘└────── target address ──────┘
 ```
 
-The request method, request headers (except hop-by-hop headers such as `host`), and request body are forwarded as-is; the response status code, response headers, and response body are returned as-is, with permissive CORS headers added. SSE streaming responses are passed through chunk by chunk without buffering.
+The request method, request headers (except hop-by-hop headers such as `host`, and browser `cookie`/`cookie2` headers), and request body are forwarded as-is; the response status code, response headers, and response body are returned as-is, with CORS headers added only for configured origins. SSE streaming responses are passed through chunk by chunk without buffering.
 
-Requesting the root path `/` returns proxy version information for connectivity checks and is not recorded in the forwarding log.
+Requests with an `Origin` header that is not in the allowlist are rejected with `403`. Browser preflight `OPTIONS` requests are answered directly for allowed origins. Requests without an `Origin` header (for example command-line tools) are allowed.
 
-Sync uses a separate path `/_sync/<encodeURIComponent(full target address)>`. The proxy only decodes the outer encoding, preserving percent signs in file names and already-encoded path segments within the target address. Sync requests may carry authentication headers required by the remote; local cookies, workspace passphrases, and proxy authentication headers are removed, and the upstream `Set-Cookie` is not returned either. If the remote requires a redirect, sync stops; enter the final service address in the connection settings.
+Targets on `localhost`, loopback or unspecified addresses, this machine's hostname, and host names resolving to loopback are rejected with `403`. LAN and private-network targets remain allowed for local model services. Redirects are re-validated against the same rules, and `Authorization` is not forwarded when a redirect changes origin.
+
+Requesting the root path `/` returns proxy version information for connectivity checks and is not recorded in the forwarding log; the same origin allowlist applies.
+
+Sync uses a separate path `/_sync/<encodeURIComponent(full target address)>`. The proxy only decodes the outer encoding, preserving percent signs in file names and already-encoded path segments within the target address. The same origin allowlist and loopback target checks apply. Sync requests may carry authentication headers required by the remote; local cookies, workspace passphrases, proxy authentication headers, `Origin` and `Referer` are removed, and the upstream `Set-Cookie` is not returned either. If the remote requires a redirect, sync stops; enter the final service address in the connection settings.
 
 Sync responses carry `x-canvas-sync-proxy: 1`. An older proxy returns ordinary version information for unknown paths, and the workbench will stop the operation; in that case, start the new proxy with the command above and retry. Actual `OPTIONS` probes are forwarded to the selected service; cross-origin preflight requests with `Access-Control-Request-Method` from the browser are answered directly by the proxy. Canceling a sync also aborts in-flight network reads.
 
@@ -53,7 +61,9 @@ Logs are printed when upstream response headers arrive, so streaming requests ap
 
 ## Security Notes
 
-The proxy listens on `127.0.0.1` only by default, accessible only from this machine. It forwards any request to any address; do not expose it to the public internet with `--host 0.0.0.0`. API keys are still held by the browser and forwarded with requests; the proxy itself does not store them.
+The proxy listens on `127.0.0.1` only by default, accessible only from this machine. Starting with `--host` / `HOST` set to a non-loopback address prints a warning because the proxy has no authentication.
+
+Cross-origin browser access is restricted to explicitly configured origins (`--allow-origin` / `ALLOWED_ORIGINS`). Requests from other origins are rejected, browser cookies are not forwarded, and loopback targets are blocked. Any other target address can still be forwarded, so do not expose the proxy to the public internet. API keys are still held by the browser and forwarded with requests; the proxy itself does not store them.
 
 ## Requirements
 

@@ -172,7 +172,7 @@ The "Assets" page stores your own text, image, video, and audio assets and suppo
 - Channels and groups can be switched from a list on desktop and from a dropdown on narrow screens. When deleting with the keyboard, the confirmation dialog focuses "Cancel" first; Tab can also be used to select "Confirm".
 - Each group stores its API key independently. On Web, saved keys can be toggled visible; the CLI shows whether one is set, and you can enter a new value to replace it or click "Clear Key".
 - Channel groups allow manually adding or fetching models, filtering by name, and configuring purposes and call scripts. Searching for other names preserves existing selections; switching groups clears the selection.
-- On Web-only, you can copy the startup command, set the address, and test the connection in "Local Proxy". The toggle and address take effect after saving successfully and can be used for model requests, WebDAV, and remote assets. The CLI and desktop workbench automatically use their own service.
+- On Web-only, you can copy the startup command (which allows the current site origin), set the address, and test the connection in "Local Proxy". The proxy rejects other browser origins and loopback targets. The toggle and address take effect after saving successfully and can be used for model requests, WebDAV, and remote assets. The CLI and desktop workbench automatically use their own service.
 - Reference assets that need public links can be uploaded to a configured S3-compatible object store. Supports two bucket addressing styles; existing public links can be used directly. Files are only sent after saving the upload configuration.
 
 ## Runtime Mode Differences

@@ -28,7 +28,7 @@ Electron opens the CLI's local UI in a separate window. Exit the CLI using the s
 pnpm dev:web
 ```
 
-Pure Web defaults to `http://localhost:3000`; business data, channels, and credentials are stored in the current browser. AI requests are sent by the browser; external Agent connections are not supported.
+Pure Web defaults to `http://localhost:3000`; business data, channels, and credentials are stored in the current browser. AI requests are sent by the browser; external Agent connections are not supported. When using the local proxy in development, start it with `--allow-origin http://localhost:3000` (the Local Proxy settings copy button includes the current origin automatically).
 
 ## Plugin preview and installation acceptance
 
