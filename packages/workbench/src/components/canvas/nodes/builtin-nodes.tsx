@@ -1,4 +1,4 @@
-import { FileText, FolderPlus, Group, Image as ImageIcon, Minus, Music2, PenLine, Plus, SlidersHorizontal, Tags as TagsIcon, Video } from "lucide-react";
+import { FileText, FolderPlus, Group, Image as ImageIcon, Minus, Music2, PencilLine, PenLine, Plus, SlidersHorizontal, Tags as TagsIcon, Video } from "lucide-react";
 
 import { NODE_SPECS } from "@infinite-canvas/shared/canvas/schema/node-specs";
 import { registerNodeDefinitions } from "@workbench/lib/canvas/node-registry";
@@ -16,7 +16,9 @@ import { registerBuiltinMediaTools } from "./builtin-media-tools";
 import { registerBuiltinNodeTools } from "./builtin-node-tools";
 import { registerBuiltinProcessingTools } from "./builtin-processing-tools";
 import { registerBuiltinSignatureTools } from "./builtin-signature-tools";
+import { registerBuiltinSketchTools } from "./builtin-sketch-tools";
 import { registerBuiltinTagsTools } from "./builtin-tags-tools";
+import { SketchContent } from "./sketch";
 import { TagsContent } from "./tags";
 import { registerBuiltinToolGroup, type BuiltinToolEntry } from "./builtin-tool-registry";
 import { ProcessingContent, ProcessingPanel } from "./processing";
@@ -34,6 +36,7 @@ const BUILTIN_DEFINITIONS: CanvasNodeDefinition[] = ([
     { type: CanvasNodeType.Processing, title: "Processing", description: "Apply a LUT to an image", icon: <SlidersHorizontal className={iconClass} />, connectionCreateTitle: "Processing", sidePanelFilter: "Processing", Content: ProcessingContent, Panel: ProcessingPanel, contentOverflow: "visible", appearance: (node: ReadonlyCanvasNode) => node.metadata?.storageKey || node.metadata?.content ? { background: "transparent", border: "none", bottomGradient: false } : { background: "fill", border: "normal", bottomGradient: true }, minimapColor: "#eab308", keepAspectRatio: (node: ReadonlyCanvasNode) => !node.metadata?.freeResize, autoOpenPanel: true },
     { type: CanvasNodeType.Signature, title: "Signature", description: "Upload a handwritten signature PNG", icon: <PenLine className={iconClass} />, sidePanelFilter: "Signatures", Content: SignatureContent, Panel: SignaturePanel, contentOverflow: "visible", appearance: (node: ReadonlyCanvasNode) => node.metadata?.storageKey || node.metadata?.content ? { background: "transparent", border: "none", bottomGradient: false } : { background: "fill", border: "normal", bottomGradient: true }, minimapColor: "#ec4899", keepAspectRatio: (node: ReadonlyCanvasNode) => !node.metadata?.freeResize, autoOpenPanel: true },
     { type: CanvasNodeType.Tags, title: "Tags", description: "Generate descriptive tags from an image", icon: <TagsIcon className={iconClass} />, connectionCreateTitle: "Generate tags", sidePanelFilter: "Tags", Content: TagsContent, contentOverflow: "visible", appearance: () => ({ background: "fill", border: "normal", bottomGradient: false }), minimapColor: "#06b6d4", hidePanel: true },
+    { type: CanvasNodeType.Sketch, title: "Sketch", description: "Sketch wireframes and mock-ups", icon: <PencilLine className={iconClass} />, sidePanelFilter: "Sketches", Content: SketchContent, contentOverflow: "hidden", appearance: { background: "fill", border: "normal", bottomGradient: false }, minimapColor: "#0ea5e9", hidePanel: true },
 ] satisfies Omit<CanvasNodeDefinition, "defaultSize">[]).map((def) => {
     const spec = NODE_SPECS[def.type];
     return { ...def, title: spec.title, defaultSize: { width: spec.width, height: spec.height }, defaultMetadata: spec.metadata };
@@ -49,6 +52,7 @@ export function registerBuiltinNodes() {
     registerBuiltinNodeTools();
     registerBuiltinProcessingTools();
     registerBuiltinSignatureTools();
+    registerBuiltinSketchTools();
     registerBuiltinTagsTools();
     for (const kind of ["text", "image", "video", "audio"] as const) builtinPlugin.extensions.contribute(nodeResources, {
         id: `builtin:${kind}-resource`,

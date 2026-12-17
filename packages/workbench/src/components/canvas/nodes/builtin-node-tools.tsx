@@ -12,6 +12,7 @@ const EXCLUDED_NODE_TYPES = new Set<string>([
     CanvasNodeType.Audio,
     CanvasNodeType.Processing,
     CanvasNodeType.Signature,
+    CanvasNodeType.Sketch,
     CanvasNodeType.Tags,
 ]);
 
