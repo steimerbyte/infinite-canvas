@@ -55,7 +55,7 @@ function compactNodes(nodes: CanvasNode[], allNodes: CanvasNode[], detail = fals
         const content = node.type === "text" || node.type === "tags" ? data.content as string | undefined : undefined;
         const truncated = !detail && content !== undefined && content.length > 240;
         const keys = detail
-            ? ["status", "groupId", "generationType", "model", "reasoningEffort", "size", "quality", "background", "count", "textCount", "seconds", "vquality", "generateAudio", "watermark", "videoMode", "audioVoice", "audioFormat", "audioSpeed", "audioInstructions", "mediaKind", "naturalWidth", "naturalHeight", "durationMs", "mimeType", "storageKey", "bytes", "fileName", "hasAlpha", "primaryImageId", "primaryTextId", "freeResize", "fontSize", "lut", "lutMix", "imageOps", "imageTransform", "processingSignature"]
+            ? ["status", "groupId", "generationType", "model", "reasoningEffort", "size", "quality", "background", "count", "textCount", "seconds", "vquality", "generateAudio", "watermark", "videoMode", "audioVoice", "audioFormat", "audioSpeed", "audioInstructions", "mediaKind", "naturalWidth", "naturalHeight", "durationMs", "mimeType", "storageKey", "bytes", "fileName", "hasAlpha", "primaryImageId", "primaryTextId", "freeResize", "fontSize", "lut", "lutMix", "imageOps", "imageTransform", "processingSignature", "textLayer"]
             : ["status", "groupId"];
         return {
             id: node.id, type: node.type, title: node.title, position: node.position, width: node.width, height: node.height,

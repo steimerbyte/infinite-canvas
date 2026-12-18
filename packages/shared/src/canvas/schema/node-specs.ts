@@ -1,4 +1,5 @@
 import { CanvasNodeType, type CanvasNodeMetadata } from "./canvas.js";
+import { defaultTextLayer } from "../text-layer/schema.js";
 
 type CanvasNodeSpec = {
     width: number;
@@ -43,6 +44,10 @@ export const NODE_SPECS = {
     [CanvasNodeType.Tags]: {
         width: 340, height: 220, title: "Tags",
         metadata: { content: "", status: "idle" },
+    },
+    [CanvasNodeType.TextLayer]: {
+        width: 420, height: 300, title: "Text Layer",
+        metadata: { content: "", status: "idle", textLayer: defaultTextLayer() },
     },
 } satisfies Record<CanvasNodeType, CanvasNodeSpec>;
 

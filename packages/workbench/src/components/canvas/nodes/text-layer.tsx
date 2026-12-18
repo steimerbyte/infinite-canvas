@@ -1,0 +1,653 @@
+import { memo, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { AlignCenter, AlignLeft, AlignRight, ImagePlus, LoaderCircle, Maximize2, RotateCcw, Type } from "lucide-react";
+import { toast } from "sonner";
+import type { CanvasNodeContentProps, CanvasNodeContext, CanvasNodePanelProps } from "@infinite-canvas/plugin-sdk";
+import { canvasApply } from "@infinite-canvas/plugin-sdk/builtin";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@infinite-canvas/plugin-sdk/ui/select";
+import { Switch } from "@infinite-canvas/plugin-sdk/ui/switch";
+import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
+import { CanvasNodeType } from "@infinite-canvas/shared/canvas/schema/canvas";
+import { transformDimensions } from "@infinite-canvas/shared/canvas/image-ops/transform";
+import { defaultTextLayer, normalizeTextLayer, TEXT_LAYER_FONT_SIZE_MAX, TEXT_LAYER_FONT_SIZE_MIN, TEXT_LAYER_LINE_HEIGHT_MAX, TEXT_LAYER_LINE_HEIGHT_MIN, type TextLayerAlign, type TextLayerMetadata } from "@infinite-canvas/shared/canvas/text-layer/schema";
+import { getPluginErrorMessage } from "@infinite-canvas/shared/plugins";
+import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
+import { useImagePreviewUrl } from "@workbench/hooks/use-image-display-source";
+import type { CanvasTheme as WorkbenchCanvasTheme } from "@workbench/lib/canvas-theme";
+import {
+    availableFontWeights,
+    ensureOfflineFont,
+    fontWeightLabel,
+    nearestFontWeight,
+    resolveOfflineFont,
+    type ResolvedOfflineFont,
+} from "@workbench/lib/canvas/fonts/runtime";
+import {
+    clearTextLayerRenderError,
+    computeTextLayerLayout,
+    drawTextLayer,
+    getTextLayerRenderState,
+    renderTextLayer,
+    sourceImageTransform,
+    subscribeTextLayerRender,
+    textLayerErrorMessage,
+} from "@workbench/lib/canvas/text-layer";
+import { findImageUpstream } from "@workbench/lib/canvas/lut/apply";
+import { OrientedImage } from "../oriented-image";
+import { TextLayerFontPicker } from "./text-layer-font-picker";
+
+const DEFAULT_TEXT_LAYER = defaultTextLayer();
+const ALIGN_OPTIONS: readonly { value: TextLayerAlign; label: string; Icon: typeof AlignLeft }[] = [
+    { value: "left", label: "Left", Icon: AlignLeft },
+    { value: "center", label: "Center", Icon: AlignCenter },
+    { value: "right", label: "Right", Icon: AlignRight },
+];
+
+type TextLayerDrag = {
+    mode: "move" | "resize";
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startX: number;
+    startY: number;
+    startFontSize: number;
+    stageWidth: number;
+    stageHeight: number;
+    stageScale: number;
+    naturalHeight: number;
+    base: TextLayerMetadata;
+    moved: boolean;
+    latest: { x: number; y: number; fontSize: number };
+};
+
+/** Selector snapshot: re-render only when the layer, upstream image, or node box changes (not on pan/zoom). */
+function useTextLayerContentSnapshot(ctx: CanvasNodeContext) {
+    const read = useCallback(() => {
+        const node = ctx.getNode(ctx.node.id) ?? ctx.node;
+        const source = findImageUpstream(ctx.getSnapshot(), node.id, ctx.scope);
+        return JSON.stringify([
+            node.title ?? "",
+            node.width,
+            node.height,
+            normalizeTextLayer(node.metadata?.textLayer),
+            source?.node.id ?? "",
+            source?.node.title ?? "",
+            source?.resource.storageKey ?? "",
+            source?.resource.url ?? "",
+            sourceImageTransform(source) ?? null,
+        ]);
+    }, [ctx]);
+    return useSyncExternalStore(ctx.subscribe, read, read);
+}
+
+function useTextLayerPanelSnapshot(ctx: CanvasNodeContext) {
+    const read = useCallback(() => {
+        const node = ctx.getNode(ctx.node.id) ?? ctx.node;
+        const source = findImageUpstream(ctx.getSnapshot(), node.id, ctx.scope);
+        return JSON.stringify([
+            node.title ?? "",
+            normalizeTextLayer(node.metadata?.textLayer),
+            source?.node.id ?? "",
+            source?.node.title ?? "",
+            source?.resource.storageKey ?? "",
+            source?.resource.url ?? "",
+            sourceImageTransform(source) ?? null,
+        ]);
+    }, [ctx]);
+    return useSyncExternalStore(ctx.subscribe, read, read);
+}
+
+function sameTextLayerContext(prev: CanvasNodeContext, next: CanvasNodeContext) {
+    return prev.node.id === next.node.id && prev.theme === next.theme && prev.scope === next.scope && prev.commands === next.commands && prev.isSelected === next.isSelected;
+}
+
+function useTextLayerUpdater(ctx: CanvasNodeContext) {
+    return useCallback((patch: Partial<TextLayerMetadata>, coalesceKey?: string) => {
+        const current = ctx.getNode(ctx.node.id) ?? ctx.node;
+        const textLayer = { ...normalizeTextLayer(current.metadata?.textLayer), ...patch };
+        clearTextLayerRenderError(ctx.node.id);
+        return ctx.commands.execute(canvasApply, {
+            ops: [{ type: "update_node", id: ctx.node.id, metadata: { textLayer } }],
+            ...(coalesceKey ? { coalesceKey } : {}),
+        }, { scope: ctx.scope }).then(() => undefined, (error) => {
+            if (ctx.scope.signal.aborted) return;
+            void toast.error(getPluginErrorMessage(error), workbenchMessageOptions.error);
+        });
+    }, [ctx]);
+}
+
+function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
+    const theme = ctx.theme as WorkbenchCanvasTheme;
+    useTextLayerContentSnapshot(ctx);
+    const node = ctx.getNode(ctx.node.id) ?? ctx.node;
+    const layer = normalizeTextLayer(node.metadata?.textLayer);
+    const source = findImageUpstream(ctx.getSnapshot(), node.id, ctx.scope);
+    const update = useTextLayerUpdater(ctx);
+    const renderState = useSyncExternalStore(subscribeTextLayerRender, () => getTextLayerRenderState(node.id), () => getTextLayerRenderState(node.id));
+    const previewUrl = useImagePreviewUrl(source?.resource.storageKey, Boolean(source));
+    const imageSrc = source ? previewUrl ?? source.resource.url : undefined;
+    const [draft, setDraft] = useState<TextLayerMetadata | null>(null);
+    const draftRef = useRef<TextLayerMetadata | null>(null);
+    const [hoveringText, setHoveringText] = useState(false);
+    const [failedSrc, setFailedSrc] = useState<string>();
+    const [loadedImage, setLoadedImage] = useState<{ src: string; width: number; height: number } | null>(null);
+    const [loadedFont, setLoadedFont] = useState<{ result: ResolvedOfflineFont; fontId: string; fontWeight: number } | null>(null);
+    const stageRef = useRef<HTMLDivElement>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const dragRef = useRef<TextLayerDrag | null>(null);
+    const liveLayer = draft ?? layer;
+
+    useEffect(() => {
+        let active = true;
+        const font = resolveOfflineFont(liveLayer.fontId);
+        const weight = nearestFontWeight(font, liveLayer.fontWeight);
+        void ensureOfflineFont(font.id, weight).then((result) => {
+            if (active) setLoadedFont({ result, fontId: font.id, fontWeight: weight });
+        }).catch(() => {
+            if (active) setLoadedFont(null);
+        });
+        return () => { active = false; };
+    }, [liveLayer.fontId, liveLayer.fontWeight]);
+
+    const expectedFont = resolveOfflineFont(liveLayer.fontId);
+    const expectedWeight = nearestFontWeight(expectedFont, liveLayer.fontWeight);
+    const fontReady = Boolean(loadedFont && loadedFont.fontId === expectedFont.id && loadedFont.fontWeight === expectedWeight);
+    const resolvedFont = fontReady && loadedFont ? loadedFont.result : null;
+    const transform = sourceImageTransform(source);
+    const metadataWidth = source?.node.metadata?.naturalWidth;
+    const metadataHeight = source?.node.metadata?.naturalHeight;
+    const loaded = loadedImage?.src === imageSrc ? loadedImage : undefined;
+    const rawWidth = metadataWidth && metadataHeight ? metadataWidth : loaded?.width;
+    const rawHeight = metadataWidth && metadataHeight ? metadataHeight : loaded?.height;
+    const dims = rawWidth && rawHeight ? transformDimensions(rawWidth, rawHeight, transform) : undefined;
+    const layout = dims && resolvedFont ? computeTextLayerLayout(liveLayer, dims.width, dims.height, resolvedFont) : null;
+    const contentWidth = Math.max(1, node.width - 16);
+    const contentHeight = Math.max(1, node.height - 16);
+    const stage = dims ? (() => {
+        const fit = Math.min(contentWidth / dims.width, contentHeight / dims.height);
+        return { width: dims.width * fit, height: dims.height * fit };
+    })() : undefined;
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        if (!layout || !dims || !stage || stage.width <= 0 || stage.height <= 0) {
+            const context = canvas.getContext("2d");
+            if (context) context.clearRect(0, 0, canvas.width, canvas.height);
+            return;
+        }
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const pixelWidth = Math.max(1, Math.round(stage.width * dpr));
+        const pixelHeight = Math.max(1, Math.round(stage.height * dpr));
+        if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+        if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        drawTextLayer(context, layout, (stage.width / dims.width) * dpr);
+    });
+
+    if (!source) return (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 px-4 text-center" style={{ color: theme.node.placeholder }} data-text-layer-empty="">
+            <div className="flex size-12 items-center justify-center rounded-2xl" style={{ background: theme.toolbar.activeBg }}>
+                <Type className="size-5 opacity-40" />
+            </div>
+            <span className="text-[11px] font-medium opacity-75">Connect an image node</span>
+            <span className="text-[10px] opacity-45">Add editable text over the image</span>
+        </div>
+    );
+
+    if (!dims || !stage) {
+        const failed = Boolean(imageSrc && failedSrc === imageSrc);
+        return (
+            <div className="flex h-full w-full items-center justify-center" style={{ color: theme.node.placeholder }} data-text-layer-loading="">
+                {failed ? <Type className="size-6 opacity-40" /> : <LoaderCircle className="size-5 animate-spin opacity-50" />}
+            </div>
+        );
+    }
+
+    const shownSrc = imageSrc && imageSrc !== failedSrc ? imageSrc : undefined;
+    const stageScale = stage.width / dims.width;
+    const hitText = (clientX: number, clientY: number) => {
+        const element = stageRef.current;
+        if (!element || !layout || !layout.hasText) return false;
+        const rect = element.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return false;
+        const x = ((clientX - rect.left) / rect.width) * dims.width;
+        const y = ((clientY - rect.top) / rect.height) * dims.height;
+        const padding = Math.max(4, layout.lineHeightPx * 0.15);
+        return x >= layout.originX - padding && x <= layout.originX + layout.blockWidth + padding && y >= layout.originY - padding && y <= layout.originY + layout.blockHeight + padding;
+    };
+
+    const startDrag = (mode: TextLayerDrag["mode"], event: ReactPointerEvent) => {
+        if (event.button !== 0 || dragRef.current) return;
+        event.preventDefault();
+        event.stopPropagation();
+        stageRef.current?.setPointerCapture(event.pointerId);
+        dragRef.current = {
+            mode,
+            pointerId: event.pointerId,
+            startClientX: event.clientX,
+            startClientY: event.clientY,
+            startX: liveLayer.x,
+            startY: liveLayer.y,
+            startFontSize: liveLayer.fontSize,
+            stageWidth: stage.width,
+            stageHeight: stage.height,
+            stageScale,
+            naturalHeight: dims.height,
+            base: liveLayer,
+            moved: false,
+            latest: { x: liveLayer.x, y: liveLayer.y, fontSize: liveLayer.fontSize },
+        };
+    };
+
+    const startMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+        if (!layout?.hasText || !hitText(event.clientX, event.clientY)) return;
+        startDrag("move", event);
+    };
+
+    const handleStageMouseDown = (event: ReactMouseEvent<HTMLDivElement>) => {
+        if (!layout?.hasText || !hitText(event.clientX, event.clientY)) return;
+        event.preventDefault();
+        event.stopPropagation();
+    };
+
+    const startResize = (event: ReactPointerEvent<HTMLButtonElement>) => {
+        startDrag("resize", event);
+    };
+
+    const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+        const drag = dragRef.current;
+        if (!drag) {
+            const hit = hitText(event.clientX, event.clientY);
+            if (hit !== hoveringText) setHoveringText(hit);
+            return;
+        }
+        if (event.pointerId !== drag.pointerId) return;
+        event.stopPropagation();
+        const dx = event.clientX - drag.startClientX;
+        const dy = event.clientY - drag.startClientY;
+        if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+        drag.moved = true;
+        if (drag.mode === "move") {
+            const x = Math.round(Math.min(1, Math.max(0, drag.startX + dx / drag.stageWidth)) * 10000) / 10000;
+            const y = Math.round(Math.min(1, Math.max(0, drag.startY + dy / drag.stageHeight)) * 10000) / 10000;
+            drag.latest.x = x;
+            drag.latest.y = y;
+            const next = { ...drag.base, x, y };
+            draftRef.current = next;
+            setDraft(next);
+            return;
+        }
+        const fontSize = Math.round(Math.min(TEXT_LAYER_FONT_SIZE_MAX, Math.max(TEXT_LAYER_FONT_SIZE_MIN, drag.startFontSize + (dx + dy) / (2 * drag.stageScale * drag.naturalHeight))) * 10000) / 10000;
+        drag.latest.fontSize = fontSize;
+        const next = { ...drag.base, x: drag.latest.x, y: drag.latest.y, fontSize };
+        draftRef.current = next;
+        setDraft(next);
+    };
+
+    const finishDrag = (event: ReactPointerEvent<HTMLDivElement>, commit: boolean) => {
+        const drag = dragRef.current;
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        event.stopPropagation();
+        dragRef.current = null;
+        try { stageRef.current?.releasePointerCapture(event.pointerId); } catch {}
+        const final = draftRef.current;
+        if (commit && drag.moved && final) {
+            void update({ x: final.x, y: final.y, fontSize: final.fontSize }).finally(() => {
+                if (draftRef.current === final) {
+                    draftRef.current = null;
+                    setDraft(null);
+                }
+            });
+            return;
+        }
+        draftRef.current = null;
+        setDraft(null);
+    };
+
+    const block = layout?.hasText ? {
+        left: layout.originX * stageScale,
+        top: layout.originY * stageScale,
+        width: layout.blockWidth * stageScale,
+        height: layout.blockHeight * stageScale,
+    } : undefined;
+    const handle = block ? {
+        left: Math.min(Math.max(9, stage.width - 9), Math.max(9, block.left + block.width)),
+        top: Math.min(Math.max(9, stage.height - 9), Math.max(9, block.top + block.height)),
+    } : undefined;
+
+    return (
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit] p-1.5" data-text-layer-node="">
+            <div
+                ref={stageRef}
+                className="relative select-none"
+                data-text-layer-stage=""
+                style={{ width: stage.width, height: stage.height, cursor: hoveringText ? "move" : undefined, touchAction: "none" }}
+                onPointerDown={startMove}
+                onMouseDown={handleStageMouseDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={(event) => finishDrag(event, true)}
+                onPointerCancel={(event) => finishDrag(event, false)}
+                onPointerLeave={() => { if (!dragRef.current) setHoveringText(false); }}
+                onLostPointerCapture={(event) => {
+                    if (dragRef.current?.pointerId !== event.pointerId) return;
+                    dragRef.current = null;
+                    draftRef.current = null;
+                    setDraft(null);
+                }}
+            >
+                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                    {shownSrc ? (
+                        <OrientedImage
+                            src={shownSrc}
+                            alt={node.title}
+                            draggable={false}
+                            decoding="async"
+                            width={rawWidth}
+                            height={rawHeight}
+                            transform={transform}
+                            box={{ width: stage.width, height: stage.height }}
+                            onLoad={(event) => {
+                                const image = event.currentTarget;
+                                if (shownSrc && image.naturalWidth > 0 && image.naturalHeight > 0) setLoadedImage({ src: shownSrc, width: image.naturalWidth, height: image.naturalHeight });
+                            }}
+                            onError={() => setFailedSrc(shownSrc)}
+                            onDragStart={(event) => event.preventDefault()}
+                            className="pointer-events-none absolute inset-0 block h-full w-full select-none object-contain"
+                        />
+                    ) : (
+                        <div className="grid size-full place-items-center" style={{ color: theme.node.placeholder }}><Type className="size-6 opacity-40" /></div>
+                    )}
+                    <canvas ref={canvasRef} aria-label="Text layer preview" data-text-layer-preview="" className="pointer-events-none absolute inset-0 h-full w-full" />
+                    {ctx.isSelected && block ? (
+                        <div
+                            className="pointer-events-none absolute border border-dashed"
+                            data-text-layer-selection=""
+                            style={{ left: block.left, top: block.top, width: block.width, height: block.height, borderColor: theme.node.activeStroke }}
+                        />
+                    ) : null}
+                </div>
+                {ctx.isSelected && handle ? (
+                    <button
+                        type="button"
+                        aria-label="Resize text"
+                        title="Drag to resize text"
+                        data-text-layer-handle=""
+                        onPointerDown={startResize}
+                        onMouseDown={(event) => event.stopPropagation()}
+                        onClick={(event) => event.stopPropagation()}
+                        className="absolute z-10 inline-flex size-[18px] -translate-x-1/2 -translate-y-1/2 cursor-nwse-resize items-center justify-center rounded-full border shadow"
+                        style={{ left: handle.left, top: handle.top, background: theme.toolbar.panel, borderColor: theme.node.activeStroke, color: theme.node.text, touchAction: "none" }}
+                    >
+                        <Maximize2 className="size-2.5" />
+                    </button>
+                ) : null}
+                {liveLayer.text.trim() && !fontReady ? (
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                        <LoaderCircle className="size-5 animate-spin opacity-70" />
+                    </div>
+                ) : null}
+            </div>
+            {!liveLayer.text.trim() ? (
+                <div
+                    className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-medium backdrop-blur"
+                    data-text-layer-hint=""
+                    style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+                >
+                    Add text in the panel
+                </div>
+            ) : null}
+            {renderState.status === "loading" ? (
+                <div
+                    className="pointer-events-none absolute right-2 top-2 z-20 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-medium backdrop-blur"
+                    data-text-layer-rendering=""
+                    style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+                >
+                    <LoaderCircle className="size-3 animate-spin" />Rendering…
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+export const TextLayerContent = memo(TextLayerContentImpl, (prev, next) => sameTextLayerContext(prev.ctx, next.ctx));
+
+function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
+    const theme = ctx.theme as WorkbenchCanvasTheme;
+    useTextLayerPanelSnapshot(ctx);
+    const node = ctx.getNode(ctx.node.id) ?? ctx.node;
+    const layer = normalizeTextLayer(node.metadata?.textLayer);
+    const source = findImageUpstream(ctx.getSnapshot(), node.id, ctx.scope);
+    const update = useTextLayerUpdater(ctx);
+    const renderState = useSyncExternalStore(subscribeTextLayerRender, () => getTextLayerRenderState(node.id), () => getTextLayerRenderState(node.id));
+    const textId = useId();
+    const weightId = useId();
+    const sizeId = useId();
+    const lineHeightId = useId();
+    const colorId = useId();
+    const opacityId = useId();
+    const maxWidthId = useId();
+    const selectedFont = resolveOfflineFont(layer.fontId);
+    const weights = availableFontWeights(selectedFont);
+    const transform = sourceImageTransform(source);
+    const rawWidth = source?.node.metadata?.naturalWidth;
+    const rawHeight = source?.node.metadata?.naturalHeight;
+    const dims = rawWidth && rawHeight ? transformDimensions(rawWidth, rawHeight, transform) : undefined;
+    const snapshot = ctx.getSnapshot();
+    const output = layer.outputNodeId ? snapshot.nodes.find((item) => item.id === layer.outputNodeId) : undefined;
+    const outputConnected = Boolean(output?.type === CanvasNodeType.Image && snapshot.connections.some((edge) => edge.fromNodeId === node.id && edge.toNodeId === output.id));
+    const loading = renderState.status === "loading";
+    const canRender = Boolean(source && layer.text.trim() && !loading);
+    const renderError = renderState.status === "error" ? renderState.error : undefined;
+    const applyLayerChange = (patch: Partial<TextLayerMetadata>, field: string) => {
+        void update(patch, `text-layer:${node.id}:${field}`);
+    };
+    const selectFont = (fontId: string) => {
+        const font = resolveOfflineFont(fontId);
+        applyLayerChange({ fontId: font.id, fontWeight: nearestFontWeight(font, layer.fontWeight) }, "font");
+    };
+    const onRender = () => {
+        if (!canRender) return;
+        void renderTextLayer(ctx).catch((error) => {
+            if (ctx.scope.signal.aborted) return;
+            void toast.error(textLayerErrorMessage(error), workbenchMessageOptions.error);
+        });
+    };
+    const reset = DEFAULT_TEXT_LAYER;
+    const statusText = !source
+        ? "Connect an image node to preview and render."
+        : `Source: ${source.node.title || "Image"}${dims ? ` · ${dims.width} × ${dims.height}` : ""}${outputConnected && output ? ` → ${output.title || "Image"}` : ""}`;
+
+    return (
+        <div
+            data-canvas-no-zoom
+            data-text-layer-panel=""
+            className="rounded-2xl border p-3 shadow-2xl backdrop-blur"
+            style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+            onMouseDown={(event) => event.stopPropagation()}
+            onPointerDown={(event) => event.stopPropagation()}
+            onWheel={(event) => event.stopPropagation()}
+        >
+            <div className="grid grid-cols-[minmax(0,1fr)_264px] gap-3">
+                <div className="min-w-0 space-y-2.5">
+                    <div className="space-y-1">
+                        <label htmlFor={textId} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Text</label>
+                        <Textarea
+                            id={textId}
+                            value={layer.text}
+                            onChange={(event) => applyLayerChange({ text: event.currentTarget.value }, "text")}
+                            placeholder="Add text over the image…"
+                            rows={3}
+                            className="min-h-[68px] max-h-[140px] resize-y border px-2.5 py-2 text-xs"
+                            style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+                        />
+                    </div>
+                    <TextLayerFontPicker selectedFontId={selectedFont.id} onSelect={selectFont} theme={theme} />
+                </div>
+                <div className="min-w-0 space-y-2">
+                    <div className="space-y-1">
+                        <label htmlFor={weightId} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Weight</label>
+                        <Select value={String(nearestFontWeight(selectedFont, layer.fontWeight))} onValueChange={(value) => applyLayerChange({ fontWeight: Number(value) }, "weight")}>
+                            <SelectTrigger id={weightId} size="sm" aria-label="Font weight" className="h-8 w-full border text-xs" style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}>
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent position="popper" className="z-[1200]" style={{ background: theme.toolbar.panel, color: theme.node.text, borderColor: theme.toolbar.border }}>
+                                {weights.map((weight) => <SelectItem key={weight} value={String(weight)}>{fontWeightLabel(weight)} ({weight})</SelectItem>)}
+                            </SelectContent>
+                        </Select>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                        <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                                <label htmlFor={sizeId}>Size</label>
+                                <span className="tabular-nums opacity-80">{Math.round(layer.fontSize * 100)}%</span>
+                            </div>
+                            <input
+                                id={sizeId}
+                                type="range"
+                                min={TEXT_LAYER_FONT_SIZE_MIN}
+                                max={TEXT_LAYER_FONT_SIZE_MAX}
+                                step={0.005}
+                                value={layer.fontSize}
+                                className="w-full cursor-pointer"
+                                style={{ accentColor: theme.toolbar.activeText }}
+                                onChange={(event) => applyLayerChange({ fontSize: Number(event.currentTarget.value) }, "size")}
+                            />
+                        </div>
+                        <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                                <label htmlFor={lineHeightId}>Line height</label>
+                                <span className="tabular-nums opacity-80">{layer.lineHeight.toFixed(2)}×</span>
+                            </div>
+                            <input
+                                id={lineHeightId}
+                                type="range"
+                                min={TEXT_LAYER_LINE_HEIGHT_MIN}
+                                max={TEXT_LAYER_LINE_HEIGHT_MAX}
+                                step={0.05}
+                                value={layer.lineHeight}
+                                className="w-full cursor-pointer"
+                                style={{ accentColor: theme.toolbar.activeText }}
+                                onChange={(event) => applyLayerChange({ lineHeight: Number(event.currentTarget.value) }, "lineHeight")}
+                            />
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-3">
+                        <div className="space-y-1">
+                            <label htmlFor={colorId} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Color</label>
+                            <div className="flex h-8 items-center gap-2">
+                                <input
+                                    id={colorId}
+                                    type="color"
+                                    value={layer.color}
+                                    aria-label="Text color"
+                                    className="h-7 w-9 cursor-pointer rounded-lg border bg-transparent p-0.5"
+                                    style={{ borderColor: theme.toolbar.border }}
+                                    onChange={(event) => applyLayerChange({ color: event.currentTarget.value }, "color")}
+                                />
+                                <span className="font-mono text-[10px] uppercase opacity-60">{layer.color}</span>
+                            </div>
+                        </div>
+                        <div className="space-y-1">
+                            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                                <label htmlFor={opacityId}>Opacity</label>
+                                <span className="tabular-nums opacity-80">{Math.round(layer.opacity * 100)}%</span>
+                            </div>
+                            <input
+                                id={opacityId}
+                                type="range"
+                                min={0}
+                                max={1}
+                                step={0.01}
+                                value={layer.opacity}
+                                className="h-8 w-full cursor-pointer"
+                                style={{ accentColor: theme.toolbar.activeText }}
+                                onChange={(event) => applyLayerChange({ opacity: Number(event.currentTarget.value) }, "opacity")}
+                            />
+                        </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                        <div className="space-y-1">
+                            <span className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Align</span>
+                            <div className="inline-flex items-center gap-0.5 rounded-full border p-0.5" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
+                                {ALIGN_OPTIONS.map(({ value, label, Icon }) => {
+                                    const active = layer.align === value;
+                                    return (
+                                        <button
+                                            key={value}
+                                            type="button"
+                                            aria-label={`Align ${label.toLowerCase()}`}
+                                            title={`Align ${label.toLowerCase()}`}
+                                            aria-pressed={active}
+                                            className="inline-flex size-7 items-center justify-center rounded-full transition"
+                                            style={{ background: active ? theme.toolbar.activeBg : undefined, color: active ? theme.toolbar.activeText : theme.node.text }}
+                                            onClick={() => applyLayerChange({ align: value }, "align")}
+                                        >
+                                            <Icon className="size-3.5" />
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        <div className="space-y-1">
+                            <span className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Wrap</span>
+                            <div className="flex h-8 items-center">
+                                <Switch
+                                    size="sm"
+                                    checked={layer.wrap}
+                                    aria-label="Wrap text"
+                                    onCheckedChange={(checked) => applyLayerChange({ wrap: checked }, "wrap")}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="space-y-1">
+                        <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                            <label htmlFor={maxWidthId}>Max width</label>
+                            <span className="tabular-nums opacity-80">{Math.round(layer.maxWidth * 100)}%</span>
+                        </div>
+                        <input
+                            id={maxWidthId}
+                            type="range"
+                            min={0.05}
+                            max={1}
+                            step={0.01}
+                            value={layer.maxWidth}
+                            disabled={!layer.wrap}
+                            title="Wrapping width as a share of image width"
+                            className="w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                            style={{ accentColor: theme.toolbar.activeText }}
+                            onChange={(event) => applyLayerChange({ maxWidth: Number(event.currentTarget.value) }, "maxWidth")}
+                        />
+                    </div>
+                    <button
+                        type="button"
+                        disabled={layer.x === reset.x && layer.y === reset.y}
+                        className="inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                        style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+                        onClick={() => { void update({ x: reset.x, y: reset.y }); }}
+                    >
+                        <RotateCcw className="size-3" />Reset position
+                    </button>
+                    <button
+                        type="button"
+                        data-text-layer-render=""
+                        disabled={!canRender}
+                        title={!source ? "Connect an image node first" : !layer.text.trim() ? "Add text first" : undefined}
+                        className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                        style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }}
+                        onClick={onRender}
+                    >
+                        {loading ? <LoaderCircle className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />}
+                        {loading ? "Rendering…" : outputConnected ? "Update image node" : "Render to image node"}
+                    </button>
+                    {renderError ? <div role="alert" className="text-[11px] leading-4" style={{ color: theme.status.error }} data-text-layer-error="">{renderError}</div> : null}
+                    <div className="min-h-[16px] truncate text-[10px] leading-4 opacity-55" title={statusText}>{statusText}</div>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export const TextLayerPanel = memo(TextLayerPanelImpl, (prev, next) => sameTextLayerContext(prev.ctx, next.ctx));

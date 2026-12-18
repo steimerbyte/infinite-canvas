@@ -14,6 +14,7 @@ const EXCLUDED_NODE_TYPES = new Set<string>([
     CanvasNodeType.Signature,
     CanvasNodeType.Sketch,
     CanvasNodeType.Tags,
+    CanvasNodeType.TextLayer,
 ]);
 
 export function registerBuiltinNodeTools() {
