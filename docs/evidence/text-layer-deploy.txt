@@ -1,0 +1,117 @@
+Text Layer Deploy — Live URL/Auth Evidence
+==========================================
+Date: 2026-12-18
+Target: https://canvas.steimercloud.xyz
+Host: pve-docker
+Stack: /home/docker/infinite-canvas
+Container: infinite-canvas
+
+Git
+---
+- HEAD: 0067bbbff10333f85c9e631630d103f64e4fb547 (main), working tree clean.
+- Included commits: 9cffd83 (offline font library), 7fc60ed (Text Layer node + font picker),
+  6d266ec (Text Layer docs), 0067bbb (numeric text layer fields / output node fix).
+- No push.
+
+Images / Build
+--------------
+- Tag: infinite-canvas:0067bbbff1 (10-char short SHA of HEAD).
+- Build: temporary buildx v0.34.1 copied read-only from pve-docker into /tmp DOCKER_CONFIG
+  (removed afterwards); docker-container driver; builder container capped via
+  `docker update --cpuset-cpus=0,1 --cpus=2 buildx_buildkit_omp-textlayer-0067bbb0`
+  (verified CpusetCpus=0,1, NanoCpus=2000000000); build under
+  `flock -w 900 /tmp/omp-global-build.lock` and `taskset -c 0,1`.
+- Build command:
+  flock -w 900 /tmp/omp-global-build.lock taskset -c 0,1 env \
+    DOCKER_CONFIG=/tmp/omp-textlayer-docker-config \
+    DOCKER_HOST=unix:///run/user/1000/docker.sock \
+    docker buildx build --builder omp-textlayer-0067bbb --load \
+    -t infinite-canvas:0067bbbff1 .
+- Exit: 0; duration: 112s.
+- Local image: ID sha256:60ecbee90b6e… (containerd index), 471,747,380 B (472MB),
+  Created 2026-12-18T05:32:54.752551749Z, amd64/linux.
+- pve-docker image (`docker save infinite-canvas:0067bbbff1 | ssh pve-docker 'docker load'`,
+  36s, exit 0): ID sha256:87d80415c67f… (config digest; identical build config digest),
+  318,111,112 B (318MB), Created same.
+- Config: Entrypoint `node /app/dist/index.js`; Cmd
+  `serve --data-dir /data --port 17371 --host 0.0.0.0`; Node v24.24.0; UI bundle 20M.
+- Fonts/assets in image (verified local and on pve-docker): 63 WOFF2 files under
+  /app/dist/ui/assets/*.woff2; `project-Db8hyESR.js` contains `data-text-layer` and
+  `ICFont-`; 63 distinct .woff2 references. Live fetch proof in URL/TLS/Auth section.
+
+Backup / Rollback
+-----------------
+- Container stopped before backup (`docker stop infinite-canvas`, Exited 0).
+- Backup: /home/docker/infinite-canvas/backups/20261218-053439
+  (dir 0700 root:root; data/config 0700 1000:1000; .env 0600 root:root 360 B;
+  compose.yaml 0644). `.env` content not read/logged.
+- Data: 960 files, orig 1,196,718,778 bytes == backup 1,196,718,778 bytes; `diff -rq` clean.
+  Config: 2 files, 197 bytes; `diff -rq` clean. `cmp -s` .env and compose.yaml OK.
+  Backup size 1.2G. Data/config byte sums verified equal.
+- Rollback tag: infinite-canvas:rollback-2736f588ed = infinite-canvas:2736f588ed =
+  sha256:e0bcdcb2f94b333380ebaca58a45917001fd60945b33d450944eb2548fd820de.
+- compose.yaml diff against backup: only image line
+  (2736f588ed -> 0067bbbff1); `.env` unchanged after rollout (`cmp -s` OK).
+- Rollback one-liner:
+  ssh pve-docker 'cd /home/docker/infinite-canvas && cp -a backups/20261218-053439/compose.yaml compose.yaml && cp -a backups/20261218-053439/.env .env && docker compose -f compose.yaml --project-name infinite-canvas up -d --force-recreate && for i in $(seq 1 45); do s=$(docker inspect -f "{{.State.Health.Status}}" infinite-canvas); [ "$s" = healthy ] && break; sleep 2; done && docker inspect -f "{{.Config.Image}} {{.State.Health.Status}} {{.RestartCount}}" infinite-canvas'
+  Target: infinite-canvas:2736f588ed, healthy; data volume remains; backup data under
+  backups/20261218-053439/data is available for data restore.
+
+Container End State
+-------------------
+- docker inspect infinite-canvas --format '{{.Config.Image}}|{{.Image}}|{{.State.Health.Status}}|{{.RestartCount}}|{{.State.StartedAt}}|{{.State.Status}}'
+  infinite-canvas:0067bbbff1|sha256:87d80415c67feff8a17a86ee20e13b1f2bf0bc4d47fd33cd59d8a798bd06c378|healthy|0|2026-12-18T05:34:54.478605784Z|running
+- Rollout: `docker compose -f compose.yaml --project-name infinite-canvas up -d --force-recreate`;
+  healthy after 6s.
+- docker ps --filter name=^/infinite-canvas$ --format '{{.Status}}|{{.Ports}}'
+  Up About a minute (healthy)|192.168.179.78:17371->17371/tcp
+- Mounts: bind /home/docker/infinite-canvas/data -> /data rw=true;
+  bind /home/docker/infinite-canvas/config -> /home/node/.infinite-canvas rw=true.
+- Container loopback /health: 200 {"ok":true,"protocolVersion":12,"clients":0,"hasCanvas":false}.
+- Logs errors (last 200 lines): 0.
+
+DNS / NPM
+---------
+- cloudflareddns config: managed_records contains canvas.steimercloud.xyz, proxied=false.
+- State: record_id bbfed7510d63b0d7664454cb91c1a75d, last_ip 77.11.148.212,
+  last_success/last_publish_ts 2026-12-18T02:06:06Z; pve egress IP 77.11.148.212.
+- dig @kira.ns.cloudflare.com and @mustafa.ns.cloudflare.com -> 77.11.148.212.
+  (93.128.156.63 documented in earlier deploy was the previous WAN IP; cloudflareddns
+  manages the dynamic WAN IP, skill-compliant.)
+- NPM Proxy Host #41 verified read-only in preflight at 2026-12-18T05:08Z via a new
+  Default-profile tab with active owner session (no save; owner tab untouched): Domain
+  canvas.steimercloud.xyz, Scheme http, Forward 192.168.179.78:17371, Access Publicly
+  Accessible, Cache Assets off, Block Common Exploits on, Websockets on, Cert
+  *.steimercloud.xyz (Let's Encrypt), Force SSL on, HTTP/2 on, HSTS on + HSTS
+  Sub-domains on, Advanced collapsed, Custom Locations + Custom Nginx empty, Status
+  Online. Post-rollout re-check via another new tab: Online; own tab closed; owner tab
+  untouched.
+
+URL / TLS / Auth
+----------------
+- https://canvas.steimercloud.xyz/login -> 200, ssl_verify_result=0 (remote 77.11.148.212).
+- http://canvas.steimercloud.xyz/login -> 301 -> https://canvas.steimercloud.xyz/login.
+- Unauth https://canvas.steimercloud.xyz/api/storage/projects -> 401, ssl=0.
+- Public https://canvas.steimercloud.xyz/health -> 401, ssl=0.
+- openssl: subject CN=*.steimercloud.xyz, issuer Let's Encrypt CN=YE2, TLSv1.3,
+  Verify return code: 0 (ok). Headers: HTTP/2 200, server openresty, HSTS
+  max-age=63072000;includeSubDomains; preload, x-frame-options DENY,
+  x-content-type-options nosniff, x-served-by canvas.steimercloud.xyz.
+- Auth (no password/hash/cookie values logged): wrong password 1 attempt -> 401;
+  correct login via temp cookie jar using owner password file -> 303
+  https://canvas.steimercloud.xyz/; cookies __Host-ic_session HttpOnly; Secure;
+  SameSite=Lax; Path=/; Max-Age=43200 and __Host-ic_csrf Secure; SameSite=Lax; Path=/;
+  Max-Age=43200. Authenticated GET / -> 200; GET /api/storage/projects -> 200.
+- New build live proof: HTML references /assets/index-BvH-yZG1.js; chunk crawl reaches
+  /assets/project-Db8hyESR.js (200, 564,779 B) with `data-text-layer` (16 hits) and
+  `ICFont-` (4 hits), 63 distinct .woff2 refs; live WOFF2 fetch
+  /assets/alfa-slab-one-400-CbTZiZTW.woff2 -> 200, 19,052 B, font/woff2.
+- Logout with CSRF (POST /api/auth/logout) -> 303 /login; both cookies cleared with
+  Max-Age=0. Temp cookie jar/headers deleted.
+
+Live Browser Feature Verification
+---------------------------------
+- Pending: to be added by the browser-verify worker in a follow-up commit (Font-Picker
+  search/filter/live preview, multi-category selection, PNG render with correct font,
+  reload persistence, undo; screenshots/evidence under .omp/evidence/text-layer/ and
+  docs/evidence/).
