@@ -111,7 +111,38 @@ URL / TLS / Auth
 
 Live Browser Feature Verification
 ---------------------------------
-- Pending: to be added by the browser-verify worker in a follow-up commit (Font-Picker
-  search/filter/live preview, multi-category selection, PNG render with correct font,
-  reload persistence, undo; screenshots/evidence under .omp/evidence/text-layer/ and
-  docs/evidence/).
+- Verified live in a fresh isolated Orca profile/tab (no owner tabs touched; own profile/tab
+  closed and test project deleted afterwards): login, source image upload (800×500 test PNG,
+  17,807 B), toolbar Text Layer creation/empty state, real-drag connection from image, live
+  editable preview with umlauts/€/em-dash, drag/resize + numeric fields (clamp 150→100, invalid
+  `-` ignored), typography controls (weight, color, opacity, line height, align, wrap, max
+  width), offline font library (48 families / 12 categories, search & category filters, lazy
+  same-origin WOFF2, Playfair Display 900 / Dancing Script 700 / JetBrains Mono 700 compositions,
+  Anton 700→400 fallback).
+- Render: first render created connected output Image node (800×500 PNG, 111,341 B, decoded
+  pixel diff vs source 6,331 px bbox [97,31,430,96]; preview scaled bbox [97,32,432,97]);
+  update render kept same node/pos/size/connection and replaced storageKey/bytes (Inter 700,
+  113,140 B, font parity diff 9,408 px vs JetBrains); delete output + re-render created a new
+  output node/connection with updated outputNodeId (stale outputNodeId retained after delete,
+  UI treats missing node as disconnected).
+- Persistence: reload left project JSON byte-identical (canonical sha256 5019f101…3dd5),
+  metadata/preview/output restored (`Update image node`). Undo/Redo verified for text edit,
+  font/render update, render-creation transaction (undo removes new node/connection, redo
+  restores id/key), node drag, and text-layer delete/undo (output remains).
+- Network/console: captured 319 entries (login through initial font picker): 0 HTTP 4xx/5xx,
+  0 console errors, 7 same-origin WOFF2 GET 200, 1 status-null `/assets/image.worker-…js`
+  (cached); 7 external cdn.jsdelivr.net image requests belonged to the pre-existing Home prompt
+  library before canvas load, no font/CDN requests from the feature. Capture caveat: log ends
+  before later render/reload/undo steps because capture is tab-bound and tab was closed during
+  cleanup; later steps verified via project API/DOM with no errors.
+- Observations: one transient pre-existing storage-notice modal ("Unable to read or save right
+  now") appeared around 05:43:40 UTC with 0 failed HTTP requests; WS reconnect received `ready`,
+  dismissed via "Decide later", saves continued (PUT 204). Shared browser viewport was briefly
+  resized externally to 1023×589 (~05:50 UTC) and restored; screenshots captured at 1023×1286.
+- Cleanup: test project deleted via Canvas library UI (alertdialog confirm; GET returns
+  value:null deletedAt 2026-12-18T05:56:44.459Z; card gone); owner canvases Infinite Canvas 3,
+  robot, profile picture intact; owner tabs `02cbdf50-…` / `b6246d2b-…` and profiles `default` /
+  `item67-verify-1797564301` untouched.
+- Full details, commands, measured values and screenshot index:
+  docs/evidence/text-layer/browser-verification.md, screenshots + rendered PNGs + logs under
+  docs/evidence/text-layer/ (copies in .omp/evidence/text-layer/).
