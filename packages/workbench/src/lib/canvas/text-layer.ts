@@ -173,25 +173,35 @@ export async function renderTextLayer(ctx: CanvasNodeContext): Promise<void> {
             return;
         }
         const currentLayer = normalizeTextLayer(current.metadata?.textLayer);
-        const outputMetadata: CanvasNodeMetadata = { ...imageMetadata(image), content: image.url ?? "", mediaKind: "image" };
-        const size = fitNodeSize(width, height, 640, 640);
+        const imageOutputMetadata: CanvasNodeMetadata = { ...imageMetadata(image), content: image.url ?? "", mediaKind: "image" };
+        const fitSize = fitNodeSize(width, height, 640, 640);
         const previousOutput = currentLayer.outputNodeId ? currentSnapshot.nodes.find((node) => node.id === currentLayer.outputNodeId) : undefined;
         const connected = previousOutput?.type === CanvasNodeType.Image && currentSnapshot.connections.some((edge) => edge.fromNodeId === nodeId && edge.toNodeId === previousOutput.id);
         const ops: CanvasDocumentOp[] = [];
         let outputNodeId: string;
         if (connected && previousOutput) {
             outputNodeId = previousOutput.id;
-            ops.push({ type: "update_node", id: outputNodeId, patch: { width: size.width, height: size.height }, metadata: outputMetadata });
+            const previousAspect = previousOutput.width / previousOutput.height;
+            const nextAspect = width / height;
+            const sameAspect = previousOutput.width > 0 && previousOutput.height > 0 && Math.abs(nextAspect - previousAspect) <= Math.max(1, nextAspect) * 1e-4;
+            const previousMetadata = previousOutput.metadata as CanvasNodeMetadata | undefined;
+            const outputMetadata: CanvasNodeMetadata = previousMetadata ? { ...previousMetadata, ...imageOutputMetadata } : { ...imageOutputMetadata };
+            ops.push({
+                type: "update_node",
+                id: outputNodeId,
+                metadata: outputMetadata,
+                ...(sameAspect ? {} : { patch: { width: fitSize.width, height: fitSize.height } }),
+            });
         } else {
             outputNodeId = nanoid();
             const outputNode: CanvasNodeData = {
                 id: outputNodeId,
                 type: CanvasNodeType.Image,
                 title: current.title ? `${current.title} image` : "Text layer image",
-                position: { x: current.position.x + current.width + 96, y: current.position.y + (current.height - size.height) / 2 },
-                width: size.width,
-                height: size.height,
-                metadata: outputMetadata,
+                position: { x: current.position.x + current.width + 96, y: current.position.y + (current.height - fitSize.height) / 2 },
+                width: fitSize.width,
+                height: fitSize.height,
+                metadata: imageOutputMetadata,
             };
             ops.push({ type: "add_node", node: outputNode });
             ops.push({ type: "connect_nodes", connection: { id: nanoid(), fromNodeId: nodeId, toNodeId: outputNodeId } });

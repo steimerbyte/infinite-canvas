@@ -413,6 +413,98 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
 
 export const TextLayerContent = memo(TextLayerContentImpl, (prev, next) => sameTextLayerContext(prev.ctx, next.ctx));
 
+function formatPercentValue(value: number) {
+    return String(Number(value.toFixed(2)));
+}
+
+function parseNumericDraft(raw: string): number | null {
+    const normalized = raw.trim().replace(",", ".");
+    if (!/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return null;
+    const value = Number(normalized);
+    return Number.isFinite(value) ? value : null;
+}
+
+type TextLayerNumberFieldProps = {
+    field: "x" | "y" | "size";
+    id: string;
+    label: string;
+    ariaLabel: string;
+    value: number;
+    min: number;
+    max: number;
+    theme: WorkbenchCanvasTheme;
+    onCommit: (value: number) => void;
+};
+
+/** Percent input that keeps incomplete drafts (empty, "-", ".", …) local until they parse, and syncs external updates while unfocused. */
+function TextLayerNumberField({ field, id, label, ariaLabel, value, min, max, theme, onCommit }: TextLayerNumberFieldProps) {
+    const [draft, setDraft] = useState<string | null>(null);
+    const [focused, setFocused] = useState(false);
+    const draftRef = useRef<string | null>(null);
+    const dirtyRef = useRef(false);
+    const updateDraft = (next: string | null) => {
+        draftRef.current = next;
+        setDraft(next);
+    };
+    const clamp = (next: number) => Math.min(max, Math.max(min, next));
+    const commitDraft = () => {
+        if (!dirtyRef.current) return;
+        const parsed = parseNumericDraft(draftRef.current ?? "");
+        if (parsed !== null) onCommit(clamp(parsed));
+    };
+    const dataAttribute = field === "x"
+        ? { "data-text-layer-x": "" }
+        : field === "y"
+            ? { "data-text-layer-y": "" }
+            : { "data-text-layer-size": "" };
+    return (
+        <div className="space-y-1">
+            <label htmlFor={id} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">{label}</label>
+            <input
+                {...dataAttribute}
+                id={id}
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                aria-label={ariaLabel}
+                value={focused ? draft ?? "" : formatPercentValue(value)}
+                className="h-8 w-full rounded-lg border px-2 text-right text-xs tabular-nums outline-none"
+                style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+                onFocus={() => {
+                    dirtyRef.current = false;
+                    setFocused(true);
+                    updateDraft(formatPercentValue(value));
+                }}
+                onChange={(event) => {
+                    const raw = event.currentTarget.value;
+                    dirtyRef.current = true;
+                    updateDraft(raw);
+                    const parsed = parseNumericDraft(raw);
+                    if (parsed !== null) onCommit(clamp(parsed));
+                }}
+                onBlur={() => {
+                    commitDraft();
+                    dirtyRef.current = false;
+                    setFocused(false);
+                    updateDraft(null);
+                }}
+                onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        event.currentTarget.blur();
+                    } else if (event.key === "Escape") {
+                        event.preventDefault();
+                        dirtyRef.current = false;
+                        updateDraft(null);
+                        setFocused(false);
+                        event.currentTarget.blur();
+                    }
+                }}
+            />
+        </div>
+    );
+}
+
 function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
     const theme = ctx.theme as WorkbenchCanvasTheme;
     useTextLayerPanelSnapshot(ctx);
@@ -423,6 +515,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
     const renderState = useSyncExternalStore(subscribeTextLayerRender, () => getTextLayerRenderState(node.id), () => getTextLayerRenderState(node.id));
     const textId = useId();
     const weightId = useId();
+    const xId = useId();
+    const yId = useId();
+    const sizeFieldId = useId();
     const sizeId = useId();
     const lineHeightId = useId();
     const colorId = useId();
@@ -496,6 +591,41 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                 {weights.map((weight) => <SelectItem key={weight} value={String(weight)}>{fontWeightLabel(weight)} ({weight})</SelectItem>)}
                             </SelectContent>
                         </Select>
+                    </div>
+                    <div className="grid grid-cols-3 gap-1.5">
+                        <TextLayerNumberField
+                            field="x"
+                            id={xId}
+                            label="X %"
+                            ariaLabel="X position in percent"
+                            value={layer.x * 100}
+                            min={0}
+                            max={100}
+                            theme={theme}
+                            onCommit={(value) => applyLayerChange({ x: value / 100 }, "x")}
+                        />
+                        <TextLayerNumberField
+                            field="y"
+                            id={yId}
+                            label="Y %"
+                            ariaLabel="Y position in percent"
+                            value={layer.y * 100}
+                            min={0}
+                            max={100}
+                            theme={theme}
+                            onCommit={(value) => applyLayerChange({ y: value / 100 }, "y")}
+                        />
+                        <TextLayerNumberField
+                            field="size"
+                            id={sizeFieldId}
+                            label="Size %"
+                            ariaLabel="Font size in percent"
+                            value={layer.fontSize * 100}
+                            min={TEXT_LAYER_FONT_SIZE_MIN * 100}
+                            max={TEXT_LAYER_FONT_SIZE_MAX * 100}
+                            theme={theme}
+                            onCommit={(value) => applyLayerChange({ fontSize: value / 100 }, "size")}
+                        />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                         <div className="space-y-1">
