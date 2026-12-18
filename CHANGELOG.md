@@ -59,6 +59,8 @@
 + [Fixed] Loopback login bypass now rejects proxied or trusted-proxy requests, cross-site browser requests without Origin on storage and network routes are rejected, `/api/network` cannot target the server itself, and direct loopback `/health` checks keep working when loopback bypass is disabled.
 + [Fixed] The local proxy only allows explicitly configured browser origins, rejects loopback targets, and no longer forwards browser cookies; the Local Proxy settings start command includes the current site origin.
 + [Fixed] The workbench WebSocket uses `wss://` when the page is served over HTTPS.
++ [Added] Canvas adds a builtin Text Layer node that overlays editable text (content, font family and weight, color, opacity, size, line height, alignment, wrap, max width) on an upstream image with a live preview, draggable position and corner resize, and Render to create or update a connected output Image node in one undo step.
++ [Added] Text Layer includes a searchable, category-filtered offline font library of 48 OFL/Apache 2.0 families (114 WOFF2 weights bundled locally) with live previews, lazy font loading, nearest-weight matching, and fallback to the default font.
 
 ## v1.0.0 - 2026-11-24
 
