@@ -1,0 +1,3200 @@
+{
+  "id": "e0ddb450-9eb0-4e8a-b375-9a84b46cdb6f",
+  "ok": true,
+  "result": {
+    "entries": [
+      {
+        "url": "https://canvas.steimercloud.xyz/login",
+        "method": "POST",
+        "status": 303,
+        "mimeType": "text/html",
+        "timestamp": 1797574922764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html",
+        "timestamp": 1797574922764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-C8vbA9Mk.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574922764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574922863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/workspace-config",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574922964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-config-store-DaYeSuuq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574922964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/scripts/state",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574922964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574922964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/http-D8tyB9iX.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/runtime-N8GEk3AX.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/observe-CRS2OtDg.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923141
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/scripts/state",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797574923141
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/http-CiLOEuw3.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923141
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bootstrap-D-jWMNF-.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/work-archive-C_Z9s7q4.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bootstrap-YySqjDrQ.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797574923264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage-inspection/images",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage-inspection/previews",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/chats",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/library/state",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-DXpi1WlW.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/prompt-masonry-Bs0lPDCr.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-prompt-list-B2X57Afm.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/create-composer-BjOVk4xZ.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/video-settings-panel-rh7Ttygq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/asset-folders-CNgNlyGG.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-preview-group-5dIMlfZ7.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-canvas-import-COTXekbm.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/canvas-export-3lO1FW04.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/zip-a3GNWq_F.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/config",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/logo.svg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/svg+xml",
+        "timestamp": 1797574923864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923865
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/api-stats/files/1.0.0/d6add9ed73df757cec128b874acfe4f1/5fd06c3b-f017-4459-b816-7c1bcc41c574/dist/client.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797574923865
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fbanana-prompt-quicker.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574923865
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923866
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/api-stats/files/1.0.0/d6add9ed73df757cec128b874acfe4f1/5fd06c3b-f017-4459-b816-7c1bcc41c574/dist/client.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574923866
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923866
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/plugin%3Aapi-stats/records",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/plugin%3Aapi-stats/settings",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574923964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574924163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fdavidwu-gpt-image2-prompts.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574924163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574924163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Ffreestylefly-gpt-image-2.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574924563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fawesome-gpt-image.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574925163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fawesome-gpt4o-image-prompts.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574925264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fyoumind-gpt-image-2.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574925464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fyoumind-nano-banana-pro.json",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574925764
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/apple.png",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797574926063
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/reddit_style_handwrite_annotation.jpg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "timestamp": 1797574926063
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/nano_banana_pro_ppt.jpg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "timestamp": 1797574926063
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/dongwucheng.jpg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "timestamp": 1797574926064
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/nano_banana_pro_rating.jpg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "timestamp": 1797574926064
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/food.jpg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "timestamp": 1797574926064
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/glidea/banana-prompt-quicker@main/images/city_art_poster.jpg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/jpeg",
+        "timestamp": 1797574926464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574927763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-DHX8C7JK.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574933964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-awRckHVb.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797574933964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/project--NtwfcVl.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-utils-DGuy5slF.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/audio-MGXvFLTq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/list-checks-BEDKelir.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/arrow-up-Ck8wGp28.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-plus-CzC5y6pp.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797574944264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797574944489
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574944763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797574966163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574966463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574967463
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/476027e6-79f9-46ba-bc46-bb3ee32a51b4",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797574969663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574969663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image.worker-C3VirKwl.js",
+        "method": "GET",
+        "timestamp": 1797574969763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574969763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797574969863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797574969863
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/5b835359-2da5-465a-88cf-01a53a3fbcc4",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797574969863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/library/state",
+        "method": "PATCH",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797574969864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574973263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574984164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574984164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/inter-400-B-_oQOMI.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797574992264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797574992664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797574994263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575016963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575016963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575040663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575041963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/alfa-slab-one-400-CbTZiZTW.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/work-sans-400-Bl-S9Xys.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/eb-garamond-400-CRpggXlh.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/merriweather-400-BovdrKvB.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/lora-400-BiLcIKcI.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/libre-baskerville-400-kU5d48Ec.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/inter-400-B-_oQOMI.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575043663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575044164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575044164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575052964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575054164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575063263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575068463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575081864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575083363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575104164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575104164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575109964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575109964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575139263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575139963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575146563
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/6c9686bc-72ab-496b-a349-b7c1d929510c",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575147163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AP-youzRj6boiwKV42u4xg",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575147163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AP-youzRj6boiwKV42u4xg",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575147264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AP-youzRj6boiwKV42u4xg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575147364
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/6ceac5d2-ec5c-473f-bd18-b468ae2fa616",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575147364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575147663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575150964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575152665
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/6ceac5d2-ec5c-473f-bd18-b468ae2fa616",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575157663
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/6ceac5d2-ec5c-473f-bd18-b468ae2fa616",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575159063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AP-youzRj6boiwKV42u4xg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575162063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575164163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575164163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575169263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575170863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575177664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575178464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575179263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575179863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575182063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575182763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575183664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575184263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575185063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575185663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575186464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575190063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575190563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575191163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575191763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575192263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575192864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575193564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575194063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575194563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575196163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575196864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575197363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575197863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575198363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575198863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575203064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575203064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575206763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575210064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575210764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575211364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575212064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575213064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575213763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575214563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575215164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575216163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575224163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575224164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575228663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575247909
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575250004
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575252063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575254163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575256163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575258163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575261063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575262863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575268263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575271063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575272164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575274142
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575276263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575278301
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575280350
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575282964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575284164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575284263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575285563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575286663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575287664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575289064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575290052
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575291264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575296745
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575296745
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575300763
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/d726e4db-6bb7-48f6-85f4-b74bb1ed60b1",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575300863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575300863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575301067
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575301264
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/b676a9b1-d894-4038-9fd7-13a940945caf",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575301264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575301563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575303664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575309663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575309963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AP-youzRj6boiwKV42u4xg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575317964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575317964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575317964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AP-youzRj6boiwKV42u4xg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575324064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AA93cULvIGh5h25_5P7tRf",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575324164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575337963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575338964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575340964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575342963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575344163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575344263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575348063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575348863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575349963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575350763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575351863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575361363
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/20e58759-cbfe-499d-9ce8-6052693c34de",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575362363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AXMIVMZ76dU_ygJ_Odjb9y",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575362364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AXMIVMZ76dU_ygJ_Odjb9y",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575362564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AXMIVMZ76dU_ygJ_Odjb9y",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575362664
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/bf7ed608-0300-4e9f-a4e0-a04e5a2edaed",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575362664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575363063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575364063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575366763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575367663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575368364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575369264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575373164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575373864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575374563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575375363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575376064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575376863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575377563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575378464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AXMIVMZ76dU_ygJ_Odjb9y",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575381763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/playfair-display-400-BOwq7MWX.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575387963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/dm-serif-display-400-C5_t9oOD.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575387963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bodoni-moda-400-BIFT5Qnz.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575387963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/cormorant-garamond-400-CUoBjw-S.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575387963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575389163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=39cf0ee8-067e-4543-8965-4017e4a34de7",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575389164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575393464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575394564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/playfair-display-400-BOwq7MWX.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575402763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575403163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575404163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575404264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575404564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575408963
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/218ccd77-122f-4097-b496-36b612e5d460",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575409463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575409463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575409663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575409763
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/34bd7af5-0b75-4d74-98bb-912a407edf72",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575409764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575410064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575411664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575415063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AXMIVMZ76dU_ygJ_Odjb9y",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575415563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575415563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575425564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/roboto-slab-400-NGSZfXMW.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575425664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bitter-400-C8X_T8j_.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575425664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575427664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575430863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575432663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575438963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575440463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575442763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575443564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575448363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html",
+        "timestamp": 1797575448663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-C8vbA9Mk.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575448863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575448863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/workspace-config",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575448964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-config-store-DaYeSuuq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575448964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/scripts/state",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575449064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575449064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/http-D8tyB9iX.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575449064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/runtime-N8GEk3AX.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575449064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/observe-CRS2OtDg.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575449064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575449254
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/scripts/state",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575449254
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/http-CiLOEuw3.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575449254
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575449323
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bootstrap-D-jWMNF-.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575449323
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/work-archive-C_Z9s7q4.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575449323
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bootstrap-YySqjDrQ.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797575449323
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage-inspection/images",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575449323
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage-inspection/previews",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575449323
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/chats",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/library/state",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/project--NtwfcVl.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/video-settings-panel-rh7Ttygq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/asset-folders-CNgNlyGG.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-preview-group-5dIMlfZ7.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-prompt-list-B2X57Afm.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-utils-DGuy5slF.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/canvas-export-3lO1FW04.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/zip-a3GNWq_F.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/audio-MGXvFLTq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/list-checks-BEDKelir.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/arrow-up-Ck8wGp28.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-plus-CzC5y6pp.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/config",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=c2f856fe-1f6a-4b00-9d0d-0378c61c3a46",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450167
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450167
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=c2f856fe-1f6a-4b00-9d0d-0378c61c3a46",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450167
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/api-stats/files/1.0.0/d6add9ed73df757cec128b874acfe4f1/eca0cfff-359b-4176-84cf-8e427335b343/dist/client.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797575450263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/api-stats/files/1.0.0/d6add9ed73df757cec128b874acfe4f1/eca0cfff-359b-4176-84cf-8e427335b343/dist/client.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575450263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575450364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/playfair-display-400-BOwq7MWX.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575450364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575450364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797575450364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/plugin%3Aapi-stats/records",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/plugin%3Aapi-stats/settings",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450463
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/278072b1-7f56-4917-84e3-1391f3176446",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575450463
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/ce452dbf-e19d-403c-821d-55263b43e646",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575450464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=c2f856fe-1f6a-4b00-9d0d-0378c61c3a46",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575450664
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575452263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bitter-400-C8X_T8j_.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575466263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bodoni-moda-400-BIFT5Qnz.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575466363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/playfair-display-400-BOwq7MWX.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575466363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/cormorant-garamond-400-CUoBjw-S.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575466363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/dm-serif-display-400-C5_t9oOD.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575466363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/roboto-slab-400-NGSZfXMW.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575466363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575478064
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575479063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575481863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575482763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575483463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575484363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575485063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575485964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575496464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575500463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575501463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575502163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575503264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575503964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575504863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575505463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575506464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575510563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575510563
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575511463
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/b569d68f-8e1a-40dd-b810-84b9a91d2e55",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/png",
+        "timestamp": 1797575516663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/images/image%3AQ4TMXf5UyQjwNDRkRO3w-",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575516764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image.worker-C3VirKwl.js",
+        "method": "GET",
+        "timestamp": 1797575516764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AQ4TMXf5UyQjwNDRkRO3w-",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575517163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AQ4TMXf5UyQjwNDRkRO3w-",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575517264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575517364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/library/state",
+        "method": "PATCH",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575517366
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/324336d1-0531-4324-a722-04b376caf9f8",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575517464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/library/state",
+        "method": "PATCH",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575517464
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575520463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575527363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575527363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575527465
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575527465
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797575527763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=c2f856fe-1f6a-4b00-9d0d-0378c61c3a46",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575527964
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/html",
+        "timestamp": 1797575531963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-C8vbA9Mk.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/workspace-config",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-config-store-DaYeSuuq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532264
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/scripts/state",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/http-D8tyB9iX.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/runtime-N8GEk3AX.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/observe-CRS2OtDg.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532436
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/scripts/state",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575532436
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/http-CiLOEuw3.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532436
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bootstrap-D-jWMNF-.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532500
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/work-archive-C_Z9s7q4.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575532500
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/bootstrap-YySqjDrQ.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797575532500
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532500
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage-inspection/images",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage-inspection/previews",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575532663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/chats",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/library/state",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/project--NtwfcVl.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/video-settings-panel-rh7Ttygq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/asset-folders-CNgNlyGG.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-preview-group-5dIMlfZ7.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-prompt-list-B2X57Afm.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-utils-DGuy5slF.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/canvas-export-3lO1FW04.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533364
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/zip-a3GNWq_F.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533365
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/audio-MGXvFLTq.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533365
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/list-checks-BEDKelir.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533365
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/arrow-up-Ck8wGp28.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533365
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/image-plus-CzC5y6pp.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533365
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/config",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533365
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=b8c86d69-96a6-44bc-8ab5-fe7d0487356b",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533366
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533366
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=b8c86d69-96a6-44bc-8ab5-fe7d0487356b",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533366
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/api-stats/files/1.0.0/d6add9ed73df757cec128b874acfe4f1/dcb2cec2-1f0e-4a76-80cb-b9d54bc3769a/dist/client.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797575533366
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/plugins/api-stats/files/1.0.0/d6add9ed73df757cec128b874acfe4f1/dcb2cec2-1f0e-4a76-80cb-b9d54bc3769a/dist/client.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575533367
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AyQaGGCJ90KNKK2VhhEq7J",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575533763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/playfair-display-400-BOwq7MWX.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575533763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AWSTmBAToJUgT51flK2lBB",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575533764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/assets/previews/image%3AQ4TMXf5UyQjwNDRkRO3w-",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575533764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797575533764
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/plugin%3Aapi-stats/records",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/plugin%3Aapi-stats/settings",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/d10edc82-7395-485d-a7f4-7782312304b1",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/b14c8897-e19b-4fec-a5e1-f778cf026d8f",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "blob:https://canvas.steimercloud.xyz/53573554-190d-4388-8917-1d43a03072db",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/webp",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=b8c86d69-96a6-44bc-8ab5-fe7d0487356b",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575533765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/inter-400-B-_oQOMI.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575553263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575553502
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/eb-garamond-400-CRpggXlh.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/lora-400-BiLcIKcI.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/merriweather-400-BovdrKvB.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/work-sans-400-Bl-S9Xys.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/libre-baskerville-400-kU5d48Ec.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/inter-400-B-_oQOMI.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/alfa-slab-one-400-CbTZiZTW.woff2",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "font/woff2",
+        "timestamp": 1797575554164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575554963
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575575863
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575578063
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575581463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575588075
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575591163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/channels",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575593763
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/quota?groupId=minimax-default",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575593864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575602363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575603363
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 204,
+        "mimeType": "",
+        "timestamp": 1797575610463
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575611564
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=b8c86d69-96a6-44bc-8ab5-fe7d0487356b",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575626164
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/activate?clientId=b8c86d69-96a6-44bc-8ab5-fe7d0487356b",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575626263
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-DHX8C7JK.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575635864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/use-canvas-import-COTXekbm.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575635864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/index-awRckHVb.css",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/css",
+        "timestamp": 1797575635864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/logo.svg",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "image/svg+xml",
+        "timestamp": 1797575636163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/plain",
+        "timestamp": 1797575636163
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/canvas/state?clientId=b8c86d69-96a6-44bc-8ab5-fe7d0487356b",
+        "method": "POST",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575636302
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/assets/agent-chat-DZxpS24x.js",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "text/javascript",
+        "timestamp": 1797575644663
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/chats",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575644765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "PUT",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575644765
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects/ktEbi0KwXviuwNdWEMj2S",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575646864
+      },
+      {
+        "url": "https://canvas.steimercloud.xyz/api/storage/projects",
+        "method": "GET",
+        "status": 200,
+        "mimeType": "application/json",
+        "timestamp": 1797575647263
+      }
+    ],
+    "truncated": false
+  },
+  "_meta": {
+    "runtimeId": "8b3f5888-a263-464c-9b39-c4c64bad0d1b"
+  }
+}

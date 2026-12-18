@@ -253,6 +253,84 @@ URL / TLS / Auth
 
 Retrospective / Notes
 ---------------------
-- Live-Browser-Followup-Verifikation (Fokus/Blur Preview-Recovery + Text-Shadows in
-  mehreren Kategorien, PNG-Render-Parität, Reload, Undo) wird vom Verify-Worker danach
-  ergänzt (Screenshots/Evidence unter .omp/evidence/text-layer/ + docs/evidence/).
+- Live-Browser-Followup-Verifikation (Fokus/Blur Preview-Recovery + Text-Shadows)
+  against deployed infinite-canvas:035934990a (app HEAD 6ecadd9d26) completed; results,
+  measurements and screenshots in section "Live Browser Feature Verification —
+  Follow-up (Preview Recovery + Text Shadows)" below, browser-verification-followup.md
+  and evidence files under .omp/evidence/text-layer/followup/ and docs/evidence/.
+
+Live Browser Feature Verification — Follow-up (Preview Recovery + Text Shadows)
+------------------------------------------------------------------------------
+Deployed image: infinite-canvas:035934990a (app HEAD 6ecadd9d26, main; live container
+healthy|0|running). Fresh isolated Orca profile/tab, viewport 1023×1286; test project
+ktEbi0KwXviuwNdWEMj2S (`Text Layer Followup Verify 2026-12-18`); 800×500 test PNG
+17,807 B sha256 078a97fc…003ae6. Full commands/results:
+docs/evidence/text-layer/browser-verification-followup.md.
+
+- A Focus / deselect / blur: toolbar Text Layer (no separate hover quick-action button)
+  connected image1→textLayer1 by real drag (`2sbjE7…`); `Focus Test\nShader 2026`
+  preview `<img>` natural 768×480 visible, canvas 404×253 ink n=1789 bbox [33,32,157,69].
+  Empty-canvas deselect: panel closed, stage/img visible, canvas n=1789/bbox unchanged,
+  no empty/loading/retry (screenshots 20/21). Window blur event + clicking another node
+  (selection switch): preview unchanged, n=1789, img visible (screenshots 22/23).
+- A3 Source without naturalWidth/Height: second image `jD5DNvd…` key `image:Q4TMXf5…`
+  had naturalWidth/naturalHeight removed via project API PUT (200; metadata left
+  status/storageKey/mimeType/bytes); reloaded, toolbar Text Layer connected by drag
+  (`m-7gFts…`), image appeared via probe measurement (img 768×480 visible, metadata
+  still without dims), text `Probe Source` -> canvas 404×252 n=982 bbox [33,32,163,45];
+  after deselect and blur same n=982/bbox, img visible, no empty/retry (screenshots
+  32/33). Optional missing-key retry test skipped to keep 0-4xx/5xx audit clean.
+- A5 Reload/Undo: reload project JSON sha256 ca67aeb9… equal; preview restored (after
+  settle n=6049 bbox [24,25,159,78] hash be609a60), output key image:WSTmBATo… restored;
+  text edit undo/redo and node drag {301.5,493}→{384.0024,534.2512} undo/redo exact.
+- B Shadows toggle/defaults: off baseline preview n=1909 bbox [33,32,158,69] hash
+  8399b2e9; baseline output node rJ3F51yy… key image:P-youzRj6b… 111,267 B 800×500 RGBA
+  sha256 1b2f4681…ac19 (24-…). Toggle on -> 1 row defaults #000000/0.5/X0/Y4/Blur8,
+  remove disabled; preview n=5513 bbox [28,29,163,76], dark shadow pixels added, layout
+  metadata and white glyph bbox [33,32,158,69] unchanged (25-…).
+- B Shadow edits/clamps/rows: red #ff0000 alpha 0.8 X10 Y12 blur6 (preview n=4961,
+  red px 3262; 26-…); negative X -8 accepted; X 999→500, blur 999→200; incomplete `-`
+  not committed (stays 500); second shadow #00ffff alpha 0.6 X-12 Y-10 blur4; add 6 ->
+  8 rows/add disabled; undo add 7/redo 8; remove last 7 -> 1 row/remove disabled; undo
+  remove restores 2 red/cyan, redo 1, undo 2. Final 2 layers kept for render.
+- B4/B5 Render & parity: 2-shadow preview n=6392 bbox [25,25,166,78] scaled
+  [50,49,331,156] (red scaled [69,71,331,156], cyan scaled [50,49,307,132]; 27-…).
+  Update render same output node/pos {817.5,443}/size/connection `YRBrfp4z…`, key
+  image:A93cULvI… 147,233 B sha256 8824f2a7…3085, 800×500 RGBA opaque; diff vs off
+  baseline 18,452 px bbox [51,49,329,154] (within 2 px of preview scaled bbox); red
+  delta 4,352 px bbox [200,65,328,153] (orange square saturation hides left red),
+  cyan delta 7,418 px bbox [52,50,304,137]; PNG samples red (277,84) rgb(15,52,69)→
+  rgb(167,19,25), cyan (192,57) rgb(255,122,26)→rgb(115,195,152); preview samples pure
+  red rgba(255,0,0,34) and cyan rgba(0,255,255,34); white glyph bbox identical off/on
+  [66,63,313,137] (count 4,508→5,164). Update after alpha 0.8→0.5: same node/pos/
+  connection, new key image:XMIVMZ76… 145,750 B, 2 image nodes no duplicate; undo
+  render restores key A93c…/147,233 B, redo XMIV…/145,750 B.
+- B6 Persistence/undo/duplicate/paste: reload sha256 ca67aeb9… equal, shadowEnabled
+  true + both shadows + Playfair 900 + preview/output WSTm… restored, panel checked
+  with 2 rows exact values (30/31). Toggle undo/redo rows 2↔0 (shadows array kept);
+  add undo/redo 7↔8; remove undo/redo 2↔1; field alpha 0.5 undo 0.8/redo 0.5 (after
+  blurring input); render undo/redo as above. Ctrl+D Copy eB83ux… has outputNodeId
+  absent, keeps shadows/text/font, clones incoming source connection, undo removes;
+  Ctrl+A/C/V pasted text layer PWMA4g… with outputNodeId remapped to pasted output
+  U-RH7v7…, shadows kept, undo removes. Export/Import not run (covered by reload/
+  duplicate/copy-paste).
+- B7 Second category: Display Serif Playfair Display 900 loaded (`ICFont-playfair-
+  display 900 loaded`), preview n=6049 bbox [24,25,159,78] hash be609a60 (vs Inter
+  e5874301); update render same output node/key image:WSTmBATo… 142,873 B sha256
+  86b76165…fcd4; decoded diff vs Inter shadowed render 18,150 px bbox [51,49,328,153]
+  (29-…).
+- C Network/console: 456 entries: GET200 321, PUT204 91, POST200 24, PUT200 14,
+  PATCH204 3, POST303 1 login, GET null×2 image worker cached; 0 4xx/5xx; console 0
+  entries; 31 same-origin WOFF2 GET 200 (4 Inter, 5 Playfair, others category preview);
+  no font CDN; 7 cdn.jsdelivr.net image requests at 1797574926063–464 before bundle
+  load 1797574944264 (pre-existing Home prompt library); no storage-notice modal.
+- C Cleanup: test project deleted via library UI alertdialog; GET returns value:null
+  deletedAt 2026-12-18T06:34:04.758Z, card gone; owner projects Infinite Canvas 3 /
+  profile picture / robot intact; own tab closed, own profile deleted (deleted:true);
+  owner tabs 02cbdf50… + b6246d2b… and profiles Default + item67-verify-1797564301
+  untouched. No feature bugs; notes (toolbar overlay click undone, tab-switch focus
+  unchanged so window blur used, range input focus guards undo) in followup md.
+- Evidence: .omp/evidence/text-layer/followup/ (19 screenshots/PNGs, network-log.json,
+  console-log.json, browser-verification-followup.md); copies in docs/evidence/
+  text-layer/ as 20-… through 33-….png, followup-network-log.json,
+  followup-console-log.json, browser-verification-followup.md (existing files intact).
