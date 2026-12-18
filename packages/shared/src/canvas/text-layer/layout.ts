@@ -1,4 +1,19 @@
-import type { TextLayerMetadata } from "./schema.js";
+import type { TextLayerMetadata, TextLayerShadow } from "./schema.js";
+
+export type TextLayerShadowCanvasSettings = { color: string; offsetX: number; offsetY: number; blur: number };
+
+/** Canvas 2D shadow offsets and blur are in canvas pixel units (not scaled by the CTM), so scale them explicitly. */
+export function textLayerShadowCanvasSettings(shadows: readonly TextLayerShadow[], scale: number): TextLayerShadowCanvasSettings[] {
+    return shadows.map((shadow) => {
+        const hex = /^#[0-9a-fA-F]{6}$/.test(shadow.color) ? shadow.color.slice(1) : "000000";
+        return {
+            color: `rgba(${Number.parseInt(hex.slice(0, 2), 16)}, ${Number.parseInt(hex.slice(2, 4), 16)}, ${Number.parseInt(hex.slice(4, 6), 16)}, ${shadow.alpha})`,
+            offsetX: shadow.offsetX * scale,
+            offsetY: shadow.offsetY * scale,
+            blur: shadow.blur * scale,
+        };
+    });
+}
 
 export type TextLayerMeasure = (font: string, text: string) => number;
 
@@ -10,9 +25,12 @@ export type TextLayerLayout = {
     originY: number;
     blockWidth: number;
     blockHeight: number;
+    fontSizePx: number;
     lineHeightPx: number;
     color: string;
     opacity: number;
+    shadowEnabled: boolean;
+    shadows: readonly TextLayerShadow[];
     hasText: boolean;
     lines: readonly TextLayerLayoutLine[];
 };
@@ -82,9 +100,12 @@ export function layoutTextLayer(
         originY,
         blockWidth,
         blockHeight: measured.length * lineHeightPx,
+        fontSizePx,
         lineHeightPx,
         color: layer.color,
         opacity: layer.opacity,
+        shadowEnabled: layer.shadowEnabled,
+        shadows: layer.shadows,
         hasText: measured.some((line) => line.text.length > 0),
         lines: measured.map((line) => ({
             ...line,

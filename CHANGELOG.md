@@ -3,6 +3,7 @@
 ## Unreleased
 
 + [Fixed] Text Layer keeps its image preview and text overlay visible after focus loss, deselection, preview eviction or failed thumbnail loads, and recovers automatically or via Retry image.
++ [Added] Text Layer supports configurable text shadows (toggle, up to 8 shadow layers with color, alpha, offset X/Y and blur in source-image pixels) rendered identically in the preview and PNG output.
 + [Added] The CLI local server accepts additional LAN or reverse-proxy Host names/IPs configured through `allowedHosts` in `~/.infinite-canvas/canvas-mcp.json`, `--allowed-hosts` or `INFINITE_CANVAS_ALLOWED_HOSTS`, while localhost remains allowed.
 + [Added] Call scripts can declare their own parameters, and the image settings panel then shows exactly those controls instead of the generic quality, size and background options (for MiniMax H3: size, aspect ratio, area, output format, compression, prompt enhancement, response format).
 + [Added] Image nodes have a "Clear" action that removes the generated images and can be undone.

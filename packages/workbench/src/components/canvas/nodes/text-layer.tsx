@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { AlignCenter, AlignLeft, AlignRight, ImagePlus, LoaderCircle, Maximize2, RotateCcw, Type } from "lucide-react";
+import { AlignCenter, AlignLeft, AlignRight, ImagePlus, LoaderCircle, Maximize2, Plus, RotateCcw, Trash2, Type } from "lucide-react";
 import { toast } from "sonner";
 import type { CanvasNodeContentProps, CanvasNodeContext, CanvasNodePanelProps } from "@infinite-canvas/plugin-sdk";
 import { canvasApply } from "@infinite-canvas/plugin-sdk/builtin";
@@ -8,7 +8,7 @@ import { Switch } from "@infinite-canvas/plugin-sdk/ui/switch";
 import { Textarea } from "@infinite-canvas/plugin-sdk/ui/textarea";
 import { CanvasNodeType } from "@infinite-canvas/shared/canvas/schema/canvas";
 import { transformDimensions } from "@infinite-canvas/shared/canvas/image-ops/transform";
-import { defaultTextLayer, normalizeTextLayer, TEXT_LAYER_FONT_SIZE_MAX, TEXT_LAYER_FONT_SIZE_MIN, TEXT_LAYER_LINE_HEIGHT_MAX, TEXT_LAYER_LINE_HEIGHT_MIN, type TextLayerAlign, type TextLayerMetadata } from "@infinite-canvas/shared/canvas/text-layer/schema";
+import { defaultTextLayer, defaultTextLayerShadow, normalizeTextLayer, TEXT_LAYER_FONT_SIZE_MAX, TEXT_LAYER_FONT_SIZE_MIN, TEXT_LAYER_LINE_HEIGHT_MAX, TEXT_LAYER_LINE_HEIGHT_MIN, TEXT_LAYER_SHADOWS_MAX, TEXT_LAYER_SHADOW_BLUR_MAX, TEXT_LAYER_SHADOW_BLUR_MIN, TEXT_LAYER_SHADOW_OFFSET_MAX, TEXT_LAYER_SHADOW_OFFSET_MIN, type TextLayerAlign, type TextLayerMetadata, type TextLayerShadow } from "@infinite-canvas/shared/canvas/text-layer/schema";
 import { getPluginErrorMessage } from "@infinite-canvas/shared/plugins";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
 import { useTextLayerPreviewImage } from "@workbench/hooks/use-text-layer-preview";
@@ -455,6 +455,10 @@ function formatPercentValue(value: number) {
     return String(Number(value.toFixed(2)));
 }
 
+function formatPixelValue(value: number) {
+    return String(Number(value.toFixed(2)));
+}
+
 function parseNumericDraft(raw: string): number | null {
     const normalized = raw.trim().replace(",", ".");
     if (!/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized)) return null;
@@ -463,7 +467,9 @@ function parseNumericDraft(raw: string): number | null {
 }
 
 type TextLayerNumberFieldProps = {
-    field: "x" | "y" | "size";
+    field?: "x" | "y" | "size";
+    dataAttributes?: Record<string, string>;
+    formatValue?: (value: number) => string;
     id: string;
     label: string;
     ariaLabel: string;
@@ -474,8 +480,8 @@ type TextLayerNumberFieldProps = {
     onCommit: (value: number) => void;
 };
 
-/** Percent input that keeps incomplete drafts (empty, "-", ".", …) local until they parse, and syncs external updates while unfocused. */
-function TextLayerNumberField({ field, id, label, ariaLabel, value, min, max, theme, onCommit }: TextLayerNumberFieldProps) {
+/** Numeric input that keeps incomplete drafts (empty, "-", ".", …) local until they parse, and syncs external updates while unfocused. */
+function TextLayerNumberField({ field, dataAttributes, formatValue = formatPercentValue, id, label, ariaLabel, value, min, max, theme, onCommit }: TextLayerNumberFieldProps) {
     const [draft, setDraft] = useState<string | null>(null);
     const [focused, setFocused] = useState(false);
     const draftRef = useRef<string | null>(null);
@@ -490,11 +496,11 @@ function TextLayerNumberField({ field, id, label, ariaLabel, value, min, max, th
         const parsed = parseNumericDraft(draftRef.current ?? "");
         if (parsed !== null) onCommit(clamp(parsed));
     };
-    const dataAttribute = field === "x"
+    const dataAttribute = dataAttributes ?? (field === "x"
         ? { "data-text-layer-x": "" }
         : field === "y"
             ? { "data-text-layer-y": "" }
-            : { "data-text-layer-size": "" };
+            : { "data-text-layer-size": "" });
     return (
         <div className="space-y-1">
             <label htmlFor={id} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">{label}</label>
@@ -505,13 +511,13 @@ function TextLayerNumberField({ field, id, label, ariaLabel, value, min, max, th
                 inputMode="decimal"
                 autoComplete="off"
                 aria-label={ariaLabel}
-                value={focused ? draft ?? "" : formatPercentValue(value)}
+                value={focused ? draft ?? "" : formatValue(value)}
                 className="h-8 w-full rounded-lg border px-2 text-right text-xs tabular-nums outline-none"
                 style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                 onFocus={() => {
                     dirtyRef.current = false;
                     setFocused(true);
-                    updateDraft(formatPercentValue(value));
+                    updateDraft(formatValue(value));
                 }}
                 onChange={(event) => {
                     const raw = event.currentTarget.value;
@@ -561,6 +567,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
     const colorId = useId();
     const opacityId = useId();
     const maxWidthId = useId();
+    const shadowId = useId();
     const selectedFont = resolveOfflineFont(layer.fontId);
     const weights = availableFontWeights(selectedFont);
     const transform = sourceImageTransform(source);
@@ -575,6 +582,23 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
     const renderError = renderState.status === "error" ? renderState.error : undefined;
     const applyLayerChange = (patch: Partial<TextLayerMetadata>, field: string) => {
         void update(patch, `text-layer:${node.id}:${field}`);
+    };
+    const commitShadows = (updater: (shadows: readonly TextLayerShadow[]) => readonly TextLayerShadow[], field?: string) => {
+        const current = normalizeTextLayer((ctx.getNode(node.id) ?? node).metadata?.textLayer);
+        const shadows = updater(current.shadows);
+        if (shadows.length < 1 || shadows.length > TEXT_LAYER_SHADOWS_MAX) return;
+        const patch = { shadows: [...shadows] };
+        if (field) void update(patch, `text-layer:${node.id}:${field}`);
+        else void update(patch);
+    };
+    const updateShadow = (index: number, patch: Partial<TextLayerShadow>, field: string) => {
+        commitShadows((shadows) => shadows.map((shadow, itemIndex) => itemIndex === index ? { ...shadow, ...patch } : shadow), `shadow-${index}-${field}`);
+    };
+    const addShadow = () => {
+        commitShadows((shadows) => shadows.length >= TEXT_LAYER_SHADOWS_MAX ? shadows : [...shadows, defaultTextLayerShadow()]);
+    };
+    const removeShadow = (index: number) => {
+        commitShadows((shadows) => shadows.length <= 1 ? shadows : shadows.filter((_, itemIndex) => itemIndex !== index));
     };
     const selectFont = (fontId: string) => {
         const font = resolveOfflineFont(fontId);
@@ -734,6 +758,125 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                 onChange={(event) => applyLayerChange({ opacity: Number(event.currentTarget.value) }, "opacity")}
                             />
                         </div>
+                    </div>
+                    <div className="space-y-2 rounded-xl border p-2" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Shadow</span>
+                            <Switch
+                                size="sm"
+                                checked={layer.shadowEnabled}
+                                aria-label="Enable text shadows"
+                                data-text-layer-shadow-toggle=""
+                                onCheckedChange={(checked) => applyLayerChange({ shadowEnabled: checked }, "shadow-enabled")}
+                            />
+                        </div>
+                        {layer.shadowEnabled ? (
+                            <>
+                                <div className="max-h-64 space-y-1.5 overflow-y-auto pr-0.5">
+                                    {layer.shadows.map((shadow, index) => (
+                                        <div
+                                            key={index}
+                                            data-text-layer-shadow-row=""
+                                            className="space-y-1.5 rounded-lg border p-1.5"
+                                            style={{ borderColor: theme.toolbar.border, background: theme.toolbar.panel }}
+                                        >
+                                            <div className="flex items-center gap-1.5">
+                                                <input
+                                                    id={`${shadowId}-${index}-color`}
+                                                    type="color"
+                                                    value={shadow.color}
+                                                    aria-label={`Shadow ${index + 1} color`}
+                                                    data-text-layer-shadow-color=""
+                                                    className="h-6 w-8 cursor-pointer rounded-md border bg-transparent p-0.5"
+                                                    style={{ borderColor: theme.toolbar.border }}
+                                                    onChange={(event) => updateShadow(index, { color: event.currentTarget.value }, "color")}
+                                                />
+                                                <span className="min-w-0 flex-1 font-mono text-[10px] uppercase opacity-60">{shadow.color}</span>
+                                                <button
+                                                    type="button"
+                                                    data-text-layer-shadow-remove=""
+                                                    aria-label={`Remove shadow ${index + 1}`}
+                                                    title={layer.shadows.length <= 1 ? "At least one shadow is required" : "Remove shadow"}
+                                                    disabled={layer.shadows.length <= 1}
+                                                    className="inline-flex size-6 items-center justify-center rounded-full border transition disabled:pointer-events-none disabled:opacity-35"
+                                                    style={{ borderColor: theme.toolbar.border, color: theme.node.text }}
+                                                    onClick={() => removeShadow(index)}
+                                                >
+                                                    <Trash2 className="size-3" />
+                                                </button>
+                                            </div>
+                                            <div className="space-y-1">
+                                                <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                                                    <label htmlFor={`${shadowId}-${index}-alpha`}>Alpha</label>
+                                                    <span className="tabular-nums opacity-80">{Math.round(shadow.alpha * 100)}%</span>
+                                                </div>
+                                                <input
+                                                    id={`${shadowId}-${index}-alpha`}
+                                                    type="range"
+                                                    min={0}
+                                                    max={1}
+                                                    step={0.01}
+                                                    value={shadow.alpha}
+                                                    data-text-layer-shadow-alpha=""
+                                                    className="w-full cursor-pointer"
+                                                    style={{ accentColor: theme.toolbar.activeText }}
+                                                    onChange={(event) => updateShadow(index, { alpha: Number(event.currentTarget.value) }, "alpha")}
+                                                />
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-1.5">
+                                                <TextLayerNumberField
+                                                    id={`${shadowId}-${index}-x`}
+                                                    label="X px"
+                                                    ariaLabel={`Shadow ${index + 1} X offset in pixels`}
+                                                    value={shadow.offsetX}
+                                                    min={TEXT_LAYER_SHADOW_OFFSET_MIN}
+                                                    max={TEXT_LAYER_SHADOW_OFFSET_MAX}
+                                                    formatValue={formatPixelValue}
+                                                    dataAttributes={{ "data-text-layer-shadow-x": "" }}
+                                                    theme={theme}
+                                                    onCommit={(value) => updateShadow(index, { offsetX: value }, "x")}
+                                                />
+                                                <TextLayerNumberField
+                                                    id={`${shadowId}-${index}-y`}
+                                                    label="Y px"
+                                                    ariaLabel={`Shadow ${index + 1} Y offset in pixels`}
+                                                    value={shadow.offsetY}
+                                                    min={TEXT_LAYER_SHADOW_OFFSET_MIN}
+                                                    max={TEXT_LAYER_SHADOW_OFFSET_MAX}
+                                                    formatValue={formatPixelValue}
+                                                    dataAttributes={{ "data-text-layer-shadow-y": "" }}
+                                                    theme={theme}
+                                                    onCommit={(value) => updateShadow(index, { offsetY: value }, "y")}
+                                                />
+                                                <TextLayerNumberField
+                                                    id={`${shadowId}-${index}-blur`}
+                                                    label="Blur px"
+                                                    ariaLabel={`Shadow ${index + 1} blur radius in pixels`}
+                                                    value={shadow.blur}
+                                                    min={TEXT_LAYER_SHADOW_BLUR_MIN}
+                                                    max={TEXT_LAYER_SHADOW_BLUR_MAX}
+                                                    formatValue={formatPixelValue}
+                                                    dataAttributes={{ "data-text-layer-shadow-blur": "" }}
+                                                    theme={theme}
+                                                    onCommit={(value) => updateShadow(index, { blur: value }, "blur")}
+                                                />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                                <button
+                                    type="button"
+                                    data-text-layer-shadow-add=""
+                                    disabled={layer.shadows.length >= TEXT_LAYER_SHADOWS_MAX}
+                                    title={layer.shadows.length >= TEXT_LAYER_SHADOWS_MAX ? `Up to ${TEXT_LAYER_SHADOWS_MAX} shadows` : "Add shadow"}
+                                    className="inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                                    style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+                                    onClick={addShadow}
+                                >
+                                    <Plus className="size-3" />Add shadow
+                                </button>
+                            </>
+                        ) : null}
                     </div>
                     <div className="flex items-center justify-between gap-2">
                         <div className="space-y-1">

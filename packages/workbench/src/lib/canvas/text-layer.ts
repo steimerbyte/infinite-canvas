@@ -5,7 +5,7 @@ import type { CanvasDocumentOp } from "@infinite-canvas/shared/canvas/ops/apply"
 import { CanvasNodeType, type CanvasNodeData, type CanvasNodeMetadata } from "@infinite-canvas/shared/canvas/schema/canvas";
 import { isIdentityImageTransform, normalizeImageTransform, transformDimensions } from "@infinite-canvas/shared/canvas/image-ops/transform";
 import type { ImageTransform } from "@infinite-canvas/shared/canvas/image-ops/types";
-import { layoutTextLayer, type TextLayerLayout } from "@infinite-canvas/shared/canvas/text-layer/layout";
+import { layoutTextLayer, textLayerShadowCanvasSettings, type TextLayerLayout } from "@infinite-canvas/shared/canvas/text-layer/layout";
 import { normalizeTextLayer, type TextLayerMetadata } from "@infinite-canvas/shared/canvas/text-layer/schema";
 import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plugins";
 import { imageMetadata } from "./canvas-node-factory";
@@ -83,9 +83,13 @@ export function computeTextLayerLayout(layer: TextLayerMetadata, naturalWidth: n
     return layoutTextLayer(layer, naturalWidth, naturalHeight, `${resolved.weight} ${fontSizePx}px ${resolved.cssFamily}`, measureCanvasText);
 }
 
-/** Draws the overlay in natural image coordinates; the caller owns the base transform and passes the extra scale. */
-export function drawTextLayer(context: CanvasRenderingContext2D, layout: TextLayerLayout, scale: number) {
-    if (!layout.hasText) return;
+function fillTextLayerLines(context: CanvasRenderingContext2D, layout: TextLayerLayout) {
+    for (const line of layout.lines) {
+        if (line.text) context.fillText(line.text, layout.originX + line.x, layout.originY + line.y);
+    }
+}
+
+function drawPlainTextLayer(context: CanvasRenderingContext2D, layout: TextLayerLayout, scale: number) {
     context.save();
     context.scale(scale, scale);
     context.globalAlpha = layout.opacity;
@@ -93,9 +97,62 @@ export function drawTextLayer(context: CanvasRenderingContext2D, layout: TextLay
     context.font = layout.font;
     context.textAlign = "left";
     context.textBaseline = "top";
-    for (const line of layout.lines) {
-        if (line.text) context.fillText(line.text, layout.originX + line.x, layout.originY + line.y);
+    fillTextLayerLines(context, layout);
+    context.restore();
+}
+
+/** Draws the overlay in natural image coordinates; the caller owns the base transform and passes the extra scale. */
+export function drawTextLayer(context: CanvasRenderingContext2D, layout: TextLayerLayout, scale: number) {
+    if (!layout.hasText) return;
+    if (!layout.shadowEnabled || layout.shadows.length === 0) {
+        drawPlainTextLayer(context, layout, scale);
+        return;
     }
+    const settings = textLayerShadowCanvasSettings(layout.shadows, scale);
+    const spread = Math.max(0, ...layout.shadows.map((shadow) => Math.max(Math.abs(shadow.offsetX), Math.abs(shadow.offsetY)) + shadow.blur * 3));
+    const padding = layout.fontSizePx + spread;
+    const canvas = context.canvas;
+    const left = Math.max(0, Math.floor((layout.originX - padding) * scale));
+    const top = Math.max(0, Math.floor((layout.originY - padding) * scale));
+    const right = Math.min(canvas.width, Math.ceil((layout.originX + layout.blockWidth + padding) * scale));
+    const bottom = Math.min(canvas.height, Math.ceil((layout.originY + layout.blockHeight + padding) * scale));
+    const width = right - left;
+    const height = bottom - top;
+    if (width <= 0 || height <= 0) return;
+    const offscreen = document.createElement("canvas");
+    offscreen.width = width;
+    offscreen.height = height;
+    const offscreenContext = offscreen.getContext("2d");
+    if (!offscreenContext) {
+        drawPlainTextLayer(context, layout, scale);
+        return;
+    }
+    offscreenContext.setTransform(scale, 0, 0, scale, -left, -top);
+    offscreenContext.fillStyle = layout.color;
+    offscreenContext.font = layout.font;
+    offscreenContext.textAlign = "left";
+    offscreenContext.textBaseline = "top";
+    offscreenContext.globalAlpha = 1;
+    for (const shadow of settings) {
+        offscreenContext.save();
+        offscreenContext.shadowColor = shadow.color;
+        offscreenContext.shadowOffsetX = shadow.offsetX;
+        offscreenContext.shadowOffsetY = shadow.offsetY;
+        offscreenContext.shadowBlur = shadow.blur;
+        fillTextLayerLines(offscreenContext, layout);
+        offscreenContext.restore();
+    }
+    offscreenContext.save();
+    offscreenContext.shadowColor = "transparent";
+    offscreenContext.shadowOffsetX = 0;
+    offscreenContext.shadowOffsetY = 0;
+    offscreenContext.shadowBlur = 0;
+    fillTextLayerLines(offscreenContext, layout);
+    offscreenContext.restore();
+    context.save();
+    context.scale(scale, scale);
+    context.globalAlpha = layout.opacity;
+    context.drawImage(offscreen, left / scale, top / scale, width / scale, height / scale);
     context.restore();
 }
 
