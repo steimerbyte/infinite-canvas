@@ -11,7 +11,7 @@ import { transformDimensions } from "@infinite-canvas/shared/canvas/image-ops/tr
 import { defaultTextLayer, normalizeTextLayer, TEXT_LAYER_FONT_SIZE_MAX, TEXT_LAYER_FONT_SIZE_MIN, TEXT_LAYER_LINE_HEIGHT_MAX, TEXT_LAYER_LINE_HEIGHT_MIN, type TextLayerAlign, type TextLayerMetadata } from "@infinite-canvas/shared/canvas/text-layer/schema";
 import { getPluginErrorMessage } from "@infinite-canvas/shared/plugins";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
-import { useImagePreviewUrl } from "@workbench/hooks/use-image-display-source";
+import { useTextLayerPreviewImage } from "@workbench/hooks/use-text-layer-preview";
 import type { CanvasTheme as WorkbenchCanvasTheme } from "@workbench/lib/canvas-theme";
 import {
     availableFontWeights,
@@ -71,6 +71,9 @@ function useTextLayerContentSnapshot(ctx: CanvasNodeContext) {
             normalizeTextLayer(node.metadata?.textLayer),
             source?.node.id ?? "",
             source?.node.title ?? "",
+            source?.node.metadata?.naturalWidth ?? "",
+            source?.node.metadata?.naturalHeight ?? "",
+            source?.node.metadata?.content ?? "",
             source?.resource.storageKey ?? "",
             source?.resource.url ?? "",
             sourceImageTransform(source) ?? null,
@@ -88,6 +91,9 @@ function useTextLayerPanelSnapshot(ctx: CanvasNodeContext) {
             normalizeTextLayer(node.metadata?.textLayer),
             source?.node.id ?? "",
             source?.node.title ?? "",
+            source?.node.metadata?.naturalWidth ?? "",
+            source?.node.metadata?.naturalHeight ?? "",
+            source?.node.metadata?.content ?? "",
             source?.resource.storageKey ?? "",
             source?.resource.url ?? "",
             sourceImageTransform(source) ?? null,
@@ -123,13 +129,13 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
     const source = findImageUpstream(ctx.getSnapshot(), node.id, ctx.scope);
     const update = useTextLayerUpdater(ctx);
     const renderState = useSyncExternalStore(subscribeTextLayerRender, () => getTextLayerRenderState(node.id), () => getTextLayerRenderState(node.id));
-    const previewUrl = useImagePreviewUrl(source?.resource.storageKey, Boolean(source));
-    const imageSrc = source ? previewUrl ?? source.resource.url : undefined;
+    const metadataWidth = source?.node.metadata?.naturalWidth;
+    const metadataHeight = source?.node.metadata?.naturalHeight;
+    const preview = useTextLayerPreviewImage(source, metadataWidth, metadataHeight);
+    const imageSrc = preview.imageSrc;
     const [draft, setDraft] = useState<TextLayerMetadata | null>(null);
     const draftRef = useRef<TextLayerMetadata | null>(null);
     const [hoveringText, setHoveringText] = useState(false);
-    const [failedSrc, setFailedSrc] = useState<string>();
-    const [loadedImage, setLoadedImage] = useState<{ src: string; width: number; height: number } | null>(null);
     const [loadedFont, setLoadedFont] = useState<{ result: ResolvedOfflineFont; fontId: string; fontWeight: number } | null>(null);
     const stageRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -153,11 +159,8 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
     const fontReady = Boolean(loadedFont && loadedFont.fontId === expectedFont.id && loadedFont.fontWeight === expectedWeight);
     const resolvedFont = fontReady && loadedFont ? loadedFont.result : null;
     const transform = sourceImageTransform(source);
-    const metadataWidth = source?.node.metadata?.naturalWidth;
-    const metadataHeight = source?.node.metadata?.naturalHeight;
-    const loaded = loadedImage?.src === imageSrc ? loadedImage : undefined;
-    const rawWidth = metadataWidth && metadataHeight ? metadataWidth : loaded?.width;
-    const rawHeight = metadataWidth && metadataHeight ? metadataHeight : loaded?.height;
+    const rawWidth = preview.measuredDimensions?.width;
+    const rawHeight = preview.measuredDimensions?.height;
     const dims = rawWidth && rawHeight ? transformDimensions(rawWidth, rawHeight, transform) : undefined;
     const layout = dims && resolvedFont ? computeTextLayerLayout(liveLayer, dims.width, dims.height, resolvedFont) : null;
     const contentWidth = Math.max(1, node.width - 16);
@@ -196,16 +199,51 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
         </div>
     );
 
+    const shownSrc = imageSrc;
+    const imageKey = `${preview.identity}:${preview.retryNonce}`;
+    const reportImageLoad = (src: string | undefined, image: HTMLImageElement) => {
+        if (src && image.naturalWidth > 0 && image.naturalHeight > 0) preview.reportLoad(src, image.naturalWidth, image.naturalHeight);
+    };
+    const retryPreview = (event: ReactMouseEvent) => {
+        event.preventDefault();
+        event.stopPropagation();
+        preview.retry();
+    };
+    const previewRetryButton = (
+        <button
+            type="button"
+            data-text-layer-preview-retry=""
+            onClick={retryPreview}
+            onMouseDown={(event) => event.stopPropagation()}
+            onPointerDown={(event) => event.stopPropagation()}
+            className="pointer-events-auto inline-flex h-7 items-center justify-center gap-1 rounded-full border px-2.5 text-[10px] font-medium"
+            style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+        >
+            <RotateCcw className="size-3" />Retry image
+        </button>
+    );
+
     if (!dims || !stage) {
-        const failed = Boolean(imageSrc && failedSrc === imageSrc);
         return (
-            <div className="flex h-full w-full items-center justify-center" style={{ color: theme.node.placeholder }} data-text-layer-loading="">
-                {failed ? <Type className="size-6 opacity-40" /> : <LoaderCircle className="size-5 animate-spin opacity-50" />}
+            <div className="relative flex h-full w-full items-center justify-center" style={{ color: theme.node.placeholder }} data-text-layer-loading="">
+                {shownSrc ? (
+                    <img
+                        key={imageKey}
+                        src={shownSrc}
+                        alt=""
+                        aria-hidden="true"
+                        draggable={false}
+                        decoding="async"
+                        onLoad={(event) => reportImageLoad(shownSrc, event.currentTarget)}
+                        onError={() => preview.reportError(shownSrc)}
+                        className="pointer-events-none absolute size-px opacity-0"
+                    />
+                ) : null}
+                {preview.failed ? previewRetryButton : <LoaderCircle className="size-5 animate-spin opacity-50" />}
             </div>
         );
     }
 
-    const shownSrc = imageSrc && imageSrc !== failedSrc ? imageSrc : undefined;
     const stageScale = stage.width / dims.width;
     const hitText = (clientX: number, clientY: number) => {
         const element = stageRef.current;
@@ -340,6 +378,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
                 <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
                     {shownSrc ? (
                         <OrientedImage
+                            key={imageKey}
                             src={shownSrc}
                             alt={node.title}
                             draggable={false}
@@ -348,16 +387,15 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
                             height={rawHeight}
                             transform={transform}
                             box={{ width: stage.width, height: stage.height }}
-                            onLoad={(event) => {
-                                const image = event.currentTarget;
-                                if (shownSrc && image.naturalWidth > 0 && image.naturalHeight > 0) setLoadedImage({ src: shownSrc, width: image.naturalWidth, height: image.naturalHeight });
-                            }}
-                            onError={() => setFailedSrc(shownSrc)}
+                            onLoad={(event) => reportImageLoad(shownSrc, event.currentTarget)}
+                            onError={() => preview.reportError(shownSrc)}
                             onDragStart={(event) => event.preventDefault()}
                             className="pointer-events-none absolute inset-0 block h-full w-full select-none object-contain"
                         />
                     ) : (
-                        <div className="grid size-full place-items-center" style={{ color: theme.node.placeholder }}><Type className="size-6 opacity-40" /></div>
+                        <div className="grid size-full place-items-center" style={{ color: theme.node.placeholder }}>
+                            {preview.failed ? previewRetryButton : <Type className="size-6 opacity-40" />}
+                        </div>
                     )}
                     <canvas ref={canvasRef} aria-label="Text layer preview" data-text-layer-preview="" className="pointer-events-none absolute inset-0 h-full w-full" />
                     {ctx.isSelected && block ? (
