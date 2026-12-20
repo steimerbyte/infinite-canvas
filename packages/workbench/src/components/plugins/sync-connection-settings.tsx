@@ -57,20 +57,20 @@ export function SyncConnectionSettings({ entry, scope }: { entry: RegisteredCont
             if (active.current === api) setBusy(false);
         }
     }
-    return <section className="space-y-3" aria-label={entry.value.title}>
+    return <section className="settings-network space-y-4" aria-label={entry.value.title}>
         {config && <>
-            <label className="block">Server URL<Input disabled={busy} value={config.url} onChange={(event) => setConfig({ ...config, url: event.target.value })} /></label>
-            <label className="block">Remote directory<Input disabled={busy} value={config.directory} onChange={(event) => setConfig({ ...config, directory: event.target.value })} /></label>
+            <label className="block"><span className="fd-micro mb-1.5 block text-label">Server URL</span><Input className="settings-network-field" disabled={busy} value={config.url} onChange={(event) => setConfig({ ...config, url: event.target.value })} /></label>
+            <label className="block"><span className="fd-micro mb-1.5 block text-label">Remote directory</span><Input className="settings-network-field" disabled={busy} value={config.directory} onChange={(event) => setConfig({ ...config, directory: event.target.value })} /></label>
             {entry.value.fields.map(({ key, title, secret }) =>
-                <label key={key} className="block">{title}<Input type={secret ? "password" : "text"} disabled={busy} value={config.values[key]} onChange={(event) => setConfig({ ...config, values: { ...config.values, [key]: event.target.value } })} /></label>)}
+                <label key={key} className="block"><span className="fd-micro mb-1.5 block text-label">{title}</span><Input className="settings-network-field" type={secret ? "password" : "text"} disabled={busy} value={config.values[key]} onChange={(event) => setConfig({ ...config, values: { ...config.values, [key]: event.target.value } })} /></label>)}
             <div className="flex flex-wrap gap-2">
                 <Button disabled={busy} variant="outline" onClick={() => void run("save")}>Save settings</Button>
                 <Button disabled={busy || !config.url} variant="outline" onClick={() => void run("test")}>Test connection</Button>
                 <Button disabled={busy || !config.url} onClick={() => void run("sync")}>Sync now</Button>
             </div>
-            {config.lastSyncedAt && <p>Last synced {new Date(config.lastSyncedAt).toLocaleString("en-US")}</p>}
+            {config.lastSyncedAt && <p className="fd-nums m-0 text-xs text-muted-foreground">Last synced {new Date(config.lastSyncedAt).toLocaleString("en-US")}</p>}
         </>}
-        {Object.values(progress).map((item) => <p key={item.domain}>{item.label} · {item.stage} {item.total ? `${item.current}/${item.total}` : ""}</p>)}
-        <p role="status">{status || (!config ? "Loading sync settings…" : "")}</p>
+        {Object.values(progress).map((item) => <p key={item.domain} className="fd-nums m-0 font-mono text-xs text-muted-foreground">{item.label} · {item.stage} {item.total ? `${item.current}/${item.total}` : ""}</p>)}
+        <p role="status" className="m-0 min-h-5 text-sm text-muted-foreground">{status || (!config ? "Loading sync settings…" : "")}</p>
     </section>;
 }

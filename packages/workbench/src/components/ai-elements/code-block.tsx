@@ -85,7 +85,7 @@ const LINE_NUMBER_CLASSES = cn(
   "before:w-8",
   "before:mr-4",
   "before:text-right",
-  "before:text-muted-foreground/50",
+  "before:text-faint",
   "before:font-mono",
   "before:select-none"
 );
@@ -306,7 +306,7 @@ export const CodeBlockContainer = ({
 }: HTMLAttributes<HTMLDivElement> & { language: string }) => (
   <div
     className={cn(
-      "group relative w-full overflow-hidden rounded-md border bg-background text-foreground",
+      "group relative w-full overflow-hidden rounded-none border border-border bg-well text-foreground",
       className
     )}
     data-language={language}
@@ -326,7 +326,7 @@ export const CodeBlockHeader = ({
 }: HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex items-center justify-between border-b bg-muted/80 px-3 py-2 text-muted-foreground text-xs",
+      "flex items-center justify-between border-b border-border bg-surface-2 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.6px] text-muted-foreground",
       className
     )}
     {...props}
@@ -523,7 +523,7 @@ export const CodeBlockLanguageSelectorTrigger = ({
 }: CodeBlockLanguageSelectorTriggerProps) => (
   <SelectTrigger
     className={cn(
-      "h-7 border-none bg-transparent px-2 text-xs shadow-none",
+      "h-7 rounded-none border-none bg-transparent px-2 text-xs shadow-none",
       className
     )}
     size="sm"

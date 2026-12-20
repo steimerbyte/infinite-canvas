@@ -56,10 +56,10 @@ export function AgentChatSettings() {
             {panelOpen && target?.model && <PopoverContent side="top" align="start" sideOffset={4} onOpenAutoFocus={(event) => {
                 if (!document.activeElement?.matches(":focus-visible")) event.preventDefault();
             }} onEscapeKeyDown={finishNumberEdit} onPointerDownOutside={finishNumberEdit} aria-label="Assistant model settings" data-canvas-shortcuts-ignore
-                className="agent-settings-card generation-workspace-controls workbench-dialog space-y-3" style={{ color: theme.node.text }}>
+                className="agent-settings-card space-y-3" style={{ color: theme.node.text }}>
                 <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                        <label htmlFor="agent-context-window" className="text-sm">Context limit</label>
+                        <label htmlFor="agent-context-window" className="text-sm text-label">Context limit</label>
                         <div className="flex gap-1">
                             <Button type="button" variant="ghost" size="xs" disabled={busy} onClick={() => update({ contextWindow: 200000 })}>200k</Button>
                             <Button type="button" variant="ghost" size="xs" disabled={busy} onClick={() => update({ contextWindow: 1000000 })}>1m</Button>
@@ -68,16 +68,16 @@ export function AgentChatSettings() {
                     <ContextWindowInput value={settings?.contextWindow} disabled={busy} onChange={(contextWindow) => update({ contextWindow })} />
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                    <label htmlFor="agent-reasoning-effort" className="text-sm">Reasoning effort</label>
+                    <label htmlFor="agent-reasoning-effort" className="text-sm text-label">Reasoning effort</label>
                     <Select disabled={busy} value={settings?.reasoningEffort ?? config.reasoningEffort} onValueChange={(value) => update({ reasoningEffort: value as ReasoningEffort })}>
                         <SelectTrigger id="agent-reasoning-effort" className="agent-settings-field w-32"><SelectValue /></SelectTrigger>
-                        <SelectContent position="popper" align="start" data-canvas-shortcuts-ignore className="agent-settings-options workbench-dialog">
+                        <SelectContent position="popper" align="start" data-canvas-shortcuts-ignore className="agent-settings-options">
                             {efforts.map((value) => <SelectItem key={value} value={value}>{reasoningEffortLabel(value)}</SelectItem>)}
                         </SelectContent>
                     </Select>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                    <label className="flex items-center gap-2 text-sm">
+                    <label className="flex items-center gap-2 text-sm text-label">
                         Auto compact
                         <Switch size="sm" aria-label="Auto compact" checked={Boolean(settings?.contextWindow) && settings?.autoCompact !== false} disabled={busy || !settings?.contextWindow} onCheckedChange={(autoCompact) => update({ autoCompact })} />
                     </label>

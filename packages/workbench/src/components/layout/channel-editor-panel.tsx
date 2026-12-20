@@ -119,7 +119,7 @@ export function ChannelEditorPanel({ channel, groupId, onChange, newChannel, spo
 
     const keyField = <div className="grid min-w-0 flex-1 gap-1.5">
         <div className="flex h-6 items-center">
-            <label htmlFor={keyInputId} className="text-xs font-medium">API Key</label>
+            <label htmlFor={keyInputId} className="text-xs font-medium text-label">API Key</label>
         </div>
         <SettingsPasswordInput id={keyInputId} label="API key" value={keyDraft ?? group?.apiKey ?? ""} onChange={(event) => setKeyDraft(event.target.value)} onBlur={() => {
             if (keyDraft !== undefined && keyDraft !== (group?.apiKey ?? "")) patchGroup({ apiKey: keyDraft, hasApiKey: Boolean(keyDraft) });
@@ -127,9 +127,9 @@ export function ChannelEditorPanel({ channel, groupId, onChange, newChannel, spo
         }} placeholder={group?.hasApiKey ? "Saved; enter a new key to replace it" : "Enter an API key for this group"} />
     </div>;
     const formatControl = <div className="flex shrink-0 items-center gap-2">
-        <span className="whitespace-nowrap text-(--channel-secondary)">List format</span>
+        <span className="whitespace-nowrap text-muted-foreground">List format</span>
         <Select value={listFormat} onValueChange={(value) => setListFormat(value as ModelListFormat)} disabled={loading}>
-            <SelectTrigger aria-label="List format" className={`${styles.channelSelect} w-40 flex-none!`}><SelectValue /></SelectTrigger>
+            <SelectTrigger aria-label="List format" className={`${styles.channelSelect} settings-network-field w-40 flex-none!`}><SelectValue /></SelectTrigger>
             <SelectContent>
                 <SelectItem value="openai">/v1/models</SelectItem>
                 <SelectItem value="gemini">/v1beta/models</SelectItem>
@@ -137,14 +137,14 @@ export function ChannelEditorPanel({ channel, groupId, onChange, newChannel, spo
         </Select>
     </div>;
     const fetchControl = <SettingsButton ref={fetchButton} type="button" className="shrink-0" variant="ghost" aria-disabled={loading} aria-busy={loading} onClick={(event) => { if (!loading) void fetchModels(event.currentTarget); }}>
-        {loading ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <RefreshCw aria-hidden className="size-4" />}Fetch model list
+        {loading ? <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <RefreshCw aria-hidden className="size-4" />}Fetch model list
     </SettingsButton>;
 
     return (
         <div className="flex h-full min-h-0 flex-col">
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
                 {newChannel ? (
-                    <div className="channel-models settings-network generation-workspace-controls flex min-h-0 flex-1 flex-col gap-4 max-lg:flex-none">
+                    <div className="channel-models settings-network flex min-h-0 flex-1 flex-col gap-4 max-lg:flex-none">
                         <div className="flex flex-wrap items-end gap-3">
                             {keyField}
                             {formatControl}
@@ -153,24 +153,24 @@ export function ChannelEditorPanel({ channel, groupId, onChange, newChannel, spo
                         {sponsors}
                     </div>
                 ) : group ? (
-                    <div className="channel-models settings-network generation-workspace-controls flex min-h-0 flex-1 flex-col gap-4 max-lg:flex-none">
+                    <div className="channel-models settings-network flex min-h-0 flex-1 flex-col gap-4 max-lg:flex-none">
                         <>
-                            <div className="channel-connection settings-network generation-workspace-controls grid min-w-0 shrink-0 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-                                <label className="grid min-w-0 gap-1.5 text-xs font-medium">
+                            <div className="channel-connection settings-network grid min-w-0 shrink-0 items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+                                <label className="grid min-w-0 gap-1.5 text-xs font-medium text-label">
                                     <span className="flex h-6 items-center">Group name</span>
                                     <SettingsInput className="settings-network-field text-sm! font-normal!" value={group.name} onChange={(event) => patchGroup({ name: event.target.value })} placeholder="e.g. personal account, team account" />
                                 </label>
                                 {keyField}
                             </div>
                             {group.models.length ? <div className="mt-2 flex shrink-0 flex-wrap items-center gap-3">
-                                <span className="shrink-0 text-sm font-semibold">Group models <span className="ml-1 text-xs font-normal text-(--channel-secondary)">{group.models.length}</span></span>
+                                <span className="shrink-0 text-sm font-medium text-foreground">Group models <span className="fd-nums ml-1 text-xs font-normal text-muted-foreground">{group.models.length}</span></span>
                                 <label className="flex shrink-0 items-center gap-2 pr-2 has-disabled:text-muted-foreground">
                                     <input type="checkbox" className="workbench-checkbox size-4" checked={Boolean(visibleModels?.length && selectedCount === visibleModels.length)}
                                         ref={(input) => { if (input) input.indeterminate = Boolean(selectedCount && selectedCount !== visibleModels?.length); }}
                                         disabled={!visibleModels?.length} onChange={(event) => selectModels(visibleModels!.map((model) => model.name), event.target.checked)} />Select all in current list
                                 </label>
                                 <div className="settings-network-field ml-auto flex min-w-32 max-w-56 flex-1 items-center gap-1">
-                                    <Search aria-hidden className="size-4 shrink-0 text-(--channel-tertiary)" />
+                                    <Search aria-hidden className="size-4 shrink-0 text-faint" />
                                     <SettingsInput ref={searchInput} aria-label="Search group models" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search models" />
                                     <button type="button" className={search ? undefined : "invisible"} aria-label="Clear search" onClick={() => { setSearch(""); searchInput.current?.focus(); }}><CircleX aria-hidden className="size-3" /></button>
                                 </div>
@@ -192,13 +192,13 @@ export function ChannelEditorPanel({ channel, groupId, onChange, newChannel, spo
                                 {visibleModels?.length ? visibleModels.map((model) => {
                                     const script = scripts.find((item) => item.id === (model.scriptId ?? defaultCallScriptId(model.name, model.capability)) && item.capability === model.capability);
                                     return (
-                                        <article key={model.name} className="grid min-w-[32rem] grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-lg border border-(--channel-line) px-3 py-2.5">
+                                        <article key={model.name} className="grid min-w-[32rem] grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-none border border-border bg-surface px-3 py-2.5 transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover)">
                                             <span className="flex min-w-0 items-center gap-2.5">
                                                 <input type="checkbox" className="workbench-checkbox size-4 shrink-0" aria-label={`Select model ${model.name}`} checked={selected.has(model.name)} onChange={(event) => selectModels([model.name], event.target.checked)} />
                                                 <ModelIcon model={model.name} className="size-5" />
-                                                <span className="min-w-0 truncate text-sm font-semibold" title={model.name}>{model.name}</span>
+                                                <span className="min-w-0 truncate text-sm font-medium text-foreground" title={model.name}>{model.name}</span>
                                             </span>
-                                            <SettingsButton type="button" size="xs" variant="ghost" className="min-w-0 justify-start" style={script ? undefined : { color: "var(--channel-warning)" }} aria-haspopup="dialog" aria-label={`Select call method for ${model.name}`} title={script?.name ?? "Select call method"} onClick={(event) => setCallTarget({ model, trigger: event.currentTarget })}>
+                                            <SettingsButton type="button" size="xs" variant="ghost" className="min-w-0 justify-start" style={script ? undefined : { color: "var(--fd-warning)" }} aria-haspopup="dialog" aria-label={`Select call method for ${model.name}`} title={script?.name ?? "Select call method"} onClick={(event) => setCallTarget({ model, trigger: event.currentTarget })}>
                                                 {script?.logo ? <img src={script.logo} alt="" className={`size-4 shrink-0 object-contain ${script.invertInDark ? "dark:invert" : ""}`} /> : script ? <CodeXml aria-hidden="true" className="size-4 shrink-0" /> : <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
                                                 <span className="min-w-0 flex-1 truncate text-left text-xs">{script?.name ?? "Select call method"}</span>
                                                 <ChevronRight aria-hidden="true" className="size-3.5 shrink-0" />
@@ -209,11 +209,11 @@ export function ChannelEditorPanel({ channel, groupId, onChange, newChannel, spo
                                             </ChannelRemoveConfirmation>
                                         </article>
                                     );
-                                }) : <div className="py-8 text-center text-xs text-(--channel-secondary)">No matching models. Try a different search.</div>}
-                            </div> : <div className="py-6 text-center text-xs text-(--channel-secondary)">Enter an API key, then click "Fetch model list" to see models here; you can also add models by typing a model name.</div>}
+                                }) : <div className="py-8 text-center text-xs text-muted-foreground">No matching models. Try a different search.</div>}
+                            </div> : <div className="py-6 text-center text-xs text-muted-foreground">Enter an API key, then click "Fetch model list" to see models here; you can also add models by typing a model name.</div>}
                         </>
                     </div>
-                ) : <div className="py-8 text-center text-sm text-(--channel-secondary)">Select or add a key group, enter its key, and manage models.</div>}
+                ) : <div className="py-8 text-center text-sm text-muted-foreground">Select or add a key group, enter its key, and manage models.</div>}
             </div>
             {fetched && group ? <ModelSelectModal group={group} {...fetched} onConfirm={addModels} onClose={() => setFetched(null)} /> : null}
             {callTarget ? <ModelCallSelectModal {...callTarget} onSelect={updateModel} onClose={() => setCallTarget(null)} /> : null}

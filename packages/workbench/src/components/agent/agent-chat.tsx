@@ -112,15 +112,15 @@ export function AgentChat() {
         <>
             {!items?.length ? (
                 <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
-                    <h3 className="text-sm font-medium">Describe what you want to do on the canvas</h3>
+                    <h3 className="m-0 font-heading text-base font-light">Describe what you want to do on the canvas</h3>
                     <div className="flex w-full flex-col gap-1.5">
-                        {starterPrompts.map((text) => <Button key={text} type="button" variant="ghost" className="h-auto justify-center whitespace-normal rounded-xl px-3 py-2 text-center text-sm font-normal hover:bg-black/5 dark:hover:bg-white/10" style={{ color: theme.node.muted }} disabled={threadLocked} onClick={() => setPrompt(text)}>{text}</Button>)}
+                        {starterPrompts.map((text) => <Button key={text} type="button" variant="ghost" className="h-auto justify-center whitespace-normal rounded-none border border-border px-3 py-2 text-center text-sm font-normal transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover)" style={{ color: theme.node.muted }} disabled={threadLocked} onClick={() => setPrompt(text)}>{text}</Button>)}
                     </div>
                 </div>
             ) : <Conversation className="min-h-0 flex-1">
                 <ConversationContent className="gap-5 px-5 py-5">
                     {items.map((item) => item.role === "tool" ? (
-                        <div key={item.id} className="not-prose flex w-full items-center justify-between gap-4 rounded-md border p-3" title={item.text}>
+                        <div key={item.id} className="not-prose flex w-full items-center justify-between gap-4 rounded-none border border-border bg-surface p-3" title={item.text}>
                             <div className="flex items-center gap-2">
                                 <WrenchIcon className="size-4 text-muted-foreground" />
                                 <span className="font-medium text-sm">{toolLabels[item.toolName!] ?? "Canvas action"}</span>
@@ -146,7 +146,7 @@ export function AgentChat() {
             <div className="shrink-0 px-3 pb-3">
                 {saveError || storageError ? <p role="alert" className="mb-2 text-xs" style={{ color: theme.node.muted }}>{saveError || "Chat history cannot be read or saved right now. Check storage and try again."}{storageError && <Button type="button" variant="ghost" size="xs" onClick={() => void useAgentChatStore.getState().flush().catch((error) => console.error("[agent] retry chat storage", error))}>Retry chat history</Button>}</p> : null}
                 {usageFields.some(({ value }) => value !== undefined) || outputTokensPerSecond !== undefined || thread?.contextTokens !== undefined ? (
-                    <div className="mb-2 flex flex-nowrap items-center justify-center gap-3 whitespace-nowrap px-1 text-xs leading-5 tabular-nums" style={{ color: theme.node.muted }} role="group" aria-label="Current chat usage">
+                    <div className="fd-nums mb-2 flex flex-nowrap items-center justify-center gap-3 whitespace-nowrap px-1 font-mono text-[11px] leading-5" style={{ color: theme.node.muted }} role="group" aria-label="Current chat usage">
                         {usageFields.map(({ label, value, icon: Icon, detail }) => value === undefined ? null : (
                             <span key={label} className="inline-flex shrink-0 items-center gap-1" aria-label={label} title={`${label}: ${value.toLocaleString("en-US")} Tokens\n${detail}`}>
                                 <Icon className="size-3.5" aria-hidden="true" />
@@ -168,7 +168,7 @@ export function AgentChat() {
                     </div>
                 ) : null}
                 {imageError || adding ? <p role="status" className="mb-2 text-xs" style={{ color: theme.node.muted }}>{adding ? "Adding images…" : imageError}</p> : null}
-                <div className="rounded-2xl border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>
+                <div className="fd-well rounded-none border px-3 pb-2 pt-2" style={{ borderColor: theme.node.stroke }} onDragOver={(event) => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.stopPropagation(); } }} onDrop={(event) => { if (event.dataTransfer.files.length) { event.preventDefault(); event.stopPropagation(); void addImages(Array.from(event.dataTransfer.files)); } }} onPaste={(event) => { const files = Array.from(event.clipboardData.files).filter((file) => file.type.startsWith("image/")); if (files.length) { event.preventDefault(); event.stopPropagation(); void addImages(files); } }}>
                     {images.length ? <AgentChatImages key={`${projectId}:${threadId}`} images={images} activePreview={activeImagePreview} onRemove={removeImage} removeDisabled={saving} /> : null}
                     <Textarea className="agent-chat-input" rows={3} readOnly={threadLocked || saving} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="Tell me what you want to do…" aria-label="Chat message" onKeyDown={(event) => {
                         if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(); }

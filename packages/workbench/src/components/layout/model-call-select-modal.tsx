@@ -113,8 +113,8 @@ export function ModelCallSelectModal({ model, trigger, onSelect, onClose }: { mo
     return (
         <Dialog.Root open onOpenChange={(next) => { if (!next) dismiss(); }}>
             <Dialog.Portal container={trigger.closest<HTMLElement>('[role="dialog"]')}>
-                <Dialog.Overlay className="pointer-events-auto fixed inset-0 z-[1100] flex flex-col overflow-y-auto bg-black/45 p-2 md:px-4">
-                    <Dialog.Content ref={setPanel} aria-describedby={undefined} className={`${styles.channels} model-call-picker workbench-dialog generation-workspace-controls settings-network relative m-auto w-full max-w-[880px] shrink-0 rounded-lg bg-(--workbench-elevated-panel) px-6 py-5 outline-none`}
+                <Dialog.Overlay className="pointer-events-auto fixed inset-0 z-[1100] flex flex-col overflow-y-auto bg-scrim p-2 md:px-4">
+                    <Dialog.Content ref={setPanel} aria-describedby={undefined} className={`${styles.channels} model-call-picker settings-network relative m-auto w-full max-w-[880px] shrink-0 rounded-none border border-border bg-popover px-6 py-5 font-sans text-sm leading-[1.57143] text-popover-foreground shadow-dialog outline-none`}
                         onEscapeKeyDown={(event) => {
                             if (editing) event.preventDefault();
                             else event.stopPropagation();
@@ -122,18 +122,18 @@ export function ModelCallSelectModal({ model, trigger, onSelect, onClose }: { mo
                             event.preventDefault();
                             if (dismissed.current && trigger.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) trigger.focus({ preventScroll: true });
                         }}>
-                        <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded text-(--channel-tertiary) hover:bg-muted hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
+                        <Dialog.Close aria-label="Close" className="fd-focus-visible absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
                         <header className="mb-2 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 pr-8">
                             <div className="flex min-w-48 flex-1 items-center gap-3">
-                                <Dialog.Title className="shrink-0 text-base leading-6 font-semibold">Select call mode</Dialog.Title>
-                                <span className="min-w-0 truncate text-xs text-(--channel-secondary)" title={model.name}>{model.name}</span>
+                                <Dialog.Title className="m-0 shrink-0 font-heading text-xl leading-6 font-light">Select call mode</Dialog.Title>
+                                <span className="min-w-0 truncate text-xs text-muted-foreground" title={model.name}>{model.name}</span>
                             </div>
                             <div className="flex flex-wrap items-center gap-1 font-normal">
                                 {removedBuiltinIds.length > 0 && <DropdownMenu.Root>
                                     <DropdownMenu.Trigger asChild><Button type="button" size="xs" variant="ghost"><RotateCcw aria-hidden className="size-4" />Restore hidden built-in scripts</Button></DropdownMenu.Trigger>
                                     <DropdownMenu.Portal container={panel}>
-                                        <DropdownMenu.Content align="start" sideOffset={4} className="workbench-dialog z-[1101] max-h-(--radix-dropdown-menu-content-available-height) max-w-[calc(100vw_-_16px)] overflow-y-auto rounded-lg bg-(--workbench-elevated-panel) p-1 shadow-lg" onEscapeKeyDown={(event) => event.stopPropagation()}>
-                                            {builtinCallScripts.filter((item) => removedBuiltinIds.includes(item.id)).map((item) => <DropdownMenu.Item key={item.id} className="cursor-pointer rounded px-3 py-1.5 text-sm text-(--workbench-elevated-text) outline-none data-highlighted:bg-(--call-option-hover)" onSelect={() => void changeVisibility(item.id, true)}>{item.name}</DropdownMenu.Item>)}
+                                        <DropdownMenu.Content align="start" sideOffset={4} className="z-[1101] max-h-(--radix-dropdown-menu-content-available-height) max-w-[calc(100vw_-_16px)] overflow-y-auto rounded-none border border-border bg-popover p-1 font-sans text-sm leading-[1.57143] text-popover-foreground shadow-popup" onEscapeKeyDown={(event) => event.stopPropagation()}>
+                                            {builtinCallScripts.filter((item) => removedBuiltinIds.includes(item.id)).map((item) => <DropdownMenu.Item key={item.id} className="cursor-pointer rounded-none px-3 py-1.5 text-sm text-popover-foreground outline-none data-highlighted:bg-(--fd-hover)" onSelect={() => void changeVisibility(item.id, true)}>{item.name}</DropdownMenu.Item>)}
                                         </DropdownMenu.Content>
                                     </DropdownMenu.Portal>
                                 </DropdownMenu.Root>}
@@ -146,12 +146,12 @@ export function ModelCallSelectModal({ model, trigger, onSelect, onClose }: { mo
                         <div className="flex max-h-[65vh] flex-col gap-3">
                             <div className="flex shrink-0 flex-wrap items-center gap-3">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <span className="shrink-0 text-xs text-(--channel-secondary)">Model type</span>
+                                    <span className="shrink-0 text-xs text-muted-foreground">Model type</span>
                                     <ChannelSegments label="Model type" options={modelCapabilities} labels={modelCapabilityLabels} value={capability} onChange={setCapability} />
                                 </div>
                                 <ChannelSegments label="Call mode category" options={["all", "builtin", "plugin", "custom"] as const} labels={{ all: "All", builtin: "Built-in", plugin: "Plugin", custom: "Custom" }} value={category} onChange={setCategory} />
                                 <div className="settings-network-field flex min-w-40 flex-1 items-center gap-1">
-                                    <Search aria-hidden className="size-3.5 shrink-0 text-(--channel-secondary)" />
+                                    <Search aria-hidden className="size-3.5 shrink-0 text-faint" />
                                     <Input ref={searchRef} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search call modes or descriptions" aria-label="Search call modes or descriptions" />
                                     <button type="button" aria-label="Clear search" className={search ? undefined : "invisible"} onClick={() => { setSearch(""); searchRef.current?.focus(); }}><CircleX aria-hidden className="size-3" /></button>
                                 </div>
@@ -168,21 +168,21 @@ export function ModelCallSelectModal({ model, trigger, onSelect, onClose }: { mo
                                         const active = option.id === current?.id;
                                         const source = sourceOf(option.id), readonly = source !== "custom";
                                         const inUse = option.id === selected || channels.some((channel) => channel.groups.some((group) => group.models.some((item) => (item.scriptId ?? defaultCallScriptId(item.name, item.capability)) === option.id)));
-                                        return <article key={option.id} data-active={active} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-(--channel-line) transition-colors duration-150 hover:bg-(--call-option-hover) data-[active=true]:bg-(--call-option-hover) motion-reduce:transition-none">
-                                            <button type="button" aria-label={`Use ${option.name}`} aria-pressed={active} disabled={!option.source} className="flex min-h-36 min-w-0 flex-1 cursor-pointer flex-col gap-3 rounded-t-xl p-4 text-left outline-(--channel-secondary) focus-visible:outline-1 focus-visible:outline-offset-[-2px] disabled:cursor-not-allowed disabled:opacity-50" onClick={() => { onSelect({ ...model, capability: option.capability, scriptId: option.id }); dismiss(); }}>
+                                        return <article key={option.id} data-active={active} className="flex min-w-0 flex-col overflow-hidden rounded-none border border-border bg-surface transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) data-[active=true]:border-highlight data-[active=true]:bg-(--fd-selected)">
+                                            <button type="button" aria-label={`Use ${option.name}`} aria-pressed={active} disabled={!option.source} className="flex min-h-36 min-w-0 flex-1 cursor-pointer flex-col gap-3 rounded-none p-4 text-left outline-ring focus-visible:outline-1 focus-visible:outline-offset-[-2px] disabled:cursor-not-allowed disabled:opacity-50" onClick={() => { onSelect({ ...model, capability: option.capability, scriptId: option.id }); dismiss(); }}>
                                                 <span className="flex w-full items-start gap-3">
                                                     {option.logo ? <img src={option.logo} alt="" className={`mt-0.5 size-6 shrink-0 object-contain ${option.invertInDark ? "dark:invert" : ""}`} /> : <CodeXml aria-hidden="true" className="mt-0.5 size-6 shrink-0" />}
                                                     <span className="min-w-0 flex-1">
-                                                        <span className="block text-[13px] font-semibold leading-5 [overflow-wrap:anywhere]">{option.name}</span>
-                                                        <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] leading-4 text-(--channel-secondary)">
+                                                        <span className="block text-[13px] font-medium leading-5 text-foreground [overflow-wrap:anywhere]">{option.name}</span>
+                                                        <span className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] leading-4 text-muted-foreground">
                                                             <span>{modelCapabilityLabels[option.capability]}</span><span aria-hidden="true">·</span><span>{{ builtin: "Built-in", plugin: "Plugin", custom: "Custom" }[source]}</span>
                                                         </span>
                                                     </span>
                                                 </span>
-                                                <span className="max-w-full text-xs leading-5 whitespace-pre-line text-(--channel-secondary) [overflow-wrap:anywhere]">{option.description}</span>
+                                                <span className="max-w-full text-xs leading-5 whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">{option.description}</span>
                                             </button>
-                                            <div className="mx-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-(--channel-line) py-2">
-                                                <span className="flex shrink-0 items-center gap-1 text-[11px] text-(--channel-secondary)">{active && <><Check aria-hidden="true" className="size-3.5" />In use</>}</span>
+                                            <div className="mx-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-border py-2">
+                                                <span className={`flex shrink-0 items-center gap-1 text-[11px] ${active ? "text-highlight" : "text-muted-foreground"}`}>{active && <><Check aria-hidden="true" className="size-3.5" />In use</>}</span>
                                                 <div className="-mr-1 ml-auto flex items-center gap-0.5">
                                                     <Button type="button" size="xs" variant="ghost" onClick={(event) => {
                                                         editorTrigger.current = event.currentTarget;
@@ -196,7 +196,7 @@ export function ModelCallSelectModal({ model, trigger, onSelect, onClose }: { mo
                                             </div>
                                         </article>;
                                     })}
-                                    <button type="button" className="col-span-full flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-(--channel-line) bg-transparent px-4 py-3 text-xs text-(--channel-secondary) transition-colors duration-150 hover:bg-(--call-option-hover) focus-visible:outline-1 focus-visible:outline-offset-[-2px] motion-reduce:transition-none" onClick={(event) => {
+                                    <button type="button" className="col-span-full flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-none border border-dashed border-border bg-transparent px-4 py-3 text-xs text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-[-2px] focus-visible:outline-ring" onClick={(event) => {
                                         editorTrigger.current = event.currentTarget;
                                         setEditing({ id: nanoid(), name: "", description: "", capability, source: createCallScriptSource(capability) });
                                     }}>

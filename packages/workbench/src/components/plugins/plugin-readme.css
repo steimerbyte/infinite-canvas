@@ -1,9 +1,27 @@
-.plugin-readme { line-height: 1.8; overflow-wrap: anywhere; }
+.plugin-readme { line-height: 1.8; overflow-wrap: anywhere; color: var(--fd-foreground); }
 .plugin-readme > :first-child { margin-top: 0; }
-.plugin-readme h1 { font-size: 1.5rem; font-weight: 600; }
-.plugin-readme h2 { margin-top: 2rem; font-size: 1.125rem; font-weight: 600; }
-.plugin-readme h3 { margin-top: 1.5rem; font-weight: 600; }
+.plugin-readme h1 { font-family: var(--fd-font-display); font-size: 1.5rem; font-weight: 300; letter-spacing: -.01em; }
+.plugin-readme h2 { margin-top: 2rem; font-family: var(--fd-font-display); font-size: 1.125rem; font-weight: 300; }
+.plugin-readme h3 { margin-top: 1.5rem; font-size: 1rem; font-weight: 500; }
 .plugin-readme p, .plugin-readme ul, .plugin-readme ol { margin-block: .875rem; }
-.plugin-readme pre { max-width: 100%; overflow: auto; }
+.plugin-readme pre {
+    max-width: 100%;
+    overflow: auto;
+    margin-block: 1rem;
+    padding: 12px;
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
+    background: var(--fd-well);
+    box-shadow: inset 1px 1px 4px var(--fd-well-shadow);
+    font-family: var(--fd-font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.plugin-readme code { border-radius: 0; background: var(--fd-well); padding: .1em .3em; font-family: var(--fd-font-mono); font-size: 85%; }
+.plugin-readme pre code { border: 0; background: transparent; padding: 0; font-size: inherit; }
+.plugin-readme table { border-collapse: collapse; }
+.plugin-readme th, .plugin-readme td { border: 1px solid var(--fd-border); padding: 6px 8px; text-align: left; }
 .plugin-readme img { max-width: 100%; height: auto; }
-.plugin-readme a { text-decoration: underline; text-underline-offset: 3px; }
+.plugin-readme a { color: var(--fd-highlight); text-decoration: underline; text-decoration-color: var(--fd-highlight-border); text-underline-offset: 3px; }
+.plugin-readme blockquote { margin-inline: 0; padding-left: 1rem; border-left: 1px solid var(--fd-border-strong); color: var(--fd-muted); }
+.plugin-readme hr { border: 0; border-top: 1px solid var(--fd-border); }

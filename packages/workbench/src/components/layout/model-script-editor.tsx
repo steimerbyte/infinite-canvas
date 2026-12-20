@@ -50,8 +50,8 @@ export function ModelScriptEditor({ value, modelName, container, onSave, onClose
     return (
         <Dialog.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
             <Dialog.Portal container={container}>
-                <Dialog.Overlay className="fixed inset-0 z-[1200] bg-black/45" />
-                <Dialog.Content aria-describedby={undefined} className="model-script-editor workbench-dialog settings-network generation-workspace-controls fixed inset-0 z-[1200] flex h-dvh flex-col overflow-y-auto bg-(--workbench-elevated-panel) px-6 py-5 outline-none"
+                <Dialog.Overlay className="fixed inset-0 z-[1200] bg-scrim" />
+                <Dialog.Content aria-describedby={undefined} className="model-script-editor settings-network fixed inset-0 z-[1200] flex h-dvh flex-col overflow-y-auto bg-popover px-6 py-5 font-sans text-sm leading-[1.57143] text-popover-foreground outline-none"
                     onEscapeKeyDown={(event) => {
                         event.stopPropagation();
                         const view = editor.current?.view;
@@ -61,34 +61,34 @@ export function ModelScriptEditor({ value, modelName, container, onSave, onClose
                             event.preventDefault();
                         }
                     }} onCloseAutoFocus={(event) => event.preventDefault()}>
-                    <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded text-(--channel-tertiary) hover:bg-muted hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
-                    <Dialog.Title className="mb-2 shrink-0 pr-8 text-base leading-6 font-semibold">Edit call script</Dialog.Title>
+                    <Dialog.Close aria-label="Close" className="fd-focus-visible absolute top-3 right-3 grid size-8 cursor-pointer place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
+                    <Dialog.Title className="m-0 mb-2 shrink-0 pr-8 font-heading text-xl leading-6 font-light">Edit call script</Dialog.Title>
                     <div className="flex min-h-0 flex-1 flex-col">
                         <div className="grid min-h-0 overflow-y-auto items-start gap-3 pb-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-                            <label className="grid min-w-0 gap-1 text-xs">
+                            <label className="grid min-w-0 gap-1 text-xs text-label">
                                 Script name
                                 <Input className="settings-network-field text-sm!" value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} />
                             </label>
-                            <div className="grid justify-items-start gap-1 text-xs">
+                            <div className="grid justify-items-start gap-1 text-xs text-label">
                                 <span>Applies to</span>
                                 <ChannelSegments label="Applies to" value={draft.capability} options={modelCapabilities} labels={modelCapabilityLabels} onChange={(capability) => {
                                     setDraft({ ...draft, capability, source: draft.source === createCallScriptSource(draft.capability) ? createCallScriptSource(capability) : draft.source });
                                 }} />
                             </div>
-                            <label className="grid min-w-0 gap-1 text-xs sm:col-span-2">
+                            <label className="grid min-w-0 gap-1 text-xs text-label sm:col-span-2">
                                 Description and call path
                                 <Textarea rows={1} className="min-h-8 field-sizing-content! resize-none" value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
                             </label>
                         </div>
-                        <div className="flex min-h-min min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-(--channel-line)">
-                            <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-(--channel-line) px-3 py-2">
+                        <div className="flex min-h-min min-w-0 flex-1 flex-col overflow-hidden rounded-none border border-border">
+                            <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2">
                                 <ChannelRemoveConfirmation question="Replace the current source with the initial template for the selected type? Changes take effect after saving." onConfirm={() => setDraft({ ...draft, source: createCallScriptSource(draft.capability) })}>
                                     <Button type="button" variant="ghost"><FileCode2 aria-hidden className="size-3.5" />Reset to initial template</Button>
                                 </ChannelRemoveConfirmation>
                                 <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 sm:ml-auto">
-                                    <span className="text-xs leading-5 text-(--channel-secondary)">Not sure how to write it? Copy the instructions and send them to your AI to complete the script.</span>
+                                    <span className="text-xs leading-5 text-muted-foreground">Not sure how to write it? Copy the instructions and send them to your AI to complete the script.</span>
                                     <div className="flex shrink-0 items-center gap-1">
-                                        <ArrowRight aria-hidden className="size-4 text-(--channel-secondary)" />
+                                        <ArrowRight aria-hidden className="size-4 text-muted-foreground" />
                                         <Button type="button" variant="ghost" onClick={() => void copyText(getPluginAuthoringPrompt(draft.capability, modelName, draft.source), "Instructions copied. Paste them to your AI and describe what you need.")}><Copy aria-hidden className="size-3.5" />Copy instructions</Button>
                                     </div>
                                 </div>
@@ -96,11 +96,11 @@ export function ModelScriptEditor({ value, modelName, container, onSave, onClose
                             <CodeMirror ref={editor} value={draft.source} onChange={(source) => setDraft((current) => ({ ...current, source }))} height="100%" theme={editorTheme} extensions={[javascript()]} placeholder="// Write your script here; return the generation result." className="min-h-lh flex-1 overflow-hidden [contain:size] [&_.cm-editor]:h-full [&_.cm-scroller]:overflow-auto" style={{ fontSize: 13 }} />
                         </div>
                         <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 pt-4">
-                            <span className="text-xs text-(--channel-secondary)">After saving, this applies to all models using this script.</span>
+                            <span className="text-xs text-muted-foreground">After saving, this applies to all models using this script.</span>
                             <div className="flex gap-2">
                                 <Dialog.Close asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></Dialog.Close>
                                 <Button type="button" aria-label="Save" disabled={!valid} aria-disabled={!valid || saving} aria-busy={saving} onClick={saveDraft}>
-                                    {saving && <LoaderCircle aria-hidden className="size-3.5 animate-spin" />}Save
+                                    {saving && <LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" />}Save
                                 </Button>
                             </div>
                         </footer>

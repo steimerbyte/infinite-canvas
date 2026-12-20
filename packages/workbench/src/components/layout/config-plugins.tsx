@@ -72,7 +72,7 @@ export function ConfigPlugins({ signal }: { signal: AbortSignal }) {
     };
     const setEnabled = (record: InstalledPlugin, enabled: boolean) => void run(record.package.infiniteCanvas.id, () => setPluginEnabled(record, enabled), enabled ? "Enabled setting saved" : "Disabled setting saved");
     const pluginTabs = (id: string) => [...pluginRegistry.getSnapshot(settings), ...pluginRegistry.getSnapshot(syncTransports)].filter((entry) => entry.pluginId === id).map((entry) => ({ entry, title: entry.value.title }));
-    const statusMessage = (id: string) => states[id]?.error ? <p role="alert" className="text-xs">{pluginErrorMessages[states[id].error!]}</p> : null;
+    const statusMessage = (id: string) => states[id]?.error ? <p role="alert" className="m-0 text-xs text-error">{pluginErrorMessages[states[id].error!]}</p> : null;
     const controls = (record: InstalledPlugin, detail = false) => {
         const id = record.package.infiniteCanvas.id;
         const status = states[id]?.status;
@@ -84,7 +84,7 @@ export function ConfigPlugins({ signal }: { signal: AbortSignal }) {
             {import.meta.env.DEV && record.local ? <Button variant="ghost" size="icon-sm" aria-label="Reload" title="Reload" disabled={Boolean(busy[id])} onClick={() => void run(id, () => reloadDevelopmentPlugin(record), "Plugin reloaded")}><RefreshCw className="size-4" /></Button> : null}
             {!detail && !record.local ? <>
                 {record.uploaded || record.package.version === "local" ? null : <Button variant="ghost" size="icon-sm" aria-label="Update" title="Update" disabled={Boolean(busy[id])} onClick={() => void run(id, () => installPlugin({ name: record.package.name, version: "latest" }), "Plugin updated")}><RefreshCw className="size-4" /></Button>}
-                <AlertDialog><AlertDialogTrigger asChild><Button variant="ghost" size="icon-sm" className="text-destructive" aria-label="Uninstall" title="Uninstall" disabled={Boolean(busy[id])}><Trash2 className="size-4" /></Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Uninstall plugin?</AlertDialogTitle><AlertDialogDescription>Generated content will be kept.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => void run(id, () => uninstallPlugin(id), "Plugin uninstalled")}>Uninstall</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
+                <AlertDialog><AlertDialogTrigger asChild><Button variant="ghost" size="icon-sm" className="text-error" aria-label="Uninstall" title="Uninstall" disabled={Boolean(busy[id])}><Trash2 className="size-4" /></Button></AlertDialogTrigger><AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Uninstall plugin?</AlertDialogTitle><AlertDialogDescription>Generated content will be kept.</AlertDialogDescription></AlertDialogHeader><AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => void run(id, () => uninstallPlugin(id), "Plugin uninstalled")}>Uninstall</AlertDialogAction></AlertDialogFooter></AlertDialogContent></AlertDialog>
             </> : null}
         </div>;
     };
@@ -96,10 +96,10 @@ export function ConfigPlugins({ signal }: { signal: AbortSignal }) {
                 <Button variant="ghost" size="sm" onClick={() => { setSelectedId(null); setError(null); }}><ArrowLeft className="size-4" />Back to plugin list</Button>
                 {controls(selected, true)}
             </div>
-            {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p role="alert" className="text-sm text-error">{error}</p> : null}
             {statusMessage(manifest.id)}
             <Tabs value={tabs.some(({ entry }) => entry.id === activeTab) ? activeTab : "details"} onValueChange={setActiveTab} className="gap-6">
-                <TabsList variant="line" className="w-full justify-start gap-6 border-b">
+                <TabsList variant="line" className="w-full justify-start gap-6 border-b border-border">
                     <TabsTrigger value="details" className="flex-none">Plugin details</TabsTrigger>
                     {tabs.map(({ entry, title }) => <TabsTrigger key={entry.id} value={entry.id} className="flex-none">{title}</TabsTrigger>)}
                 </TabsList>
@@ -134,31 +134,31 @@ export function ConfigPlugins({ signal }: { signal: AbortSignal }) {
                 </DialogFooter>
             </DialogContent>
         </Dialog>
-            {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+            {error ? <p role="alert" className="text-sm text-error">{error}</p> : null}
             <TabsContent value="mine">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-4">
             {plugins.length ? plugins.map((record) => {
                 const { infiniteCanvas: manifest } = record.package;
-                return <article key={manifest.id} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-current/10 transition-colors hover:bg-current/[0.03]">
-                    <button type="button" aria-label={`View ${manifest.name} details`} className="group flex flex-1 cursor-pointer flex-col gap-3 px-5 pb-3 pt-5 text-left focus-visible:outline-2 focus-visible:-outline-offset-2" onClick={() => { setSelectedId(manifest.id); setActiveTab("details"); setError(null); }}>
+                return <article key={manifest.id} className="flex min-w-0 flex-col overflow-hidden rounded-none border border-border bg-surface transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover)">
+                    <button type="button" aria-label={`View ${manifest.name} details`} className="fd-focus-visible group flex flex-1 cursor-pointer flex-col gap-3 rounded-none px-5 pb-3 pt-5 text-left" onClick={() => { setSelectedId(manifest.id); setActiveTab("details"); setError(null); }}>
                         <div className="flex w-full items-center gap-3">
-                            <span className="grid size-11 shrink-0 place-items-center rounded-lg border border-current/10 bg-current/5 [&_img]:size-6 [&_svg]:size-6"><PluginIcon record={record} /></span>
+                            <span className="grid size-11 shrink-0 place-items-center rounded-none border border-border bg-surface-2 [&_img]:size-6 [&_svg]:size-6"><PluginIcon record={record} /></span>
                             <span className="flex min-w-0 flex-1 flex-col">
-                                <span className="truncate font-medium">{manifest.name}</span>
-                                <span className="truncate text-xs opacity-50">{[pluginDisplayVersion(record.package), record.package.author, record.local ? "In development" : undefined, states[manifest.id]?.status === "starting" ? "Starting…" : undefined].filter(Boolean).join(" · ")}</span>
+                                <span className="truncate font-medium text-foreground">{manifest.name}</span>
+                                <span className="truncate text-xs text-muted-foreground">{[pluginDisplayVersion(record.package), record.package.author, record.local ? "In development" : undefined, states[manifest.id]?.status === "starting" ? "Starting…" : undefined].filter(Boolean).join(" · ")}</span>
                             </span>
-                            <ChevronRight className="size-4 shrink-0 opacity-30 transition group-hover:translate-x-0.5 group-hover:opacity-60" />
+                            <ChevronRight className="size-4 shrink-0 text-faint transition-[color,translate] duration-200 ease-[var(--ease-terminal)] group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none" />
                         </div>
-                        <p className="m-0 line-clamp-2 min-h-10 text-sm leading-5 opacity-60">{record.package.description}</p>
+                        <p className="m-0 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">{record.package.description}</p>
                     </button>
                     <div className="space-y-2 pb-3 pl-5 pr-3 pt-1">
                         {statusMessage(manifest.id)}
                         {controls(record)}
                     </div>
                 </article>;
-            }) : <div className="col-span-full flex flex-col items-center gap-2 rounded-xl border border-dashed border-current/15 px-6 py-14 text-center">
-                <Puzzle className="size-8 opacity-30" />
-                <p className="m-0 text-sm font-medium">No plugins installed yet</p>
+            }) : <div className="col-span-full flex flex-col items-center gap-2 rounded-none border border-dashed border-border px-6 py-14 text-center">
+                <Puzzle className="size-8 text-faint" />
+                <p className="m-0 text-sm font-medium text-foreground">No plugins installed yet</p>
                 <p className="m-0 max-w-sm text-xs text-muted-foreground">Go to "Install plugins" to choose plugins; once installed, you can enable, update, and configure them here.</p>
             </div>}
         </div>

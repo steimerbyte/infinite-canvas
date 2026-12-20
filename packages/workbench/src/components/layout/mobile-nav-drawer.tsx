@@ -18,24 +18,24 @@ export function MobileNavDrawer({ items }: { items: PluginLayoutProps["items"] }
     }, [open]);
     return <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-            <button type="button" className="inline-flex size-8 shrink-0 items-center justify-center text-muted-foreground md:hidden" aria-label="Open navigation menu">
+            <button type="button" className="fd-focus-visible inline-flex size-8 shrink-0 items-center justify-center rounded-none text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) hover:text-foreground md:hidden" aria-label="Open navigation menu">
                 <Menu className="size-5" />
             </button>
         </SheetTrigger>
         <SheetContent side="left" ref={content} tabIndex={-1} aria-describedby={undefined} showCloseButton={false}
             onOpenAutoFocus={(event) => { event.preventDefault(); content.current?.focus({ preventScroll: true }); }}
-            className="max-w-full gap-0 bg-(--workbench-elevated-panel) text-(--workbench-elevated-text) outline-none data-[side=left]:w-[280px] data-[side=left]:border-0"
-            overlayClassName="bg-black/45 supports-backdrop-filter:backdrop-blur-none">
-            <SheetHeader className="h-[57px] shrink-0 flex-row items-center gap-2 border-b px-6 py-4">
-                <SheetClose className="grid size-6 place-items-center rounded text-current/50 hover:bg-muted hover:text-current" aria-label="Close">
+            className="max-w-full gap-0 bg-popover text-popover-foreground outline-none data-[side=left]:w-[280px]"
+            overlayClassName="bg-scrim supports-backdrop-filter:backdrop-blur-none">
+            <SheetHeader className="h-[57px] shrink-0 flex-row items-center gap-2 border-b border-border px-6 py-4">
+                <SheetClose className="fd-focus-visible grid size-6 place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground" aria-label="Close">
                     <X className="size-4" />
                 </SheetClose>
-                <SheetTitle className="text-base font-semibold text-inherit">Navigation</SheetTitle>
+                <SheetTitle>Navigation</SheetTitle>
             </SheetHeader>
             <nav aria-label="Main navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto p-6">
                 {items.map((item) => <SheetClose key={item.id} asChild>
                     <Link to={item.to} aria-current={item.active ? "page" : undefined}
-                        className={cn("flex items-center gap-3 rounded-lg px-3 py-3 text-base text-inherit transition hover:bg-muted [&_svg]:size-5", item.active && "font-medium")}>
+                        className={cn("fd-focus-visible flex items-center gap-3 rounded-none border-l border-transparent px-3 py-3 text-base text-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) [&_svg]:size-5", item.active && "border-highlight bg-(--fd-selected) font-medium")}>
                         {item.label}
                     </Link>
                 </SheetClose>)}

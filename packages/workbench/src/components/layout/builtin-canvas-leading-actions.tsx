@@ -48,7 +48,7 @@ function CanvasSidePanelAction({ ctx, canvasScope }: CanvasActionProps) {
                 else panel.openPanel();
             }}
             aria-label={open ? "Collapse panel" : "Expand panel"}
-            className="grid size-7 shrink-0 place-items-center rounded-full transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current dark:hover:bg-white/10"
+            className="fd-focus-visible grid size-7 shrink-0 place-items-center rounded-none transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover)"
             style={{ color: theme.node.text }}
         >
             {open ? <PanelLeftClose className="size-4" /> : <PanelLeftOpen className="size-4" />}
@@ -68,11 +68,11 @@ function CanvasProjectMenu({ ctx, canvasScope }: CanvasActionProps) {
         open={menuOpen}
         onOpenChange={(open) => { if (!open || !ctx.signal.aborted && !canvasScope.signal.aborted) setMenuOpen(open); }}>
         <PopoverTrigger asChild>
-            <button type="button" className="grid size-7 shrink-0 place-items-center rounded-full transition hover:bg-black/5 dark:hover:bg-white/10" style={{ color: theme.node.text }} aria-label="Open canvas menu">
+            <button type="button" className="fd-focus-visible grid size-7 shrink-0 place-items-center rounded-none transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover)" style={{ color: theme.node.text }} aria-label="Open canvas menu">
                 <Menu className="size-4" />
             </button>
         </PopoverTrigger>
-        <PopoverContent align="start" sideOffset={4} aria-label="Canvas menu" data-canvas-shortcuts-ignore className="z-[1000] w-auto max-w-[calc(100vw_-_16px)] rounded-xl border p-1.5 shadow-lg" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }}>
+        <PopoverContent align="start" sideOffset={4} aria-label="Canvas menu" data-canvas-shortcuts-ignore className="z-[1000] w-auto max-w-[calc(100vw_-_16px)] rounded-none p-1.5" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }}>
             <CanvasMenuContent target={{ location: "canvas.projectMenu" }} items={[]} onClose={() => setMenuOpen(false)} />
         </PopoverContent>
     </Popover>;
@@ -124,11 +124,11 @@ function CanvasProjectTitle({ ctx, canvasScope }: CanvasActionProps) {
                 if (event.key === "Enter") void finishEditing();
                 if (event.key === "Escape") { edit.current = null; setEditing(false); }
             }}
-            className="min-w-0 max-w-[280px] bg-transparent p-0 text-left text-lg font-semibold tracking-normal outline-none"
+            className="fd-focus-visible min-w-0 max-w-[280px] bg-transparent p-0 text-left font-heading text-lg font-normal tracking-normal outline-none"
             style={{ color: theme.node.text }}
         /> : <button
             type="button"
-            className="max-w-[280px] truncate border-b border-dashed border-transparent text-left text-lg font-semibold tracking-normal transition hover:border-current"
+            className="fd-focus-visible max-w-[280px] truncate border-b border-dashed border-transparent text-left font-heading text-lg font-normal tracking-normal transition-colors duration-200 ease-[var(--ease-default)] hover:border-current"
             onDoubleClick={() => {
                 if (ctx.signal.aborted) return;
                 edit.current = { title: project.title, pending: false };
@@ -139,6 +139,6 @@ function CanvasProjectTitle({ ctx, canvasScope }: CanvasActionProps) {
         >
             {project.title || "Untitled canvas"}
         </button>}
-        {saveStatus ? <span role="status" className="shrink-0 text-xs opacity-60">{{ saved: "Saved", pending: "Pending", saving: "Saving", error: "Unsaved" }[saveStatus]}</span> : null}
+        {saveStatus ? <span role="status" className="shrink-0 text-xs text-faint">{{ saved: "Saved", pending: "Pending", saving: "Saving", error: "Unsaved" }[saveStatus]}</span> : null}
     </div>;
 }

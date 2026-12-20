@@ -42,26 +42,26 @@ export function ConfigLocalProxy({ signal }: { signal: AbortSignal }) {
     };
 
     return (
-        <div className="settings-network generation-workspace-controls">
+        <div className="settings-network">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <div id="local-proxy-title" className="flex items-center gap-2 text-sm font-semibold">
-                        <Network aria-hidden className="size-4" />
+                    <div id="local-proxy-title" className="flex items-center gap-2 font-heading text-base font-light">
+                        <Network aria-hidden className="size-4 text-muted-foreground" />
                         Local proxy
                     </div>
                     <div className="mt-1 text-xs text-muted-foreground">Enable the local proxy when some services cannot be reached directly from the web page, so you can connect to models, sync files, and read remote assets.</div>
                 </div>
                 <SettingsNetworkSwitch aria-labelledby="local-proxy-title" checked={config.proxyEnabled} onCheckedChange={(checked) => updateConfig("proxyEnabled", checked)} />
             </div>
-            <div className="mt-3 rounded-md bg-muted px-3 py-2">
+            <div className="fd-well mt-3 rounded-none border border-border px-3 py-2">
                 <div className="mb-1 text-xs text-muted-foreground">First run the command below in a terminal and keep it running while using the canvas:</div>
                 <div className="flex items-center justify-between gap-3">
-                    <code className="min-w-0 truncate text-xs">{command}</code>
+                    <code className="min-w-0 truncate font-mono text-xs text-foreground">{command}</code>
                     <Button type="button" variant="ghost" size="xs" className="settings-command-copy" aria-label="Copy proxy start command" title="Copy proxy start command" onClick={() => void copyText(command)}><Copy aria-hidden className="size-3.5" /></Button>
                 </div>
             </div>
             <div className="mb-6">
-                <label htmlFor="local-proxy-address" className="mb-2 block w-fit">Proxy address</label>
+                <label htmlFor="local-proxy-address" className="mb-2 block w-fit text-sm text-label">Proxy address</label>
                 <Input
                     id="local-proxy-address"
                     className="settings-network-field"
@@ -73,10 +73,10 @@ export function ConfigLocalProxy({ signal }: { signal: AbortSignal }) {
                         updateConfig("proxyUrl", normalizeLocalProxyUrl(event.target.value) || DEFAULT_LOCAL_PROXY_URL);
                     }}
                 />
-                <p id="local-proxy-address-hint" className="min-h-6 text-muted-foreground">Must match the address printed after starting the command above.</p>
+                <p id="local-proxy-address-hint" className="min-h-6 text-sm text-muted-foreground">Must match the address printed after starting the command above.</p>
             </div>
             <Button type="button" variant="outline" className="mt-3" aria-busy={testing} aria-disabled={testing} onClick={() => void testProxy()}>
-                {testing ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Wifi aria-hidden className="size-4" />}Test connection
+                {testing ? <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <Wifi aria-hidden className="size-4" />}Test connection
             </Button>
             <div className="mt-3 text-xs text-muted-foreground">For channels and WebDAV, still enter the real address, not the proxy address; turn off the switch to restore direct connections.</div>
         </div>

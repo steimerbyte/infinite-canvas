@@ -22,9 +22,9 @@ export function AgentPanelTabs<T extends string>({ value, items, theme, right, p
     return (
         <div className="border-b px-2" style={{ borderColor: theme.node.stroke }}>
             <div className="flex h-12 items-center gap-1">
-                <nav className="flex min-w-0 flex-1 items-center justify-center gap-3 text-sm" role="tablist" aria-label="Agent content">
+                <nav className="flex min-w-0 flex-1 items-center justify-center gap-3" role="tablist" aria-label="Agent content">
                     {items.map((item, index) => (
-                        <button key={item.value} id={tabId(item.value)} type="button" role="tab" aria-label={item.label} aria-selected={value === item.value} aria-controls={resolvedPanelId} tabIndex={value === item.value ? 0 : -1} className={`inline-flex h-12 min-w-8 shrink-0 items-center justify-center gap-1.5 border-b-2 px-1.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${value === item.value ? "font-medium" : "font-normal"}`} style={{ borderColor: value === item.value ? theme.node.text : "transparent", color: value === item.value ? theme.node.text : theme.node.muted }} onClick={() => onChange(item.value)} onKeyDown={(event) => handleKeyDown(event, index)}>
+                        <button key={item.value} id={tabId(item.value)} type="button" role="tab" aria-label={item.label} aria-selected={value === item.value} aria-controls={resolvedPanelId} tabIndex={value === item.value ? 0 : -1} className={`inline-flex h-12 min-w-8 shrink-0 items-center justify-center gap-1.5 border-b px-1.5 font-mono text-[11px] tracking-[0.6px] uppercase transition-colors duration-200 ease-[var(--ease-default)] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-current ${value === item.value ? "font-medium" : "font-normal"}`} style={{ borderColor: value === item.value ? theme.node.text : "transparent", color: value === item.value ? theme.node.text : theme.node.muted }} onClick={() => onChange(item.value)} onKeyDown={(event) => handleKeyDown(event, index)}>
                             {item.icon}
                             <span>{item.label}</span>
                         </button>

@@ -8,7 +8,6 @@ import type { ModelCapability } from "@infinite-canvas/shared/models";
 import { ModelPicker } from "@workbench/components/model-picker";
 import { generationOptionCatalog, normalizeGenerationOptions, type GenerationOptionCategory } from "@workbench/lib/generation-options";
 import { useConfigStore } from "@workbench/stores/use-config-store";
-import styles from "./app-config-modal.module.css";
 import { SettingsNetworkSwitch } from "./settings-network-controls";
 
 const modelGroups: { capability: ModelCapability; modelKey: "imageModel" | "videoModel" | "textModel" | "audioModel"; label: string }[] = [
@@ -46,8 +45,8 @@ export function ConfigPreferences() {
         } else updateOptions(category, [...current, { value: text, label: label.trim() || (category === "imageCount" ? `${text} images` : text), enabled: true }]);
     };
     return <>
-        <section aria-labelledby={sectionId} className="mb-4">
-            <h3 id={sectionId} className="mb-2 text-sm font-semibold">Default models</h3>
+        <section aria-labelledby={sectionId} className="mb-8">
+            <h3 id={sectionId} className="mb-3 font-heading text-lg font-light">Default models</h3>
             <div className="grid gap-4 md:grid-cols-2">
                 {modelGroups.map(({ capability, modelKey, label }) => <div key={modelKey} className="mb-6 min-w-0">
                     <label htmlFor={`${sectionId}-${modelKey}`} className="mb-2 block w-fit text-sm leading-[22px]">{label}</label>
@@ -56,9 +55,9 @@ export function ConfigPreferences() {
             </div>
         </section>
         <section aria-labelledby={`${sectionId}-options`} className="mb-8">
-            <h3 id={`${sectionId}-options`} className="mb-1 text-sm font-semibold">Generation options</h3>
-            <p className="mb-4 text-sm leading-[22px] text-(--channel-tertiary)">Controls which options appear on the Create page and in canvas parameter popovers; which one to use is still chosen in the parameter popover. Click a tag to add or remove it; keep at least one.</p>
-            <div className={`${styles.channels} grid gap-x-8 gap-y-6 md:grid-cols-2`}>
+            <h3 id={`${sectionId}-options`} className="mb-1 font-heading text-lg font-light">Generation options</h3>
+            <p className="mb-4 text-sm leading-[22px] text-muted-foreground">Controls which options appear on the Create page and in canvas parameter popovers; which one to use is still chosen in the parameter popover. Click a tag to add or remove it; keep at least one.</p>
+            <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
                 {(Object.keys(generationOptionCatalog) as GenerationOptionCategory[]).map((category) => <OptionCategoryEditor
                     key={category}
                     label={generationOptionCatalog[category].label}
@@ -71,20 +70,20 @@ export function ConfigPreferences() {
                 />)}
             </div>
         </section>
-        <section aria-labelledby={`${sectionId}-generation`} className={`${styles.channels} generation-preferences settings-network generation-workspace-controls`}>
-            <h3 id={`${sectionId}-generation`} className="mb-2 text-sm font-semibold">Canvas & interaction</h3>
+        <section aria-labelledby={`${sectionId}-generation`} className="settings-network generation-preferences">
+            <h3 id={`${sectionId}-generation`} className="mb-3 font-heading text-lg font-light">Canvas & interaction</h3>
             <div className="mb-6 min-w-0 max-w-[420px]">
                 <label htmlFor={`${sectionId}-count`} className="mb-2 block w-fit text-sm leading-[22px]">Default image count on canvas</label>
                 <Input id={`${sectionId}-count`} className="settings-network-field" type="number" min={1} max={15} aria-describedby={`${sectionId}-count-help`} value={config.canvasImageCount}
                     onChange={(event) => updateConfig("canvasImageCount", event.target.value)} onBlur={(event) => updateConfig("canvasImageCount", normalizeImageCount(event.target.value))} />
-                <p id={`${sectionId}-count-help`} className="min-h-6 text-sm leading-[22px] text-(--channel-tertiary)">Used when creating an image node on the canvas; the count on the Create page can be chosen in the input's parameter popover.</p>
+                <p id={`${sectionId}-count-help`} className="min-h-6 text-sm leading-[22px] text-muted-foreground">Used when creating an image node on the canvas; the count on the Create page can be chosen in the input's parameter popover.</p>
             </div>
         </section>
-        <div className="settings-network generation-workspace-controls mb-6 flex min-h-8 items-center justify-between gap-3">
+        <div className="mb-6 flex min-h-8 items-center justify-between gap-3">
             <label htmlFor={`${sectionId}-focus`} className="text-sm">Auto-center on select</label>
             <SettingsNetworkSwitch id={`${sectionId}-focus`} checked={config.autoFocusOnSelect} onCheckedChange={(checked) => updateConfig("autoFocusOnSelect", checked)} />
         </div>
-        <div className="generation-workspace-controls">
+        <div>
             <label htmlFor={`${sectionId}-system-prompt`} className="mb-2 block w-fit text-sm leading-[22px]">System prompt</label>
             <Textarea id={`${sectionId}-system-prompt`} rows={4} className="min-h-0" value={config.systemPrompt} placeholder="e.g. You are a visual director skilled in cinematic realistic photography." onChange={(event) => updateConfig("systemPrompt", event.target.value)} />
         </div>
@@ -128,7 +127,7 @@ function OptionCategoryEditor({ label, options, namePlaceholder, valuePlaceholde
     };
     return <div className="min-w-0">
         <div className="mb-2 flex items-center justify-between gap-2">
-            <span className="min-w-0 truncate text-sm font-medium">{label}<span className="ml-1.5 text-xs font-normal text-(--channel-tertiary)">{enabled}/{options.length}</span></span>
+            <span className="min-w-0 truncate text-sm font-medium text-foreground">{label}<span className="fd-nums ml-1.5 text-xs font-normal text-faint">{enabled}/{options.length}</span></span>
             <div className="flex shrink-0 items-center gap-1">
                 <Button type="button" variant="ghost" size="xs" onClick={() => setAdding((current) => !current)}>{adding ? "Cancel" : "Add"}</Button>
                 <Button type="button" variant="ghost" size="xs" disabled={enabled === options.length} onClick={onRestore}>Restore all</Button>
@@ -142,12 +141,12 @@ function OptionCategoryEditor({ label, options, namePlaceholder, valuePlaceholde
                 disabled={option.enabled && enabled <= 1}
                 title={option.enabled ? enabled <= 1 ? "Keep at least one option" : "Click to remove" : "Click to add"}
                 className={cn(
-                    "inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-xs transition disabled:cursor-not-allowed disabled:opacity-60",
-                    option.enabled ? "border-foreground/25 bg-muted text-foreground" : "border-dashed text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                    "fd-focus-visible inline-flex h-7 items-center gap-1 rounded-none border px-2.5 text-xs transition-colors duration-200 ease-[var(--ease-default)] disabled:cursor-not-allowed disabled:opacity-50",
+                    option.enabled ? "border-highlight-border bg-highlight-soft text-foreground" : "border-dashed border-border text-muted-foreground hover:border-border-strong hover:text-foreground",
                 )}
                 onClick={() => onToggle(option.value)}
             >
-                {option.enabled ? <Check className="size-3" aria-hidden="true" /> : null}
+                {option.enabled ? <Check className="size-3 text-highlight" aria-hidden="true" /> : null}
                 {option.label}
             </button>)}
         </div>

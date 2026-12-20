@@ -94,7 +94,7 @@ export function AgentPanel() {
             aria-hidden={!panelOpen || panelClosing}
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: panelOpen ? width + 1 : 0, opacity: panelOpen ? 1 : 0 }}
-            transition={{ duration: resizing || reducedMotion ? 0 : PANEL_MOTION_SECONDS, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: resizing || reducedMotion ? 0 : PANEL_MOTION_SECONDS, ease: [0.16, 1, 0.3, 1] }}
             style={{ overflow: "clip", pointerEvents: panelOpen && !panelClosing ? undefined : "none" }}
         >
             <motion.aside
@@ -104,7 +104,7 @@ export function AgentPanel() {
                 data-canvas-shortcuts-ignore
                 initial={{ x: 48 }}
                 animate={{ x: panelClosing ? 28 : 0 }}
-                transition={{ duration: resizing || reducedMotion ? 0 : PANEL_MOTION_SECONDS, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: resizing || reducedMotion ? 0 : PANEL_MOTION_SECONDS, ease: [0.16, 1, 0.3, 1] }}
                 style={{ width, background: theme.node.panel, borderColor: theme.node.stroke, color: theme.node.text }}
             >
                 <button type="button" className="absolute inset-y-0 left-0 z-40 w-4 -translate-x-1/2 cursor-col-resize" onPointerDown={startResize} aria-label="Resize right panel" />
@@ -115,8 +115,8 @@ export function AgentPanel() {
                     </>}
                 />
                 <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-tab-${activeTab}`} className="flex min-h-0 flex-1 flex-col">
-                    {contentMounted ? <Suspense fallback={<div role="status" aria-label="Loading agent panel" className="flex min-h-0 flex-1 items-center justify-center"><span className="size-5 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} /></div>}>
-                        {activeTab === "chat" ? <AgentChat key={projectId} /> : activeTab === "history" ? <AgentHistoryView /> : <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-5"><p className="text-center text-sm font-medium">Connect Codex, Claude Code, and other agents to work with this canvas</p><ConfigExternalAgent /></div>}
+                    {contentMounted ? <Suspense fallback={<div role="status" aria-label="Loading agent panel" className="flex min-h-0 flex-1 items-center justify-center"><span className="size-5 animate-spin border-2 border-border border-t-highlight motion-reduce:animate-none" aria-hidden="true" /></div>}>
+                        {activeTab === "chat" ? <AgentChat key={projectId} /> : activeTab === "history" ? <AgentHistoryView /> : <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-5"><p className="m-0 text-center font-heading text-base font-light">Connect Codex, Claude Code, and other agents to work with this canvas</p><ConfigExternalAgent /></div>}
                     </Suspense> : null}
                 </div>
             </motion.aside>
@@ -131,7 +131,7 @@ function PanelHeaderAction({ label, disabled, onClick, children }: { label: stri
             <TooltipTrigger asChild>
                 <Button type="button" variant="ghost" size="icon-sm" className="agent-panel-action" disabled={disabled} aria-label={label} onClick={onClick}>{children}</Button>
             </TooltipTrigger>
-            {open && <TooltipContent className="agent-panel-tip" sideOffset={2}>{label}</TooltipContent>}
+            {open && <TooltipContent sideOffset={2}>{label}</TooltipContent>}
         </Tooltip>
     </TooltipProvider>;
 }

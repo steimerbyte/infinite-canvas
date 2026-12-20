@@ -33,7 +33,7 @@ export function ConfigExternalAgent() {
     const status = connected ? "Agent connection ready" : enabled && !error ? "Connecting…" : "Not connected";
 
     if (storage.kind !== "server") return (
-        <div className="agent-connection settings-network generation-workspace-controls flex flex-col gap-4">
+        <div className="agent-connection settings-network flex flex-col gap-4">
             <AgentBeam />
             <p className="text-muted-foreground">AI assistants such as Codex and Claude Code can only control the local-version canvas. Run the following command in a terminal on this machine, open the address it shows, then complete the setup in that page's Settings → Agent configuration.</p>
             <div className="flex min-w-0 items-start gap-1">
@@ -44,11 +44,11 @@ export function ConfigExternalAgent() {
         </div>
     );
     return (
-        <div className="agent-connection settings-network generation-workspace-controls flex flex-col gap-4">
+        <div className="agent-connection settings-network flex flex-col gap-4">
             <AgentBeam />
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <p role="status" className={`flex items-center gap-2 font-medium ${connected ? "text-(--canvas-status-success)" : enabled && !error ? "text-(--canvas-status-warning)" : "text-muted-foreground"}`}>
-                    <span className={`size-2 rounded-full ${connected ? "bg-(--canvas-status-success)" : enabled && !error ? "motion-safe:animate-pulse bg-(--canvas-status-warning)" : "bg-muted-foreground/50"}`} />
+                <p role="status" className={`m-0 flex items-center gap-2 font-medium ${connected ? "text-highlight" : enabled && !error ? "text-warning" : "text-muted-foreground"}`}>
+                    <span className={`size-2 shrink-0 ${connected ? "bg-highlight" : enabled && !error ? "motion-safe:animate-pulse bg-warning" : "bg-faint"}`} />
                     {status}
                 </p>
                 <div className="flex gap-1">
@@ -56,11 +56,11 @@ export function ConfigExternalAgent() {
                     <Button type="button" variant="ghost" size="sm" aria-label={connected ? "Disconnect" : "Connect"} onClick={() => connected ? useCanvasMcpStore.getState().disconnect() : useCanvasMcpStore.getState().connect()}>{connected ? "Disconnect" : "Connect"}</Button>
                 </div>
             </div>
-            {error && <div role="alert" className="text-sm text-destructive">{error}</div>}
+            {error && <div role="alert" className="text-sm text-error">{error}</div>}
             <p className="text-muted-foreground">Add the following MCP configuration in your AI assistant, reload the AI assistant, and keep the current canvas open.</p>
             <section className="flex min-w-0 flex-col gap-2" aria-labelledby="local-agent-manual-setup">
                 <div className="flex items-center justify-between gap-2">
-                    <h3 id="local-agent-manual-setup" className="text-sm font-semibold">Manual setup</h3>
+                    <h3 id="local-agent-manual-setup" className="m-0 font-heading text-base font-light">Manual setup</h3>
                     <Button type="button" variant="ghost" size="xs" onClick={() => void copyText(mcpConfig, "MCP configuration copied")}><Copy aria-hidden className="size-3.5" />Copy JSON</Button>
                 </div>
                 <pre className="whitespace-pre-wrap break-all text-xs leading-5">{mcpConfig}</pre>

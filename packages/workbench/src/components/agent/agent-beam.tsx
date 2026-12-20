@@ -7,7 +7,7 @@ const BEAM = 60;
 type Line = { d: string; from: number; to: number };
 
 function Node({ ref, className = "size-12", children }: { ref: (element: HTMLDivElement | null) => void; className?: string; children: React.ReactNode }) {
-    return <div ref={ref} className={`z-10 flex items-center justify-center rounded-full bg-white shadow-md ${className}`}>{children}</div>;
+    return <div ref={ref} className={`z-10 flex items-center justify-center rounded-none border border-border bg-surface ${className}`}>{children}</div>;
 }
 
 /** Six agents on each side connect to the canvas in the center through flowing beams. */
@@ -44,17 +44,17 @@ export function AgentBeam() {
                         <path d={line.d} fill="none" stroke={`url(#agent-beam-${index})`} strokeWidth={2} strokeLinecap="round" />
                         <defs>
                             <motion.linearGradient id={`agent-beam-${index}`} gradientUnits="userSpaceOnUse" initial={{ x1: line.from - dir * BEAM, x2: line.from }} animate={{ x1: [line.from - dir * BEAM, line.to], x2: [line.from, line.to + dir * BEAM] }} transition={{ duration: 3, delay: index * 0.4, repeat: Infinity, ease: [0.16, 1, 0.3, 1] }}>
-                                <stop stopColor="#9c40ff" stopOpacity="0" />
-                                <stop stopColor="#9c40ff" />
-                                <stop offset="32.5%" stopColor="#ffaa40" />
-                                <stop offset="100%" stopColor="#ffaa40" stopOpacity="0" />
+                                <stop stopColor="var(--fd-highlight)" stopOpacity="0" />
+                                <stop stopColor="var(--fd-highlight)" />
+                                <stop offset="32.5%" stopColor="var(--fd-warning)" />
+                                <stop offset="100%" stopColor="var(--fd-warning)" stopOpacity="0" />
                             </motion.linearGradient>
                         </defs>
                     </g>;
                 })}
             </svg>
             <div className="flex flex-col gap-5">{agents.slice(0, 3).map((name, index) => icon(name, index))}</div>
-            <Node className="size-16" ref={(element) => { nodes.current[agents.length] = element; }}><span className="size-9 bg-black" style={{ mask: "url(/logo.svg) center / contain no-repeat" }} /></Node>
+            <Node className="size-16" ref={(element) => { nodes.current[agents.length] = element; }}><span className="size-9 bg-foreground" style={{ mask: "url(/logo.svg) center / contain no-repeat" }} /></Node>
             <div className="flex flex-col gap-5">{agents.slice(3).map((name, index) => icon(name, index + 3))}</div>
         </div>
     );

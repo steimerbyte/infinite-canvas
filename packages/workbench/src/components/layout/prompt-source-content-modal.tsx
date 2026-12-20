@@ -1,3 +1,4 @@
+import { Badge } from "@infinite-canvas/plugin-sdk/ui/badge";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@infinite-canvas/plugin-sdk/ui/table";
 import Pagination from "@rc-component/pagination";
@@ -91,20 +92,20 @@ export function PromptSourceContentModal({ source, open, signal, trigger, onClos
                 else onClose();
             }}>
                 <Dialog.Portal container={trigger.closest<HTMLElement>('[role="dialog"]')}>
-                    <Dialog.Overlay className="prompt-content-overlay fixed inset-0 z-[1100] overflow-y-auto bg-black/45 px-2">
-                        <Dialog.Content className="prompt-content workbench-dialog settings-network generation-workspace-controls relative mx-auto mb-6 w-full max-w-[980px] rounded-lg bg-(--workbench-elevated-panel) px-6 py-5 shadow-lg outline-none"
+                    <Dialog.Overlay className="prompt-content-overlay fixed inset-0 z-[1100] overflow-y-auto bg-scrim px-2">
+                        <Dialog.Content className="prompt-content settings-network relative mx-auto mb-6 w-full max-w-[980px] rounded-none border border-border bg-popover px-6 py-5 font-sans text-sm leading-[1.57143] text-popover-foreground shadow-dialog outline-none"
                             onEscapeKeyDown={(event) => event.stopPropagation()} onCloseAutoFocus={(event) => {
                                 event.preventDefault();
                                 if (!signal.aborted && trigger.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) trigger.focus({ preventScroll: true });
                             }}>
-                            <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-8 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
+                            <Dialog.Close aria-label="Close" className="fd-focus-visible absolute top-3 right-3 grid size-8 place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
                             <header className="mb-2 flex flex-wrap items-center justify-between gap-2 pr-6">
                                 <div className="min-w-0">
-                                    <Dialog.Title className="break-words text-base font-semibold">{source.name} · Prompt content</Dialog.Title>
-                                    <Dialog.Description className="mt-0.5 text-xs text-muted-foreground">{items.length} items</Dialog.Description>
+                                    <Dialog.Title className="m-0 break-words font-heading text-xl leading-tight font-light">{source.name} · Prompt content</Dialog.Title>
+                                    <Dialog.Description className="fd-nums mt-0.5 text-xs text-muted-foreground">{items.length} items</Dialog.Description>
                                 </div>
                                 <Button type="button" size="xs" variant="outline" aria-disabled={loading} aria-busy={loading} onClick={() => void load(true)}>
-                                    {loading ? <LoaderCircle aria-hidden className="size-3.5 animate-spin" /> : <RefreshCw aria-hidden className="size-3.5" />}Refresh now
+                                    {loading ? <LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" /> : <RefreshCw aria-hidden className="size-3.5" />}Refresh now
                                 </Button>
                             </header>
                             <div className="relative" aria-busy={loading}>
@@ -115,28 +116,28 @@ export function PromptSourceContentModal({ source, open, signal, trigger, onClos
                                     </TableHeader>
                                     <TableBody>
                                         {items.slice((page - 1) * pageSize, page * pageSize).map((item) => <TableRow key={item.id}>
-                                            <TableCell>{item.coverUrl ? <img src={item.coverUrl} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}</TableCell>
+                                            <TableCell>{item.coverUrl ? <img src={item.coverUrl} alt="" className="size-12 rounded-none border border-border object-cover" /> : <div className="size-12 rounded-none border border-border bg-well" />}</TableCell>
                                             <TableCell>
-                                                <div className="truncate font-medium">{item.title}</div>
+                                                <div className="truncate font-medium text-foreground">{item.title}</div>
                                                 <p className="mt-0.5 line-clamp-2 whitespace-normal text-xs text-muted-foreground">{item.prompt}</p>
                                             </TableCell>
-                                            <TableCell><div className="flex flex-wrap gap-1">{item.tags.slice(0, 4).map((tag) => <span key={tag} className="generation-wait-tag">{tag}</span>)}</div></TableCell>
+                                            <TableCell><div className="flex flex-wrap gap-1">{item.tags.slice(0, 4).map((tag) => <Badge key={tag} variant="secondary">{tag}</Badge>)}</div></TableCell>
                                             <TableCell><div className="flex flex-wrap gap-1">
                                                 <Button type="button" size="xs" variant="ghost" aria-label="Copy" onClick={() => copyPrompt(item.prompt)}><Copy aria-hidden className="size-3.5" />Copy</Button>
                                                 <Button type="button" size="xs" variant="ghost" aria-label="Details" onClick={(event) => setDetail({ prompt: item, container: event.currentTarget.closest<HTMLElement>('[role="dialog"]') })}>Details</Button>
                                                 <Button type="button" size="xs" variant="ghost" aria-disabled={saving.includes(item.id)} aria-busy={saving.includes(item.id)} onClick={() => void saveAsset(item)}>
-                                                    {saving.includes(item.id) ? <LoaderCircle aria-hidden className="size-3.5 animate-spin" /> : <FolderPlus aria-hidden className="size-3.5" />}Add to My Assets
+                                                    {saving.includes(item.id) ? <LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" /> : <FolderPlus aria-hidden className="size-3.5" />}Add to My Assets
                                                 </Button>
                                             </div></TableCell>
                                         </TableRow>)}
                                         {!items.length && <TableRow><TableCell colSpan={4}>
                                             <div className="grid min-h-24 place-content-center justify-items-center gap-2 text-muted-foreground">
-                                                <Inbox aria-hidden className="size-9 opacity-60" />No prompts
+                                                <Inbox aria-hidden className="size-9 text-faint" />No prompts
                                             </div>
                                         </TableCell></TableRow>}
                                     </TableBody>
                                 </Table>
-                                {loading && <div className="absolute inset-0 grid place-items-center bg-background/60" role="status" aria-label="Fetching prompts"><LoaderCircle aria-hidden className="size-5 animate-spin" /></div>}
+                                {loading && <div className="absolute inset-0 grid place-items-center bg-page/60" role="status" aria-label="Fetching prompts"><LoaderCircle aria-hidden className="size-5 animate-spin motion-reduce:animate-none" /></div>}
                             </div>
                             {items.length > 0 && <nav aria-label="Prompt content pagination" className="my-4">
                                 <Pagination prefixCls="prompt-content-pages" current={page} pageSize={pageSize} total={items.length} showSizeChanger={false}

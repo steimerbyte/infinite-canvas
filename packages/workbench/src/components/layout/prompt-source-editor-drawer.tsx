@@ -33,30 +33,30 @@ export function PromptSourceEditorDrawer({ open, source, trigger, signal, onSave
     return (
         <Sheet open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
             <SheetContent container={trigger.closest<HTMLElement>('[role="dialog"]')} showCloseButton={false} aria-describedby={undefined}
-                className="settings-network generation-workspace-controls workbench-dialog z-[1100] gap-0 bg-(--workbench-elevated-panel) outline-none data-[side=right]:w-[min(560px,100vw)] data-[side=right]:border-0 data-[side=right]:sm:max-w-none"
-                overlayClassName="z-[1100] bg-black/45 supports-backdrop-filter:backdrop-blur-none"
+                className="settings-network z-[1100] gap-0 border-l border-border bg-popover font-sans text-sm leading-[1.57143] text-popover-foreground outline-none data-[side=right]:w-[min(560px,100vw)] data-[side=right]:sm:max-w-none"
+                overlayClassName="z-[1100] bg-scrim supports-backdrop-filter:backdrop-blur-none"
                 onEscapeKeyDown={(event) => event.stopPropagation()} onCloseAutoFocus={(event) => {
                     event.preventDefault();
                     if (!signal.aborted && trigger.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) trigger.focus({ preventScroll: true });
                 }}>
-                <SheetHeader className="min-h-16 shrink-0 flex-row items-center gap-2 border-b px-6 py-4">
-                    <SheetClose aria-label="Close" className="grid size-6 shrink-0 place-items-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"><X aria-hidden className="size-4" /></SheetClose>
-                    <SheetTitle className="mr-auto min-w-0 text-base font-semibold text-inherit">{source.name ? "Edit prompt source" : "New prompt source"}</SheetTitle>
+                <SheetHeader className="min-h-16 shrink-0 flex-row items-center gap-2 border-b border-border px-6 py-4">
+                    <SheetClose aria-label="Close" className="fd-focus-visible grid size-6 shrink-0 place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground"><X aria-hidden className="size-4" /></SheetClose>
+                    <SheetTitle className="mr-auto min-w-0 text-inherit">{source.name ? "Edit prompt source" : "New prompt source"}</SheetTitle>
                     <SheetClose asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></SheetClose>
                     <Button type="button" aria-label="Save" onClick={save}>Save</Button>
                 </SheetHeader>
                 <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-6 pt-4 pb-6">
                     {fields.map(([key, label, placeholder]) => <label key={key} className="block">
-                        <span className="mb-1.5 block text-sm font-medium">{label}</span>
+                        <span className="fd-micro mb-1.5 block text-label">{label}</span>
                         <Input className="settings-network-field" value={draft[key]} onChange={(event) => setDraft({ ...draft, [key]: event.target.value })} placeholder={placeholder} />
                     </label>)}
                     <div className="flex items-center justify-between border-y border-border py-3">
-                        <label htmlFor="prompt-editor-enabled" className="text-sm font-medium">Enable source</label>
+                        <label htmlFor="prompt-editor-enabled" className="text-sm font-medium text-foreground">Enable source</label>
                         <SettingsNetworkSwitch id="prompt-editor-enabled" checked={draft.enabled} onCheckedChange={(enabled) => setDraft({ ...draft, enabled })} />
                     </div>
                     <div>
-                        <div className="mb-2 text-sm font-medium">JSON format</div>
-                        <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs leading-5 text-muted-foreground">{`[
+                        <div className="fd-micro mb-2 text-label">JSON format</div>
+                        <pre className="fd-well overflow-x-auto rounded-none border border-border p-3 font-mono text-xs leading-5 text-muted-foreground">{`[
   {
     "id": "product-photo-1",
     "title": "Product photo",

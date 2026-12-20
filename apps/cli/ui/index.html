@@ -7,15 +7,25 @@
         <link rel="icon" href="/logo.svg" />
         <title>Infinite Canvas · Local Workbench</title>
         <script>
+            var st = {};
             try {
                 var s = JSON.parse(localStorage.getItem("infinite-canvas-v1:theme_store") || "{}");
-                var t = s.state && s.state.theme === "light" ? "light" : "dark";
-                document.documentElement.classList.toggle("dark", t === "dark");
-                document.documentElement.style.colorScheme = t;
+                if (s && typeof s === "object" && s.state && typeof s.state === "object") st = s.state;
             } catch (e) {}
+            var mode = st.themeMode === "system" || st.themeMode === "light" || st.themeMode === "dark" ? st.themeMode : null;
+            var resolved = mode === "system"
+                ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+                : mode || (st.baseTheme === "light" || st.baseTheme === "dark" ? st.baseTheme : st.theme === "light" || st.theme === "dark" ? st.theme : "dark");
+            var root = document.documentElement;
+            root.classList.toggle("dark", resolved === "dark");
+            root.style.colorScheme = resolved;
+            root.dataset.theme = resolved;
+            root.dataset.themeMode = mode || resolved;
+            root.dataset.backgroundGradient = st.backgroundGradient === false ? "off" : "on";
+            root.dataset.reduceMotion = st.reduceMotion === true ? "on" : "off";
         </script>
     </head>
-    <body class="bg-background text-foreground antialiased">
+    <body class="bg-page text-foreground antialiased">
         <div id="root"></div>
         <script type="module" src="/src/main.tsx"></script>
     </body>

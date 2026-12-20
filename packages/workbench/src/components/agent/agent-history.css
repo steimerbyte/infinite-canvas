@@ -3,11 +3,13 @@
     width: max-content;
     max-width: 100vw;
     padding: 12px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--workbench-elevated-panel);
-    color: var(--workbench-elevated-text);
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
+    background: var(--fd-popover);
+    color: var(--fd-foreground);
+    font-family: var(--fd-font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    box-shadow: var(--fd-shadow-popup);
 }
-.agent-history-warning { fill: var(--canvas-status-warning); color: var(--workbench-elevated-panel); }
-.agent-history-confirm [data-variant="default"]:enabled { color: var(--generation-primary-text); background: var(--generation-primary); border: 1px solid transparent; }
-.agent-history-confirm [data-variant="default"]:enabled:hover { background: var(--workbench-button-hover); }
+.agent-history-warning { color: var(--fd-warning); }

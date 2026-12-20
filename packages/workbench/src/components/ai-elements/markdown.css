@@ -18,13 +18,15 @@
     contain: none;
     contain-intrinsic-size: none !important;
     width: 100%;
-    margin-block: 0.35rem;
+    margin-block: 0.5rem;
     padding: 0;
     gap: 0;
     overflow: hidden;
-    border: 0;
-    border-radius: 0.4rem;
-    background: color-mix(in srgb, currentColor 5%, transparent);
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
+    background: var(--fd-well);
+    box-shadow: inset 1px 1px 4px var(--fd-well-shadow);
+    color: var(--fd-foreground);
 }
 
 .agent-streamdown [data-streamdown="code-block-header"] {
@@ -42,11 +44,12 @@
 
 .agent-streamdown [data-streamdown="code-block-body"] {
     min-height: 0;
-    padding: 0.4rem 2rem 0.4rem 0.6rem;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
     overflow-x: auto;
     border: 0;
     border-radius: 0;
     background: transparent !important;
+    font-family: var(--fd-font-mono);
     font-size: 0.75rem;
     line-height: 1.15rem;
 }
@@ -60,59 +63,67 @@
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 0.3rem;
+    border-radius: 0;
     background: transparent;
     box-shadow: none;
     opacity: 0;
-    transition: opacity 150ms ease;
+    transition: opacity 200ms var(--ease-default);
 }
 
 .agent-streamdown [data-streamdown="code-block"]:hover [data-streamdown="code-block-actions"],
 .agent-streamdown [data-streamdown="code-block-actions"]:focus-within {
-    opacity: 0.58;
+    opacity: 1;
 }
 
 .agent-streamdown [data-streamdown="code-block-actions"] button {
     padding: 0.25rem;
-    border-radius: 0.3rem;
+    border-radius: 0;
+    color: var(--fd-muted);
+    transition: background-color 200ms var(--ease-default), color 200ms var(--ease-default);
 }
 
 .agent-streamdown [data-streamdown="code-block-actions"] button:hover {
-    background: color-mix(in srgb, currentColor 8%, transparent);
+    background: var(--fd-hover);
+    color: var(--fd-foreground);
 }
 
 .agent-streamdown [data-streamdown="inline-code"] {
-    padding: 0.12rem 0.35rem;
-    border: 0;
-    border-radius: 0.3rem;
-    background: color-mix(in srgb, currentColor 7%, transparent);
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
+    background: var(--fd-well);
+    font-family: var(--fd-font-mono);
     font-size: 0.88em;
 }
 
 .agent-streamdown [data-streamdown="link"] {
-    color: inherit;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    color: var(--fd-highlight);
+    text-decoration-color: var(--fd-highlight-border);
     text-underline-offset: 0.2em;
 }
 
 [data-streamdown="link-safety-modal"] {
     padding: 1rem;
-    background: rgb(28 25 23 / 24%);
-    backdrop-filter: blur(8px);
+    background: var(--fd-scrim);
+    backdrop-filter: none;
 }
 
 [data-streamdown="link-safety-modal"] > div {
     max-width: 24rem;
     gap: 1rem;
     padding: 1.25rem;
-    border-color: color-mix(in srgb, currentColor 12%, transparent);
-    border-radius: 1rem;
-    box-shadow: 0 20px 60px rgb(28 25 23 / 18%);
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
+    background: var(--fd-popover);
+    color: var(--fd-foreground);
+    font-family: var(--fd-font-sans);
+    box-shadow: var(--fd-shadow-dialog);
 }
 
 [data-streamdown="link-safety-modal"] > div > button {
     top: 0.9rem;
     right: 0.9rem;
+    border-radius: 0;
 }
 
 [data-streamdown="link-safety-modal"] > div > div:first-of-type {
@@ -122,14 +133,19 @@
 
 [data-streamdown="link-safety-modal"] > div > div:first-of-type > div {
     gap: 0.5rem;
+    font-family: var(--fd-font-display);
     font-size: 1rem;
+    font-weight: 300;
 }
 
 [data-streamdown="link-safety-modal"] > div > div:nth-of-type(2) {
     max-height: 7rem;
     padding: 0.75rem;
-    border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
-    background: color-mix(in srgb, currentColor 4%, transparent);
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
+    background: var(--fd-well);
+    box-shadow: inset 1px 1px 4px var(--fd-well-shadow);
+    font-family: var(--fd-font-mono);
     font-size: 0.7rem;
     line-height: 1.15rem;
     overflow-wrap: anywhere;
@@ -143,6 +159,6 @@
     flex: none;
     min-width: 7rem;
     padding: 0.5rem 0.8rem;
-    border-radius: 0.6rem;
+    border-radius: 0;
     font-size: 0.75rem;
 }

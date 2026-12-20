@@ -31,15 +31,15 @@ export function VersionReleaseModal({ className, style }: VersionReleaseModalPro
         <Dialog.Root open={open} onOpenChange={(next) => next ? openReleaseModal() : setOpen(false)}>
             <Dialog.Trigger asChild>
                 <button ref={trigger} type="button" title="View release notes" style={style}
-                    className={className || "shrink-0 cursor-pointer text-xs font-medium text-stone-500 transition hover:text-stone-950 dark:text-stone-400 dark:hover:text-white"}>
+                    className={className || "fd-focus-visible shrink-0 cursor-pointer rounded-none font-mono text-[11px] font-medium tabular-nums text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:text-foreground"}>
                     <span className="relative inline-flex">
                         {APP_VERSION}
-                        {hasNewVersion ? <span className="absolute -right-1.5 -top-1 size-1.5 rounded-full bg-green-500" /> : null}
+                        {hasNewVersion ? <span className="absolute -right-1.5 -top-1 size-1.5 bg-highlight" /> : null}
                     </span>
                 </button>
             </Dialog.Trigger>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[1000] bg-black/45" />
+                <Dialog.Overlay className="fixed inset-0 z-[1000] bg-scrim" />
                 <Dialog.Content aria-describedby={undefined}
                     onOpenAutoFocus={(event) => {
                         if (trigger.current?.matches(":focus-visible") && event.currentTarget instanceof HTMLElement) {
@@ -47,35 +47,35 @@ export function VersionReleaseModal({ className, style }: VersionReleaseModalPro
                             event.currentTarget.focus({ preventScroll: true });
                         }
                     }}
-                    className="workbench-dialog fixed left-1/2 top-1/2 z-[1000] flex max-h-[calc(100dvh_-_16px)] w-[calc(100%_-_16px)] max-w-[680px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[8px] bg-(--workbench-elevated-panel) px-6 py-5 text-(--workbench-elevated-text) outline-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-primary">
-                    <Dialog.Close aria-label="Close" className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded text-current/50 transition hover:bg-muted hover:text-current">
-                        <X aria-hidden className="size-5" />
+                    className="fixed left-1/2 top-1/2 z-[1000] flex max-h-[calc(100dvh_-_16px)] w-[calc(100%_-_16px)] max-w-[680px] -translate-x-1/2 -translate-y-1/2 flex-col rounded-none border border-border bg-popover px-6 py-5 font-sans text-sm leading-[1.57143] text-popover-foreground shadow-dialog outline-none focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                    <Dialog.Close aria-label="Close" className="fd-focus-visible absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground">
+                        <X aria-hidden className="size-4" />
                     </Dialog.Close>
-                    <Dialog.Title className="mb-2 shrink-0 text-base font-semibold leading-6">Release notes</Dialog.Title>
+                    <Dialog.Title className="m-0 mb-4 shrink-0 font-heading text-xl leading-6 font-light">Release notes</Dialog.Title>
                     <div className="mb-5 grid grid-cols-2 gap-3">
-                        <div className="rounded-lg border border-stone-200 p-3 dark:border-stone-800">
-                            <div className="text-xs text-stone-500 dark:text-stone-400">Current version</div>
-                            <div className="mt-1 text-base font-semibold text-stone-950 dark:text-stone-100">{APP_VERSION}</div>
+                        <div className="rounded-none border border-border bg-surface p-3">
+                            <div className="fd-micro text-label">Current version</div>
+                            <div className="fd-nums mt-1 font-heading text-xl font-light text-foreground">{APP_VERSION}</div>
                         </div>
-                        <div className="rounded-lg border border-stone-200 p-3 dark:border-stone-800">
+                        <div className="rounded-none border border-border bg-surface p-3">
                             <div className="flex items-center justify-between gap-3">
-                                <div className="text-xs text-stone-500 dark:text-stone-400">Latest version</div>
+                                <div className="fd-micro text-label">Latest version</div>
                                 <button type="button" onClick={() => void checkLatestRelease(true)}
-                                    className="cursor-pointer bg-transparent p-0 text-[11px] font-normal text-stone-400 underline-offset-2 transition hover:text-stone-700 hover:underline dark:text-stone-500 dark:hover:text-stone-300">
+                                    className="fd-focus-visible cursor-pointer rounded-none bg-transparent p-0 font-mono text-[10px] font-medium uppercase tracking-[0.6px] text-muted-foreground underline-offset-2 transition-colors duration-200 ease-[var(--ease-default)] hover:text-foreground hover:underline">
                                     {checking ? "Checking..." : "Check for updates"}
                                 </button>
                             </div>
-                            <div className="mt-1 text-base font-semibold text-stone-950 dark:text-stone-100">{latestVersion}</div>
+                            <div className="fd-nums mt-1 font-heading text-xl font-light text-foreground">{latestVersion}</div>
                         </div>
                     </div>
-                    <div ref={restoreScroll} role="region" aria-label="Release history" tabIndex={0} onScroll={(event) => { scrollTop.current = event.currentTarget.scrollTop; }} className="min-h-0 max-h-[56vh] overflow-y-auto pr-2">
+                    <div ref={restoreScroll} role="region" aria-label="Release history" tabIndex={0} onScroll={(event) => { scrollTop.current = event.currentTarget.scrollTop; }} className="fd-focus-visible min-h-0 max-h-[56vh] overflow-y-auto pr-2">
                         <ol className="release-timeline">
                             {/* Keep the timeline row being read as the scroll anchor when switching between remote and local release lists. */}
                             {releases.map((release, index) => (
                                 <li key={index}>
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="text-sm font-semibold text-stone-950 dark:text-stone-100">{release.version === "Unreleased" ? "Unreleased" : release.version}</span>
-                                        <span className="text-xs text-stone-500 dark:text-stone-400">{release.date}</span>
+                                        <span className="font-heading text-base font-normal text-foreground">{release.version === "Unreleased" ? "Unreleased" : release.version}</span>
+                                        <span className="fd-nums text-xs text-muted-foreground">{release.date}</span>
                                         <div className="flex min-w-0 items-center gap-1.5">
                                             {release.version === latestVersion ? <span className="release-tag" data-tone="green">Latest</span> : null}
                                             {release.version === APP_VERSION ? <span className="release-tag">Current</span> : null}
@@ -83,7 +83,7 @@ export function VersionReleaseModal({ className, style }: VersionReleaseModalPro
                                     </div>
                                     <div className="mt-2 space-y-1.5">
                                         {release.items.map((item, index) => (
-                                            <div key={`${release.version}-${index}`} className="flex items-start gap-2 text-sm leading-6 text-stone-700 dark:text-stone-300">
+                                            <div key={`${release.version}-${index}`} className="flex items-start gap-2 text-sm leading-6 text-label">
                                                 <span className="release-tag" data-tone={getTagColor(item.type)}>{item.type}</span>
                                                 <span className="min-w-0 flex-1">{item.content}</span>
                                             </div>

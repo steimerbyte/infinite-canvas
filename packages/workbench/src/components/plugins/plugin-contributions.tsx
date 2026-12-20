@@ -26,7 +26,7 @@ export class PluginBoundary extends Component<BoundaryProps, BoundaryState> {
         console.error(`[plugins] ${pluginId} ${contributionId} ${callbackName}`, error, info.componentStack);
     }
     render() {
-        if (this.state.failed) return this.props.fallback ?? <p className="p-4 text-sm">The plugin cannot be displayed right now. Close and try again.</p>;
+        if (this.state.failed) return this.props.fallback ?? <p className="p-4 text-sm text-muted-foreground">The plugin cannot be displayed right now. Close and try again.</p>;
         return this.props.remountOnReset ? <Fragment key={this.state.generation}>{this.props.children}</Fragment> : this.props.children;
     }
 }
@@ -47,7 +47,7 @@ export function PluginPanels() {
         <SheetContent
             data-canvas-no-zoom
             aria-describedby={undefined}
-            className={`gap-0 data-[side=right]:max-w-full ${workspace ? "data-[side=right]:w-full data-[side=right]:sm:max-w-none" : "data-[side=right]:w-[380px] data-[side=right]:sm:max-w-[380px]"}`}
+            className={`gap-0 border-l border-border bg-popover font-sans text-sm text-popover-foreground outline-none data-[side=right]:max-w-full ${workspace ? "data-[side=right]:w-full data-[side=right]:sm:max-w-none" : "data-[side=right]:w-[380px] data-[side=right]:sm:max-w-[380px]"}`}
             onOpenAutoFocus={(event) => {
                 if (usePluginStore.getState().panel !== panel || panel.signal.aborted) { event.preventDefault(); return; }
                 returnFocus.current = { panel, target: document.activeElement as HTMLElement | null };
@@ -60,7 +60,7 @@ export function PluginPanels() {
             onKeyDown={(event) => event.stopPropagation()}
             onKeyUp={(event) => event.stopPropagation()}
         >
-            <SheetHeader className="shrink-0 border-b py-4 pr-14 pl-6"><SheetTitle>{entry.item.title}</SheetTitle></SheetHeader>
+            <SheetHeader className="shrink-0 border-b border-border py-4 pr-14 pl-6"><SheetTitle>{entry.item.title}</SheetTitle></SheetHeader>
             <div className={workspace ? "min-h-0 flex-1 overflow-hidden" : "min-h-0 flex-1 overflow-y-auto p-6"}>
                 <PluginBoundary resetKey={entry.entry} remountOnReset pluginId={entry.ctx.id} contributionId={`${entry.entry.point}/${entry.entry.id}`} callbackName="Content"><Content ctx={entry.ctx} canvas={canvas} onClose={() => { if (!entry.ctx.signal.aborted && !entry.entry.signal.aborted) panel.close(); }} /></PluginBoundary>
             </div>
@@ -101,8 +101,8 @@ export function PluginPageView() {
     const plugin = usePluginStore((state) => state.plugins.find((record) => record.package.infiniteCanvas.id === pageId?.split(":")[0]));
     const status = usePluginStore((state) => state.states[plugin?.package.infiniteCanvas.id ?? ""]?.status);
     const entry = binding ? getPluginContributions(pages, binding).find(({ entry }) => entry.id === pageId) : undefined;
-    if (!entry && plugin?.enabled && !plugin.startupSkipped && (status === undefined || status === "starting")) return <p className="p-8">Opening plugin page…</p>;
-    if (!entry) return <div className="p-8"><h1 className="text-xl font-medium">This page is unavailable</h1><p className="mt-3 opacity-60">Enable the corresponding plugin in Settings.</p><Link to="/canvas" className="mt-6 inline-block underline">Back to canvas</Link></div>;
+    if (!entry && plugin?.enabled && !plugin.startupSkipped && (status === undefined || status === "starting")) return <div role="status" className="flex flex-col gap-3 p-8"><span className="fd-eyebrow text-label">Opening plugin page</span><div className="fd-skeleton h-8 w-48" aria-hidden="true" /><div className="fd-skeleton h-24 w-full max-w-2xl" aria-hidden="true" /></div>;
+    if (!entry) return <div className="p-8"><span className="fd-eyebrow text-label">Page unavailable</span><h1 className="mt-3 font-heading text-2xl font-light">This page is unavailable</h1><p className="mt-3 text-sm text-muted-foreground">Enable the corresponding plugin in Settings.</p><Link to="/canvas" className="fd-focus-visible mt-6 inline-block text-sm text-highlight underline-offset-4 hover:underline">Back to canvas</Link></div>;
     const Content = entry.item.Content;
     return <div className="h-full min-h-0 overflow-y-auto"><PluginBoundary resetKey={entry.ctx} pluginId={entry.ctx.id} contributionId={`${entry.entry.point}/${entry.entry.id}`} callbackName="Content"><Content ctx={entry.ctx} navigation={navigation} /></PluginBoundary></div>;
 }

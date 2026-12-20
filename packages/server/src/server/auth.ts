@@ -272,28 +272,68 @@ function renderLoginHtml(options: { csrf: string; next: string; configured: bool
 <meta name="referrer" content="same-origin">
 <title>Sign in</title>
 <style>
-:root{color-scheme:light dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f4f5;color:#18181b}
-main{width:min(22rem,calc(100vw - 2rem));padding:1.75rem;border-radius:.75rem;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-h1{margin:0 0 1rem;font-size:1.35rem}
-label{display:block;margin:0 0 .4rem;font-size:.9rem;font-weight:600}
-input[type=password]{box-sizing:border-box;width:100%;padding:.65rem .75rem;border:1px solid #a1a1aa;border-radius:.45rem;font:inherit}
-button{margin-top:1rem;width:100%;padding:.7rem 1rem;border:0;border-radius:.45rem;background:#2563eb;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-button:disabled,input:disabled{opacity:.55;cursor:not-allowed}
-.hint,.error{margin:0 0 1rem;font-size:.9rem;line-height:1.4}
-.error{color:#b91c1c}
-@media (prefers-color-scheme:dark){body{background:#18181b;color:#f4f4f5}main{background:#27272a}input[type=password]{background:#18181b;color:#f4f4f5;border-color:#52525b}}
+:root{
+--fd-page:#08090b;--fd-surface:#1a1a1a;--fd-surface-2:#222222;--fd-well:#0c0c0c;
+--fd-foreground:#ededed;--fd-muted:#ffffff80;--fd-label:#ffffffb3;
+--fd-border:#ffffff14;--fd-border-strong:#ffffff29;
+--fd-highlight:#34e3a0;--fd-highlight-fg:#04140d;--fd-highlight-soft:#34e3a01f;--fd-highlight-border:#34e3a040;
+--fd-warning:#f5b14b;--fd-warning-soft:rgb(245 177 75 / 12%);--fd-warning-border:rgb(245 177 75 / 25%);
+--fd-error:#ff6b6b;--fd-error-soft:rgb(255 107 107 / 12%);--fd-error-border:rgb(255 107 107 / 25%);
+--fd-primary:#ffffff;--fd-primary-foreground:#08090b;--fd-primary-hover:#e6e8ec;--fd-primary-active:#d4d7dc;
+--fd-ring:#ffffffb3;--fd-bevel:rgb(255 255 255 / 7%);--fd-well-shadow:rgb(0 0 0 / 15%);
+--fd-font-sans:"Geist Sans Variable","Geist Sans","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--fd-font-display:"Stack Sans Notch Variable","Stack Sans Notch","Inter",Arial,sans-serif;
+--fd-font-mono:"Geist Mono Variable","Geist Mono","JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+:root{
+--fd-page:#f5f5f4;--fd-surface:#ffffff;--fd-surface-2:#efeeec;--fd-well:#eceae7;
+--fd-foreground:#0c0a09;--fd-muted:#0c0a0994;--fd-label:#6f6862;
+--fd-border:#0c0a0914;--fd-border-strong:#0c0a0929;
+--fd-highlight:#08764f;--fd-highlight-fg:#ffffff;--fd-highlight-soft:#ecfbf4;--fd-highlight-border:#a7e9cd;
+--fd-warning:#8a5300;--fd-warning-soft:#fdf6e7;--fd-warning-border:#e7d3a8;
+--fd-error:#b42318;--fd-error-soft:#fef0ef;--fd-error-border:#f2c4bf;
+--fd-primary:#0c0a09;--fd-primary-foreground:#fafaf9;--fd-primary-hover:#292524;--fd-primary-active:#171412;
+--fd-ring:#0c0a09b3;--fd-bevel:rgb(255 255 255 / 70%);--fd-well-shadow:rgb(12 10 9 / 6%);
+color-scheme:light;
+}
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(120% 80% at 50% -10%,color-mix(in srgb,var(--fd-highlight) 8%,transparent),transparent 60%),var(--fd-page);color:var(--fd-foreground);font:14px/22px var(--fd-font-sans);-webkit-font-smoothing:antialiased}
+main{width:min(400px,calc(100vw - 32px));padding:32px;border:1px solid var(--fd-border);border-radius:0;background:var(--fd-surface);box-shadow:inset 0 1px 0 var(--fd-bevel)}
+.eyebrow{margin:0 0 12px;color:var(--fd-label);font:500 10px/14px var(--fd-font-mono);letter-spacing:.14em;text-transform:uppercase}
+h1{margin:0 0 8px;color:var(--fd-foreground);font:300 28px/1.15 var(--fd-font-display);letter-spacing:-.01em}
+.lede{margin:0 0 24px;color:var(--fd-muted);font-size:13px;line-height:1.6}
+.hint,.error{margin:0 0 16px;padding:10px 12px;border-radius:0;font-size:12px;line-height:1.5}
+.hint{border:1px solid var(--fd-border);background:var(--fd-well);color:var(--fd-muted)}
+.error{border:1px solid var(--fd-error-border);background:var(--fd-error-soft);color:var(--fd-error)}
+form{margin:0;display:flex;flex-direction:column;gap:16px}
+.field{margin:0}
+label{display:block;margin:0 0 6px;color:var(--fd-label);font:500 10px/14px var(--fd-font-mono);letter-spacing:.12em;text-transform:uppercase}
+input[type=password]{display:block;width:100%;height:40px;padding:0 12px;border:1px solid var(--fd-border-strong);border-radius:0;background:var(--fd-well);box-shadow:inset 1px 1px 4px var(--fd-well-shadow),inset 0 -1px 0 var(--fd-bevel);color:var(--fd-foreground);font:inherit;font-size:14px;outline:none}
+input[type=password]:focus-visible{outline:1px solid var(--fd-ring);outline-offset:2px;border-color:var(--fd-ring)}
+button{display:block;width:100%;height:40px;padding:0 20px;border:1px solid transparent;border-radius:0;background:var(--fd-primary);color:var(--fd-primary-foreground);font:500 13px/1 var(--fd-font-sans);letter-spacing:.02em;cursor:pointer;transition:background-color 200ms cubic-bezier(.4,0,.2,1),color 200ms cubic-bezier(.4,0,.2,1)}
+button:hover:enabled{background:var(--fd-primary-hover)}
+button:active:enabled{background:var(--fd-primary-active)}
+button:focus-visible{outline:1px solid var(--fd-ring);outline-offset:2px}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>Sign in</h1>
+<p class="eyebrow">// SIGN IN //</p>
+<h1>Sign in to Infinite Canvas</h1>
+<p class="lede">Enter your password to open the workbench.</p>
 ${hint}${error}
 <form method="post" action="/login">
 <input type="hidden" name="_csrf" value="${escapeHtml(options.csrf)}">
 <input type="hidden" name="next" value="${escapeHtml(options.next)}">
+<div class="field">
 <label for="password">Password</label>
 <input id="password" name="password" type="password" autocomplete="current-password" required autofocus${disabled}>
+</div>
 <button type="submit"${disabled}>Sign in</button>
 </form>
 </main>

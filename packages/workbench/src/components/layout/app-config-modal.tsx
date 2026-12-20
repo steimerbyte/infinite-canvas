@@ -4,8 +4,6 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { PluginScope } from "@infinite-canvas/plugin-sdk/scope";
-import { layouts, themes } from "@infinite-canvas/plugin-sdk/builtin";
-import { applicationBinding, pluginRegistry } from "@workbench/lib/plugins/registry";
 import { usePluginStore } from "@workbench/stores/use-plugin-store";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
 import { network } from "@workbench/services/network/runtime";
@@ -45,9 +43,7 @@ function AppConfigPanel() {
     const config = useConfigStore((state) => state.config);
     const configModel = useConfigStore((state) => state.configModel);
     usePluginStore((state) => state.revision);
-    const appearanceEmpty = !pluginRegistry.query(themes, applicationBinding).length && !pluginRegistry.query(layouts, applicationBinding).length;
-    const appTabs = allTabs.filter((tab) => tab.id !== "builtin:appearance" || !appearanceEmpty);
-    const current = appTabs.find((tab) => tab.id === selection.tab) ?? appTabs[0];
+    const current = allTabs.find((tab) => tab.id === selection.tab) ?? allTabs[0];
     const activeId = current.id;
     useLayoutEffect(() => {
         if (!open) return;
@@ -77,13 +73,13 @@ function AppConfigPanel() {
     };
 
     const configNotice = configIssue ? (
-        <div role="alert" className={`${styles.settingsWarning} mb-5 flex gap-3 rounded-xl border px-4 py-3`}>
-            <CircleAlert className="mt-0.5 size-5 shrink-0 text-(--channel-warning)" aria-hidden="true" />
+        <div role="alert" className={`${styles.settingsWarning} mb-5 flex gap-3 rounded-none border px-4 py-3`}>
+            <CircleAlert className="mt-0.5 size-5 shrink-0 text-warning" aria-hidden="true" />
             <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <span className="text-base font-semibold">Unable to generate right now</span>
-                        {configModel ? <span className="min-w-0 text-xs text-(--channel-secondary) [overflow-wrap:anywhere]">{`Model: ${modelOptionLabel(config, configModel)}`}</span> : null}
+                        <span className="font-heading text-base font-normal text-foreground">Unable to generate right now</span>
+                        {configModel ? <span className="min-w-0 text-xs text-muted-foreground [overflow-wrap:anywhere]">{`Model: ${modelOptionLabel(config, configModel)}`}</span> : null}
                     </div>
                     <p className="m-0 mt-1 text-sm leading-6 [overflow-wrap:anywhere]">{configIssue.message}</p>
                 </div>
@@ -96,20 +92,20 @@ function AppConfigPanel() {
     const content = ready ? <current.Content signal={ready.scope.signal} /> : null;
 
     return <Tabs.Root orientation="vertical" className="flex h-[min(740px,calc(100dvh_-_128px))] min-h-0" value={activeId} onValueChange={(tab) => useConfigStore.setState({ configSelection: { tab } })}>
-        <div className="flex w-16 min-h-0 shrink-0 flex-col border-r border-(--channel-line) px-2 py-4 sm:w-42 sm:px-3 sm:py-5 lg:w-44">
+        <div className="flex w-16 min-h-0 shrink-0 flex-col border-r border-border px-2 py-4 sm:w-42 sm:px-3 sm:py-5 lg:w-44">
             <Tabs.List aria-label="Settings tabs" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
-                {appTabs.map((tab) => <Tabs.Trigger key={tab.id} value={tab.id} title={tab.title} className={styles.settingsTab}>
+                {allTabs.map((tab) => <Tabs.Trigger key={tab.id} value={tab.id} title={tab.title} className={styles.settingsTab}>
                     {tab.icon}<span className="sr-only sm:not-sr-only">{tab.title}</span>
                 </Tabs.Trigger>)}
             </Tabs.List>
-            <div className="mt-4 shrink-0 border-t border-(--channel-line) pt-3">
+            <div className="mt-4 shrink-0 border-t border-border pt-3">
                 <div className="grid grid-cols-2 sm:gap-1">
                     <Button type="button" variant="ghost" className="h-9 min-w-0 px-1 sm:px-2" title="Import configuration" aria-label="Import configuration" onClick={() => configInputRef.current?.click()}><Upload aria-hidden className="size-4" /><span className="hidden sm:inline">Import</span></Button>
                     <Button type="button" variant="ghost" className="h-9 min-w-0 px-1 sm:px-2" title="Export configuration" aria-label="Export configuration" onClick={() => {
                         void exportAppConfig().catch(() => { if (view && !view.scope.signal.aborted) toast.error("Failed to export configuration. Please try again.", workbenchMessageOptions.error); });
                     }}><Download aria-hidden className="size-4" /><span className="hidden sm:inline">Export</span></Button>
                 </div>
-                <p className="m-0 pt-2 text-center text-[11px] leading-4 text-(--channel-tertiary) sm:text-xs sm:leading-5">Contains secrets; keep it safe</p>
+                <p className="m-0 pt-2 text-center text-[11px] leading-4 text-faint sm:text-xs sm:leading-5">Contains secrets; keep it safe</p>
             </div>
         </div>
         <Tabs.Content key={activeId} value={activeId} className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
@@ -117,7 +113,7 @@ function AppConfigPanel() {
                 {configNotice ? <div className="shrink-0 px-4 pt-4">{configNotice}</div> : null}
                 {content}
             </> : <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 lg:px-8">
-                <h2 className="m-0 mb-6 text-base font-semibold">{current.title}</h2>
+                <h2 className="m-0 mb-6 font-heading text-xl font-light">{current.title}</h2>
                 {configNotice}
                 {content}
             </div>}
@@ -145,8 +141,8 @@ export function AppConfigModal({ noticeOpen }: { noticeOpen: boolean }) {
         clearPromptContinue();
     }}>
         <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-black/45 px-2">
-                <Dialog.Content ref={dialog} aria-modal="true" aria-describedby={undefined} className={`${styles.settings} ${styles.channels} workbench-dialog relative w-full max-w-[1320px] rounded-2xl bg-(--workbench-elevated-panel) text-(--workbench-elevated-text) outline-none`}
+            <Dialog.Overlay className="fixed inset-0 z-[1000] flex items-center justify-center overflow-y-auto bg-scrim px-2">
+                <Dialog.Content ref={dialog} aria-modal="true" aria-describedby={undefined} className={`${styles.channels} relative w-full max-w-[1320px] rounded-none border border-border bg-popover text-popover-foreground font-sans text-sm leading-[1.57143] shadow-dialog outline-none`}
                     onOpenAutoFocus={() => { if (document.activeElement instanceof HTMLElement && !dialog.current?.contains(document.activeElement)) returnFocus.current = document.activeElement; }}
                     onCloseAutoFocus={(event) => {
                         event.preventDefault();
@@ -162,9 +158,9 @@ export function AppConfigModal({ noticeOpen }: { noticeOpen: boolean }) {
                         else event.stopPropagation();
                     }}
                     onPointerDownOutside={(event) => { if (noticeOpen) event.preventDefault(); }}>
-                    <header className="flex items-center justify-between border-b border-(--channel-line) py-[18px] pr-3 pl-6">
-                        <Dialog.Title className="m-0 text-base leading-6 font-semibold">Settings</Dialog.Title>
-                        <Dialog.Close aria-label="Close" className="absolute top-3.5 right-3.5 grid size-8 cursor-pointer place-items-center rounded text-(--channel-tertiary) hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><X aria-hidden className="size-4" /></Dialog.Close>
+                    <header className="flex items-center justify-between border-b border-border py-[18px] pr-3 pl-6">
+                        <Dialog.Title className="m-0 font-heading text-xl leading-6 font-light">Settings</Dialog.Title>
+                        <Dialog.Close aria-label="Close" className="fd-focus-visible absolute top-3.5 right-3.5 grid size-8 cursor-pointer place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground"><X aria-hidden className="size-4" /></Dialog.Close>
                     </header>
                     {isConfigOpen && <AppConfigPanel />}
                 </Dialog.Content>

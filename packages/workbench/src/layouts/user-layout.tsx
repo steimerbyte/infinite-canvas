@@ -14,6 +14,7 @@ import { AppTopBar } from "@workbench/components/layout/app-top-bar";
 import { AppTopNav } from "@workbench/components/layout/app-top-nav";
 import { StorageNotice } from "@workbench/components/layout/storage-notice";
 import { UserStatusActions } from "@workbench/components/layout/user-status-actions";
+import { AmbientBackground } from "@workbench/components/ui/functional/ambient-background";
 import { PluginBoundary } from "@workbench/components/plugins/plugin-contributions";
 import { PluginStatusWidgets } from "@workbench/components/plugins/status-widgets";
 import { NavigationCatalogContext, NavigationContext } from "@workbench/constant/navigation-tools";
@@ -24,7 +25,7 @@ import { workspaceBinding } from "@workbench/lib/plugins/registry";
 import { usePluginStore } from "@workbench/stores/use-plugin-store";
 import { usePluginViewScope } from "@workbench/hooks/use-plugin-view-scope";
 
-const brand = <Link to="/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-base font-medium tracking-tight">
+const brand = <Link to="/" className="fd-focus-visible inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-heading text-base font-normal tracking-tight">
     <span className="size-5 bg-current" style={{ mask: "url(/logo.svg) center / contain no-repeat" }} />Infinite Canvas
 </Link>;
 
@@ -108,8 +109,9 @@ export default function UserLayout({ children }: { children: ReactNode }) {
         </div>
     </div>;
     return <NavigationCatalogContext.Provider value={entries}>
-        <div className="flex h-dvh overflow-hidden bg-background text-foreground">
-            <div className="h-full min-w-0 flex-1 overflow-hidden">
+        <div className="relative isolate flex h-dvh overflow-hidden bg-page text-foreground">
+            <AmbientBackground />
+            <div className="relative z-10 h-full min-w-0 flex-1 overflow-hidden">
                 {!canvas && layout && binding ? <PluginBoundary resetKey={layout} pluginId={layout.pluginId} contributionId={`${layout.point}/${layout.id}`} callbackName="Frame" fallback={standard}>
                     <LayoutFrame entry={layout} parentSignal={binding.signal} fallback={standard} items={items} actions={actions} navigation={navigation}>{page}</LayoutFrame>
                 </PluginBoundary> : standard}

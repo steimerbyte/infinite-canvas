@@ -9,11 +9,9 @@ import { workspaceConfigWrites } from "@workbench/stores/use-workspace-config-st
 import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
 import { useAssetStore } from "@workbench/stores/use-asset-store";
 import { useCanvasProjectActions } from "@workbench/hooks/use-canvas-project-actions";
-import { useThemeStore } from "@workbench/stores/use-theme-store";
 import "./storage-notice.css";
 
 export function StorageNotice({ children }: { children: (open: boolean) => ReactNode }) {
-    const customColors = useThemeStore((state) => Boolean(state.appearance && !state.appearance.useDefaultColors));
     const [ownsFocus, setOwnsFocus] = useState(false);
     const returnFocus = useRef<HTMLElement | null>(null);
     const match = useMatch("/canvas/:id");
@@ -73,9 +71,8 @@ export function StorageNotice({ children }: { children: (open: boolean) => React
         {children(open || ownsFocus)}
         <Dialog.Root open={open} onOpenChange={(next) => { if (!next) setDismissedNotice(noticeKey); }}>
             <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[1300] bg-black/45" />
-                <Dialog.Content className="workbench-dialog storage-notice fixed left-1/2 top-1/2 z-[1300] max-h-[calc(100dvh_-_16px)] w-[calc(100%_-_16px)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[8px] bg-(--workbench-elevated-panel) px-6 py-5 text-(--workbench-elevated-text) outline-none"
-                    data-custom-colors={customColors || undefined}
+                <Dialog.Overlay className="fixed inset-0 z-[1300] bg-scrim" />
+                <Dialog.Content className="storage-notice fixed left-1/2 top-1/2 z-[1300] max-h-[calc(100dvh_-_16px)] w-[calc(100%_-_16px)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-none border border-border bg-popover px-6 py-5 font-sans text-sm leading-[1.57143] text-popover-foreground shadow-dialog outline-none"
                     onEscapeKeyDown={(event) => event.stopPropagation()}
                     onPointerDownOutside={(event) => event.preventDefault()}
                     onOpenAutoFocus={() => {
@@ -90,10 +87,10 @@ export function StorageNotice({ children }: { children: (open: boolean) => React
                         }
                         setOwnsFocus(false);
                     }}>
-                    <Dialog.Close aria-label="Close" className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded text-current/50 transition hover:bg-muted hover:text-current">
-                        <X aria-hidden className="size-5" />
+                    <Dialog.Close aria-label="Close" className="fd-focus-visible absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground">
+                        <X aria-hidden className="size-4" />
                     </Dialog.Close>
-                    <Dialog.Title className="mb-2 text-base font-semibold leading-6">{title}</Dialog.Title>
+                    <Dialog.Title className="m-0 mb-2 font-heading text-xl leading-6 font-light">{title}</Dialog.Title>
                     <Dialog.Description asChild>
                         <div>
                             <p className="m-0 py-2 leading-7">{message}</p>
@@ -110,7 +107,7 @@ export function StorageNotice({ children }: { children: (open: boolean) => React
                                 const id = await copyProject(projectId);
                                 if (id && !scope.signal.aborted) navigate(`/canvas/${id}`);
                             }}>
-                                {creating && <LoaderCircle aria-hidden className="size-3.5 animate-spin" />}
+                                {creating && <LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" />}
                                 Save as new canvas
                             </Button>
                         </> : null}

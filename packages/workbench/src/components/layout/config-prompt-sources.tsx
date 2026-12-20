@@ -1,8 +1,9 @@
+import { Badge } from "@infinite-canvas/plugin-sdk/ui/badge";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
-import { Select, SelectItem, SelectTrigger, SelectValue } from "@infinite-canvas/plugin-sdk/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@infinite-canvas/plugin-sdk/ui/select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CircleAlert, Eye, LoaderCircle, Pencil, Plus, RefreshCw, Trash2 } from "lucide-react";
-import { AlertDialog, Select as SelectPrimitive } from "radix-ui";
+import { AlertDialog } from "radix-ui";
 import { useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -101,24 +102,22 @@ export function ConfigPromptSources({ signal }: { signal: AbortSignal }) {
     };
 
     return (
-        <div className="prompt-source-list settings-network generation-workspace-controls">
+        <div className="prompt-source-list settings-network">
             <div className="mb-2 flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-2">
                     <label htmlFor="prompt-source-interval" className="whitespace-nowrap text-sm">Scheduled fetch</label>
                     <Select value={String(schedule.intervalMinutes)} onValueChange={(value) => saveChange(() => updateSchedule("intervalMinutes", Number(value)), "Fetch interval not saved. Please try again.")}>
                         <SelectTrigger id="prompt-source-interval" aria-label="Fetch interval" className="settings-network-field w-36"><SelectValue /></SelectTrigger>
-                        <SelectPrimitive.Content position="popper" align="start" sideOffset={4} className="workbench-dialog z-[1100] w-(--radix-select-trigger-width) rounded-lg bg-(--workbench-elevated-panel) p-1 shadow-lg" onEscapeKeyDown={(event) => event.stopPropagation()}>
-                            <SelectPrimitive.Viewport>
-                                {PROMPT_SOURCE_INTERVALS.map((value) => <SelectItem key={value} value={String(value)} className="min-h-8 px-3 data-[state=checked]:bg-accent data-[state=checked]:font-semibold">{intervalLabels[value]}</SelectItem>)}
-                            </SelectPrimitive.Viewport>
-                        </SelectPrimitive.Content>
+                        <SelectContent position="popper" align="start" sideOffset={4} className="z-[1100] w-(--radix-select-trigger-width)" onEscapeKeyDown={(event) => event.stopPropagation()}>
+                            {PROMPT_SOURCE_INTERVALS.map((value) => <SelectItem key={value} value={String(value)} className="min-h-8 px-3 data-[state=checked]:bg-(--fd-hover) data-[state=checked]:font-medium">{intervalLabels[value]}</SelectItem>)}
+                        </SelectContent>
                     </Select>
                 </div>
                 <Button type="button" variant="ghost" aria-busy={refreshingAll} aria-disabled={refreshingAll} onClick={() => { if (!refreshingAll) void handleRefreshAll(); }}>
-                    {refreshingAll ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <RefreshCw aria-hidden className="size-4" />}
+                    {refreshingAll ? <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <RefreshCw aria-hidden className="size-4" />}
                     Fetch all now
                 </Button>
-                <span className="whitespace-nowrap text-xs text-muted-foreground">{schedule.lastFetchedAt ? `Last fetched ${formatTime(schedule.lastFetchedAt)}` : "Not fetched on schedule yet"}</span>
+                <span className="fd-nums whitespace-nowrap text-xs text-muted-foreground">{schedule.lastFetchedAt ? `Last fetched ${formatTime(schedule.lastFetchedAt)}` : "Not fetched on schedule yet"}</span>
                 <Button type="button" ref={addButton} className="ml-auto" onClick={(event) => setEditor({ source: addSource(), trigger: event.currentTarget, open: true })}>
                     <Plus aria-hidden className="size-4" />
                     Add source
@@ -126,29 +125,29 @@ export function ConfigPromptSources({ signal }: { signal: AbortSignal }) {
             </div>
             <div className="mb-4 text-xs text-muted-foreground">When a schedule is enabled, all enabled sources are automatically fetched on schedule while the page is open.</div>
 
-            <div className="space-y-2">
+            <div className="divide-y divide-border">
                 {sources.map((source) => {
                     const status = statusQuery.data?.[source.id];
                     const busy = refreshingSources.includes(source);
                     return (
-                        <div key={source.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border px-4 py-3">
+                        <div key={source.id} className="flex flex-wrap items-center gap-3 py-3">
                             <SettingsNetworkSwitch size="sm" aria-label={`Enable ${source.name}`} checked={source.enabled} onCheckedChange={(checked) => {
                                 if (saveChange(() => toggleSource(source.id, checked), "Source toggle not saved. Please try again.")) void invalidatePrompts();
                             }} />
                             <div className="min-w-0 flex-[1_1_220px]">
                                 <div className="flex min-w-0 items-center gap-2">
-                                    <span className="truncate text-sm font-semibold">{source.name}</span>
-                                    {source.builtIn && <span className="generation-wait-tag shrink-0">Built-in</span>}
+                                    <span className="truncate text-sm font-medium text-foreground">{source.name}</span>
+                                    {source.builtIn && <Badge variant="secondary" className="shrink-0">Built-in</Badge>}
                                 </div>
                                 <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                                    <a className="max-w-full truncate hover:text-foreground hover:underline" href={source.homepage || source.url} target="_blank" rel="noreferrer">
+                                    <a className="fd-focus-visible max-w-full truncate hover:text-foreground hover:underline" href={source.homepage || source.url} target="_blank" rel="noreferrer">
                                         {source.homepage || source.url}
                                     </a>
-                                    <span className="tabular-nums">{`${status?.count ?? 0} items`}</span>
-                                    <span className="generation-wait-tag" data-status={status?.lastError ? "error" : status?.lastSuccessAt ? "success" : undefined} title={status?.lastError || undefined}>
+                                    <span className="fd-nums">{`${status?.count ?? 0} items`}</span>
+                                    <Badge variant={status?.lastError ? "destructive" : status?.lastSuccessAt ? "default" : "outline"} title={status?.lastError || undefined}>
                                         {status?.lastError ? "Failed" : status?.lastSuccessAt ? "OK" : "Not synced"}
-                                    </span>
-                                    <span>{status?.lastSuccessAt ? `Last succeeded ${formatTime(status.lastSuccessAt)}` : "Not fetched yet"}</span>
+                                    </Badge>
+                                    <span className="fd-nums">{status?.lastSuccessAt ? `Last succeeded ${formatTime(status.lastSuccessAt)}` : "Not fetched yet"}</span>
                                 </div>
                             </div>
                             <div className="ml-auto flex max-w-full flex-wrap justify-end gap-2">
@@ -156,7 +155,7 @@ export function ConfigPromptSources({ signal }: { signal: AbortSignal }) {
                                     <Eye aria-hidden className="size-3.5" />View content
                                 </Button>
                                 <Button type="button" variant="outline" size="xs" aria-busy={busy} aria-disabled={busy} onClick={() => void handleRefreshOne(source)}>
-                                    {busy ? <LoaderCircle aria-hidden className="size-3.5 animate-spin" /> : <RefreshCw aria-hidden className="size-3.5" />}
+                                    {busy ? <LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" /> : <RefreshCw aria-hidden className="size-3.5" />}
                                     Fetch now
                                 </Button>
                                 {!source.builtIn && <Button type="button" variant="outline" size="xs" onClick={(event) => setEditor({ source, trigger: event.currentTarget, open: true })}><Pencil aria-hidden className="size-3.5" />Edit source</Button>}
@@ -169,16 +168,16 @@ export function ConfigPromptSources({ signal }: { signal: AbortSignal }) {
 
             {deleting && <AlertDialog.Root open onOpenChange={(open) => { if (!open) setDeleting(null); }}>
                 <AlertDialog.Portal container={deleting.trigger.closest<HTMLElement>('[role="dialog"]')}>
-                    <AlertDialog.Overlay className="fixed inset-0 z-[1100] bg-black/45" />
-                    <AlertDialog.Content className="workbench-dialog prompt-source-confirm generation-workspace-controls fixed top-[100px] left-1/2 z-[1100] w-[calc(100%_-_16px)] max-w-[416px] -translate-x-1/2 rounded-lg bg-(--workbench-elevated-panel) px-6 py-5 text-(--workbench-elevated-text) shadow-lg outline-none"
+                    <AlertDialog.Overlay className="fixed inset-0 z-[1100] bg-scrim" />
+                    <AlertDialog.Content className="fixed top-[100px] left-1/2 z-[1100] w-[calc(100%_-_16px)] max-w-[416px] -translate-x-1/2 rounded-none border border-border bg-popover px-6 py-5 font-sans text-sm leading-[1.57143] text-popover-foreground shadow-dialog outline-none"
                         onEscapeKeyDown={(event) => event.stopPropagation()} onCloseAutoFocus={(event) => {
                             event.preventDefault();
                             if (!signal.aborted) (deleting.trigger.isConnected ? deleting.trigger : addButton.current)?.focus({ preventScroll: true });
                         }}>
                         <div className="grid grid-cols-[22px_1fr] gap-x-3 gap-y-2">
-                            <CircleAlert aria-hidden className="mt-0.5 size-[22px] text-(--canvas-status-warning)" />
-                            <AlertDialog.Title className="text-base font-semibold">Delete "{deleting.source.name}"?</AlertDialog.Title>
-                            <AlertDialog.Description className="col-start-2 text-sm">The source configuration will be removed; content already added to My Assets is unaffected.</AlertDialog.Description>
+                            <CircleAlert aria-hidden className="mt-0.5 size-[22px] text-warning" />
+                            <AlertDialog.Title className="m-0 font-heading text-xl leading-tight font-light">Delete "{deleting.source.name}"?</AlertDialog.Title>
+                            <AlertDialog.Description className="col-start-2 m-0 text-sm text-muted-foreground">The source configuration will be removed; content already added to My Assets is unaffected.</AlertDialog.Description>
                         </div>
                         <div className="mt-3 flex justify-end gap-2">
                             <AlertDialog.Cancel asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></AlertDialog.Cancel>

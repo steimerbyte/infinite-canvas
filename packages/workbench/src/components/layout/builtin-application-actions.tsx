@@ -13,7 +13,7 @@ import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { GitHubLink } from "./github-link";
 import { VersionReleaseModal } from "./version-release-modal";
 
-export const applicationActionClassName = "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-stone-600 transition-colors hover:bg-black/5 hover:text-stone-950 disabled:cursor-not-allowed disabled:opacity-40 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white [&_svg]:size-4";
+export const applicationActionClassName = "fd-focus-visible inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-none text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:size-4";
 
 let registered = false;
 export function registerBuiltinApplicationActions() {
@@ -39,7 +39,7 @@ export function registerBuiltinApplicationActions() {
                         useThemeStore.getState().setTheme(next);
                     }} className={applicationActionClassName} style={style} aria-label={themeTitle} title={themeTitle} /> },
                     { id: "builtin:version", type: "content", title: "View release notes", content: <VersionReleaseModal style={style} /> },
-                    { id: "builtin:github", type: "content", title: "GitHub", content: <GitHubLink className="size-7 bg-transparent text-base hover:bg-transparent dark:hover:bg-transparent" style={style} /> },
+                    { id: "builtin:github", type: "content", title: "GitHub", content: <GitHubLink className="size-7" style={style} /> },
                     { id: "builtin:logout", type: "action", title: "Log out", icon: <LogOut className="size-4" />, hidden: network.kind !== "server", run: async () => {
                         try {
                             await fetch("/api/auth/logout", { method: "POST" });
@@ -68,8 +68,8 @@ function CanvasAgentAction() {
             data-agent-toggle
             aria-expanded={open}
             aria-controls="agent-panel"
-            className="h-10 rounded-xl px-3 font-medium"
-            style={{ background: open ? theme.toolbar.activeBg : theme.toolbar.panel, color: theme.node.text, boxShadow: "0 10px 30px rgba(28,25,23,.10)" }}
+            className="h-10 rounded-none border-border px-3 font-medium"
+            style={{ background: open ? theme.toolbar.activeBg : theme.toolbar.panel, color: theme.node.text }}
             onClick={() => {
                 const panel = useAgentStore.getState();
                 if (panel.panelOpen) panel.closePanel();

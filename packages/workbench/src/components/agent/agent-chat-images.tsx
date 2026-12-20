@@ -91,16 +91,16 @@ export function AgentChatImages({ images, activePreview, onRemove, removeDisable
             {images.map((image) => {
                 const url = previewUrlFor(image.storageKey);
                 return <div key={image.storageKey} className="relative">
-                    <button type="button" className="flex size-16 cursor-pointer items-center justify-center overflow-hidden rounded-lg" title={image.name} aria-label={`View reference image: ${image.name}`} onClick={(event) => void open(image.storageKey, event.currentTarget)}>
-                        {url && failedPreviews[image.storageKey] !== url ? <img src={url} alt={image.name} className="size-full object-contain" onError={() => setFailedPreviews((value) => ({ ...value, [image.storageKey]: url }))} /> : <ImageIcon className="size-5 opacity-60" />}
+                    <button type="button" className="fd-focus-visible flex size-16 cursor-pointer items-center justify-center overflow-hidden rounded-none border border-border" title={image.name} aria-label={`View reference image: ${image.name}`} onClick={(event) => void open(image.storageKey, event.currentTarget)}>
+                        {url && failedPreviews[image.storageKey] !== url ? <img src={url} alt={image.name} className="size-full object-contain" onError={() => setFailedPreviews((value) => ({ ...value, [image.storageKey]: url }))} /> : <ImageIcon className="size-5 text-faint" />}
                     </button>
-                    {onRemove ? <button type="button" disabled={removeDisabled} className="absolute -right-1 -top-1 cursor-pointer rounded-full p-0.5" style={{ background: theme.toolbar.panel, color: theme.node.text }} aria-label={`Remove reference image: ${image.name}`} onClick={() => {
+                    {onRemove ? <button type="button" disabled={removeDisabled} className="fd-focus-visible absolute -right-1 -top-1 cursor-pointer rounded-none border border-border p-0.5 transition-colors duration-200 ease-[var(--ease-default)] hover:border-border-strong disabled:cursor-not-allowed disabled:opacity-50" style={{ background: theme.toolbar.panel, color: theme.node.text }} aria-label={`Remove reference image: ${image.name}`} onClick={() => {
                         if (current.current?.storageKey === image.storageKey) current.current.close();
                         onRemove(image.storageKey);
                     }}><X className="size-3.5" /></button> : null}
                 </div>;
             })}
-            {failed ? <p role="status" className="w-full text-xs opacity-60">Image cannot be loaded right now. Please add it again.</p> : null}
+            {failed ? <p role="status" className="m-0 w-full text-xs text-muted-foreground">Image cannot be loaded right now. Please add it again.</p> : null}
             {preview && index >= 0 && <ImagePreviewGroup current={index} open
                 items={images.map((image) => ({ alt: image.name, src: image.storageKey === preview.storageKey ? displayedUrl : undefined }))}
                 onChange={(next) => { if (current.current) void open(images[next].storageKey, current.current.trigger); }}

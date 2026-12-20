@@ -13,5 +13,5 @@ export function PluginIcon({ record }: { record: InstalledPlugin }) {
         }
         return () => { active = false; };
     }, [record]);
-    return source ? <img src={source} alt="" className="size-8 shrink-0 object-contain" onError={() => setSource(undefined)} /> : <Puzzle className="size-8 shrink-0 opacity-60" />;
+    return source ? <img src={source} alt="" className="size-8 shrink-0 object-contain" onError={() => setSource(undefined)} /> : <Puzzle className="size-8 shrink-0 text-faint" />;
 }

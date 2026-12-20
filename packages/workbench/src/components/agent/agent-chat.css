@@ -5,8 +5,9 @@
     padding: 5px 11px;
     border: 0;
     background: transparent;
-    color: var(--workbench-elevated-text);
-    font: 14px/22px var(--font-sans);
+    color: inherit;
+    font: 14px/22px var(--fd-font-sans);
 }
-.agent-chat-input, .agent-chat-input:focus-visible { box-shadow: none; }
-.agent-chat-input::placeholder { color: color-mix(in srgb, var(--muted-foreground) 90%, var(--workbench-elevated-text)); }
+
+.agent-chat-input, .agent-chat-input:focus-visible { box-shadow: none; outline: none; }
+.agent-chat-input::placeholder { color: var(--fd-muted); }

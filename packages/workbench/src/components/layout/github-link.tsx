@@ -8,7 +8,7 @@ type GitHubLinkProps = {
 export function GitHubLink({ className, style }: GitHubLinkProps) {
     return (
         <a
-            className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-full text-stone-600 transition hover:bg-stone-100 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white", className)}
+            className={cn("fd-focus-visible inline-flex size-9 shrink-0 items-center justify-center rounded-none text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) hover:text-foreground", className)}
             style={style}
             href="https://github.com/basketikun/infinite-canvas"
             target="_blank"
