@@ -3,8 +3,9 @@ import type { Dispatch, SetStateAction } from "react";
 import { nanoid } from "nanoid";
 import type { CanvasSnapshot, CommandContext, ImageAngleParams, ImageMaskEditParams } from "@infinite-canvas/plugin-sdk";
 import { nodeOpenPanel } from "@infinite-canvas/plugin-sdk/builtin";
-import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plugins";
+import { PluginError } from "@infinite-canvas/shared/plugins";
 import { ModelExecutionError } from "@infinite-canvas/shared/model-http";
+import { formatGenerationError } from "@workbench/lib/canvas/generation-error-message";
 import { CanvasNodeType, type CanvasNodeData } from "@infinite-canvas/shared/canvas/schema/canvas";
 import { NODE_DEFAULT_SIZE } from "@infinite-canvas/shared/canvas/schema/node-specs";
 import type { CanvasSession } from "@workbench/lib/canvas/canvas-session";
@@ -140,7 +141,7 @@ export function createImageEditCommands(generation: ImageEditGeneration) {
             console.error("[canvas] image edit generation", mask ? "mask" : "angle", nodeId, childId, error);
             canceled = signal.aborted || isGenerationCanceled(error);
             if (generate && created && !resultAccepted && !canceled && !session.signal.aborted) {
-                const errorDetails = error instanceof ModelExecutionError ? error.message : getPluginErrorMessage(error);
+                const errorDetails = formatGenerationError(error);
                 session.updateDocument((document) => ({ ...document, nodes: document.nodes.map((item) => item.id === childId ? { ...item, metadata: { ...item.metadata, status: "error", errorDetails } } : item) }), { source: { kind: "system", id: "generation" }, history: false });
             }
             throw error;

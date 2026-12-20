@@ -9,6 +9,7 @@ import type { ScopeBinding } from "@infinite-canvas/plugin-sdk/runtime";
 import { canvasApply, nodeOpenPanel, nodePreviewImage, nodeRetry } from "@infinite-canvas/plugin-sdk/builtin";
 import { getPluginErrorMessage, PluginError } from "@infinite-canvas/shared/plugins";
 import { transformDimensions } from "@infinite-canvas/shared/canvas/image-ops/transform";
+import { formatGenerationError, formatGenerationErrorDetails } from "@workbench/lib/canvas/generation-error-message";
 import { hostActions } from "@workbench/lib/canvas/host-actions";
 import { formatBytes } from "@workbench/lib/image-utils";
 import { readNodeResource } from "@workbench/lib/canvas/node-registry";
@@ -52,7 +53,7 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
     });
     const run = async (action: () => Promise<unknown>) => {
         try { await action(); } catch (error) {
-            if (!ctx.scope.signal.aborted && !(error instanceof PluginError && ["PLUGIN_INACTIVE", "PLUGIN_SCOPE_CLOSED", "PLUGIN_PROJECT_CHANGED"].includes(error.code))) toast.error(getPluginErrorMessage(error), workbenchMessageOptions.error);
+            if (!ctx.scope.signal.aborted && !(error instanceof PluginError && ["PLUGIN_INACTIVE", "PLUGIN_SCOPE_CLOSED", "PLUGIN_PROJECT_CHANGED"].includes(error.code))) toast.error(formatGenerationError(error), workbenchMessageOptions.error);
         }
     };
     const currentNode = () => {
@@ -93,10 +94,10 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
         </div>
     );
     else if (!isBatchRoot && node.metadata?.status === "error") content = (
-        <div className="flex max-w-[260px] flex-col items-center gap-3 px-5 text-center">
-            <div className="text-xs leading-5" style={{ color: theme.status.error }}>{node.metadata.errorDetails || "Generation failed"}</div>
-            <button type="button" className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02]" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => { event.stopPropagation(); onRetryBatchImage(); }} onMouseDown={(event) => event.stopPropagation()}>
-                <RefreshCw className="size-3.5" />{node.metadata.tasks?.length ? "Check original task" : "Retry"}
+        <div className="flex h-full w-full min-w-0 flex-col items-center justify-center gap-2 overflow-hidden px-3 py-2 text-center">
+            <div className="max-h-full min-h-0 w-full max-w-[260px] min-w-0 overflow-y-auto break-words text-xs leading-5 [overflow-wrap:anywhere]" style={{ color: theme.status.error }}>{formatGenerationErrorDetails(node.metadata.errorDetails) || "Generation failed"}</div>
+            <button type="button" className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => { event.stopPropagation(); onRetryBatchImage(); }} onMouseDown={(event) => event.stopPropagation()}>
+                <RefreshCw className="size-3.5 shrink-0" />{node.metadata.tasks?.length ? "Check original task" : "Retry"}
             </button>
         </div>
     );
@@ -275,8 +276,8 @@ function ImageSlotStatus({ image }: { image?: ImageSlot }) {
 
     const failed = image?.status === "error";
     return (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center" style={{ background: theme.node.fill, color: failed ? theme.status.error : theme.node.activeStroke }}>
-            {failed ? <span className="text-xs leading-5">{image.errorDetails || "Generation failed"}</span> : <div className="size-10 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} />}
+        <div className="flex h-full w-full min-w-0 flex-col items-center justify-center gap-2 overflow-hidden px-3 py-2 text-center" style={{ background: theme.node.fill, color: failed ? theme.status.error : theme.node.activeStroke }}>
+            {failed ? <span className="max-h-full min-h-0 w-full max-w-[260px] min-w-0 overflow-y-auto break-words text-xs leading-5 [overflow-wrap:anywhere]">{formatGenerationErrorDetails(image?.errorDetails) || "Generation failed"}</span> : <div className="size-10 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} />}
             {!failed ? <span className="text-[10px] tracking-[0.2em]">Generating</span> : null}
         </div>
     );
