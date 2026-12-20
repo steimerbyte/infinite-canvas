@@ -10,6 +10,8 @@ import { createBrowserWorkspaceConfig } from "../services/workspace-config/brows
 import { loadWorkspaceConfig } from "../stores/use-workspace-config-store";
 import { initializeStorageInspection } from "../services/storage-inspection/runtime";
 import { createBrowserStorageInspection } from "../services/storage-inspection/browser";
+import { initializeGallery } from "../services/gallery/runtime";
+import { createBrowserGallery } from "../services/gallery/browser";
 import { schedulePreviewBackfill } from "../services/image-preview-backfill";
 
 export async function startBrowser() {
@@ -17,6 +19,7 @@ export async function startBrowser() {
     const storage = createBrowserStorage();
     initializeStorage(storage);
     initializeStorageInspection(createBrowserStorageInspection());
+    initializeGallery(createBrowserGallery(storage));
     initializeWorkspaceConfig(createBrowserWorkspaceConfig());
     await loadWorkspaceConfig();
     const { createBrowserNetwork } = await import("../services/network/browser");

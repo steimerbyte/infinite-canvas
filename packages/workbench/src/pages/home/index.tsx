@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type DragEvent, type UIEvent } from "react";
-import { useNavigate } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type UIEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { FileUp, LoaderCircle, Plus } from "lucide-react";
 import type { CanvasAssetInput } from "@infinite-canvas/plugin-sdk";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
@@ -8,6 +7,8 @@ import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 import { toast } from "sonner";
 import { nanoid } from "nanoid";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
+import { GalleryView } from "@workbench/components/gallery/gallery-view";
 import { PromptMasonry } from "@workbench/components/prompts/prompt-masonry";
 import { usePromptList } from "@workbench/components/prompts/use-prompt-list";
 import { PromptDetailDialog } from "@workbench/components/prompts/prompt-detail-dialog";
@@ -30,14 +31,19 @@ import { greeting } from "@workbench/lib/greeting";
 import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
 import { useConfigStore, useEffectiveConfig } from "@workbench/stores/use-config-store";
 import type { CreateMode } from "@workbench/services/create/logs";
+import { HOME_MODES, parseHomeSearch, updateHomeSearch, type HomeMode, type HomeSearchPatch, type SearchUpdateOptions } from "@workbench/services/gallery/url-state";
 
-type HomeMode = "create" | "canvas";
-
-const HOME_SECTION_EASE = [0.22, 1, 0.36, 1] as const;
 const MATERIALS_LOAD_AHEAD = 480;
+const MODE_LABELS: Record<HomeMode, string> = { create: "Create", canvas: "Canvas", gallery: "Gallery" };
 
 export default function HomePage() {
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const homeSearch = useMemo(() => parseHomeSearch(searchParams), [searchParams]);
+    const updateSearch = useCallback((patch: HomeSearchPatch, options?: SearchUpdateOptions) => {
+        setSearchParams((current) => updateHomeSearch(current, patch), { replace: options?.replace });
+    }, [setSearchParams]);
+    const mode = homeSearch.mode;
     const config = useEffectiveConfig();
     const updateConfig = useConfigStore((state) => state.updateConfig);
     const openConfigDialog = useConfigStore((state) => state.openConfigDialog);
@@ -45,8 +51,6 @@ export default function HomePage() {
     const hydrated = useCanvasStore((state) => state.hydrated);
     const { scope: canvasScope } = useCanvasProjectActions("home:canvas-panel");
     const { inputRef: importInputRef, importing, importCanvas, openImportPicker } = useCanvasImport(canvasScope);
-    const reducedMotion = useReducedMotion();
-    const [mode, setMode] = useState<HomeMode>("create");
     const [canvasDragging, setCanvasDragging] = useState(false);
     const [type, setType] = useState<CreateMode>("agent");
     const [prompt, setPrompt] = useState("");
@@ -140,25 +144,28 @@ export default function HomePage() {
         }
     };
 
-    return <main className="h-full overflow-y-auto bg-background bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] dark:bg-[radial-gradient(rgba(245,245,244,.16)_1px,transparent_1px)] text-foreground" onScroll={loadMorePrompts}>
-        <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12 sm:pt-16">
-            <header className="text-center">
-                <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-[38px]">
-                    {greeting()}, what would you like to <span className="text-primary">create</span> today?
-                </h1>
-                <div className="relative mt-8 inline-flex items-center rounded-full border border-border bg-foreground/[0.03] p-1" aria-label="Home mode">
-                    {(["create", "canvas"] as const).map((item) => <button key={item} type="button" aria-pressed={mode === item}
-                        className={cn("relative h-9 min-w-32 rounded-full px-6 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current", mode === item ? "font-medium text-background" : "text-muted-foreground hover:text-foreground")}
-                        onClick={() => setMode(item)}>
-                        {mode === item ? <motion.span layoutId="home-mode-indicator" className="absolute inset-0 rounded-full bg-foreground shadow-sm" transition={reducedMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }} /> : null}
-                        <span className="relative">{item === "create" ? "Create" : "Canvas"}</span>
-                    </button>)}
+    return <main className="relative h-full overflow-y-auto bg-transparent text-foreground" onScroll={loadMorePrompts}>
+        <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-10 sm:pt-12">
+            <header className="border-b border-border pb-6">
+                <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                    <div className="min-w-0">
+                        <Eyebrow>Workspace</Eyebrow>
+                        <h1 className="fd-display mt-3 max-w-3xl text-balance text-3xl leading-[1.1] font-light tracking-tight text-foreground sm:text-[38px]">
+                            {greeting()}, what would you like to <span className="text-highlight">create</span> today?
+                        </h1>
+                    </div>
+                    <div role="group" aria-label="Home mode" className="inline-flex shrink-0 self-start divide-x divide-border border border-border bg-surface lg:self-auto">
+                        {HOME_MODES.map((item) => <button key={item} type="button" aria-pressed={mode === item}
+                            className={cn("h-9 min-w-24 cursor-pointer px-4 text-sm outline-none transition-[background-color,color] duration-200 ease-[var(--ease-terminal)] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring", mode === item ? "bg-foreground font-medium text-background" : "text-muted-foreground hover:bg-(--fd-hover) hover:text-foreground")}
+                            onClick={() => { if (mode !== item) updateSearch({ mode: item }); }}>
+                            {MODE_LABELS[item]}
+                        </button>)}
+                    </div>
                 </div>
             </header>
 
-            <motion.section key={mode} initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={reducedMotion ? { duration: 0 } : { duration: 0.2, ease: HOME_SECTION_EASE }}
-                className={cn("relative mt-8", mode === "canvas" && canvasDragging && "rounded-xl ring-2 ring-primary ring-offset-4 ring-offset-background")}
-                aria-label={mode === "create" ? "Start creating" : "Recent canvases"}
+            <section key={mode} className={cn("fd-enter relative mt-8", mode === "canvas" && canvasDragging && "outline outline-1 outline-offset-4 outline-primary")}
+                aria-label={mode === "create" ? "Start creating" : mode === "canvas" ? "Recent canvases" : "Image gallery"}
                 onDragEnter={mode === "canvas" ? handleCanvasDragEnter : undefined}
                 onDragOver={mode === "canvas" ? handleCanvasDragOver : undefined}
                 onDragLeave={mode === "canvas" ? handleCanvasDragLeave : undefined}
@@ -192,49 +199,50 @@ export default function HomePage() {
                     onOpenPrompts={() => setPromptDialogOpen(true)}
                     onOpenAssets={() => setAssetPickerOpen(true)}
                     openConfigDialog={openConfigDialog}
-                /> : <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+                /> : mode === "canvas" ? <div className="border border-border bg-surface p-4 sm:p-5">
+                    <div className="flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <h2 className="text-base font-semibold">Canvases</h2>
-                            <p className="mt-1 text-xs text-muted-foreground">Continue a recent canvas, or create a new one.</p>
+                            <Eyebrow>Canvases</Eyebrow>
+                            <p className="mt-2 text-sm text-muted-foreground">Continue a recent canvas, or create a new one.</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5">
                             <Button type="button" variant="ghost" size="sm" onClick={() => navigate("/canvas")}>All canvases</Button>
                             <Button type="button" variant="ghost" size="sm" disabled={importing} aria-busy={importing} onClick={openImportPicker}>
-                                {importing ? <LoaderCircle className="size-4 animate-spin" /> : <FileUp className="size-4" />}Import canvas
+                                {importing ? <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" /> : <FileUp aria-hidden className="size-4" />}Import canvas
                             </Button>
-                            <Button type="button" size="sm" onClick={() => navigate("/canvas?mode=new")}><Plus className="size-4" />New canvas</Button>
+                            <Button type="button" size="sm" onClick={() => navigate("/canvas?mode=new")}><Plus aria-hidden className="size-4" />New canvas</Button>
                         </div>
                     </div>
-                    {!hydrated ? <p className="py-10 text-center text-sm text-muted-foreground">Loading canvases…</p> : projects.length ? <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {!hydrated ? <p className="mt-4 border-t border-border pb-6 pt-8 text-center text-sm text-muted-foreground">Loading canvases…</p> : projects.length ? <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         {projects.slice(0, 3).map((project) => <CanvasProjectCard key={project.id} project={project} />)}
-                    </div> : <div className="mt-5 flex flex-col items-center gap-3 rounded-xl border border-dashed border-border py-10 text-center">
+                    </div> : <div className="mt-4 flex flex-col items-center gap-3 border-t border-border px-4 pb-6 pt-8 text-center">
                         <p className="text-sm text-muted-foreground">No canvases yet</p>
                         <div className="flex flex-wrap items-center justify-center gap-2">
-                            <Button type="button" size="sm" onClick={() => navigate("/canvas?mode=new")}><Plus className="size-4" />New canvas</Button>
+                            <Button type="button" size="sm" onClick={() => navigate("/canvas?mode=new")}><Plus aria-hidden className="size-4" />New canvas</Button>
                             <Button type="button" variant="outline" size="sm" disabled={importing} aria-busy={importing} onClick={openImportPicker}>
-                                {importing ? <LoaderCircle className="size-4 animate-spin" /> : <FileUp className="size-4" />}Import canvas
+                                {importing ? <LoaderCircle aria-hidden className="size-4 motion-safe:animate-spin" /> : <FileUp aria-hidden className="size-4" />}Import canvas
                             </Button>
                         </div>
                     </div>}
                     <CanvasDeleteProjectsDialog />
-                </div>}
+                </div> : <GalleryView state={homeSearch} projects={projects} onChange={updateSearch} onNavigate={(to) => navigate(to)} />}
                 {mode === "canvas" && canvasDragging ? (
-                    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-background/80 text-sm font-medium">Drop a .zip canvas package to import</div>
+                    <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center border border-dashed border-primary bg-background/85 text-sm font-medium">Drop a .zip canvas package to import</div>
                 ) : null}
-            </motion.section>
+            </section>
 
             <section className="mt-16" aria-labelledby="home-materials">
-                <div className="flex items-end justify-between gap-4">
+                <div className="flex items-end justify-between gap-4 border-b border-border pb-3">
                     <div>
-                        <h2 id="home-materials" className="text-lg font-semibold">Assets</h2>
-                        <p className="mt-1 text-xs text-muted-foreground">From the prompt library</p>
+                        <Eyebrow>Materials</Eyebrow>
+                        <h2 id="home-materials" className="fd-display mt-2 text-2xl leading-tight font-light text-foreground">Assets</h2>
+                        <p className="mt-1 text-sm text-muted-foreground">From the prompt library</p>
                     </div>
                 </div>
-                {promptsQuery.isLoading ? <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                    {Array.from({ length: 8 }, (_, item) => <div key={item} className="aspect-square motion-safe:animate-pulse rounded-xl bg-foreground/[0.05]" />)}
-                </div> : promptsQuery.isError ? <p className="mt-4 rounded-xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">Assets could not be loaded right now.</p> : prompts.length ? <div className="mt-4"><PromptMasonry items={prompts} onOpen={setSelectedPrompt} onCopy={(item) => void copyText(item.prompt, "Prompt copied")} onSave={(item) => void savePromptAsset(item)} /></div> : <p className="mt-4 rounded-xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">No assets yet</p>}
-                {!promptsQuery.isLoading && !promptsQuery.isError && prompts.length ? <p className="mt-6 text-center text-xs text-muted-foreground">
+                {promptsQuery.isLoading ? <div aria-hidden className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    {Array.from({ length: 8 }, (_, item) => <div key={item} className="fd-skeleton aspect-square border border-border" />)}
+                </div> : promptsQuery.isError ? <p className="mt-4 border border-dashed border-border py-12 text-center text-sm text-muted-foreground">Assets could not be loaded right now.</p> : prompts.length ? <div className="mt-4"><PromptMasonry items={prompts} onOpen={setSelectedPrompt} onCopy={(item) => void copyText(item.prompt, "Prompt copied")} onSave={(item) => void savePromptAsset(item)} /></div> : <p className="mt-4 border border-dashed border-border py-12 text-center text-sm text-muted-foreground">No assets yet</p>}
+                {!promptsQuery.isLoading && !promptsQuery.isError && prompts.length ? <p className="fd-micro mt-6 text-center text-faint">
                     {promptsQuery.isFetchingNextPage ? "Loading…" : promptsQuery.hasNextPage ? "Scroll down to load more" : "You have reached the end"}
                 </p> : null}
             </section>
@@ -246,4 +254,3 @@ export default function HomePage() {
         {preview ? <ImagePreviewGroup items={preview.items} current={preview.index} open onChange={preview.select} onOpenChange={(open) => { if (!open) preview.close(); }} /> : null}
     </main>;
 }
-

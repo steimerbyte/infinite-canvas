@@ -11,6 +11,8 @@ import { createHttpWorkspaceConfig } from "../services/workspace-config/http";
 import { loadWorkspaceConfig } from "../stores/use-workspace-config-store";
 import { initializeStorageInspection } from "../services/storage-inspection/runtime";
 import { createHttpStorageInspection } from "../services/storage-inspection/http";
+import { initializeGallery } from "../services/gallery/runtime";
+import { createHttpGallery } from "../services/gallery/http";
 import { schedulePreviewBackfill } from "../services/image-preview-backfill";
 
 export async function startLocal() {
@@ -19,6 +21,7 @@ export async function startLocal() {
     const storage = createHttpStorage();
     initializeStorage(storage);
     initializeStorageInspection(createHttpStorageInspection());
+    initializeGallery(createHttpGallery());
     initializeWorkspaceConfig(createHttpWorkspaceConfig());
     await loadWorkspaceConfig();
     initializeNetwork(createLocalNetwork(location.origin));
