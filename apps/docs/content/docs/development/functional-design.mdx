@@ -1,0 +1,72 @@
+---
+title: Functional Design
+description: Tokens, appearance settings, motion, fonts, and shared UI primitives for the workbench
+---
+
+# Functional Design
+
+The workbench uses a Functional Design token layer shared by the Web and CLI apps and the plugin SDK UI primitives. Colors, radius, fonts, and motion are defined once in `packages/workbench/src/styles/functional-design.css`; `packages/workbench/src/styles/globals.css` maps them into Tailwind utilities and semantic aliases.
+
+## Tokens and themes
+
+- **Light theme** is the default `:root` palette (warm stone ground); **Dark theme** is applied by the `.dark` class on `<html>` together with `color-scheme`.
+- **System** mode follows `prefers-color-scheme` live via a `matchMedia("(prefers-color-scheme: dark)")` listener.
+- Base roles are `--fd-*` variables: `--fd-page`, `--fd-bg`, `--fd-surface` / `-2` / `-3`, `--fd-well`, `--fd-popover`, `--fd-foreground`, `--fd-muted` / `--fd-faint` / `--fd-label`, `--fd-border` / `--fd-border-strong`, `--fd-highlight*`, `--fd-warning*`, `--fd-error*`, `--fd-primary*`, `--fd-ring`, `--fd-scrim`, and `--fd-ambient-1..4`.
+- Semantic aliases (`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, `--border`, `--input`, `--ring`, `--sidebar*`, `--chart-*`, `--workbench-*`) resolve to the active `--fd-*` palette in both themes.
+- Tailwind utilities cover the same roles, including `bg-page`, `bg-surface*`, `bg-well`, `text-label`, `bg-highlight*`, `text-error`, `bg-error-soft`, `border-border-strong`, `bg-scrim`, and `shadow-popup` / `shadow-dialog`.
+- **Zero radius:** `--radius` is `0px` and every `--radius-*` utility resolves to it. Use `rounded-none`; do not add rounded corners in new UI.
+- **Hairlines:** separate surfaces with 1px `border-border` lines or the `Hairline` primitive instead of stacked borders. Elevation is limited to `--fd-shadow-popup` / `--fd-shadow-dialog`.
+- **Typography:** display `--fd-font-display` (Stack Sans Notch → Inter → Arial fallback), body `--fd-font-sans` (Inter), and code/labels `--fd-font-mono` (Geist Mono → JetBrains Mono → system mono fallback). Inter (400–800) and JetBrains Mono (400/600/700) are bundled locally from `packages/workbench/src/assets/fonts/`; no network font requests are made. Stack Sans Notch and Geist Mono are not bundled. Noctalia theming is not implemented in this repository.
+- **Labels:** `.fd-eyebrow` renders 12px/16px mono uppercase labels (tracking `.48px`) with optional `//` slashes at 50% ink; `.fd-micro` is the compact 10px/15px mono variant. `.fd-display`, `.fd-nums`, `.fd-plate`, `.fd-well`, `.fd-enter`, `.fd-skeleton`, and `.fd-live-dot` provide the remaining shared styles.
+- **Motion:** `--ease-terminal: cubic-bezier(.16, 1, .3, 1)` for UI/popups/theme transitions, `--ease-default: cubic-bezier(.4, 0, .2, 1)` for micro transitions; durations are `--dur-fast: 200ms`, `--dur-base: 300ms`, `--dur-enter: 850ms`, and `--dur-ambient: 26s`. Reduced motion is honored through `@media (prefers-reduced-motion: reduce)` and the in-app `data-reduce-motion="on"` root attribute, which disable/shorten token animations and primitive transitions.
+
+## Canvas defaults
+
+Without a theme plugin, canvas surfaces use functional tokens declared in `functional-design.css` for light and dark:
+
+- Canvas: `--canvas-canvas-background: var(--fd-page)`, `--canvas-canvas-dot: var(--fd-border-strong)`, `--canvas-canvas-line: var(--fd-border)`, `--canvas-canvas-selectionStroke: var(--fd-highlight)`, and a 10% `--fd-highlight` selection fill.
+- Nodes: `--canvas-node-fill: var(--fd-surface-2)`, `--canvas-node-panel: var(--fd-surface)`, `--canvas-node-stroke: var(--fd-border-strong)`, `--canvas-node-activeStroke: var(--fd-highlight)`, with text/label/muted/faint roles mapped to `--fd-foreground`, `--fd-label`, `--fd-muted`, and `--fd-faint`.
+- Toolbar: `--canvas-toolbar-panel: var(--fd-popover)`, `--canvas-toolbar-border: var(--fd-border)`, `--canvas-toolbar-item: var(--fd-label)`, `--canvas-toolbar-itemHover: var(--fd-hover)`, `--canvas-toolbar-activeBg: var(--fd-highlight-soft)`, `--canvas-toolbar-activeText: var(--fd-highlight)`, and `--canvas-toolbar-shadow: none`.
+- Status: `--canvas-status-success` / `--canvas-status-warning` / `--canvas-status-error` map to `--fd-highlight` / `--fd-warning` / `--fd-error`.
+
+`packages/workbench/src/lib/canvas-theme.ts` keeps the `CanvasTheme` shape and `canvasThemes.light` / `canvasThemes.dark` keys unchanged; its fallbacks reference `--fd-*` tokens (and `none` for toolbar shadow). Plugin-provided `--canvas-*` overrides still take precedence. Sketch paper/ink document colors are separate constants and are not affected.
+
+## Appearance store and root attributes
+
+The theme store (`packages/workbench/src/stores/use-theme-store.ts`) exposes:
+
+| Store field | Default | Setter | Purpose |
+| --- | --- | --- | --- |
+| `themeMode` | `"dark"` | `setThemeMode("light" \| "dark" \| "system")` | Explicit Light/Dark or live System (`prefers-color-scheme`) |
+| `backgroundGradient` | `true` | `setBackgroundGradient(boolean)` | Enables the ambient background wafer |
+| `reduceMotion` | `false` | `setReduceMotion(boolean)` | In-app reduced-motion preference |
+
+`setTheme("light" | "dark")` and the resolved `baseTheme` / `theme` fields remain compatible with existing callers. Values are persisted with the theme store. `packages/workbench/src/components/layout/app-providers.tsx` applies the resolved theme to `<html>` and sets `data-theme`, `data-theme-mode`, `data-background-gradient="on|off"`, and `data-reduce-motion="on|off"`; when `themeMode` is `"system"`, it subscribes to `prefers-color-scheme` changes.
+
+## Primitives
+
+Shared primitives live in the plugin SDK and keep their existing export paths, props, and `data-slot` attributes:
+
+- `@infinite-canvas/plugin-sdk/ui/button` (`Button`, `buttonVariants`), `.../badge`, `.../button-group`, `.../input`, `.../textarea`, `.../select`, `.../dialog`, `.../alert-dialog`, `.../popover`, `.../tooltip`, `.../tabs`, `.../switch`, `.../radio-group`, `.../label`, `.../separator`, `.../table`, `.../calendar`, `.../collapsible`.
+- Workbench functional primitives in `@workbench/components/ui/functional/primitives`: `Eyebrow`, `Hairline`, `Plate`, `Toolbar`, and `Metric`.
+- `@workbench/components/ui/functional/ambient-background`: `AmbientBackground`, the optional ambient wafer rendered behind content. It renders nothing when `backgroundGradient` is off; place it inside a shell/page container and keep content above it (`relative z-10`).
+
+## Do and don't for new UI
+
+- Use `--fd-*` / semantic tokens and Tailwind role utilities; do not hardcode hex/rgb colors in components.
+- Use 1px hairlines, zero radius, and the defined popup/dialog shadows; avoid stacked borders, decorative static marks, and `transition-all`.
+- Use mono for labels/meta and display for headings, Inter for body text; respect reduced motion and the 200/300ms timing scale.
+- Use `--fd-highlight` for success/confirmation and keep `--fd-warning` / `--fd-error` semantic; avoid large solid red surfaces.
+- Prefer existing SDK primitives over one-off styled controls.
+
+## Verification
+
+`packages/workbench/tests/functional-design-tokens.test.ts` statically checks token completeness in light and dark themes, zero-radius/motion/font wiring, reduced-motion and ambient switches, WCAG contrast for text/metadata/status roles including ambient stops, canvas default token completeness, `canvasThemes` fallbacks, and theme-store persistence. Run it with:
+
+```bash
+cd packages/workbench && node --import tsx --test tests/functional-design-tokens.test.ts
+```
+
+## Plugin compatibility
+
+Theme presets and the custom color editor remain compatible: `PluginAppearance`, preset `data-slot` attributes, CSS variable names, and the `canvasThemes` shape are unchanged. Plugin palettes continue to override semantic variables and also mirror `--fd-*` roles so workbench primitives and canvas defaults follow the active plugin theme. Plugin studios under `plugins/*` and the docs site UI are outside the current workbench Functional Design migration scope.

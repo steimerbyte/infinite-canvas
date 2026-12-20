@@ -4,6 +4,8 @@ import { flushSync } from "react-dom";
 
 import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 
+const EASE_TERMINAL = "cubic-bezier(0.16, 1, 0.3, 1)";
+
 export type TransitionVariant = "circle" | "square" | "triangle" | "diamond" | "hexagon" | "rectangle" | "star";
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
@@ -140,7 +142,9 @@ export const AnimatedThemeToggler = ({ children, className, duration = 400, vari
             onThemeChange?.(nextTheme);
         };
 
-        if (typeof document.startViewTransition !== "function") {
+        const reduceMotion = document.documentElement.dataset.reduceMotion === "on"
+            || (typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        if (reduceMotion || typeof document.startViewTransition !== "function") {
             applyTheme();
             return;
         }
@@ -179,7 +183,7 @@ export const AnimatedThemeToggler = ({ children, className, duration = 400, vari
                     {
                         duration,
                         // Star: linear avoids easing overshoot that fights polygon interpolation at t→1; VT group duration is synced above.
-                        easing: shape === "star" ? "linear" : "ease-in-out",
+                        easing: shape === "star" ? "linear" : EASE_TERMINAL,
                         fill: "forwards",
                         pseudoElement: "::view-transition-new(root)",
                     },

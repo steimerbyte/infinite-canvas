@@ -1,22 +1,23 @@
 :is(.list-pagination) {
-    --list-control: light-dark(#fff, #141414);
-    --list-border: light-dark(#d9d9d9, #424242);
-    --list-accent: light-dark(#171717, #d8d8d8);
+    --list-control: var(--fd-surface);
+    --list-border: var(--fd-border);
+    --list-accent: var(--fd-border-strong);
 }
 :root[data-workbench-palette] :is(.list-pagination) {
     --list-control: var(--card);
     --list-border: var(--border);
-    --list-accent: var(--primary);
+    --list-accent: var(--border);
 }
 .list-pagination {
-    color: var(--workbench-elevated-text);
-    font: 14px/22px -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--fd-foreground);
+    font: 14px/22px var(--fd-font-sans);
 }
 .list-pagination { display: flex; flex-wrap: wrap; align-items: center; }
-.list-pagination > :where(li:not(.list-pagination-options)) { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0; margin-inline-end: 8px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.list-pagination > :where(li:not(.list-pagination-options)) { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0; margin-inline-end: 8px; border: 1px solid transparent; border-radius: 0; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-default), border-color var(--dur-fast) var(--ease-default), color var(--dur-fast) var(--ease-default); }
 .list-pagination > .list-pagination-next { margin-inline-end: 0; }
-.list-pagination > .list-pagination-item-active { font-weight: 600; border-color: var(--list-accent); background: var(--list-control); }
-.list-pagination > li:not(.list-pagination-options):not(.list-pagination-disabled):hover { background: var(--muted); }
+.list-pagination > .list-pagination-item-active { font-weight: 600; border-color: var(--list-accent); background: var(--list-control); color: var(--fd-foreground); }
+.list-pagination > li:not(.list-pagination-options):not(.list-pagination-disabled):hover { background: var(--fd-hover); }
+.list-pagination > li:not(.list-pagination-options):focus-within { outline: 1px solid var(--ring); outline-offset: 2px; }
 .list-pagination-item a { padding: 0 6px; }
 .list-pagination button:not([role="combobox"]) { display: grid; place-items: center; width: 100%; height: 100%; cursor: inherit; }
 .list-pagination svg { width: 14px; height: 14px; }

@@ -10,6 +10,7 @@
     "call-scripts",
     "call-script-packages",
     "builtin-call-scripts",
-    "plugin-development"
+    "plugin-development",
+    "functional-design"
   ]
 }

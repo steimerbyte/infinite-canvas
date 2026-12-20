@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./functional-design.css";
 @import "../components/prompts/prompts.css";
 @import "../components/image-settings-panel.css";
 @import "../components/generation-workspace-controls.css";
@@ -16,28 +17,19 @@
 @custom-variant dark (&:is(.dark *));
 
 .workbench-list-empty {
-    --empty-shadow: light-dark(#f5f5f5, #272727);
-    --empty-stroke: light-dark(#d9d9d9, #3e3e3e);
-    --empty-face: light-dark(#fafafa, #1d1d1d);
-    color: light-dark(rgb(0 0 0 / 45%), rgb(255 255 255 / 45%));
-    font-family: var(--font-sans);
-}
-
-:root[data-workbench-palette] .workbench-list-empty {
-    --empty-shadow: light-dark(color-mix(in srgb, var(--card) 96%, black), color-mix(in srgb, var(--card) 92%, white));
-    --empty-stroke: light-dark(color-mix(in srgb, var(--card) 85%, black), color-mix(in srgb, var(--card) 82%, white));
-    --empty-face: light-dark(color-mix(in srgb, var(--card) 98%, black), color-mix(in srgb, var(--card) 96%, white));
+    --empty-shadow: var(--fd-border);
+    --empty-stroke: var(--fd-border-strong);
+    --empty-face: var(--fd-surface-2);
+    color: var(--fd-muted);
+    font-family: var(--fd-font-sans);
 }
 
 .workbench-dialog {
-    font-family: var(--font-sans);
+    font-family: var(--fd-font-sans);
     font-size: 14px;
     line-height: 1.57143;
-    box-shadow: 0 6px 16px rgb(0 0 0 / 8%), 0 3px 6px -4px rgb(0 0 0 / 12%), 0 9px 28px 8px rgb(0 0 0 / 5%);
-}
-
-.dark .workbench-dialog {
-    box-shadow: 0 6px 16px rgb(255 255 255 / 1.6%), 0 3px 6px -4px rgb(255 255 255 / 2.4%), 0 9px 28px 8px rgb(255 255 255 / 1%);
+    border-radius: 0;
+    box-shadow: var(--fd-shadow-popup);
 }
 
 /* Menu errors and copy results reuse the workbench's existing compact top messages. Sonner handles stacking and exit animations. */
@@ -50,12 +42,12 @@
     max-width: calc(100vw - 48px);
     padding: 9px 12px;
     gap: 8px;
-    border: 0;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 0;
     background: var(--workbench-elevated-panel);
     color: var(--workbench-elevated-text);
-    box-shadow: 0 6px 16px rgb(0 0 0 / 8%), 0 3px 6px -4px rgb(0 0 0 / 12%), 0 9px 28px 8px rgb(0 0 0 / 5%);
-    font-family: var(--font-sans);
+    box-shadow: var(--fd-shadow-popup);
+    font-family: var(--fd-font-sans);
     font-size: 14px;
     --toast-icon-margin-start: 0;
     --toast-icon-margin-end: 0;
@@ -80,7 +72,7 @@
 
 [data-sonner-toaster] > .workbench-message[data-sonner-toast] [data-icon] {
     justify-content: center;
-    border-radius: 50%;
+    border-radius: 0;
     color: var(--workbench-elevated-panel);
     background: var(--workbench-message-success);
 }
@@ -90,7 +82,7 @@
 }
 
 [data-sonner-toaster] > .workbench-message[data-type="warning"] [data-icon] {
-    background: light-dark(#faad14, #d89614);
+    background: var(--workbench-message-warning);
     font-weight: 700;
 }
 
@@ -100,7 +92,7 @@
 }
 
 [data-sonner-toaster] > .workbench-message[data-sonner-toast]:focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 1px solid var(--ring);
     outline-offset: 2px;
 }
 
@@ -112,15 +104,49 @@
 }
 
 @theme inline {
+    --font-sans: var(--fd-font-sans);
+    --font-mono: var(--fd-font-mono);
+    --font-heading: var(--fd-font-display);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-border: var(--border);
+    --color-border-strong: var(--fd-border-strong);
     --color-ring: var(--ring);
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
+    --color-page: var(--fd-page);
+    --color-bg: var(--fd-bg);
+    --color-surface: var(--fd-surface);
+    --color-surface-2: var(--fd-surface-2);
+    --color-surface-3: var(--fd-surface-3);
+    --color-well: var(--fd-well);
+    --color-label: var(--fd-label);
+    --color-faint: var(--fd-faint);
+    --color-icon: var(--fd-icon);
+    --color-struck: var(--fd-struck);
+    --color-highlight: var(--fd-highlight);
+    --color-highlight-strong: var(--fd-highlight-strong);
+    --color-highlight-fg: var(--fd-highlight-fg);
+    --color-highlight-soft: var(--fd-highlight-soft);
+    --color-highlight-border: var(--fd-highlight-border);
+    --color-success: var(--fd-highlight);
+    --color-warning: var(--fd-warning);
+    --color-warning-soft: var(--fd-warning-soft);
+    --color-warning-border: var(--fd-warning-border);
+    --color-error: var(--fd-error);
+    --color-error-soft: var(--fd-error-soft);
+    --color-error-border: var(--fd-error-border);
+    --color-primary-hover: var(--fd-primary-hover);
+    --color-primary-active: var(--fd-primary-active);
+    --color-scrim: var(--fd-scrim);
+    --radius-xs: var(--radius);
+    --radius-sm: var(--radius);
+    --radius-md: var(--radius);
     --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --font-heading: var(--font-sans);
+    --radius-xl: var(--radius);
+    --radius-2xl: var(--radius);
+    --radius-3xl: var(--radius);
+    --radius-4xl: var(--radius);
+    --shadow-popup: var(--fd-shadow-popup);
+    --shadow-dialog: var(--fd-shadow-dialog);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -148,9 +174,6 @@
     --color-popover: var(--popover);
     --color-card-foreground: var(--card-foreground);
     --color-card: var(--card);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 /*
@@ -160,48 +183,9 @@
  * < 90 banner < 100 selection toolbar < 120 create menu
  * < 1000 dialog < 1100 popover/tooltip < 1200 floating dialog.
  * Rendering-owned files (canvas-node.tsx, nodes/image.tsx, nodes/processing.tsx) still use raw values for node-local stacking contexts.
+ * Color, radius, motion and font tokens live in functional-design.css.
  */
 :root {
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    --workbench-button-hover: #242424;
-    --workbench-button-focus: #3d3d3d;
-    --workbench-button-disabled-border: #d9d9d9;
-    --workbench-elevated-panel: #fff;
-    --workbench-elevated-text: rgb(0 0 0 / 88%);
-    --workbench-message-success: #52c41a;
-    --workbench-message-error: #ff4d4f;
-    --radius: 0.625rem;
-    --border: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --input: oklch(0.922 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
     --z-node-group: 5;
     --z-node: 10;
     --z-node-selected: 50;
@@ -217,61 +201,6 @@
     --z-dialog: 1000;
     --z-popover: 1100;
     --z-floating-dialog: 1200;
-    --canvas-status-success: #16a34a;
-    --canvas-status-warning: #d97706;
-    --canvas-status-error: #dc2626;
-    --canvas-toolbar-shadow: 0 16px 40px rgb(28 25 23 / 12%);
-}
-
-.dark {
-    --workbench-button-hover: #e8e8e8;
-    --workbench-button-focus: #595959;
-    --workbench-button-disabled-border: #424242;
-    --workbench-elevated-panel: #1c1917;
-    --workbench-elevated-text: rgb(255 255 255 / 85%);
-    --workbench-message-success: #49aa19;
-    --workbench-message-error: #dc4446;
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --border: oklch(1 0 0 / 10%);
-    --ring: oklch(0.556 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --input: oklch(1 0 0 / 15%);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
-    --canvas-status-success: #4ade80;
-    --canvas-status-warning: #fbbf24;
-    --canvas-status-error: #f87171;
-    --canvas-toolbar-shadow: 0 18px 45px rgb(0 0 0 / 32%);
-}
-
-:root[data-workbench-palette] {
-    --workbench-button-hover: color-mix(in srgb, var(--primary) 88%, var(--workbench-elevated-panel));
-    --workbench-button-focus: color-mix(in srgb, var(--primary) 60%, var(--workbench-elevated-panel));
-    --workbench-button-disabled-border: var(--border);
 }
 
 @layer base {
@@ -285,12 +214,17 @@
     }
     body {
         @apply bg-background text-foreground;
+        font-family: var(--fd-font-sans);
     }
     #root {
-        color: var(--workbench-elevated-text);
-        font-family: var(--font-sans);
+        color: var(--foreground);
+        font-family: var(--fd-font-sans);
         font-size: 14px;
         line-height: 1.57143;
+    }
+    ::selection {
+        background: var(--fd-highlight-soft);
+        color: var(--foreground);
     }
     textarea {
         resize: none;
@@ -305,30 +239,21 @@
 
 @layer utilities {
     .ai-title-aurora {
-        background: linear-gradient(90deg, #111827 0%, #111827 36%, #6b7280 54%, #111827 72%, #111827 100%);
+        background: linear-gradient(90deg, var(--fd-foreground) 0%, var(--fd-foreground) 36%, var(--fd-label) 54%, var(--fd-foreground) 72%, var(--fd-foreground) 100%);
         background-size: 220% 100%;
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        animation: ai-title-aurora 7s ease-in-out infinite;
-    }
-
-    .dark .ai-title-aurora {
-        background: linear-gradient(90deg, #fafaf9 0%, #fafaf9 36%, #a8a29e 54%, #fafaf9 72%, #fafaf9 100%);
-        background-size: 220% 100%;
-        -webkit-background-clip: text;
-        background-clip: text;
+        animation: ai-title-aurora 9s ease-in-out infinite;
     }
 
     @keyframes ai-title-aurora {
         0%,
         100% {
             background-position: 0% 50%;
-            filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
         }
         50% {
             background-position: 100% 50%;
-            filter: drop-shadow(0 12px 28px rgba(28, 25, 23, 0.08));
         }
     }
 
@@ -344,22 +269,21 @@
     .prompt-filter-tag {
         margin: 0;
         border: 1px solid transparent;
-        border-radius: 4px;
+        border-radius: 0;
         padding: 0 7px;
         cursor: pointer;
-        color: var(--workbench-elevated-text);
-        font-family: var(--font-sans);
+        color: var(--fd-foreground);
+        font-family: var(--fd-font-sans);
         font-size: 12px;
         line-height: 20px;
         transition:
-            background 0.15s ease,
-            border-color 0.15s ease,
-            box-shadow 0.15s ease,
-            color 0.15s ease;
+            background-color var(--dur-fast) var(--ease-default),
+            border-color var(--dur-fast) var(--ease-default),
+            color var(--dur-fast) var(--ease-default);
     }
 
     .prompt-filter-tag:hover {
-        background: light-dark(rgb(0 0 0 / 6%), rgb(255 255 255 / 12%));
+        background: var(--fd-hover);
         color: var(--prompt-accent);
     }
 
@@ -371,15 +295,12 @@
     .prompt-filter-tag.is-active:hover { background: var(--prompt-accent-hover); }
 
     .dark .prompt-filter-tag.is-active {
-        box-shadow:
-            0 0 0 1px rgba(255, 255, 255, 0.18),
-            0 6px 18px rgba(0, 0, 0, 0.22);
-        color: #0c0a09 !important;
-        font-weight: 700;
+        color: var(--primary-foreground) !important;
+        font-weight: 600;
     }
 
     .thin-scrollbar {
-        scrollbar-color: rgba(120, 113, 108, 0.45) transparent;
+        scrollbar-color: color-mix(in srgb, var(--fd-label) 45%, transparent) transparent;
         scrollbar-width: thin;
     }
 
@@ -389,8 +310,8 @@
     }
 
     .thin-scrollbar::-webkit-scrollbar-thumb {
-        background: rgba(120, 113, 108, 0.45);
-        border-radius: 999px;
+        background: color-mix(in srgb, var(--fd-label) 45%, transparent);
+        border-radius: 0;
     }
 
     .hover-scrollbar {
@@ -399,7 +320,7 @@
     }
 
     .hover-scrollbar:hover {
-        scrollbar-color: rgba(120, 113, 108, 0.5) transparent;
+        scrollbar-color: color-mix(in srgb, var(--fd-label) 50%, transparent) transparent;
     }
 
     .hover-scrollbar::-webkit-scrollbar {
@@ -409,16 +330,16 @@
 
     .hover-scrollbar::-webkit-scrollbar-thumb {
         background: transparent;
-        border-radius: 999px;
+        border-radius: 0;
     }
 
     .hover-scrollbar:hover::-webkit-scrollbar-track {
-        background: rgba(120, 113, 108, 0.12);
-        border-radius: 999px;
+        background: color-mix(in srgb, var(--fd-label) 12%, transparent);
+        border-radius: 0;
     }
 
     .hover-scrollbar:hover::-webkit-scrollbar-thumb {
-        background: rgba(120, 113, 108, 0.5);
+        background: color-mix(in srgb, var(--fd-label) 50%, transparent);
     }
 
     .hover-scrollbar-hint {
@@ -426,8 +347,8 @@
     }
 
     .hover-scrollbar-hint::after {
-        background: rgba(120, 113, 108, 0.42);
-        border-radius: 999px;
+        background: color-mix(in srgb, var(--fd-label) 42%, transparent);
+        border-radius: 0;
         bottom: 4px;
         content: "";
         height: 3px;
@@ -436,7 +357,7 @@
         pointer-events: none;
         position: absolute;
         right: 12px;
-        transition: opacity 0.18s ease;
+        transition: opacity var(--dur-fast) var(--ease-default);
     }
 
     .hover-scrollbar-hint:hover::after {

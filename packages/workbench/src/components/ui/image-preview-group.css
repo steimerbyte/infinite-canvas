@@ -1,13 +1,13 @@
 .workbench-image-preview {
-    --preview-ink: light-dark(#fff, #171717);
+    --preview-ink: var(--fd-page);
     z-index: 1080;
     text-align: center;
-    font: 14px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    font: 14px/1.5 var(--fd-font-sans);
 }
 
 :root[data-workbench-palette] .workbench-image-preview { --preview-ink: var(--primary-foreground); }
-.workbench-image-preview .rc-image-preview-mask { background: rgb(0 0 0 / 45%); }
-.workbench-image-preview .rc-image-preview-img { transition: transform .3s ease-out; }
+.workbench-image-preview .rc-image-preview-mask { background: var(--fd-scrim); }
+.workbench-image-preview .rc-image-preview-img { transition: transform var(--dur-base) var(--ease-terminal); }
 .workbench-image-preview.rc-image-preview-movable .rc-image-preview-img { cursor: grab; }
 .workbench-image-preview.rc-image-preview-moving .rc-image-preview-img { cursor: grabbing; }
 
@@ -17,26 +17,29 @@
     width: 42px;
     height: 42px;
     padding: 12px;
+    border: 1px solid var(--fd-border);
+    border-radius: 0;
     color: var(--preview-ink);
-    background: rgb(0 0 0 / 10%);
+    background: color-mix(in srgb, var(--fd-page) 10%, transparent);
+    transition: background-color var(--dur-fast) var(--ease-terminal), border-color var(--dur-fast) var(--ease-terminal);
 }
 
 .workbench-image-preview .rc-image-preview-close { top: 12px; right: 12px; }
 .workbench-image-preview .rc-image-preview-switch-prev { inset-inline-start: 12px; }
 .workbench-image-preview .rc-image-preview-switch-next { inset-inline-end: 12px; }
-.workbench-image-preview :is(.rc-image-preview-close, .rc-image-preview-switch):enabled:hover { background: rgb(0 0 0 / 20%); }
-.workbench-image-preview .rc-image-preview-switch:disabled { opacity: 1; background: transparent; color: color-mix(in srgb, var(--preview-ink) 25%, transparent); }
+.workbench-image-preview :is(.rc-image-preview-close, .rc-image-preview-switch):enabled:hover { border-color: var(--fd-border-strong); background: color-mix(in srgb, var(--fd-page) 22%, transparent); }
+.workbench-image-preview .rc-image-preview-switch:disabled { opacity: 1; border-color: transparent; background: transparent; color: color-mix(in srgb, var(--preview-ink) 25%, transparent); }
 .workbench-image-preview svg { width: 18px; height: 18px; }
 
 .workbench-image-preview .rc-image-preview-footer { bottom: 32px; }
 .workbench-image-preview :is(.rc-image-preview-progress, .rc-image-preview-actions-action) { color: color-mix(in srgb, var(--preview-ink) 65%, transparent); }
-.workbench-image-preview .rc-image-preview-actions { gap: 12px; padding: 0 24px; border-radius: 100px; background: rgb(0 0 0 / 10%); }
+.workbench-image-preview .rc-image-preview-actions { gap: 12px; padding: 0 24px; border: 1px solid var(--fd-border); border-radius: 0; background: color-mix(in srgb, var(--fd-page) 10%, transparent); }
 .workbench-image-preview .rc-image-preview-actions-action { display: flex; padding: 12px; }
 .workbench-image-preview .rc-image-preview-actions-action:enabled:hover { color: color-mix(in srgb, var(--preview-ink) 85%, transparent); }
 .workbench-image-preview .rc-image-preview-actions-action:disabled { opacity: 1; color: color-mix(in srgb, var(--preview-ink) 25%, transparent); cursor: not-allowed; }
 .workbench-image-preview button:focus-visible {
-    outline: 3px solid light-dark(#3d3d3d, #595959);
-    outline-offset: 1px;
+    outline: 1px solid var(--fd-ring);
+    outline-offset: 2px;
 }
 
 :root[data-workbench-palette] .workbench-image-preview button:focus-visible { outline-color: var(--ring); }
