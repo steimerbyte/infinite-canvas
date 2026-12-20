@@ -32,6 +32,7 @@ const binaryCollections: Record<string, string> = { "assets/images": "images", "
 const recordDirectories = [...Object.values(directories).filter((directory) => !directory.startsWith("assets/") && !directory.startsWith("private/")), directories.task, directories.jobs];
 export type StorageOrphanCandidate = { collection: string; key: string; bytes: number };
 export type StorageOrphanScan = { files: number; bytes: number; candidates: StorageOrphanCandidate[] };
+export type StorageImageAsset = { storageKey: string; mimeType: string; bytes: number | null; createdAt: string | null };
 const pluginData = "plugins/data", pluginFiles = "plugins/files";
 const extensions: Record<string, string> = {
     "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif", "image/svg+xml": "svg",
@@ -121,8 +122,19 @@ export class FsStorage {
         return readDiskJson<StorageRecord<T>>(this.recordPath(collection, key));
     }
 
-    async list(collection: string, options: { strict?: boolean } = {}) {
-        const tolerant = !options.strict && tolerantListCollections.has(collection);
+    /** Like read(), but syntactically corrupt JSON is logged and treated as missing; other read errors still throw. */
+    async readTolerant<T = unknown>(collection: string, key: string) {
+        try {
+            return await this.read<T>(collection, key);
+        } catch (error) {
+            if (!(error instanceof SyntaxError)) throw error;
+            logger.error("Skipping corrupt storage record", { path: this.recordPath(collection, key), code: "INVALID_JSON" });
+            return null;
+        }
+    }
+
+    async list(collection: string, options: { strict?: boolean; tolerant?: boolean } = {}) {
+        const tolerant = !options.strict && (options.tolerant ?? tolerantListCollections.has(collection));
         return (await readRows(this.collectionPath(collection), tolerant)).map(({ row }) => row);
     }
 
@@ -138,6 +150,38 @@ export class FsStorage {
 
     inspectImagePreview(key: string) {
         return this.openAsset("previews", key);
+    }
+
+    /**
+     * Read-only list of image originals in the `images` collection for the gallery. Metadata JSON files are read
+     * tolerantly (corrupt entries are skipped); only MIME types starting with `image/` are returned. Missing or
+     * unreadable binary files are kept with `bytes`/`createdAt` null so broken originals do not block the gallery.
+     */
+    async listImageAssets(): Promise<StorageImageAsset[]> {
+        const rows = await readRows(this.collectionPath("images"), true);
+        const assets = await Promise.all(rows.map(async ({ row }): Promise<StorageImageAsset | null> => {
+            if (typeof row !== "object" || row === null || Array.isArray(row)) return null;
+            if (!("key" in row) || !("value" in row)) return null;
+            const key = row.key;
+            const value = row.value;
+            if (typeof key !== "string" || key.trim().length === 0 || typeof value !== "object" || value === null || Array.isArray(value)) return null;
+            if (!("mime" in value)) return null;
+            const mime = value.mime;
+            if (typeof mime !== "string" || !mime.trim().toLowerCase().startsWith("image/")) return null;
+            try {
+                const info = await stat(this.binaryPath("images", key, mime));
+                const modified = new Date(info.mtimeMs);
+                return {
+                    storageKey: key,
+                    mimeType: mime,
+                    bytes: Number.isFinite(info.size) && info.size >= 0 ? info.size : null,
+                    createdAt: Number.isFinite(modified.getTime()) ? modified.toISOString() : null,
+                };
+            } catch {
+                return { storageKey: key, mimeType: mime, bytes: null, createdAt: null };
+            }
+        }));
+        return assets.filter((asset): asset is StorageImageAsset => asset !== null);
     }
 
     /** Plugin settings bodies are excluded from inspection; only records starting with the sync domain envelope are parsed. */

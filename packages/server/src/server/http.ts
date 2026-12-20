@@ -8,6 +8,7 @@ import { WebSocketServer, type WebSocket } from "ws";
 import { StorageError } from "@infinite-canvas/shared/storage-data";
 import type { FsStorage } from "../storage/fs-storage.js";
 import { mountStorage, watchStorage } from "./storage.js";
+import { mountGallery } from "./gallery.js";
 import { mountModels } from "./models.js";
 import { requestSignal } from "./request-signal.js";
 import { mountNetwork } from "./network.js";
@@ -58,7 +59,7 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
     app.use((req, res, next) => {
         const origin = req.headers.origin;
         const sameOrigin = isSameOriginRequest(req.headers);
-        const storageRequest = /^\/api\/(?:archive|jobs|storage|storage-inspection|assets|models|channels|network|workspace-config|plugins|quota|tools\/upscale)(?:\/|$)/i.test(req.path);
+        const storageRequest = /^\/api\/(?:gallery|archive|jobs|storage|storage-inspection|assets|models|channels|network|workspace-config|plugins|quota|tools\/upscale)(?:\/|$)/i.test(req.path);
         if (storageRequest && !sameOrigin) return void res.sendStatus(403);
         res.setHeader("Vary", "Origin");
         res.setHeader("Access-Control-Allow-Headers", "content-type,x-canvas-client-id,x-canvas-project-id,mcp-protocol-version,mcp-session-id,x-csrf-token");
@@ -70,6 +71,7 @@ export function createCanvasHttpApp(config: ServerConfig, session: CanvasSession
         next();
     });
     if (options) mountStorage(app, options.storage);
+    if (options) mountGallery(app, options.storage);
     if (options) mountNetwork(app);
     if (options) mountUpscale(app, options.upscale ?? new UpscaleService());
     app.use(express.json({ limit: "30mb" }));
