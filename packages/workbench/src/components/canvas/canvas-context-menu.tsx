@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { CanvasMenuContent } from "./canvas-menu-content";
-import { canvasThemes } from "@workbench/lib/canvas-theme";
-import { useThemeStore } from "@workbench/stores/use-theme-store";
 import type { ContextMenuState } from "@workbench/types/canvas";
 
 const VIEWPORT_MARGIN = 8;
@@ -22,7 +20,6 @@ export function CanvasContextMenuShell({
     onClose: () => void;
     children: ReactNode;
 }) {
-    const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const containerRef = useRef<HTMLDivElement>(null);
     const previousFocusRef = useRef<HTMLElement | null>(null);
     const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
@@ -90,14 +87,11 @@ export function CanvasContextMenuShell({
             role="menu"
             aria-label={label}
             tabIndex={-1}
-            className="fixed z-[var(--z-context-menu)] min-w-44 max-h-[calc(100vh-16px)] max-w-[calc(100vw-16px)] overflow-x-hidden overflow-y-auto rounded-xl border p-1 shadow-2xl outline-none"
+            className="fixed z-[var(--z-context-menu)] min-w-44 max-h-[calc(100vh-16px)] max-w-[calc(100vw-16px)] overflow-x-hidden overflow-y-auto rounded-none border border-border bg-popover p-1 text-popover-foreground shadow-popup outline-none"
             data-canvas-no-zoom
             style={{
                 left: position?.left ?? x,
                 top: position?.top ?? y,
-                background: theme.toolbar.panel,
-                borderColor: theme.toolbar.border,
-                color: theme.node.text,
             }}
             onPointerDown={(event) => event.stopPropagation()}
             onKeyDown={handleMenuKeyDown}

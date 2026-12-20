@@ -67,26 +67,26 @@ export function CanvasSelectionToolbar({ nodes, viewport, showToolbar, viewportS
                     y={1}
                     width={Math.max(width - 2, 0)}
                     height={Math.max(height - 2, 0)}
-                    rx={16}
-                    ry={16}
+                    rx={0}
+                    ry={0}
                     fill={theme.canvas.selectionFill}
                     stroke={theme.canvas.selectionStroke}
-                    strokeOpacity={0.55}
+                    strokeOpacity={0.8}
                     strokeWidth={1.5}
-                    strokeDasharray="7 5"
-                    strokeLinecap="round"
+                    strokeDasharray="6 4"
+                    strokeLinecap="square"
                 />
             </svg>
             {showActions ? (
                 <div
                     ref={toolbarRef}
-                    className="absolute z-[var(--z-selection-toolbar)] flex h-12 items-center overflow-visible rounded-[18px] border text-[15px]"
-                    style={{ left: toolbarLeft, top: toolbarTop, visibility: positioned ? "visible" : "hidden", background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.item, boxShadow: theme.toolbar.shadow }}
+                    className="absolute z-[var(--z-selection-toolbar)] flex h-11 items-center overflow-visible rounded-none border border-border bg-popover text-[15px] text-popover-foreground"
+                    style={{ left: toolbarLeft, top: toolbarTop, visibility: positioned ? "visible" : "hidden" }}
                     onMouseDown={(event) => event.stopPropagation()}
                     onPointerDown={(event) => event.stopPropagation()}
                 >
                     <TooltipProvider delayDuration={200} skipDelayDuration={0}>{items.map((item) => item.type === "separator"
-                        ? <div key={item.id} role="separator" className="mx-1 h-5 border-l" style={{ borderColor: theme.toolbar.border }} />
+                        ? <div key={item.id} role="separator" className="mx-1 h-5 w-px bg-border" />
                         : item.type === "content" ? <div key={item.id} className="inline-flex min-w-0 items-center" data-canvas-content={item.id}>{renderItemContent(item)}</div>
                         : <SelectionAction key={item.id} item={item} onClick={() => execute(item)} />)}</TooltipProvider>
                 </div>
@@ -97,8 +97,8 @@ export function CanvasSelectionToolbar({ nodes, viewport, showToolbar, viewportS
 
 function SelectionAction({ item, onClick }: { item: Extract<PluginMenuItem, { type: "action" }>; onClick: () => void }) {
     const label = item.tooltip ?? item.title;
-    const button = <button type="button" className="group relative flex h-12 items-center whitespace-nowrap px-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-40" onClick={onClick} disabled={item.disabled} aria-label={label} aria-pressed={item.active} data-canvas-action={item.id} style={{ color: item.danger ? "var(--destructive)" : undefined }}>
-        <span className="flex h-9 items-center gap-2 rounded-lg px-2.5 transition group-hover:bg-black/5 group-aria-pressed:bg-black/5 dark:group-hover:bg-white/10 dark:group-aria-pressed:bg-white/10 [&>svg]:size-4">
+    const button = <button type="button" className="group relative flex h-11 items-center whitespace-nowrap px-1.5 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring) disabled:pointer-events-none disabled:opacity-40" onClick={onClick} disabled={item.disabled} aria-label={label} aria-pressed={item.active} data-canvas-action={item.id}>
+        <span className={`flex h-9 items-center gap-2 rounded-none px-2.5 text-label transition-colors duration-200 ease-[var(--ease-terminal)] group-hover:bg-(--fd-hover) group-hover:text-foreground group-aria-pressed:bg-highlight-soft group-aria-pressed:text-highlight [&>svg]:size-4 ${item.danger ? "text-error" : ""}`}>
             {item.icon ?? <Puzzle className="size-4" />}
             {item.showLabel !== false ? <span>{item.title}</span> : null}
         </span>
@@ -106,9 +106,9 @@ function SelectionAction({ item, onClick }: { item: Extract<PluginMenuItem, { ty
     return (
         <Tooltip>
             <TooltipTrigger asChild data-canvas-no-zoom>
-                {item.disabled ? <span className="inline-flex shrink-0 cursor-not-allowed rounded-lg">{button}</span> : button}
+                {item.disabled ? <span className="inline-flex shrink-0 cursor-not-allowed">{button}</span> : button}
             </TooltipTrigger>
-            <TooltipContent side="top" className="z-[var(--z-popover)] text-[13px] font-medium" data-canvas-no-zoom>{label}</TooltipContent>
+            <TooltipContent side="top" className="z-[var(--z-popover)]" data-canvas-no-zoom>{label}</TooltipContent>
         </Tooltip>
     );
 }

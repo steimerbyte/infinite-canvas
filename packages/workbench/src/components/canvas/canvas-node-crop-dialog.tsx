@@ -83,24 +83,24 @@ export function CanvasNodeCropDialog({ nodeId, scope, dataUrl, image, loadingPre
                 <div
                     ref={viewport.viewportRef}
                     {...viewport.panHandlers}
-                    className={`relative h-[min(62vh,620px)] min-h-[340px] rounded-lg bg-black/5 ${viewport.scrollClassName} ${viewport.isPanning ? "cursor-grabbing" : viewport.spacePressed ? "cursor-grab" : ""}`}
+                    className={`relative h-[min(62vh,620px)] min-h-[340px] rounded-none bg-surface-2 ${viewport.scrollClassName} ${viewport.isPanning ? "cursor-grabbing" : viewport.spacePressed ? "cursor-grab" : ""}`}
                 >
                     {hasPreview ? <div className="relative" style={viewport.contentStyle}>
-                        <div ref={boxRef} className="absolute isolate overflow-hidden rounded-lg bg-black select-none [backface-visibility:hidden] [contain:layout_paint] [transform:translateZ(0)]" style={viewport.stageStyle}>
+                        <div ref={boxRef} className="absolute isolate overflow-hidden rounded-none bg-well select-none [backface-visibility:hidden] [contain:layout_paint] [transform:translateZ(0)]" style={viewport.stageStyle}>
                             <div className="absolute left-0 top-0 [backface-visibility:hidden]" style={viewport.mediaStyle}>
                                 <img src={dataUrl} alt="" className="block h-full w-full object-contain opacity-90" draggable={false} onError={() => setFailedPreview(dataUrl)} />
                             </div>
                             <CropMask crop={crop} />
-                            <div className="absolute cursor-move border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,.3),0_0_28px_rgba(0,0,0,.28)]" style={cropStyle(crop)} onPointerDown={(event) => startDrag("move", event)}>
-                                <div className="pointer-events-none absolute inset-x-0 top-1/3 border-t border-white/50" />
-                                <div className="pointer-events-none absolute inset-x-0 top-2/3 border-t border-white/50" />
-                                <div className="pointer-events-none absolute inset-y-0 left-1/3 border-l border-white/50" />
-                                <div className="pointer-events-none absolute inset-y-0 left-2/3 border-l border-white/50" />
+                            <div className="absolute cursor-move border border-foreground" style={cropStyle(crop)} onPointerDown={(event) => startDrag("move", event)}>
+                                <div className="pointer-events-none absolute inset-x-0 top-1/3 border-t border-foreground/50" />
+                                <div className="pointer-events-none absolute inset-x-0 top-2/3 border-t border-foreground/50" />
+                                <div className="pointer-events-none absolute inset-y-0 left-1/3 border-l border-foreground/50" />
+                                <div className="pointer-events-none absolute inset-y-0 left-2/3 border-l border-foreground/50" />
                                 {handles.map((handle) => (
                                     <button
                                         key={handle}
                                         type="button"
-                                        className="absolute size-3 rounded-full border border-black bg-white"
+                                        className="fd-focus-visible absolute size-3 rounded-none border border-background bg-foreground"
                                         style={handleStyle(handle)}
                                         onPointerDown={(event) => startDrag("resize", event, handle)}
                                         aria-label="Adjust crop box"
@@ -108,21 +108,21 @@ export function CanvasNodeCropDialog({ nodeId, scope, dataUrl, image, loadingPre
                                 ))}
                             </div>
                         </div>
-                    </div> : <div className="grid h-full min-h-[340px] place-items-center"><Button type="button" variant="outline" className="h-8" disabled={loadingPreview} aria-busy={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle className="size-4 animate-spin" />}Load image preview</Button></div>}
+                    </div> : <div className="grid h-full min-h-[340px] place-items-center"><Button type="button" variant="outline" className="h-8" disabled={loadingPreview} aria-busy={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" />}Load image preview</Button></div>}
                     <ImageStageOverlay active={!stageReady} error={stageError} onRetry={onLoadPreview} />
                 </div>
 
                 <TooltipProvider delayDuration={200}><div className="flex items-center justify-center gap-1">
                     <ImageEditorAction label="Zoom out" disabled={!stageReady || !viewport.canZoomOut} onClick={viewport.zoomOut}><ZoomOut className="size-4" /></ImageEditorAction>
-                    <button type="button" disabled={!stageReady} className="min-w-14 text-center text-xs font-semibold tabular-nums opacity-70 disabled:pointer-events-none disabled:opacity-40" onClick={viewport.resetZoom}>
+                    <button type="button" disabled={!stageReady} className="fd-focus-visible fd-nums min-w-14 text-center text-xs font-medium text-label transition-colors duration-200 ease-[var(--ease-terminal)] hover:text-foreground disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none" onClick={viewport.resetZoom}>
                         {Math.round(viewport.zoom * 100)}%
                     </button>
                     <ImageEditorAction label="Zoom in" disabled={!stageReady || !viewport.canZoomIn} onClick={viewport.zoomIn}><ZoomIn className="size-4" /></ImageEditorAction>
-                    <span className="ml-2 text-xs opacity-55">Scroll to zoom · Middle-click or Space + left-drag to pan</span>
+                    <span className="ml-2 text-xs text-muted-foreground">Scroll to zoom · Middle-click or Space + left-drag to pan</span>
                 </div></TooltipProvider>
 
-                <div inert={!stageReady} className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3 py-2 ${stageReady ? "" : "pointer-events-none opacity-60"}`}>
-                    <div className="flex flex-wrap items-center gap-3 text-sm opacity-80">
+                <div inert={!stageReady} className={`flex flex-wrap items-center justify-between gap-3 rounded-none border border-border px-3 py-2 ${stageReady ? "" : "pointer-events-none opacity-60"}`}>
+                    <div className="fd-nums flex flex-wrap items-center gap-3 text-sm text-foreground">
                         <span>{`Crop size ${cropSize ? `${cropSize.width} x ${cropSize.height}` : "Unknown"}`}</span>
                         <span>{`Ratio ${cropSize ? formatRatio(cropSize.width, cropSize.height) : "Unknown"}`}</span>
                         {image ? (
@@ -149,7 +149,7 @@ export function CanvasNodeCropDialog({ nodeId, scope, dataUrl, image, loadingPre
                         <X className="size-4" />Cancel
                     </Button>
                     <Button type="button" className="h-8" aria-busy={submitting} disabled={submitting || !hasPreview || !stageReady} onClick={() => { void confirm(); }}>
-                        {submitting ? <LoaderCircle className="size-4 animate-spin" /> : <Check className="size-4" />}Confirm Crop
+                        {submitting ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : <Check className="size-4" />}Confirm Crop
                     </Button>
                 </div>
             </div>
@@ -160,10 +160,10 @@ export function CanvasNodeCropDialog({ nodeId, scope, dataUrl, image, loadingPre
 function CropMask({ crop }: { crop: ImageCropRect }) {
     return (
         <>
-            <div className="absolute inset-x-0 top-0 bg-black/55" style={{ height: `${crop.y * 100}%` }} />
-            <div className="absolute inset-x-0 bottom-0 bg-black/55" style={{ height: `${(1 - crop.y - crop.height) * 100}%` }} />
-            <div className="absolute bg-black/55" style={{ left: 0, top: `${crop.y * 100}%`, width: `${crop.x * 100}%`, height: `${crop.height * 100}%` }} />
-            <div className="absolute bg-black/55" style={{ right: 0, top: `${crop.y * 100}%`, width: `${(1 - crop.x - crop.width) * 100}%`, height: `${crop.height * 100}%` }} />
+            <div className="absolute inset-x-0 top-0 bg-scrim" style={{ height: `${crop.y * 100}%` }} />
+            <div className="absolute inset-x-0 bottom-0 bg-scrim" style={{ height: `${(1 - crop.y - crop.height) * 100}%` }} />
+            <div className="absolute bg-scrim" style={{ left: 0, top: `${crop.y * 100}%`, width: `${crop.x * 100}%`, height: `${crop.height * 100}%` }} />
+            <div className="absolute bg-scrim" style={{ right: 0, top: `${crop.y * 100}%`, width: `${(1 - crop.x - crop.width) * 100}%`, height: `${crop.height * 100}%` }} />
         </>
     );
 }

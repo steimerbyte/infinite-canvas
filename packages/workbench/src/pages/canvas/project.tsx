@@ -14,6 +14,7 @@ import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Dialog } from "radix-ui";
 import { CanvasDialog } from "@workbench/components/canvas/canvas-dialog";
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
 import { toast } from "sonner";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
 import { ActiveConnectionPath, ConnectionPath } from "@workbench/components/canvas/canvas-connections";
@@ -126,10 +127,11 @@ export default function CanvasPage() {
         return () => { unsubscribe(); void session.close().catch((error) => console.error("Canvas save on exit failed", error)); };
     }, [deletionStatus, exists, hydrated, navigate, projectId, reloadVersion]);
     if (deletionStatus) return (
-        <main className="flex h-full flex-col items-center justify-center gap-4 bg-background text-foreground">
-            <p role="status">{deletionStatus === "pending" ? "Deleting canvas…" : "The canvas has not finished deleting. Please try again."}</p>
+        <main className="flex h-full flex-col items-center justify-center gap-4 bg-transparent px-6 text-center text-foreground">
+            <Eyebrow className="text-label">Canvas</Eyebrow>
+            <p role="status" className="text-sm text-muted-foreground">{deletionStatus === "pending" ? "Deleting canvas…" : "The canvas has not finished deleting. Please try again."}</p>
             <div className="flex gap-2">
-                {deletionStatus === "error" && <Button variant="outline" size="sm" className="text-destructive" onClick={() => void deleteProjects([projectId])}>Retry delete</Button>}
+                {deletionStatus === "error" && <Button variant="outline" size="sm" className="text-error" onClick={() => void deleteProjects([projectId])}>Retry delete</Button>}
                 <Button variant="outline" size="sm" onClick={() => navigate("/canvas")}>Back to canvas list</Button>
             </div>
         </main>
@@ -1329,7 +1331,7 @@ function InfiniteCanvasPage({ project, session }: { project: CanvasProject; sess
                     />
                 ) : null}
 
-                {referencePickerNodeId ? <button type="button" className="absolute left-1/2 top-4 z-[90] -translate-x-1/2 rounded-full border px-4 py-2 text-sm font-medium shadow-lg backdrop-blur" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }} onClick={exitNodeReferenceSelection}>Select reference from canvas · ESC to return to input</button> : null}
+                {referencePickerNodeId ? <button type="button" className="absolute left-1/2 top-4 z-[90] -translate-x-1/2 rounded-none border border-border bg-popover px-4 py-2 text-sm font-medium text-popover-foreground transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-surface-2 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)" onClick={exitNodeReferenceSelection}>Select reference from canvas · ESC to return to input</button> : null}
 
                 <CanvasHoverPreview node={hoverNodeId ? nodeById.get(hoverNodeId) ?? null : null} size={size} />
 

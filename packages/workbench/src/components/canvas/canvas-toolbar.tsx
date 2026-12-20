@@ -7,9 +7,10 @@ import { RadioGroup } from "radix-ui";
 import { Switch } from "@infinite-canvas/plugin-sdk/ui/switch";
 import { toast } from "sonner";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
 import { CircleDot, Grid2x2, Info, Moon, Square, Sun } from "lucide-react";
 
-import { canvasThemes, type CanvasBackgroundMode, type CanvasColorTheme } from "@workbench/lib/canvas-theme";
+import type { CanvasBackgroundMode, CanvasColorTheme } from "@workbench/lib/canvas-theme";
 import type { CanvasSession } from "@workbench/lib/canvas/canvas-session";
 import type { CanvasViewController } from "@workbench/lib/canvas/canvas-view";
 import { setCanvasPreferences } from "@workbench/lib/canvas/canvas-view-commands";
@@ -27,8 +28,6 @@ const backgroundOptions = [
 export function CanvasToolbar({ session, view }: { session: CanvasSession; view: CanvasViewController }) {
     const rootRef = useRef<HTMLDivElement>(null);
     const project = useCanvasStore((state) => state.projects.find((item) => item.id === session.projectId));
-    const colorTheme = useThemeStore((state) => state.theme);
-    const theme = canvasThemes[colorTheme];
     const [panel, setPanel] = useState<CanvasToolbarPanel>(null);
     const panelRef = useRef<CanvasToolbarPanel>(null);
     const [panelX, setPanelX] = useState(0);
@@ -39,7 +38,6 @@ export function CanvasToolbar({ session, view }: { session: CanvasSession; view:
         setPanel(next);
     }, [view]);
     useCanvasToolbar(session, view, () => panelRef.current, setToolbarPanel);
-    const dockStyle = { background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.item, boxShadow: theme.toolbar.shadow };
     const failed = (error: unknown) => {
         console.error("[canvas] preferences", error);
         if (!view.scope.signal.aborted && !(error instanceof PluginError && ["PLUGIN_INACTIVE", "PLUGIN_SCOPE_CLOSED", "PLUGIN_PROJECT_CHANGED"].includes(error.code))) toast.error("Unable to save canvas appearance right now. Please try again.", workbenchMessageOptions.error);
@@ -61,14 +59,14 @@ export function CanvasToolbar({ session, view }: { session: CanvasSession; view:
 
     return (
         <div ref={rootRef} className="pointer-events-none relative flex min-w-0 max-w-full justify-center" style={{ flex: "1 1 auto" }} data-canvas-bottom-toolbar>
-            <div className="thin-scrollbar pointer-events-auto flex h-14 max-w-full items-center gap-1 overflow-x-auto rounded-xl border px-2 shadow-lg backdrop-blur [&>*]:shrink-0" style={dockStyle}>
+            <div className="thin-scrollbar pointer-events-auto flex h-12 max-w-full items-center gap-0.5 overflow-x-auto px-1 [&>*]:shrink-0">
                 <CanvasToolbarContent target={{ location: "canvas.toolbar" }} items={[]} showLabels={false} />
             </div>
 
             {panel === "extensions" ? (
                 <div
-                    className="thin-scrollbar pointer-events-auto absolute bottom-[72px] z-30 max-h-[50vh] w-[240px] -translate-x-1/2 overflow-y-auto rounded-xl border p-2 shadow-xl backdrop-blur"
-                    style={{ left: panelX || "50%", background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.item }}
+                    className="thin-scrollbar pointer-events-auto absolute bottom-[60px] z-30 max-h-[50vh] w-[240px] -translate-x-1/2 overflow-y-auto rounded-none border border-border bg-popover p-1.5 text-popover-foreground shadow-popup"
+                    style={{ left: panelX || "50%" }}
                 >
                     <CanvasMenuContent
                         title="Extensions and tools"
@@ -81,12 +79,12 @@ export function CanvasToolbar({ session, view }: { session: CanvasSession; view:
 
             {panel === "appearance" ? (
                 <div
-                    className="pointer-events-auto absolute bottom-[72px] z-30 w-[248px] -translate-x-1/2 rounded-xl border p-2.5 shadow-xl backdrop-blur"
-                    style={{ left: panelX || "50%", background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.item }}
+                    className="pointer-events-auto absolute bottom-[60px] z-30 w-[260px] -translate-x-1/2 rounded-none border border-border bg-popover p-3 text-popover-foreground shadow-popup"
+                    style={{ left: panelX || "50%" }}
                 >
-                    <div className="px-1 pb-2 text-sm font-medium opacity-65">Canvas Appearance</div>
-                    <div className="px-1 pb-1.5 text-[11px] font-medium opacity-50">Theme mode</div>
-                    <div className="grid grid-cols-2 gap-1 rounded-lg p-1" style={{ background: theme.toolbar.itemHover }}>
+                    <div className="pb-2"><Eyebrow>Canvas appearance</Eyebrow></div>
+                    <div className="fd-micro pb-1.5 text-label">Theme mode</div>
+                    <div className="grid grid-cols-2 gap-1 border border-border bg-well p-1">
                         <CanvasThemeButton targetTheme="light" signal={view.scope.signal}>
                             <Sun className="size-4" />
                             Light
@@ -96,17 +94,16 @@ export function CanvasToolbar({ session, view }: { session: CanvasSession; view:
                             Dark
                         </CanvasThemeButton>
                     </div>
-                    <div className="mt-3 px-1 pb-1.5 text-[11px] font-medium opacity-50">Grid style</div>
-                    <RadioGroup.Root aria-label="Grid style" orientation="horizontal" value={project.backgroundMode} className="grid grid-cols-3 rounded-lg p-1" style={{ background: theme.toolbar.itemHover }}
+                    <div className="mt-3 fd-micro pb-1.5 text-label">Grid style</div>
+                    <RadioGroup.Root aria-label="Grid style" orientation="horizontal" value={project.backgroundMode} className="grid grid-cols-3 gap-1 border border-border bg-well p-1"
                         onValueChange={(value) => { void setCanvasPreferences(session, { backgroundMode: value as CanvasBackgroundMode }).catch(failed); }}>
                         {backgroundOptions.map(({ value, label, Icon }) => <RadioGroup.Item key={value} value={value}
-                            className="flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-md text-sm data-[state=checked]:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
-                            style={project.backgroundMode === value ? { background: theme.toolbar.panel, color: theme.node.text } : { color: theme.toolbar.item }}>
+                            className="flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-none text-xs text-label transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring) data-[state=checked]:bg-highlight-soft data-[state=checked]:text-highlight">
                             <Icon className="size-4" />{label}
                         </RadioGroup.Item>)}
                     </RadioGroup.Root>
-                    <div className="mt-3 flex items-center justify-between gap-3 rounded-lg px-1.5 py-1">
-                        <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-medium opacity-65">
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-border px-1 pt-2.5">
+                        <span className="fd-micro inline-flex min-w-0 items-center gap-1.5 text-label">
                             <Info className="size-3.5" />
                             Image info
                         </span>
@@ -121,9 +118,7 @@ export function CanvasToolbar({ session, view }: { session: CanvasSession; view:
 function CanvasThemeButton({ targetTheme, signal, children }: { targetTheme: CanvasColorTheme; signal: AbortSignal; children: ReactNode }) {
     const colorTheme = useThemeStore((state) => state.theme);
     const setTheme = useThemeStore((state) => state.setTheme);
-    const theme = canvasThemes[colorTheme];
     const active = colorTheme === targetTheme;
-    const activeStyle = { background: theme.node.activeStroke, color: theme.canvas.background };
 
     const label = targetTheme === "dark" ? "Switch to dark theme" : "Switch to light theme";
 
@@ -133,8 +128,7 @@ function CanvasThemeButton({ targetTheme, signal, children }: { targetTheme: Can
             signal={signal}
             targetTheme={targetTheme}
             onThemeChange={(value) => { signal.throwIfAborted(); setTheme(value); }}
-            className="inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-md px-2 text-sm transition"
-            style={active ? activeStyle : { color: theme.toolbar.item }}
+            className={`inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-none border px-2 text-xs transition-[background-color,border-color,color] duration-200 ease-[var(--ease-terminal)] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring) ${active ? "border-highlight-border bg-highlight-soft text-highlight" : "border-transparent text-label hover:bg-(--fd-hover) hover:text-foreground"}`}
             aria-label={label}
             title={label}
         >

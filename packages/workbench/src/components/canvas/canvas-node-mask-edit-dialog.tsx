@@ -228,10 +228,10 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
                 <div
                     ref={viewport.viewportRef}
                     {...viewport.panHandlers}
-                    className={`relative h-[min(68vh,720px)] min-h-[360px] rounded-xl border border-black/10 bg-transparent dark:border-white/10 ${viewport.scrollClassName} ${viewport.isPanning ? "cursor-grabbing" : viewport.spacePressed ? "cursor-grab" : ""}`}
+                    className={`relative h-[min(68vh,720px)] min-h-[360px] rounded-none border border-border bg-transparent ${viewport.scrollClassName} ${viewport.isPanning ? "cursor-grabbing" : viewport.spacePressed ? "cursor-grab" : ""}`}
                 >
                     {hasPreview ? <div className="relative" style={viewport.contentStyle}>
-                        <div ref={viewport.stageRef} className="absolute isolate overflow-hidden rounded-lg bg-transparent select-none [backface-visibility:hidden] [contain:layout_paint] [transform:translateZ(0)]" style={viewport.stageStyle}>
+                        <div ref={viewport.stageRef} className="absolute isolate overflow-hidden rounded-none bg-transparent select-none [backface-visibility:hidden] [contain:layout_paint] [transform:translateZ(0)]" style={viewport.stageStyle}>
                             {image ? <canvas ref={maskCanvasRef} width={image.width} height={image.height} className="hidden" /> : null}
                             <div className="absolute left-0 top-0 [backface-visibility:hidden]" style={viewport.mediaStyle}>
                                 <img key={dataUrl} ref={imageRef} src={dataUrl} alt="" className="absolute inset-0 block h-full w-full bg-transparent object-contain" draggable={false} onLoad={(event) => {
@@ -256,16 +256,16 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
                                 /> : null}
                             </div>
                         </div>
-                    </div> : <div className="grid h-full min-h-[360px] place-items-center"><Button type="button" variant="outline" size="sm" aria-busy={loadingPreview || !stageReady} disabled={loadingPreview || !stageReady} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle className="size-4 animate-spin" />}Load image preview</Button></div>}
+                    </div> : <div className="grid h-full min-h-[360px] place-items-center"><Button type="button" variant="outline" size="sm" aria-busy={loadingPreview || !stageReady} disabled={loadingPreview || !stageReady} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" />}Load image preview</Button></div>}
                     <ImageStageOverlay active={!stageReady} error={stageError} onRetry={onLoadPreview} />
                 </div>
                 {brushPreview
                     ? createPortal(
                           <div
-                              className={`pointer-events-none fixed z-[var(--z-floating-dialog)] rounded-full border-2 ${brushPreview.adjusting ? "border-[#fbbf24] bg-black/10" : "border-white/90 bg-black/5"} shadow-[0_0_0_1px_rgba(0,0,0,.8)]`}
+                              className={`pointer-events-none fixed z-[var(--z-floating-dialog)] rounded-none border ${brushPreview.adjusting ? "border-highlight" : "border-foreground"}`}
                               style={{ left: brushPreview.x, top: brushPreview.y, width: Math.max(4, brushPreview.size * viewport.imageScale), aspectRatio: 1, transform: "translate(-50%, -50%)" }}
                           >
-                              {brushPreview.adjusting ? <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded bg-black/75 px-1.5 py-0.5 text-xs font-semibold text-white">{brushSize}px</span> : null}
+                              {brushPreview.adjusting ? <span className="fd-nums absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-none border border-border bg-popover px-1.5 py-0.5 text-xs font-medium text-popover-foreground">{brushSize}px</span> : null}
                           </div>,
                           document.body,
                       )
@@ -273,9 +273,9 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
 
                 <div inert={!stageReady} className={`flex min-h-[360px] flex-col gap-5 ${stageReady ? "" : "pointer-events-none opacity-60"}`}>
                     <div>
-                        <h2 className="text-xl font-semibold">Local Mask Edit</h2>
-                        <div className="mt-2 text-sm opacity-60">{image ? `${image.width} x ${image.height}px` : stageError ? "Stage load failed" : loadingPreview || !stageReady || hasPreview ? "Loading" : "No preview loaded"}</div>
-                        <div className="mt-2 text-xs leading-5 opacity-55">Scroll to zoom · Middle-click or Space + left-drag to pan · Alt + left/right-drag to adjust brush size · Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</div>
+                        <h2 className="fd-display text-xl">Local Mask Edit</h2>
+                        <div className="fd-nums mt-2 text-sm text-muted-foreground">{image ? `${image.width} x ${image.height}px` : stageError ? "Stage load failed" : loadingPreview || !stageReady || hasPreview ? "Loading" : "No preview loaded"}</div>
+                        <div className="mt-2 text-xs leading-5 text-muted-foreground">Scroll to zoom · Middle-click or Space + left-drag to pan · Alt + left/right-drag to adjust brush size · Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
@@ -287,12 +287,12 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
                         </Button>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-lg border border-black/10 px-2 py-1 dark:border-white/10">
+                    <div className="flex items-center justify-between rounded-none border border-border px-2 py-1">
                         <ImageEditorAction label="Undo mask painting" hint="Undo mask painting (Ctrl/Cmd+Z)" disabled={!stageReady || !historySize} onClick={undoMask}><Undo2 className="size-4" /></ImageEditorAction>
                         <ImageEditorAction label="Redo mask painting" hint="Redo mask painting (Ctrl/Cmd+Shift+Z)" disabled={!stageReady || !redoSize} onClick={redoMask}><Redo2 className="size-4" /></ImageEditorAction>
                         <div className="flex items-center gap-1">
                             <ImageEditorAction label="Zoom out" disabled={!stageReady || !viewport.canZoomOut} onClick={viewport.zoomOut}><ZoomOut className="size-4" /></ImageEditorAction>
-                            <button type="button" disabled={!stageReady} className="min-w-14 text-center text-xs font-semibold tabular-nums opacity-70 disabled:pointer-events-none disabled:opacity-40" onClick={viewport.resetZoom}>
+                            <button type="button" disabled={!stageReady} className="fd-focus-visible fd-nums min-w-14 text-center text-xs font-medium text-label transition-colors duration-200 ease-[var(--ease-terminal)] hover:text-foreground disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none" onClick={viewport.resetZoom}>
                                 {Math.round(viewport.zoom * 100)}%
                             </button>
                             <ImageEditorAction label="Zoom in" disabled={!stageReady || !viewport.canZoomIn} onClick={viewport.zoomIn}><ZoomIn className="size-4" /></ImageEditorAction>
@@ -301,17 +301,17 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
 
                     <div className="space-y-2">
                         <div className="flex items-center justify-between text-sm">
-                            <span className="font-medium opacity-75">Brush size</span>
-                            <span className="font-semibold">{brushSize}px</span>
+                            <span className="fd-micro text-label">Brush size</span>
+                            <span className="fd-nums text-xs font-medium">{brushSize}px</span>
                         </div>
                         <Slider.Root className="relative flex h-4 touch-none select-none items-center" min={8} max={160} step={2} value={[brushSize]} disabled={!stageReady} onValueChange={([size]) => setBrushSize(size)}>
-                            <Slider.Track className="relative h-1 w-full rounded-full bg-muted"><Slider.Range className="absolute h-full rounded-full bg-primary" /></Slider.Track>
-                            <Slider.Thumb aria-label="Brush size" aria-valuetext={`${brushSize}px`} className="block size-3 rounded-full border-2 border-primary bg-background focus-visible:outline-2 focus-visible:outline-(--workbench-button-focus)" />
+                            <Slider.Track className="relative h-px w-full bg-border-strong"><Slider.Range className="absolute h-full bg-highlight" /></Slider.Track>
+                            <Slider.Thumb aria-label="Brush size" aria-valuetext={`${brushSize}px`} className="block size-3 rounded-none border border-highlight bg-background focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring" />
                         </Slider.Root>
                     </div>
 
                     <div className="space-y-2">
-                        <div className="text-sm font-medium opacity-75">Edit instructions</div>
+                        <div className="fd-micro text-label">Edit instructions</div>
                         <Textarea
                             aria-label="Edit instructions"
                             className="min-h-0 [field-sizing:fixed]"
@@ -334,10 +334,10 @@ export function CanvasNodeMaskEditDialog({ nodeId, scope, dataUrl, loadingPrevie
                         </Button>
                         <div className="flex items-center gap-2">
                             <Button type="button" size="sm" variant="outline" aria-busy={submitting === false} disabled={!image || submitting !== null || !stageReady} onClick={() => { void submit(false); }}>
-                                {submitting === false ? <LoaderCircle className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}Export to canvas
+                                {submitting === false ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : <ImagePlus className="size-4" />}Export to canvas
                             </Button>
                             <Button type="button" size="sm" aria-busy={submitting === true} disabled={!image || submitting !== null || !stageReady} onClick={() => { void submit(true); }}>
-                                {submitting === true ? <LoaderCircle className="size-4 animate-spin" /> : <WandSparkles className="size-4" />}Generate Now
+                                {submitting === true ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : <WandSparkles className="size-4" />}Generate Now
                             </Button>
                         </div>
                     </div>

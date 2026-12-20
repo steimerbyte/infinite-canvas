@@ -11,7 +11,7 @@ export function GroupContent({ ctx }: CanvasNodeContentProps) {
             <div className="flex h-7 max-w-full items-center gap-2 px-1 text-xs font-medium" style={{ color: theme.node.text }}>
                 <Group className="size-3.5 shrink-0" style={{ color: theme.node.muted }} />
                 <span className="truncate">{node.title || "Group"}</span>
-                <span className="shrink-0 text-[11px] font-normal" style={{ color: theme.node.muted }}>
+                <span className="fd-nums shrink-0 text-[11px] font-normal" style={{ color: theme.node.muted }}>
                     {`${childCount} node${childCount === 1 ? "" : "s"}`}
                 </span>
             </div>

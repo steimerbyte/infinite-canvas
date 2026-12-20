@@ -15,7 +15,7 @@ export function CanvasToolbarContent({ target, items: defaults, showLabels }: { 
             aria-label={item.tooltip ?? item.title}
             aria-pressed={item.active}
             disabled={item.disabled}
-            className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg transition hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-40 dark:hover:bg-white/10 [&_svg]:size-4 ${nodeToolbar ? "mx-1 h-9 px-2.5 text-[15px]" : "h-8 min-w-8 px-2 text-xs"}`}
+            className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-none transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring) disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 ${nodeToolbar ? "mx-1 h-9 px-2.5 text-[15px]" : "h-8 min-w-8 px-2 text-xs"}`}
             style={{ color: item.active && target.location === "canvas.zoomControls" ? theme.toolbar.activeText : item.danger ? "var(--destructive)" : theme.toolbar.item, background: item.active ? theme.toolbar.activeBg : undefined }}
             onClick={() => execute(item)}
         >
@@ -25,7 +25,7 @@ export function CanvasToolbarContent({ target, items: defaults, showLabels }: { 
         </button>;
         return <Tooltip key={item.id}>
             <TooltipTrigger asChild data-canvas-no-zoom>
-                {item.disabled ? <span className="inline-flex shrink-0 cursor-not-allowed rounded-lg">{button}</span> : button}
+                {item.disabled ? <span className="inline-flex shrink-0 cursor-not-allowed">{button}</span> : button}
             </TooltipTrigger>
             <TooltipContent side="top" className="z-[var(--z-popover)]" data-canvas-no-zoom>{item.tooltip ?? item.title}</TooltipContent>
         </Tooltip>;

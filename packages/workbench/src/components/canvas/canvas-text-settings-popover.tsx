@@ -50,7 +50,7 @@ export function CanvasTextSettingsPopover({ config, onConfigChange, count, onCou
     return (
         <>
             <span ref={buttonRef} className="inline-flex min-w-0">
-                <Button type="button" variant="ghost" size="sm" aria-expanded={open} className={buttonClassName || "h-8 max-w-[170px] justify-start rounded-full px-2.5"} style={{ background: theme.node.fill, color: theme.node.text }} onClick={() => setOpen((current) => !current)}>
+                <Button type="button" variant="ghost" size="sm" aria-expanded={open} className={buttonClassName || "h-8 max-w-[170px] justify-start rounded-none px-2.5 text-xs font-normal"} onClick={() => setOpen((current) => !current)}>
                     <Settings2 className="size-3.5" />
                     <span className="truncate">Reasoning · {reasoningEffortLabel(config.reasoningEffort)}{onCountChange ? ` · ${`${count} time${count === 1 ? "" : "s"}`}` : ""}</span>
                 </Button>
@@ -84,19 +84,14 @@ function TextSettingsPortal({ buttonRect, panelRef, placement, theme, config, co
         width,
         left: Math.max(margin, Math.min(window.innerWidth - width - margin, left)),
         ...(topPlacement ? { bottom: window.innerHeight - buttonRect.top + gap } : { top: buttonRect.bottom + gap }),
-        background: theme.toolbar.panel,
-        borderRadius: 18,
-        boxShadow: "0 18px 54px rgba(28, 25, 23, 0.16)",
-        padding: 18,
-        color: theme.node.text,
     } as const;
 
     return createPortal(
-        <div ref={panelRef} className="z-[var(--z-floating-dialog)]" data-canvas-no-zoom data-canvas-shortcuts-ignore style={style} onPointerDown={(event) => event.stopPropagation()} onMouseDown={(event) => event.stopPropagation()} onClick={(event) => event.stopPropagation()}>
+        <div ref={panelRef} className="z-[var(--z-floating-dialog)] rounded-none border border-border bg-popover p-4 text-popover-foreground shadow-popup" data-canvas-no-zoom data-canvas-shortcuts-ignore style={style} onPointerDown={(event) => event.stopPropagation()} onMouseDown={(event) => event.stopPropagation()} onClick={(event) => event.stopPropagation()}>
             <TextSettingsPanel config={config} onConfigChange={onConfigChange} theme={theme} />
             {onCountChange ? (
                 <div className="mt-4 space-y-2.5">
-                    <div className="text-sm font-medium" style={{ color: theme.node.muted }}>Generation count</div>
+                    <div className="fd-micro text-label">Generation count</div>
                     <Input aria-label="Generation count" type="number" className="w-full" min={1} max={15} step={1} value={draftCount ?? count ?? ""}
                         onChange={event => {
                             const input = event.currentTarget;

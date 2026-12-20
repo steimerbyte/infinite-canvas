@@ -51,16 +51,16 @@ export function CanvasHoverPreview({ node, size }: { node: ReadonlyCanvasNode | 
     const Placeholder = retained?.video ? Video : ImageIcon;
     return (
         <div
-            className="pointer-events-none absolute inset-0 z-[var(--z-hover-preview)] flex items-center justify-center transition-opacity duration-200 ease-out"
+            className="pointer-events-none absolute inset-0 z-[var(--z-hover-preview)] flex items-center justify-center transition-opacity duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
             style={{ background: `color-mix(in srgb, ${theme.canvas.background} 76%, transparent)`, opacity: media ? 1 : 0 }}
         >
             <div
-                className="flex flex-col overflow-hidden rounded-2xl border transition-transform duration-200 ease-out"
-                style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, boxShadow: "0 24px 60px rgba(0,0,0,.32)", transform: media ? "scale(1)" : "scale(0.95)" }}
+                className="flex flex-col overflow-hidden rounded-none border border-border bg-popover text-popover-foreground shadow-popup transition-transform duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
+                style={{ transform: media ? "scale(1)" : "scale(0.95)" }}
             >
                 {retained ? (
                     <>
-                        <div className="max-w-full truncate px-3.5 py-2 text-sm font-medium" style={{ color: theme.node.text }}>
+                        <div className="max-w-full truncate px-3.5 py-2 text-sm font-medium text-popover-foreground">
                             {retained.title || (retained.video ? "Video" : "Image")}
                         </div>
                         <div className="relative overflow-hidden" style={{ width: retained.width, height: retained.height }}>
@@ -79,7 +79,7 @@ export function CanvasHoverPreview({ node, size }: { node: ReadonlyCanvasNode | 
                                     onError={() => setFailedUrl(retained.src!)}
                                 />
                             ) : (
-                                <div className="flex size-full flex-col items-center justify-center gap-2 opacity-50" style={{ color: theme.node.text }}>
+                                <div className="flex size-full flex-col items-center justify-center gap-2 text-muted-foreground">
                                     <Placeholder className="size-8" />
                                     <span className="text-sm">No preview</span>
                                 </div>

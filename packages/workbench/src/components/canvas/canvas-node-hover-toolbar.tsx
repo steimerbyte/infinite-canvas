@@ -113,7 +113,7 @@ export function CanvasNodeHoverToolbar({ node, viewport, viewportSize, chromeIns
         <>
             <div
                 ref={toolbarRef}
-                className="absolute z-[var(--z-node-toolbar)] flex h-12 items-center overflow-visible rounded-[18px] border text-[15px] shadow-lg"
+                className="absolute z-[var(--z-node-toolbar)] flex h-12 items-center overflow-visible rounded-none border text-[13px]"
                 data-node-toolbar={node.id}
                 style={{ left, top, visibility: positioned ? "visible" : "hidden", background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                 onMouseEnter={() => onKeep?.(node.id)}
@@ -142,8 +142,6 @@ export function CanvasNodeHoverToolbar({ node, viewport, viewportSize, chromeIns
 }
 
 export function CanvasNodeInfoModal({ node, open, onClose }: { node: CanvasNodeData | null; open: boolean; onClose: () => void }) {
-    const theme = canvasThemes[useThemeStore((state) => state.theme)];
-
     const [view, setView] = useState<"info" | "json">("info");
     const imageBytes = node?.type === CanvasNodeType.Image && node.metadata?.content ? getDataUrlByteSize(node.metadata.content) : 0;
     const batchCount = node?.type === CanvasNodeType.Image ? node.metadata?.images?.length || 0 : 0;
@@ -176,7 +174,7 @@ export function CanvasNodeInfoModal({ node, open, onClose }: { node: CanvasNodeD
     return (
         <CanvasDialog title="Node Info" hideTitle width={520} open={open && Boolean(node)} onClose={onClose}>
             <div className="mb-2 flex items-center justify-between gap-4 pr-12">
-                <h2 className="text-base font-semibold">Node Info</h2>
+                <h2 className="fd-display text-lg">Node Info</h2>
                 <CanvasSegments<"info" | "json"> label="Info view" compact value={view} onChange={setView}
                     options={[{ label: "Info", value: "info" }, { label: "JSON", value: "json" }]} />
             </div>
@@ -199,13 +197,13 @@ export function CanvasNodeInfoModal({ node, open, onClose }: { node: CanvasNodeD
                             {transformLabel ? <InfoRow label="Transform" value={transformLabel} /> : null}
                             {model ? <InfoRow label="Model" value={model} /> : null}
                             {node.metadata?.errorDetails ? (
-                                <div className="rounded-lg border p-3" style={{ borderColor: theme.node.stroke, color: theme.status.error }}>
+                                <div className="rounded-none border border-error-border bg-error-soft p-3 text-error">
                                     {node.metadata.errorDetails}
                                 </div>
                             ) : null}
                         </div>
                     ) : (
-                        <pre className="thin-scrollbar h-full overflow-auto rounded-lg border p-3 text-xs leading-5" style={{ background: theme.node.fill, borderColor: theme.node.stroke, color: theme.node.text }}>
+                        <pre className="thin-scrollbar h-full overflow-auto rounded-none border border-border bg-well p-3 text-xs leading-5 text-foreground">
                             {json}
                         </pre>
                     )}
@@ -225,8 +223,8 @@ function describeImageTransform(transform: Partial<ImageTransform>) {
 
 function InfoRow({ label, value }: { label: string; value: ReactNode }) {
     return (
-        <div className="grid grid-cols-[72px_minmax(0,1fr)] gap-3">
-            <span className="opacity-50">{label}</span>
+        <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-3">
+            <span className="fd-micro text-label">{label}</span>
             <span className="min-w-0 whitespace-pre-wrap break-words">{value}</span>
         </div>
     );

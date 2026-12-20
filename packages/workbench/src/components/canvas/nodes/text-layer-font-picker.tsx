@@ -61,7 +61,7 @@ function FontOptionRow({ font, selected, onSelect, theme }: FontOptionRowProps) 
             data-selected-font={selected || undefined}
             title={font.family}
             onClick={() => onSelect(font.id)}
-            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition hover:bg-black/5 dark:hover:bg-white/10"
+            className="fd-focus-visible flex w-full items-center gap-2 rounded-none px-2 py-1.5 text-left transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) motion-reduce:transition-none"
             style={{
                 background: selected ? theme.toolbar.activeBg : undefined,
                 color: selected ? theme.toolbar.activeText : theme.node.text,
@@ -88,8 +88,8 @@ export function TextLayerFontPicker({ selectedFontId, onSelect, theme }: FontPic
     return (
         <div className="space-y-1.5" data-text-layer-font-picker="">
             <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Font</span>
-                <span className="truncate text-[10px] opacity-55">{selectedFont.family} · {filtered.length}/{OFFLINE_FONTS.length}</span>
+                <span className="fd-micro" style={{ color: theme.node.muted }}>Font</span>
+                <span className="fd-nums truncate text-[10px]" style={{ color: theme.node.muted }}>{selectedFont.family} · {filtered.length}/{OFFLINE_FONTS.length}</span>
             </div>
             <div className="grid grid-cols-[minmax(0,1fr)_136px] gap-2">
                 <div className="relative">
@@ -122,13 +122,13 @@ export function TextLayerFontPicker({ selectedFontId, onSelect, theme }: FontPic
                 ref={listRef}
                 role="listbox"
                 aria-label="Offline fonts"
-                className="max-h-[188px] min-h-[120px] overflow-y-auto rounded-xl border p-1"
+                className="max-h-[188px] min-h-[120px] overflow-y-auto rounded-none border p-1"
                 style={{ background: theme.node.panel, borderColor: theme.toolbar.border }}
                 onWheel={(event) => event.stopPropagation()}
             >
                 {filtered.length ? filtered.map((font) => (
                     <FontOptionRow key={font.id} font={font} selected={font.id === selectedFont.id} onSelect={onSelect} theme={theme} />
-                )) : <div className="px-2 py-5 text-center text-[11px] opacity-50">No fonts match.</div>}
+                )) : <div className="px-2 py-5 text-center text-[11px]" style={{ color: theme.node.muted }}>No fonts match.</div>}
             </div>
         </div>
     );

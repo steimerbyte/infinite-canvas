@@ -219,20 +219,20 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
     return (
         <div
             data-canvas-no-zoom
-            className="rounded-2xl border p-3 shadow-2xl backdrop-blur"
+            className="rounded-none border p-3"
             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
             onMouseDown={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
             onWheel={(event) => event.stopPropagation()}
         >
             <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={onStartReferenceSelection} />
-            <div className="relative w-full rounded-xl">
+            <div className="relative w-full rounded-none">
                 <CanvasPromptChipInput
                     value={aiAction ? aiText : prompt}
                     references={mentionReferences}
                     onChange={(value) => { if (!aiAction) updatePrompt(value); }}
                     onSubmit={aiAction ? undefined : submit}
-                    className="thin-scrollbar h-40 w-full cursor-text resize-none rounded-xl px-3 py-2 text-sm leading-5 outline-none"
+                    className="thin-scrollbar h-40 w-full cursor-text resize-none rounded-none px-3 py-2 text-sm leading-5 outline-none"
                     style={{ background: "transparent", color: theme.node.text }}
                     placeholder={promptPlaceholder}
                 />
@@ -249,7 +249,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <div className="mt-2 flex min-w-0 items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
                     <Tooltip><TooltipTrigger asChild>
-                        <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-full" style={{ color: theme.node.text }} onClick={openExpandedEditor} aria-label="Expand editor"><Maximize2 className="size-3.5" /></Button>
+                        <Button type="button" variant="ghost" size="icon-sm" className="shrink-0 rounded-none" style={{ color: theme.node.text }} onClick={openExpandedEditor} aria-label="Expand editor"><Maximize2 className="size-3.5" /></Button>
                     </TooltipTrigger><TooltipContent>Expand editor</TooltipContent></Tooltip>
                     <CanvasPromptLibrary onSelect={updatePrompt} />
                     {mode === "image" ? (
@@ -259,7 +259,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                                 config={config}
                                 fixedRatio={fixedRatio}
                                 placement="topLeft"
-                                buttonClassName="!h-10 !max-w-[170px] !justify-start !rounded-full !px-3"
+                                buttonClassName="!h-10 !max-w-[170px] !justify-start !rounded-none !px-3"
                                 onConfigChange={(key, value) => onConfigChange(node.id, key === "count" ? { count: Number(value) || 1 } : { [key]: value })}
                                 onMissingConfig={() => openConfigDialog(true)}
                                 onOpenChange={onImageSettingsOpenChange}
@@ -268,12 +268,12 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                     ) : mode === "video" ? (
                         <>
                             <ModelPicker config={config} value={config.model} onChange={(model) => onConfigChange(node.id, { model })} capability="video" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
-                            <CanvasVideoSettingsPopover config={config} buttonClassName="!h-10 !max-w-[220px] !justify-start !rounded-full !px-3" onConfigChange={(key, value) => onConfigChange(node.id, videoConfigPatch(key, value))} />
+                            <CanvasVideoSettingsPopover config={config} buttonClassName="!h-10 !max-w-[220px] !justify-start !rounded-none !px-3" onConfigChange={(key, value) => onConfigChange(node.id, videoConfigPatch(key, value))} />
                         </>
                     ) : mode === "audio" ? (
                         <>
                             <ModelPicker config={config} value={config.model} onChange={(model) => onConfigChange(node.id, { model })} capability="audio" onMissingConfig={() => openConfigDialog(true)} className="max-w-[190px]" />
-                            <CanvasAudioSettingsPopover config={config} buttonClassName="!h-10 !max-w-[170px] !justify-start !rounded-full !px-3" onConfigChange={(key, value) => onConfigChange(node.id, audioConfigPatch(key, value))} />
+                            <CanvasAudioSettingsPopover config={config} buttonClassName="!h-10 !max-w-[170px] !justify-start !rounded-none !px-3" onConfigChange={(key, value) => onConfigChange(node.id, audioConfigPatch(key, value))} />
                         </>
                     ) : (
                         <>
@@ -284,7 +284,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                 </div>
                 <Button
                     type="button" variant={isRunning ? "destructive" : "default"}
-                    className="h-10 min-w-16 shrink-0 rounded-full px-3"
+                    className="h-10 min-w-16 shrink-0 rounded-none px-3"
                     disabled={!isRunning && !prompt && !canUseReferences}
                     onClick={() => (isRunning ? void ctx.commands.execute(nodeStop, { nodeId: node.id, confirm: true }, { scope: ctx.scope }).catch(report) : submit())}
                     aria-label={(isRunning ? "Stop generating" : "Generate")}
@@ -304,12 +304,12 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             <CanvasDialog title="Edit Prompt" open={expanded} width={760} onClose={() => setExpanded(false)}>
                 <div data-canvas-no-zoom className="pt-2" onWheelCapture={(event) => event.stopPropagation()}>
                     <CanvasNodeReferenceBar nodeId={node.id} scope={ctx.scope} nodes={nodes} connectedNodes={connectedNodes} onDisconnect={onDisconnectReference} onStartSelection={(nodeId) => { setExpanded(false); onStartReferenceSelection?.(nodeId); }} />
-                    <div className="relative w-full rounded-xl">
+                    <div className="relative w-full rounded-none">
                         <CanvasPromptChipInput
                             value={aiAction ? aiText : prompt}
                             references={mentionReferences}
                             onChange={(value) => { if (!aiAction) updatePrompt(value); }}
-                            className="thin-scrollbar h-[52dvh] min-h-80 w-full cursor-text overflow-y-auto rounded-xl border p-4 text-[15px] leading-6 outline-none"
+                            className="thin-scrollbar h-[52dvh] min-h-80 w-full cursor-text overflow-y-auto rounded-none border p-4 text-sm leading-5 outline-none"
                             style={{ background: "transparent", borderColor: theme.toolbar.border, color: theme.node.text }}
                             placeholder={promptPlaceholder}
                         />
@@ -326,7 +326,7 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
             </CanvasDialog>
             <CanvasDialog title="Edit prompt with AI" open={editDialogOpen} width={520} onClose={closeEditDialog}>
                 <div data-canvas-no-zoom className="space-y-3 pt-1" onWheelCapture={(event) => event.stopPropagation()}>
-                    <p className="text-sm leading-5 opacity-60">Describe how the AI should change this prompt. The rewritten prompt replaces the current one.</p>
+                    <p className="text-sm leading-5 text-muted-foreground">Describe how the AI should change this prompt. The rewritten prompt replaces the current one.</p>
                     <Textarea
                         ref={editInstructionRef}
                         aria-label="Describe how to change this prompt"
@@ -344,17 +344,17 @@ export function CanvasNodePromptPanel({ ctx, mode, onImageSettingsOpenChange }: 
                         }}
                     />
                     <div className="flex flex-wrap items-center justify-end gap-2">
-                        <span role="status" aria-live="polite" className="mr-auto text-xs opacity-70">
+                        <span role="status" aria-live="polite" className="mr-auto text-xs text-muted-foreground">
                             {editBusy ? (
                                 <span className="inline-flex items-center gap-1.5">
-                                    <LoaderCircle aria-hidden="true" className="size-3.5 animate-spin" />
+                                    <LoaderCircle aria-hidden="true" className="size-3.5 animate-spin motion-reduce:animate-none" />
                                     Rewriting…
                                 </span>
                             ) : null}
                         </span>
                         <Button type="button" variant="outline" className="h-8" data-cancel onClick={closeEditDialog}>Cancel</Button>
                         <Button type="button" className="h-8" disabled={editBusy || aiAction !== null || isRunning || !editInstruction.trim()} aria-busy={editBusy} onClick={submitEditInstruction}>
-                            {editBusy ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <Sparkles aria-hidden="true" className="size-4" />}
+                            {editBusy ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : <Sparkles aria-hidden="true" className="size-4" />}
                             {editBusy ? "Rewriting…" : "Apply"}
                         </Button>
                     </div>
@@ -404,14 +404,14 @@ function PromptAiActions({ className, prompt, aiAction, isRunning, theme, onRun 
                         type="button"
                         variant="ghost"
                         size="sm"
-                        className="h-7 gap-1.5 rounded-full border px-2.5 text-[11px] font-medium"
+                        className="fd-focus-visible h-7 gap-1.5 rounded-none border px-2.5 text-[11px] font-medium transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
                         style={{ color: theme.node.text, borderColor: theme.toolbar.border, background: isActive ? theme.toolbar.activeBg : undefined }}
                         disabled={disabled}
                         title={title}
                         aria-label={title}
                         onClick={() => onRun(action)}
                     >
-                        {isActive ? <LoaderCircle className="size-3.5 animate-spin" /> : <Icon className="size-3.5" />}
+                        {isActive ? <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" /> : <Icon className="size-3.5" />}
                         {isActive ? busyLabel : label}
                     </Button>
                 );

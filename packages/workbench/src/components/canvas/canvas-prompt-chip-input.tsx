@@ -4,9 +4,7 @@ import { createPortal } from "react-dom";
 import { ImagePreview } from "@workbench/components/ui/image-preview-group";
 import { FileText, Image as ImageIcon, Music2, Video } from "lucide-react";
 
-import { canvasThemes } from "@workbench/lib/canvas-theme";
 import { isImeComposing, isPlainEnterKey } from "@workbench/lib/keyboard-event";
-import { useThemeStore } from "@workbench/stores/use-theme-store";
 import type { CanvasResourceReference } from "@workbench/lib/canvas/canvas-resource-references";
 import { useImagePreview } from "@workbench/hooks/use-image-preview";
 import { getImagePreviewRevision, loadImagePreview, previewUrlFor, subscribeImagePreviews } from "@workbench/services/image-storage";
@@ -33,7 +31,6 @@ type Token =
 // Prompt-panel contentEditable input: @ references embed thumbnail chips instead of plain label text.
 // Serialization converts chips back to reference labels so the generated value matches the former textarea semantics.
 export function CanvasPromptChipInput({ value, references, onChange, onSubmit, className, style, placeholder }: Props) {
-    const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const editorRef = useRef<HTMLDivElement>(null);
     const composingRef = useRef(false);
     // Track the last value emitted to the parent. An identical focused value is this component's own echo,
@@ -79,11 +76,11 @@ export function CanvasPromptChipInput({ value, references, onChange, onSubmit, c
                 return;
             }
             const reference = referenceByLabel.get(token.label);
-            if (reference) editor.append(createReferenceChip(reference, theme, openReferenceImage));
+            if (reference) editor.append(createReferenceChip(reference, openReferenceImage));
             else editor.append(document.createTextNode(token.label));
         });
         lastEmittedRef.current = value;
-    }, [tokens, referenceByLabel, theme, value, openReferenceImage, previewRevision]);
+    }, [tokens, referenceByLabel, value, openReferenceImage, previewRevision]);
 
     const emit = (next: string) => {
         lastEmittedRef.current = next;
@@ -117,7 +114,7 @@ export function CanvasPromptChipInput({ value, references, onChange, onSubmit, c
         const editor = editorRef.current;
         if (!editor) return;
         removeActiveMention();
-        const chip = createReferenceChip(reference, theme, openReferenceImage);
+        const chip = createReferenceChip(reference, openReferenceImage);
         const space = document.createTextNode(" ");
         const selection = window.getSelection();
         const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
@@ -141,7 +138,7 @@ export function CanvasPromptChipInput({ value, references, onChange, onSubmit, c
     return (
         <div className="relative w-full">
             {showPlaceholder && placeholder ? (
-                <div className="pointer-events-none absolute left-3 top-2 text-sm leading-5" style={{ color: theme.node.placeholder }}>
+                <div className="pointer-events-none absolute left-3 top-2 text-sm leading-5 text-faint">
                     {placeholder}
                 </div>
             ) : null}
@@ -203,14 +200,14 @@ export function CanvasPromptChipInput({ value, references, onChange, onSubmit, c
                 onBlur={() => window.setTimeout(closeMention, 120)}
             />
             {mention && candidates.length ? (
-                <MentionMenu container={editorRef.current?.closest<HTMLElement>('[role="dialog"]') ?? document.body} rect={mention.rect} references={candidates} activeIndex={Math.min(activeIndex, candidates.length - 1)} theme={theme} onSelect={insertReference} />
+                <MentionMenu container={editorRef.current?.closest<HTMLElement>('[role="dialog"]') ?? document.body} rect={mention.rect} references={candidates} activeIndex={Math.min(activeIndex, candidates.length - 1)} onSelect={insertReference} />
             ) : null}
             {imagePreview?.url ? <ImagePreview key={imagePreview.url} src={imagePreview.url} alt="Reference image preview" container={editorRef.current?.closest<HTMLElement>('[role="dialog"]') ?? undefined} onClose={imagePreview.close} /> : null}
         </div>
     );
 }
 
-function MentionMenu({ container, rect, references, activeIndex, theme, onSelect }: { container: HTMLElement; rect: DOMRect | null; references: CanvasResourceReference[]; activeIndex: number; theme: (typeof canvasThemes)[keyof typeof canvasThemes]; onSelect: (reference: CanvasResourceReference) => void }) {
+function MentionMenu({ container, rect, references, activeIndex, onSelect }: { container: HTMLElement; rect: DOMRect | null; references: CanvasResourceReference[]; activeIndex: number; onSelect: (reference: CanvasResourceReference) => void }) {
     const selectedRef = useRef(false);
     const activeItemRef = useRef<HTMLButtonElement | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -246,8 +243,8 @@ function MentionMenu({ container, rect, references, activeIndex, theme, onSelect
             data-canvas-resource-mention-menu="true"
             data-canvas-no-zoom
             data-canvas-shortcuts-ignore
-            className="fixed z-[var(--z-popover)] max-h-56 w-64 overflow-y-auto rounded-xl border p-1 shadow-2xl backdrop-blur-md"
-            style={{ left, top, background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
+            className="fixed z-[var(--z-popover)] max-h-56 w-64 overflow-y-auto rounded-none border border-border bg-popover p-1 text-popover-foreground shadow-popup"
+            style={{ left, top }}
             onPointerDown={stopCanvasInteraction}
             onMouseDown={stopCanvasInteraction}
             onClick={(event) => event.stopPropagation()}
@@ -257,8 +254,7 @@ function MentionMenu({ container, rect, references, activeIndex, theme, onSelect
                     key={reference.id}
                     ref={index === activeIndex ? activeItemRef : undefined}
                     type="button"
-                    className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition"
-                    style={{ background: index === activeIndex ? theme.toolbar.activeBg : "transparent", color: index === activeIndex ? theme.toolbar.activeText : theme.node.text }}
+                    className={`flex w-full min-w-0 items-center gap-2 rounded-none px-2 py-1.5 text-left text-xs transition-colors duration-200 ease-[var(--ease-terminal)] ${index === activeIndex ? "bg-highlight-soft text-highlight" : "text-popover-foreground hover:bg-(--fd-hover)"}`}
                     onPointerDown={(event) => {
                         event.preventDefault();
                         event.stopPropagation();
@@ -273,7 +269,7 @@ function MentionMenu({ container, rect, references, activeIndex, theme, onSelect
                     <ReferencePreview reference={reference} />
                     <span className="min-w-0 flex-1">
                         <span className="block font-medium">{reference.label}</span>
-                        <span className="block truncate opacity-65">{reference.text || reference.title}</span>
+                        <span className="block truncate opacity-70">{reference.text || reference.title}</span>
                     </span>
                 </button>
             ))}
@@ -285,29 +281,29 @@ function MentionMenu({ container, rect, references, activeIndex, theme, onSelect
 function ReferencePreview({ reference }: { reference: CanvasResourceReference }) {
     const [failed, setFailed] = useState<string>();
     const preview = reference.kind === "image" ? previewUrlFor(reference.storageKey) : undefined;
-    if (preview && preview !== failed) return <img src={preview} alt="" onError={() => setFailed(preview)} className="size-9 rounded-md object-cover" />;
+    if (preview && preview !== failed) return <img src={preview} alt="" onError={() => setFailed(preview)} className="size-9 rounded-none border border-border object-cover" />;
     const Icon = reference.kind === "audio" ? Music2 : reference.kind === "video" ? Video : reference.kind === "image" ? ImageIcon : FileText;
     return (
-        <span className="grid size-9 shrink-0 place-items-center rounded-md bg-black/10">
+        <span className="grid size-9 shrink-0 place-items-center rounded-none bg-surface-2 text-muted-foreground">
             <Icon className="size-4" />
         </span>
     );
 }
 
-function createReferenceChip(reference: CanvasResourceReference, theme: (typeof canvasThemes)[keyof typeof canvasThemes], onImagePreview: (reference: CanvasResourceReference) => void) {
+function createReferenceChip(reference: CanvasResourceReference, onImagePreview: (reference: CanvasResourceReference) => void) {
     const wrapper = document.createElement(reference.kind === "image" ? "button" : "span");
     wrapper.contentEditable = "false";
     wrapper.dataset.refLabel = reference.label;
     if (reference.kind === "image") {
         wrapper.setAttribute("type", "button");
         wrapper.setAttribute("aria-label", `Preview ${reference.label}`);
-        wrapper.className = "mx-px inline-flex size-6 cursor-pointer items-center justify-center overflow-hidden rounded align-middle";
+        wrapper.className = "mx-px inline-flex size-6 cursor-pointer items-center justify-center overflow-hidden rounded-none align-middle";
         const preview = previewUrlFor(reference.storageKey);
         if (preview) {
             const image = document.createElement("img");
             image.src = preview;
             image.alt = reference.title;
-            image.className = "size-6 rounded object-cover";
+            image.className = "size-6 rounded-none object-cover";
             image.onerror = () => { wrapper.textContent = reference.label; };
             wrapper.appendChild(image);
         } else wrapper.textContent = reference.label;
@@ -326,8 +322,7 @@ function createReferenceChip(reference: CanvasResourceReference, theme: (typeof 
             onImagePreview(reference);
         });
     } else {
-        wrapper.className = "mx-px inline-flex h-6 max-w-40 items-center justify-center overflow-hidden rounded-md border px-1 text-xs leading-none align-middle";
-        Object.assign(wrapper.style, { background: theme.toolbar.panel, borderColor: theme.node.stroke, color: theme.node.text } as CSSProperties);
+        wrapper.className = "mx-px inline-flex h-6 max-w-40 items-center justify-center overflow-hidden rounded-none border border-border bg-surface-2 px-1 font-mono text-[11px] leading-none text-foreground align-middle";
         wrapper.title = reference.text || reference.title;
         const text = document.createElement("span");
         text.className = "block truncate";

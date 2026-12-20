@@ -94,12 +94,12 @@ export function ImageToolSettingsModal({ open, tools, visibility, showLabels, on
     return (
         <CanvasDialog title="Customize Toolbar" open={open} width={760} onClose={onCancel}>
             <p className="mb-4 text-sm text-muted-foreground">Choose the quick tools you want to use in the image node edit bar.</p>
-            <section className="mb-4 overflow-hidden rounded-lg border border-border text-sm">
-                <h3 className="flex items-center gap-1.5 border-b border-border px-3 py-2 font-semibold"><Settings2 className="size-4" />Node Preview</h3>
+            <section className="mb-4 overflow-hidden rounded-none border border-border text-sm">
+                <h3 className="flex items-center gap-1.5 border-b border-border px-3 py-2 fd-micro text-label"><Settings2 className="size-4" />Node preview</h3>
                 <div className="relative m-3 flex min-h-[300px] justify-center pt-20 pb-9">
                     <div
                         ref={previewToolbarRef}
-                        className="hide-scrollbar absolute left-2 right-2 top-3 z-10 flex h-12 items-center overflow-x-auto rounded-[18px] border border-border bg-(--workbench-elevated-panel) px-1 text-[13px] shadow-lg"
+                        className="hide-scrollbar absolute left-2 right-2 top-3 z-10 flex h-12 items-center overflow-x-auto rounded-none border border-border bg-surface px-1 text-[13px]"
                         onScroll={syncPreviewScroll}
                     >
                         {previewTools.map((tool) => (
@@ -107,7 +107,7 @@ export function ImageToolSettingsModal({ open, tools, visibility, showLabels, on
                         ))}
                     </div>
                     <div
-                        className="flex h-48 w-full max-w-[360px] flex-col items-center justify-center rounded-xl border border-border bg-muted/50 text-muted-foreground"
+                        className="flex h-48 w-full max-w-[360px] flex-col items-center justify-center rounded-none border border-border bg-surface-2 text-muted-foreground"
                     >
                         <ImageIcon className="mb-2 size-8" />
                         <span>Image node</span>
@@ -120,7 +120,7 @@ export function ImageToolSettingsModal({ open, tools, visibility, showLabels, on
                         max={Math.max(previewScroll.max, 1)}
                         value={Math.min(previewScroll.left, Math.max(previewScroll.max, 1))}
                         disabled={previewScroll.max <= 0}
-                        className="absolute bottom-4 left-10 right-10 h-2.5 cursor-pointer appearance-none bg-transparent disabled:cursor-default [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-[var(--preview-scrollbar-thumb-width)] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[#8d9498] [&::-moz-range-track]:h-2.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-[#bdc4c8] [&::-webkit-slider-runnable-track]:h-2.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[#bdc4c8] [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-[var(--preview-scrollbar-thumb-width)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#8d9498]"
+                        className="absolute bottom-4 left-10 right-10 h-3 cursor-pointer appearance-none bg-transparent disabled:cursor-default [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:w-[var(--preview-scrollbar-thumb-width)] [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-foreground [&::-moz-range-track]:h-px [&::-moz-range-track]:bg-border-strong [&::-webkit-slider-runnable-track]:h-px [&::-webkit-slider-runnable-track]:bg-border-strong [&::-webkit-slider-thumb]:mt-[-5.5px] [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-[var(--preview-scrollbar-thumb-width)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:bg-foreground"
                         style={{ "--preview-scrollbar-thumb-width": `${scrollbarThumbWidth}px` } as CSSProperties}
                         onInput={(event) => setPreviewScrollLeft(Number(event.currentTarget.value))}
                         onChange={(event) => setPreviewScrollLeft(Number(event.target.value))}
@@ -128,10 +128,10 @@ export function ImageToolSettingsModal({ open, tools, visibility, showLabels, on
                 </div>
             </section>
             <fieldset className="mb-4">
-                <legend className="mb-2 flex items-center gap-2 text-sm">Quick tools <span className="rounded border border-border px-1.5 text-xs">{selectedTools.length}/{tools.length}</span></legend>
+                <legend className="mb-2 flex items-center gap-2 fd-micro text-label">Quick tools <span className="rounded-none border border-border px-1.5 font-mono text-[10px] fd-nums text-muted-foreground">{selectedTools.length}/{tools.length}</span></legend>
                 <div className="grid w-full gap-3 md:grid-cols-3">
-                    {tools.map(tool => <label key={tool.id} className="inline-flex items-center gap-2 text-sm">
-                        <input type="checkbox" checked={isImageToolbarToolVisible(tool, visibility)} onChange={event => onToggle(tool.id, event.target.checked)} />
+                    {tools.map(tool => <label key={tool.id} className="inline-flex cursor-pointer items-center gap-2 text-sm text-foreground [&_svg]:size-4">
+                        <input type="checkbox" className="accent-(--fd-highlight)" checked={isImageToolbarToolVisible(tool, visibility)} onChange={event => onToggle(tool.id, event.target.checked)} />
                         {tool.icon}{tool.label}
                     </label>)}
                 </div>
@@ -150,8 +150,8 @@ export function ImageToolSettingsModal({ open, tools, visibility, showLabels, on
 function PreviewToolbarItem({ tool, showLabels }: { tool: PreviewTool; showLabels: boolean }) {
     return (
         <Tooltip><TooltipTrigger asChild>
-            <span className="flex h-12 shrink-0 items-center px-1.5" style={{ color: tool.danger ? "#ef4444" : undefined }}>
-                <span className={`flex h-9 items-center rounded-lg px-2 ${showLabels ? "gap-2" : "justify-center"}`}>
+            <span className={`flex h-12 shrink-0 items-center px-1.5 ${tool.danger ? "text-error" : "text-foreground"}`}>
+                <span className={`flex h-9 items-center rounded-none px-2 transition-colors duration-200 ease-[var(--ease-terminal)] ${showLabels ? "gap-2" : "justify-center"}`}>
                     {tool.icon}
                     {showLabels ? <span className="whitespace-nowrap">{tool.label}</span> : null}
                 </span>

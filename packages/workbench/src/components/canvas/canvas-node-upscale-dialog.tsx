@@ -138,32 +138,32 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
         label: (
             <span className="flex min-h-12 flex-col justify-center text-left leading-5">
                 <span className="font-medium">{option.label}</span>
-                <span className="text-xs opacity-55">{option.hint}</span>
+                <span className="text-xs text-muted-foreground">{option.hint}</span>
             </span>
         ),
     }));
 
     return (
         <CanvasDialog title="Upscale Image" hideTitle open={open} onClose={onClose} width={820}>
-            <div className="generation-workspace-controls space-y-5">
+            <div className="space-y-5">
                 <div>
-                    <h2 className="text-xl font-semibold">Upscale Image</h2>
+                    <h2 className="fd-display text-xl">Upscale Image</h2>
                 </div>
                 <div className="grid gap-6 md:grid-cols-[minmax(260px,1fr)_360px]">
-                    <div className="rounded-xl border p-4">
-                        <div className="relative grid min-h-[280px] place-items-center rounded-lg bg-black/5">
-                            {hasPreview ? <img src={dataUrl} alt="" className="max-h-[320px] max-w-full rounded-lg object-contain shadow-xl" draggable={false} onError={() => setFailedPreview(dataUrl)} /> : <Button variant="outline" aria-busy={loadingPreview} disabled={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Load image preview</Button>}
+                    <div className="rounded-none border border-border p-4">
+                        <div className="relative grid min-h-[280px] place-items-center rounded-none bg-surface-2">
+                            {hasPreview ? <img src={dataUrl} alt="" className="max-h-[320px] max-w-full rounded-none border border-border object-contain" draggable={false} onError={() => setFailedPreview(dataUrl)} /> : <Button variant="outline" aria-busy={loadingPreview} disabled={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />}Load image preview</Button>}
                             <ImageStageOverlay active={!stageReady} error={stageError} onRetry={onLoadPreview} />
                         </div>
                         <div className="mt-3 flex items-center justify-between text-sm">
-                            <span className="opacity-60">Source</span>
-                            <span className="font-semibold">{image ? `${image.width} x ${image.height} px` : "Loading"}</span>
+                            <span className="text-muted-foreground">Source</span>
+                            <span className="fd-nums text-xs font-medium">{image ? `${image.width} x ${image.height} px` : "Loading"}</span>
                         </div>
                     </div>
                     <div inert={!stageReady} className={`space-y-6 py-2 ${stageReady ? "" : "pointer-events-none opacity-60"}`}>
                         {localMode ? (
                             <div className="space-y-2">
-                                <div className="font-medium opacity-75">Upscaling engine</div>
+                                <div className="fd-micro text-label">Upscaling engine</div>
                                 <CanvasSegments label="Upscaling engine"
                                     block
                                     value={engine}
@@ -173,7 +173,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                             label: (
                                                 <span className="flex min-h-12 flex-col justify-center text-left leading-5">
                                                     <span className="font-medium">Fast (browser)</span>
-                                                    <span className="text-xs opacity-55">Instant interpolation, no GPU</span>
+                                                    <span className="text-xs text-muted-foreground">Instant interpolation, no GPU</span>
                                                 </span>
                                             ),
                                         },
@@ -183,7 +183,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                             label: (
                                                 <span className="flex min-h-12 flex-col justify-center text-left leading-5">
                                                     <span className="font-medium">AI (local)</span>
-                                                    <span className="text-xs opacity-55">Upscayl on your GPU</span>
+                                                    <span className="text-xs text-muted-foreground">Upscayl on your GPU</span>
                                                 </span>
                                             ),
                                         },
@@ -191,18 +191,18 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                     onChange={selectEngine}
                                 />
                                 {aiLoading ? (
-                                    <div className="flex items-center gap-1.5 text-xs opacity-60">
-                                        <LoaderCircle aria-hidden className="size-3 animate-spin" />
+                                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                                        <LoaderCircle aria-hidden className="size-3 animate-spin motion-reduce:animate-none" />
                                         Checking local AI engine…
                                     </div>
                                 ) : null}
                                 {aiState === "error" && aiProblem ? (
-                                    <div className="rounded-lg border px-3 py-2 text-xs leading-5 text-destructive">{aiProblem}</div>
+                                    <div className="rounded-none border border-error-border bg-error-soft px-3 py-2 text-xs leading-5 text-error">{aiProblem}</div>
                                 ) : null}
                                 {showUnavailableHint ? (
-                                    <div className="rounded-lg border border-dashed px-3 py-2 text-xs leading-5 opacity-70">
+                                    <div className="rounded-none border border-dashed border-border px-3 py-2 text-xs leading-5 text-muted-foreground">
                                         {aiProblem}
-                                        <div className="mt-1 opacity-80">The engine stays external and is not bundled (upscayl-bin is AGPL-3.0; models may have separate licenses).</div>
+                                        <div className="mt-1">The engine stays external and is not bundled (upscayl-bin is AGPL-3.0; models may have separate licenses).</div>
                                     </div>
                                 ) : null}
                             </div>
@@ -210,7 +210,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                         {engine === "ai" ? (
                             <>
                                 <div className="space-y-2">
-                                    <div className="font-medium opacity-75">AI model</div>
+                                    <div className="fd-micro text-label">AI model</div>
                                     <Select value={selectedModel ?? ""} onValueChange={(value) => setParams((current) => ({ ...current, model: value }))}>
                                         <SelectTrigger aria-label="AI model" className="h-9 w-full">
                                             <SelectValue placeholder="Select model" />
@@ -221,7 +221,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                     </Select>
                                 </div>
                                 <div className="space-y-2">
-                                    <div className="font-medium opacity-75">Upscale factor</div>
+                                    <div className="fd-micro text-label">Upscale factor</div>
                                     <CanvasSegments label="Upscale factor"
                                         block
                                         value={aiScale}
@@ -230,7 +230,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <div className="font-medium opacity-75">Output format</div>
+                                    <div className="fd-micro text-label">Output format</div>
                                     <CanvasSegments label="Output format"
                                         block
                                         value={aiFormat}
@@ -241,14 +241,14 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                 {aiProblem && aiState !== "error" && !(aiState === "ready" && !aiAvailable) ? (
                                     <div className="text-xs font-medium text-destructive">{aiProblem}</div>
                                 ) : null}
-                                <div className="text-xs leading-5 opacity-60">
+                                <div className="text-xs leading-5 text-muted-foreground">
                                     Runs asynchronously on your GPU through an externally installed Upscayl engine. Large images or heavier models can take up to a minute.
                                 </div>
                             </>
                         ) : (
                             <>
                                 <div className="space-y-2">
-                                    <div className="font-medium opacity-75">Upscale factor</div>
+                                    <div className="fd-micro text-label">Upscale factor</div>
                                     <CanvasSegments label="Upscale factor"
                                         block
                                         value={browserScale}
@@ -257,7 +257,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <div className="font-medium opacity-75">Output format</div>
+                                    <div className="fd-micro text-label">Output format</div>
                                     <CanvasSegments label="Output format"
                                         block
                                         value={browserFormat}
@@ -266,7 +266,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <div className="font-medium opacity-75">Upscaling algorithm</div>
+                                    <div className="fd-micro text-label">Upscaling algorithm</div>
                                     <CanvasSegments label="Upscaling algorithm"
                                         block
                                         value={params.algorithm}
@@ -275,7 +275,7 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                             label: (
                                                 <span className="flex min-h-12 flex-col justify-center text-left leading-5">
                                                     <span className="font-medium">{({ "high": "High-quality", "bilinear": "Bilinear", "nearest": "Nearest neighbor" } as Record<string, string>)[algorithm]}</span>
-                                                    <span className="text-xs opacity-55">{({ "high": "Best for photos and detailed images", "bilinear": "Smooth and fast", "nearest": "Best for pixel art" } as Record<string, string>)[algorithm]}</span>
+                                                    <span className="text-xs text-muted-foreground">{({ "high": "Best for photos and detailed images", "bilinear": "Smooth and fast", "nearest": "Best for pixel art" } as Record<string, string>)[algorithm]}</span>
                                                 </span>
                                             ),
                                         }))}
@@ -284,17 +284,17 @@ export function CanvasNodeUpscaleDialog({ nodeId, scope, dataUrl, image, loading
                                 </div>
                             </>
                         )}
-                        <div className="rounded-xl border px-4 py-3 text-sm">
+                        <div className="rounded-none border border-border px-4 py-3 text-sm">
                             <div className="flex items-center justify-between">
-                                <span className="opacity-60">Output size</span>
-                                <span className="font-semibold">{outputSize ? `${outputSize.width} x ${outputSize.height} px` : "Unknown"}</span>
+                                <span className="text-muted-foreground">Output size</span>
+                                <span className="fd-nums font-medium">{outputSize ? `${outputSize.width} x ${outputSize.height} px` : "Unknown"}</span>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div className="flex justify-end">
                     <Button size="lg" aria-busy={submitting} disabled={submitting || !hasPreview || !canUpscale || !stageReady} onClick={() => { void confirm(); }}>
-                        {submitting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}{submitting ? "Upscaling…" : engine === "ai" ? "Upscale with AI" : "Generate Upscaled Image"}
+                        {submitting ? <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <ImagePlus className="size-4" />}{submitting ? "Upscaling…" : engine === "ai" ? "Upscale with AI" : "Generate Upscaled Image"}
                     </Button>
                 </div>
             </div>

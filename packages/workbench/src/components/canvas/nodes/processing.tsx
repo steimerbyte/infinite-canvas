@@ -104,8 +104,8 @@ function ProcessingContentImpl({ ctx }: CanvasNodeContentProps) {
 
     if (status === "loading") return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.activeStroke }}>
-            <div className="size-10 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} />
-            <span className="text-[10px] tracking-[0.2em]">Processing</span>
+            <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            <span className="fd-micro">Processing</span>
         </div>
     );
     if (status === "error") return (
@@ -115,13 +115,13 @@ function ProcessingContentImpl({ ctx }: CanvasNodeContentProps) {
     );
     if (!hasImage) return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.placeholder }}>
-            <div className="flex size-14 items-center justify-center rounded-2xl" style={{ background: theme.toolbar.activeBg }}><SlidersHorizontal className="size-6 opacity-30" /></div>
-            <span className="text-[10px] tracking-[0.18em] opacity-50">Empty processing node</span>
-            <span className="text-[10px] opacity-40">{hasSource ? "Adjust or choose a LUT in the panel" : "Connect an image node"}</span>
+            <div className="flex size-14 items-center justify-center rounded-none border" style={{ background: theme.toolbar.activeBg, borderColor: theme.toolbar.border }}><SlidersHorizontal className="size-6 opacity-30" /></div>
+            <span className="fd-micro">Empty processing node</span>
+            <span className="text-[10px]">{hasSource ? "Adjust or choose a LUT in the panel" : "Connect an image node"}</span>
         </div>
     );
     return (
-        <div className="relative h-full w-full overflow-hidden rounded-3xl">
+        <div className="relative h-full w-full overflow-hidden rounded-none">
             {source ? (
                 <img src={source} alt={node.title} draggable={false} onDragStart={(event) => event.preventDefault()} className="pointer-events-none block h-full w-full select-none object-contain" />
             ) : (
@@ -178,7 +178,7 @@ function AppliedPreview({ bitmap, bitmapKey }: { bitmap: ImageBitmap; bitmapKey:
         context.clearRect(0, 0, canvas.width, canvas.height);
         context.drawImage(bitmap, 0, 0);
     }, [bitmap, bitmapKey]);
-    return <canvas key={bitmapKey} ref={canvasRef} aria-label="Processing preview" data-processing-preview="" className="block max-h-[320px] max-w-full rounded-lg" />;
+    return <canvas key={bitmapKey} ref={canvasRef} aria-label="Processing preview" data-processing-preview="" className="block max-h-[320px] max-w-full rounded-none" />;
 }
 
 function useProcessingPanelSnapshot(ctx: CanvasNodeContext) {
@@ -549,7 +549,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
     let previewContent: ReactNode;
     if (!source) {
         previewContent = (
-            <div className="flex flex-col items-center gap-2 px-4 text-center text-xs opacity-60">
+            <div className="flex flex-col items-center gap-2 px-4 text-center text-xs" style={{ color: theme.node.muted }}>
                 <ImageIcon className="size-6 opacity-50" />
                 Connect an image node
             </div>
@@ -560,8 +560,8 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
         previewContent = <div className="px-4 text-center text-xs leading-5" style={{ color: theme.status.error }}>{previewError.message}</div>;
     } else {
         previewContent = (
-            <div className="flex flex-col items-center gap-2 text-xs opacity-60">
-                <LoaderCircle className="size-5 animate-spin" />
+            <div className="flex flex-col items-center gap-2 text-xs" style={{ color: theme.node.muted }}>
+                <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
                 Loading preview
             </div>
         );
@@ -573,7 +573,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
     return (
         <div
             data-canvas-no-zoom
-            className="rounded-2xl border p-3 shadow-2xl backdrop-blur"
+            className="rounded-none border p-3"
             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
             onMouseDown={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
@@ -582,28 +582,28 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
         >
             <div className="grid grid-cols-[minmax(0,1fr)_280px] gap-3">
                 <div className="min-w-0 space-y-2">
-                    <div className="flex min-w-0 items-center gap-2.5 rounded-xl border p-2" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
+                    <div className="flex min-w-0 items-center gap-2.5 rounded-none border p-2" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
                         {source ? (
                             <>
-                                <div className="size-11 shrink-0 overflow-hidden rounded-lg" style={{ background: theme.toolbar.activeBg }}>
+                                <div className="size-11 shrink-0 overflow-hidden rounded-none" style={{ background: theme.toolbar.activeBg }}>
                                     {sourceThumbUrl ? <img src={sourceThumbUrl} alt="" draggable={false} className="size-full object-cover" /> : <div className="grid size-full place-items-center"><ImageIcon className="size-5 opacity-40" /></div>}
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                    <div className="text-[10px] uppercase tracking-[0.16em] opacity-50">Source</div>
+                                    <div className="fd-micro" style={{ color: theme.node.muted }}>Source</div>
                                     <div className="truncate text-xs font-medium" title={source.node.title}>{source.node.title || "Image"}</div>
                                 </div>
                             </>
                         ) : (
-                            <div className="flex items-center gap-2 p-1 text-xs opacity-60"><ImageIcon className="size-4" />Connect an image node</div>
+                            <div className="flex items-center gap-2 p-1 text-xs" style={{ color: theme.node.muted }}><ImageIcon className="size-4" />Connect an image node</div>
                         )}
                     </div>
-                    <div className="flex min-h-[220px] max-h-[320px] items-center justify-center overflow-hidden rounded-xl border" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
+                    <div className="flex min-h-[220px] max-h-[320px] items-center justify-center overflow-hidden rounded-none border" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
                         {previewContent}
                     </div>
                 </div>
                 <div className="flex min-w-0 flex-col gap-2.5">
                     <div className="space-y-1.5">
-                        <span className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Adjust</span>
+                        <span className="fd-micro" style={{ color: theme.node.muted }}>Adjust</span>
                         <div role="group" aria-label="Adjust looks" className="flex flex-wrap gap-1">
                             {ADJUST_LOOKS.map((look) => {
                                 const expected = adjustParamsForLook(look);
@@ -613,7 +613,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                                         key={look.id}
                                         type="button"
                                         aria-pressed={active}
-                                        className="inline-flex h-5 cursor-pointer items-center justify-center rounded-full border px-2 text-[10px] font-medium leading-none transition hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                                        className="fd-focus-visible fd-micro inline-flex h-5 cursor-pointer items-center justify-center rounded-none border px-2 leading-none transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 motion-reduce:transition-none"
                                         style={active
                                             ? { background: theme.toolbar.activeBg, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }
                                             : { background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
@@ -634,7 +634,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                                 return (
                                     <div key={kind} className="min-w-0 space-y-1">
                                         <div className="flex items-center justify-between gap-1">
-                                            <label htmlFor={inputId} className="min-w-0 truncate text-[10px] opacity-80">{label}</label>
+                                            <label htmlFor={inputId} className="fd-micro min-w-0 truncate" style={{ color: theme.node.muted }}>{label}</label>
                                             <div className="flex shrink-0 items-center gap-0.5">
                                                 <input
                                                     type="text"
@@ -643,7 +643,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                                                     spellCheck={false}
                                                     aria-label={`${label} value`}
                                                     value={displayAdjustInput(value, draft)}
-                                                    className="h-5 w-14 rounded-md border px-1 text-right text-[10px] tabular-nums"
+                                                    className="fd-nums h-5 w-14 rounded-none border px-1 text-right text-[10px]"
                                                     style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                                                     onChange={(event) => onAdjustDraftChange(kind, event.currentTarget.value)}
                                                     onBlur={() => onAdjustDraftCommit(kind)}
@@ -660,7 +660,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                                                     aria-label={`Reset ${label}`}
                                                     title={`Reset ${label}`}
                                                     disabled={value === 0}
-                                                    className="inline-flex size-5 shrink-0 items-center justify-center rounded-full border transition disabled:pointer-events-none disabled:opacity-30"
+                                                    className="fd-focus-visible inline-flex size-5 shrink-0 items-center justify-center rounded-none border transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) disabled:pointer-events-none disabled:opacity-30 motion-reduce:transition-none"
                                                     style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                                                     onClick={() => updateAdjust(kind, 0)}
                                                 >
@@ -686,7 +686,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                         </div>
                     </div>
                     <div className="space-y-1">
-                        <label className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60" htmlFor={`processing-lut-${node.id}`}>LUT</label>
+                        <label className="fd-micro block" style={{ color: theme.node.muted }} htmlFor={`processing-lut-${node.id}`}>LUT</label>
                         <Select value={selection} onValueChange={(value) => { setSelection(value); setUploadError(undefined); setCompareOriginal(false); }}>
                             <SelectTrigger id={`processing-lut-${node.id}`} size="sm" aria-label="LUT" className="h-8 w-full border text-xs" style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}>
                                 <SelectValue placeholder="Select LUT" />
@@ -704,19 +704,19 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                         <button
                             type="button"
                             disabled={uploading}
-                            className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                            className="fd-focus-visible inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                             style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                             onClick={() => fileInputRef.current?.click()}
                         >
-                            {uploading ? <LoaderCircle className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+                            {uploading ? <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" /> : <Upload className="size-3.5" />}
                             {uploading ? "Importing…" : "Upload .cube"}
                         </button>
                         {inlineError ? <div className="text-[11px] leading-4" style={{ color: theme.status.error }}>{inlineError}</div> : null}
                     </div>
                     <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                        <div className="fd-micro flex items-center justify-between" style={{ color: theme.node.muted }}>
                             <label htmlFor={`processing-mix-${node.id}`}>Mix</label>
-                            <span className="tabular-nums opacity-80">{mixPercent}%</span>
+                            <span className="fd-nums">{mixPercent}%</span>
                         </div>
                         <input
                             id={`processing-mix-${node.id}`}
@@ -733,7 +733,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                     </div>
                     <button
                         type="button"
-                        className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                        className="fd-focus-visible inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                         style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                         aria-pressed={compareOriginal}
                         disabled={!source || !hasPreview}
@@ -746,17 +746,17 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                             type="button"
                             aria-label="Apply"
                             disabled={!canApply}
-                            className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                            className="fd-focus-visible inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }}
                             onClick={onApply}
                         >
-                            {status === "loading" ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+                            {status === "loading" ? <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" /> : null}
                             Apply
                         </button>
                         <button
                             type="button"
                             aria-label="Reset"
-                            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02]"
+                            className="fd-focus-visible inline-flex h-8 items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 motion-reduce:transition-none"
                             style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                             onClick={onReset}
                         >
@@ -766,7 +766,7 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                     {hasOutput ? (
                         <button
                             type="button"
-                            className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02]"
+                            className="fd-focus-visible inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 motion-reduce:transition-none"
                             style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                             onClick={onCreateImageNode}
                         >
@@ -775,15 +775,15 @@ function ProcessingPanelImpl({ ctx }: CanvasNodePanelProps) {
                     ) : null}
                     <div className="min-h-[18px] text-[11px] leading-4">
                         {status === "loading" ? (
-                            <span className="inline-flex items-center gap-1.5 opacity-75"><LoaderCircle className="size-3 animate-spin" />Processing…</span>
+                            <span className="inline-flex items-center gap-1.5" style={{ color: theme.node.muted }}><LoaderCircle className="size-3 animate-spin motion-reduce:animate-none" />Processing…</span>
                         ) : status === "error" ? (
                             <span className="inline-flex items-start gap-1.5" style={{ color: theme.status.error }}><RefreshCw className="mt-0.5 size-3 shrink-0" />{node.metadata?.errorDetails || "Image processing failed"}</span>
                         ) : status === "success" && hasOutput ? (
-                            <span className="opacity-70">
+                            <span className="fd-nums" style={{ color: theme.node.muted }}>
                                 Applied{node.metadata?.naturalWidth && node.metadata?.naturalHeight ? ` · ${node.metadata.naturalWidth} × ${node.metadata.naturalHeight}` : ""}{node.metadata?.bytes ? ` · ${formatBytes(node.metadata.bytes)}` : ""}
                             </span>
                         ) : (
-                            <span className="opacity-45">Adjust or choose a LUT, then apply</span>
+                            <span style={{ color: theme.node.muted }}>Adjust or choose a LUT, then apply</span>
                         )}
                     </div>
                 </div>

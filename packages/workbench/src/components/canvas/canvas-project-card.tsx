@@ -57,14 +57,14 @@ export function CanvasProjectCard({ project }: { project: CanvasProject }) {
     };
 
     return (
-        <article className="group flex min-h-44 cursor-pointer flex-col justify-between rounded-2xl border border-border bg-card p-5 transition hover:bg-muted" onClick={() => !editing && open()}>
+        <article className={`group flex min-h-48 cursor-pointer flex-col justify-between border border-border bg-surface p-5 transition-[border-color,background-color] duration-200 ease-[var(--ease-terminal)] hover:border-border-strong hover:bg-surface-2${selected ? " border-border-strong bg-surface-2" : ""}`} onClick={() => !editing && open()}>
             <div className="flex items-start gap-3">
                 <input
                     type="checkbox"
                     checked={selected}
                     onClick={(event) => event.stopPropagation()}
                     onChange={(event) => toggleSelected(project.id, event.target.checked)}
-                    className="mt-1 size-4 accent-primary"
+                    className="mt-1 size-4 cursor-pointer accent-(--fd-highlight)"
                     aria-label={`Select ${project.title}`}
                 />
                 {editing ? (
@@ -87,35 +87,35 @@ export function CanvasProjectCard({ project }: { project: CanvasProject }) {
                 ) : (
                     <button
                         type="button"
-                        className="min-w-0 cursor-pointer rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                        className="min-w-0 cursor-pointer text-left focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)"
                         onClick={(event) => {
                             event.stopPropagation();
                             open();
                         }}
                     >
-                        <h2 className="truncate text-xl font-semibold">{project.title}</h2>
-                        <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                        <h2 className="fd-display truncate text-2xl leading-tight text-foreground">{project.title}</h2>
+                        <p className={`mt-2 fd-nums text-xs leading-5 ${deletionStatus === "error" ? "text-error" : "text-muted-foreground"}`}>
                             {deletionStatus === "pending" ? "Deleting canvas…" : deletionStatus === "error" ? "Delete incomplete, please retry" : `${project.nodes.length} nodes · ${project.connections.length} connections`}
                         </p>
                     </button>
                 )}
             </div>
             <div className="mt-8 flex items-end justify-between gap-3">
-                <p className="text-xs text-muted-foreground">{`Updated ${new Date(project.updatedAt).toLocaleString("en-US", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })}`}</p>
-                <div className="flex items-center gap-1" onClick={(event) => event.stopPropagation()}>
+                <p className="fd-nums font-mono text-[11px] text-muted-foreground">{`Updated ${new Date(project.updatedAt).toLocaleString("en-US", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })}`}</p>
+                <div className="flex items-center gap-0.5" onClick={(event) => event.stopPropagation()}>
                     {editing ? (
                         <>
-                            <Button variant="ghost" size="icon-xs" className="canvas-project-card-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" onClick={saveTitle} aria-label="Save name"><Check className="size-4" /></Button>
-                            <Button variant="ghost" size="icon-xs" className="canvas-project-card-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" onClick={cancelTitleEditing} aria-label="Cancel rename"><X className="size-4" /></Button>
+                            <Button variant="ghost" size="icon-sm" onClick={saveTitle} aria-label="Save name"><Check className="size-4" /></Button>
+                            <Button variant="ghost" size="icon-sm" onClick={cancelTitleEditing} aria-label="Cancel rename"><X className="size-4" /></Button>
                         </>
                     ) : (
                         <>
-                            <Button variant="ghost" size="icon-xs" className="canvas-project-card-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" disabled={Boolean(deletionStatus)} onClick={() => void exportProjects([project], project.title || "Infinite Canvas")} aria-label={`Export ${title}`}><Download className="size-4" /></Button>
-                            <Button variant="ghost" size="icon-xs" className="canvas-project-card-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" disabled={Boolean(deletionStatus) || creating} aria-busy={creating} onClick={() => void duplicateProject(project)} aria-label={`Duplicate ${title}`}>
+                            <Button variant="ghost" size="icon-sm" disabled={Boolean(deletionStatus)} onClick={() => void exportProjects([project], project.title || "Infinite Canvas")} aria-label={`Export ${title}`}><Download className="size-4" /></Button>
+                            <Button variant="ghost" size="icon-sm" disabled={Boolean(deletionStatus) || creating} aria-busy={creating} onClick={() => void duplicateProject(project)} aria-label={`Duplicate ${title}`}>
                                 {creating ? <LoaderCircle className="size-4 animate-spin" /> : <CopyPlus className="size-4" />}
                             </Button>
-                            <Button variant="ghost" size="icon-xs" className="canvas-project-card-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" disabled={Boolean(deletionStatus)} onClick={beginTitleEditing} aria-label={`Rename ${title}`}><Pencil className="size-4" /></Button>
-                            <Button variant="ghost" size="icon-xs" className="canvas-project-card-action focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" disabled={deletionStatus === "pending"} aria-busy={deletionStatus === "pending"} onClick={() => setDeleteIds([project.id])} aria-label={deletionStatus === "error" ? `Retry delete ${title}` : `Delete ${title}`}>
+                            <Button variant="ghost" size="icon-sm" disabled={Boolean(deletionStatus)} onClick={beginTitleEditing} aria-label={`Rename ${title}`}><Pencil className="size-4" /></Button>
+                            <Button variant="ghost" size="icon-sm" disabled={deletionStatus === "pending"} aria-busy={deletionStatus === "pending"} onClick={() => setDeleteIds([project.id])} aria-label={deletionStatus === "error" ? `Retry delete ${title}` : `Delete ${title}`}>
                                 {deletionStatus === "pending" ? <LoaderCircle className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
                             </Button>
                         </>

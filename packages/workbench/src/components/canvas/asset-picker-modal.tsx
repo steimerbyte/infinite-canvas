@@ -83,21 +83,21 @@ function PickerCard({ asset, onPick, actionLabel }: { asset: Asset; onPick: Pick
     return (
         <button
             type="button"
-            className="group relative cursor-pointer overflow-hidden rounded-lg border border-stone-200 bg-white text-left transition hover:border-stone-400 hover:shadow-md dark:border-stone-700 dark:bg-stone-900 dark:hover:border-stone-500"
+            className="group relative cursor-pointer overflow-hidden rounded-none border border-border bg-surface text-left transition-colors duration-200 ease-[var(--ease-terminal)] hover:border-border-strong focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)"
             onClick={() => void onPick(asset)}
         >
             {cover && cover !== failed ? (
                 <img src={cover} alt={title} onError={() => setFailed(cover)} className="aspect-[4/3] w-full object-cover" />
             ) : (
-                <div className="flex aspect-[4/3] items-center justify-center bg-stone-100 p-3 text-center text-xs leading-5 text-stone-500 dark:bg-stone-800 dark:text-stone-400">{kind === "audio" ? <Music2 aria-hidden className="size-6" /> : title}</div>
+                <div className="flex aspect-[4/3] items-center justify-center bg-surface-2 p-3 text-center text-xs leading-5 text-muted-foreground">{kind === "audio" ? <Music2 aria-hidden className="size-6" /> : title}</div>
             )}
             <div className="p-2.5">
                 <div className="flex items-center justify-between gap-2">
-                    <span className="line-clamp-1 text-xs font-medium text-stone-800 dark:text-stone-200">{title}</span>
-                    <span className="shrink-0 rounded border border-border bg-muted px-1.5 text-[10px]">{assetKindLabels[kind]}</span>
+                    <span className="line-clamp-1 text-xs font-medium text-foreground">{title}</span>
+                    <span className="shrink-0 border border-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.6px] text-label">{assetKindLabels[kind]}</span>
                 </div>
             </div>
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stone-950/0 text-sm font-medium text-white opacity-0 transition group-hover:bg-stone-950/55 group-hover:opacity-100">{actionLabel ?? "Insert"}</div>
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center border-t border-border bg-popover/90 text-sm font-medium text-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">{actionLabel ?? "Insert"}</div>
         </button>
     );
 }
@@ -176,12 +176,12 @@ function MyAssetsTab({ onInsert, acceptKinds, actionLabel }: { onInsert: PickAss
             <div className="flex flex-wrap items-center gap-2">
                 <label className="relative flex w-56 max-w-full items-center">
                     <Search aria-hidden className="pointer-events-none absolute left-2 size-3.5 text-muted-foreground" />
-                    <Input aria-label="Search assets" className="h-7 pl-7 pr-7 text-sm" placeholder="Search assets" value={keyword} onChange={(event) => { setPage(1); setKeyword(event.target.value); }} />
-                    {keyword && <button type="button" aria-label="Clear search" className="absolute right-1.5 p-0.5 text-muted-foreground" onClick={(event) => { setPage(1); setKeyword(""); event.currentTarget.parentElement?.querySelector("input")?.focus(); }}><X className="size-3.5" /></button>}
+                    <Input aria-label="Search assets" className="h-8 pl-8 pr-8 text-sm" placeholder="Search assets" value={keyword} onChange={(event) => { setPage(1); setKeyword(event.target.value); }} />
+                    {keyword && <button type="button" aria-label="Clear search" className="absolute right-1.5 rounded-none p-0.5 text-muted-foreground transition-colors duration-200 ease-[var(--ease-terminal)] hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)" onClick={(event) => { setPage(1); setKeyword(""); event.currentTarget.parentElement?.querySelector("input")?.focus(); }}><X className="size-3.5" /></button>}
                 </label>
                 <div className="flex gap-1.5">
                     {kindOptions.map((option) => (
-                        <button type="button" key={option} aria-pressed={kindFilter === option} className={cn("prompt-filter-tag", kindFilter === option && "is-active")}
+                        <button type="button" key={option} aria-pressed={kindFilter === option} className={cn("inline-flex h-7 shrink-0 items-center rounded-none border px-2 font-mono text-[10px] uppercase tracking-[0.6px] transition-colors duration-200 ease-[var(--ease-terminal)] focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)", kindFilter === option ? "border-highlight-border bg-highlight-soft text-highlight" : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground")}
                             onClick={() => { setPage(1); setKindFilter(option); }}>
                             {option === "all" ? "All" : assetKindLabels[option]}
                         </button>
@@ -189,17 +189,17 @@ function MyAssetsTab({ onInsert, acceptKinds, actionLabel }: { onInsert: PickAss
                 </div>
             </div>
 
-            {folder !== allAssetsFolderId ? <div className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
-                <button type="button" className="cursor-pointer hover:text-foreground" onClick={() => { setFolder(allAssetsFolderId); setKeyword(""); setPage(1); }}>All assets</button>
+            {folder !== allAssetsFolderId ? <div className="flex flex-wrap items-center gap-1 font-mono text-[11px] text-muted-foreground">
+                <button type="button" className="cursor-pointer rounded-none transition-colors duration-200 ease-[var(--ease-terminal)] hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)" onClick={() => { setFolder(allAssetsFolderId); setKeyword(""); setPage(1); }}>All assets</button>
                 {breadcrumb.map((item) => <span key={item.id} className="flex min-w-0 items-center gap-1">
-                    <span aria-hidden>/</span>
-                    <button type="button" aria-current={item.id === folder ? "page" : undefined} className="max-w-40 cursor-pointer truncate hover:text-foreground" onClick={() => openFolder(item.id)}>{item.name}</button>
+                    <span aria-hidden className="text-faint">/</span>
+                    <button type="button" aria-current={item.id === folder ? "page" : undefined} className="max-w-40 cursor-pointer truncate rounded-none transition-colors duration-200 ease-[var(--ease-terminal)] hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)" onClick={() => openFolder(item.id)}>{item.name}</button>
                 </span>)}
             </div> : null}
 
             {loadError ? (
                 <div role="alert" className="flex flex-col items-center gap-2 py-10 text-center text-sm">
-                    <CircleAlert aria-hidden className="size-5 text-destructive" />
+                    <CircleAlert aria-hidden className="size-5 text-error" />
                     <p className="font-medium text-foreground">Could not load assets</p>
                     <p className="max-w-md text-muted-foreground">{loadError}</p>
                     <Button type="button" variant="outline" size="sm" aria-busy={retrying} disabled={retrying} onClick={() => void retryLoad()}>
@@ -214,13 +214,13 @@ function MyAssetsTab({ onInsert, acceptKinds, actionLabel }: { onInsert: PickAss
                 </div>
             ) : <>
                 {visibleFolders.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {visibleFolders.map((item) => <button type="button" key={item.id} className="flex min-h-[132px] min-w-0 flex-col justify-between rounded-xl border border-border bg-card p-3.5 text-left transition hover:border-foreground/30 hover:bg-muted/40" onClick={() => openFolder(item.id)}>
+                    {visibleFolders.map((item) => <button type="button" key={item.id} className="flex min-h-[132px] min-w-0 flex-col justify-between rounded-none border border-border bg-surface p-3.5 text-left transition-colors duration-200 ease-[var(--ease-terminal)] hover:border-border-strong hover:bg-surface-2 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)" onClick={() => openFolder(item.id)}>
                         <span className="flex min-w-0 items-start justify-between gap-2">
-                            <span className="line-clamp-1 text-sm font-medium">{item.name}</span>
+                            <span className="line-clamp-1 text-sm font-medium text-foreground">{item.name}</span>
                             <ChevronRight aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                         </span>
                         <Folder aria-hidden className="my-2 size-9 self-center text-muted-foreground" strokeWidth={1.4} />
-                        <span className="text-xs text-muted-foreground">{counts.get(item.id) ?? 0} items</span>
+                        <span className="font-mono text-[11px] fd-nums text-muted-foreground">{counts.get(item.id) ?? 0} items</span>
                     </button>)}
                 </div> : null}
 

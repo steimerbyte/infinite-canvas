@@ -94,7 +94,7 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
         // The highlight layer covers the textarea when showOverlay is active, so keep the textarea above it to preserve the native caret.
         ...(showOverlay ? { position: "relative", zIndex: 1, background: "transparent", backgroundColor: "transparent" } : {}),
     } as CSSProperties;
-    const menu = mention && candidates.length && textareaRef.current ? <MentionMenu textarea={textareaRef.current} caretIndex={mention.start} references={candidates} activeIndex={Math.min(activeIndex, candidates.length - 1)} theme={theme} onSelect={insertReference} /> : null;
+    const menu = mention && candidates.length && textareaRef.current ? <MentionMenu textarea={textareaRef.current} caretIndex={mention.start} references={candidates} activeIndex={Math.min(activeIndex, candidates.length - 1)} onSelect={insertReference} /> : null;
 
     return (
         <div className={`relative h-full w-full ${containerClassName || ""}`}>
@@ -196,14 +196,14 @@ export const CanvasResourceMentionTextarea = forwardRef<HTMLTextAreaElement, Pro
 });
 
 function MentionHighlightText({ value, labels, placeholder }: { value: string; labels: string[]; placeholder: boolean }) {
-    if (placeholder) return <span className="opacity-45">{value}</span>;
+    if (placeholder) return <span className="text-muted-foreground">{value}</span>;
     if (!labels.length) return <>{value}</>;
     const pattern = new RegExp(`(${labels.map(escapeRegExp).join("|")})`, "g");
     return (
         <>
             {value.split(pattern).map((part, index) =>
                 labels.includes(part) ? (
-                    <span key={`${part}-${index}`} className="rounded-md bg-[#2f80ff]/16 px-1 py-0.5 font-medium text-[#2f80ff] ring-1 ring-[#2f80ff]/24">
+                    <span key={`${part}-${index}`} className="rounded-none bg-highlight-soft px-1 py-0.5 font-medium text-highlight ring-1 ring-highlight-border">
                         {part}
                     </span>
                 ) : (
@@ -214,7 +214,7 @@ function MentionHighlightText({ value, labels, placeholder }: { value: string; l
     );
 }
 
-function MentionMenu({ textarea, caretIndex, references, activeIndex, theme, onSelect }: { textarea: HTMLTextAreaElement; caretIndex: number; references: CanvasResourceReference[]; activeIndex: number; theme: (typeof canvasThemes)[keyof typeof canvasThemes]; onSelect: (reference: CanvasResourceReference) => void }) {
+function MentionMenu({ textarea, caretIndex, references, activeIndex, onSelect }: { textarea: HTMLTextAreaElement; caretIndex: number; references: CanvasResourceReference[]; activeIndex: number; onSelect: (reference: CanvasResourceReference) => void }) {
     const selectedRef = useRef(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const [menuHeight, setMenuHeight] = useState(0);
@@ -255,14 +255,13 @@ function MentionMenu({ textarea, caretIndex, references, activeIndex, theme, onS
             data-canvas-resource-mention-menu="true"
             data-canvas-no-zoom
             data-canvas-shortcuts-ignore
-            className="z-[120] overflow-y-auto rounded-xl border p-1 shadow-2xl backdrop-blur-md"
+            className="z-[120] overflow-y-auto rounded-none border border-border bg-popover p-1 text-popover-foreground shadow-popup"
             style={{
                 position: dialog ? "absolute" : "fixed",
                 left: dialog ? left - boundary.left - dialog.clientLeft + dialog.scrollLeft : left,
                 top: dialog ? top - boundary.top - dialog.clientTop + dialog.scrollTop : top,
                 width: menuWidth,
                 maxHeight: `min(14rem, ${Math.max(0, boundary.bottom - boundary.top - 16)}px)`,
-                background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text,
             }}
             onPointerDown={stopCanvasInteraction}
             onMouseDown={stopCanvasInteraction}
@@ -272,8 +271,7 @@ function MentionMenu({ textarea, caretIndex, references, activeIndex, theme, onS
                 <button
                     key={reference.id}
                     type="button"
-                    className="flex w-full min-w-0 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs transition"
-                    style={{ background: index === activeIndex ? theme.toolbar.activeBg : "transparent", color: index === activeIndex ? theme.toolbar.activeText : theme.node.text }}
+                    className={`flex w-full min-w-0 items-center gap-2 rounded-none px-2 py-1.5 text-left text-xs transition-colors duration-200 ease-[var(--ease-terminal)] ${index === activeIndex ? "bg-highlight-soft text-highlight" : "text-popover-foreground hover:bg-(--fd-hover)"}`}
                     onPointerDown={(event) => {
                         event.preventDefault();
                         event.stopPropagation();
@@ -288,7 +286,7 @@ function MentionMenu({ textarea, caretIndex, references, activeIndex, theme, onS
                     <ReferencePreview reference={reference} />
                     <span className="min-w-0 flex-1">
                         <span className="block font-medium">{reference.label}</span>
-                        <span className="block truncate opacity-65">{reference.text || reference.title}</span>
+                        <span className="block truncate opacity-70">{reference.text || reference.title}</span>
                     </span>
                 </button>
             ))}
@@ -302,10 +300,10 @@ function ReferencePreview({ reference }: { reference: CanvasResourceReference })
     const [failed, setFailed] = useState<string>();
     useEffect(() => { if (reference.kind === "image") void loadImagePreview(reference.storageKey); }, [reference.kind, reference.storageKey]);
     const preview = reference.kind === "image" ? previewUrlFor(reference.storageKey) : undefined;
-    if (preview && preview !== failed) return <img src={preview} alt="" onError={() => setFailed(preview)} className="size-9 rounded-md object-cover" />;
+    if (preview && preview !== failed) return <img src={preview} alt="" onError={() => setFailed(preview)} className="size-9 rounded-none border border-border object-cover" />;
     const Icon = reference.kind === "audio" ? Music2 : reference.kind === "video" ? Video : reference.kind === "image" ? ImageIcon : FileText;
     return (
-        <span className="grid size-9 shrink-0 place-items-center rounded-md bg-black/10">
+        <span className="grid size-9 shrink-0 place-items-center rounded-none bg-surface-2 text-muted-foreground">
             <Icon className="size-4" />
         </span>
     );

@@ -89,11 +89,11 @@ export function TagsContent({ ctx }: CanvasNodeContentProps) {
     const stopPropagation = (event: { stopPropagation(): void }) => event.stopPropagation();
 
     return (
-        <div className="relative flex h-full w-full flex-col gap-1.5 rounded-[inherit] p-3" data-tags-node="">
+        <div className="relative flex h-full w-full flex-col gap-1.5 rounded-none p-3" data-tags-node="">
             <div
                 data-canvas-no-zoom
                 data-tags-field=""
-                className="flex min-h-[56px] flex-1 items-stretch gap-2 rounded-xl border px-3 py-2"
+                className="flex min-h-[56px] flex-1 items-stretch gap-2 rounded-none border px-3 py-2"
                 style={{ background: theme.node.panel, borderColor: theme.node.stroke }}
                 onWheel={stopPropagation}
             >
@@ -119,7 +119,7 @@ export function TagsContent({ ctx }: CanvasNodeContentProps) {
                     aria-label="Copy tags"
                     title={hasContent ? "Copy tags" : "No tags to copy"}
                     disabled={!hasContent}
-                    className="shrink-0 self-start rounded-md p-1.5 transition hover:bg-black/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-35 dark:hover:bg-white/10"
+                    className="fd-focus-visible shrink-0 self-start rounded-none p-1.5 transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) disabled:pointer-events-none disabled:opacity-35 motion-reduce:transition-none"
                     style={{ color: theme.node.muted }}
                     onMouseDown={stopPropagation}
                     onPointerDown={stopPropagation}
@@ -154,7 +154,7 @@ export function TagsContent({ ctx }: CanvasNodeContentProps) {
                     aria-label={hasContent ? "Regenerate tags" : "Generate tags"}
                     title={!hasImage ? "Connect an image to generate tags" : loading ? "Generating tags" : hasContent ? "Regenerate tags" : "Generate tags"}
                     disabled={loading || !hasImage}
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-40"
+                    className="fd-focus-visible inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border px-2.5 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                     style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }}
                     onMouseDown={stopPropagation}
                     onPointerDown={stopPropagation}
@@ -169,7 +169,7 @@ export function TagsContent({ ctx }: CanvasNodeContentProps) {
                         data-tags-stop=""
                         aria-label="Stop generating"
                         title="Stop generating"
-                        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current"
+                        className="fd-focus-visible inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border px-2.5 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
                         style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.status.error }}
                         onMouseDown={stopPropagation}
                         onPointerDown={stopPropagation}
@@ -182,7 +182,7 @@ export function TagsContent({ ctx }: CanvasNodeContentProps) {
                 <div data-tags-status="" className="min-w-[84px] flex-1 text-right text-[11px] leading-4" aria-live="polite">
                     {loading ? (
                         <span role="status" className="inline-flex items-center gap-1" style={{ color: theme.node.muted }}>
-                            <LoaderCircle className="size-3 animate-spin" />
+                            <LoaderCircle className="size-3 animate-spin motion-reduce:animate-none" />
                             Generating tags…
                         </span>
                     ) : errorText ? (

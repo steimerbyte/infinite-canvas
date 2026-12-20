@@ -94,7 +94,7 @@ function NodePanel({ node, definition, record, host, theme, onImageSettingsOpenC
     // The built-in prompt panel starts project-level commands (including long-running node generation) that must outlive closing the panel.
     const ctx = buildNodeContext({ ...host, closePanel: record.close }, node, theme, host.canvas.getSnapshot().viewport.k, false, Panel ? binding : canvasBinding(host.canvas));
     if (Panel && definition.panelPresentation === "fullscreen") return <Dialog.Root open>
-        <Dialog.Portal><Dialog.Content aria-modal="true" aria-describedby={undefined} data-canvas-shortcuts-ignore data-canvas-no-zoom className="fixed inset-0 z-[var(--z-dialog)] bg-background text-foreground outline-none"
+        <Dialog.Portal><Dialog.Content aria-modal="true" aria-describedby={undefined} data-canvas-shortcuts-ignore data-canvas-no-zoom className="fixed inset-0 z-[var(--z-dialog)] bg-page text-foreground outline-none"
             onOpenAutoFocus={() => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
             onCloseAutoFocus={event => { event.preventDefault(); if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }); }}
             onPointerDown={event => event.stopPropagation()} onPointerUp={event => event.stopPropagation()} onMouseDown={event => event.stopPropagation()}

@@ -109,8 +109,8 @@ export function Minimap({ nodes, viewport, viewportSize, onViewportChange }: { n
             tabIndex={0}
             onKeyDown={handleKeyDown}
             data-canvas-minimap
-            className="pointer-events-auto relative max-w-full overflow-hidden rounded-lg border shadow-2xl backdrop-blur-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-            style={{ width, height, background: theme.toolbar.panel, borderColor: theme.toolbar.border, outlineColor: theme.node.activeStroke }}
+            className="pointer-events-auto relative max-w-full overflow-hidden rounded-none border border-border bg-popover text-popover-foreground shadow-popup focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)"
+            style={{ width, height }}
         >
             <div
                 ref={containerRef}
@@ -134,7 +134,7 @@ export function Minimap({ nodes, viewport, viewportSize, onViewportChange }: { n
                     return (
                         <div
                             key={node.id}
-                            className="absolute rounded-[1px]"
+                            className="absolute"
                             style={{
                                 left: pos.x,
                                 top: pos.y,

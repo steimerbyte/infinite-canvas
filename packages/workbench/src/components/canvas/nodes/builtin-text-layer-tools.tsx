@@ -19,7 +19,7 @@ import { nodeDeleteTool, nodeInfoTool, registerBuiltinToolGroup } from "./builti
 
 function RenderTextLayerIcon({ nodeId }: { nodeId: string }) {
     const state = useSyncExternalStore(subscribeTextLayerRender, () => getTextLayerRenderState(nodeId), () => getTextLayerRenderState(nodeId));
-    return state.status === "loading" ? <LoaderCircle className="size-4 animate-spin" /> : <ImagePlus className="size-4" />;
+    return state.status === "loading" ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : <ImagePlus className="size-4" />;
 }
 
 export function registerBuiltinTextLayerTools() {

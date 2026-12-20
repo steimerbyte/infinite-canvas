@@ -3,7 +3,7 @@ import { ArrowUpRight, Circle, Download, Eraser, Image as ImageIcon, LoaderCircl
 import { SKETCH_COLOR_HEX, type SketchColor, type SketchSize, type SketchTool } from "@infinite-canvas/shared/canvas/sketch/schema";
 import type { CanvasTheme as WorkbenchCanvasTheme } from "@workbench/lib/canvas-theme";
 
-const buttonClass = "inline-flex h-7 shrink-0 items-center justify-center rounded-lg bg-transparent p-0 transition-colors hover:bg-black/5 hover:text-(--sketch-node-text) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-30 dark:hover:bg-white/10";
+const buttonClass = "fd-focus-visible inline-flex h-7 shrink-0 items-center justify-center rounded-none bg-transparent p-0 transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) hover:text-(--sketch-node-text) disabled:pointer-events-none disabled:opacity-30 motion-reduce:transition-none";
 
 const stopPropagation = (event: { stopPropagation(): void }) => event.stopPropagation();
 
@@ -86,10 +86,10 @@ function SwatchButton({ theme, color, label, pressed, onClick }: {
             onClick={(event) => { event.stopPropagation(); onClick(); }}
         >
             <span
-                className="block size-[13px] rounded-full"
-                style={{ background: SKETCH_COLOR_HEX[color], boxShadow: color === "white" ? "inset 0 0 0 1px #d6d3ca" : undefined }}
+                className="block size-[13px] rounded-none"
+                style={{ background: SKETCH_COLOR_HEX[color], boxShadow: color === "white" ? "inset 0 0 0 1px var(--fd-border-strong)" : undefined }}
             />
-            {pressed ? <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-full" style={{ boxShadow: `inset 0 0 0 1.5px ${theme.node.text}` }} /> : null}
+            {pressed ? <span aria-hidden="true" className="pointer-events-none absolute inset-[3px] rounded-none" style={{ boxShadow: `inset 0 0 0 1px ${theme.node.text}` }} /> : null}
         </button>
     );
 }
@@ -134,7 +134,7 @@ export function SketchToolbar({
             <ToolGroup label="Stroke width">
                 {STROKE_OPTIONS.map((option) => (
                     <ToolbarButton key={option.size} theme={theme} label={option.label} pressed={size === option.size} widthClass="w-6" onClick={() => onSize(option.size)}>
-                        <span className="block rounded-full bg-current" style={{ width: option.dab, height: option.dab }} />
+                        <span className="block rounded-none bg-current" style={{ width: option.dab, height: option.dab }} />
                     </ToolbarButton>
                 ))}
             </ToolGroup>
@@ -154,7 +154,7 @@ export function SketchToolbar({
             <ToolGroup label="Reference and export">
                 <ToolbarButton theme={theme} label="Reference image" pressed={hasUnderlay} onClick={onReference}><ImageIcon size={15} /></ToolbarButton>
                 <ToolbarButton theme={theme} label="Export PNG or SVG" disabled={!canExport || exporting} onClick={onExport}>
-                    {exporting ? <LoaderCircle className="animate-spin" size={15} /> : <Download size={15} />}
+                    {exporting ? <LoaderCircle className="animate-spin motion-reduce:animate-none" size={15} /> : <Download size={15} />}
                 </ToolbarButton>
             </ToolGroup>
         </div>

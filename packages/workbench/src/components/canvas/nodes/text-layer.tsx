@@ -191,7 +191,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
 
     if (!source) return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 px-4 text-center" style={{ color: theme.node.placeholder }} data-text-layer-empty="">
-            <div className="flex size-12 items-center justify-center rounded-2xl" style={{ background: theme.toolbar.activeBg }}>
+            <div className="flex size-12 items-center justify-center rounded-none border" style={{ background: theme.toolbar.activeBg, borderColor: theme.toolbar.border }}>
                 <Type className="size-5 opacity-40" />
             </div>
             <span className="text-[11px] font-medium opacity-75">Connect an image node</span>
@@ -216,7 +216,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
             onClick={retryPreview}
             onMouseDown={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
-            className="pointer-events-auto inline-flex h-7 items-center justify-center gap-1 rounded-full border px-2.5 text-[10px] font-medium"
+            className="fd-focus-visible fd-micro pointer-events-auto inline-flex h-7 items-center justify-center gap-1 rounded-none border px-2.5"
             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
         >
             <RotateCcw className="size-3" />Retry image
@@ -239,7 +239,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
                         className="pointer-events-none absolute size-px opacity-0"
                     />
                 ) : null}
-                {preview.failed ? previewRetryButton : <LoaderCircle className="size-5 animate-spin opacity-50" />}
+                {preview.failed ? previewRetryButton : <LoaderCircle className="size-5 animate-spin opacity-50 motion-reduce:animate-none" />}
             </div>
         );
     }
@@ -356,7 +356,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
     } : undefined;
 
     return (
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit] p-1.5" data-text-layer-node="">
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-none p-1.5" data-text-layer-node="">
             <div
                 ref={stageRef}
                 className="relative select-none"
@@ -375,7 +375,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
                     setDraft(null);
                 }}
             >
-                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-none">
                     {shownSrc ? (
                         <OrientedImage
                             key={imageKey}
@@ -415,7 +415,7 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
                         onPointerDown={startResize}
                         onMouseDown={(event) => event.stopPropagation()}
                         onClick={(event) => event.stopPropagation()}
-                        className="absolute z-10 inline-flex size-[18px] -translate-x-1/2 -translate-y-1/2 cursor-nwse-resize items-center justify-center rounded-full border shadow"
+                        className="fd-focus-visible absolute z-10 inline-flex size-[18px] -translate-x-1/2 -translate-y-1/2 cursor-nwse-resize items-center justify-center rounded-none border"
                         style={{ left: handle.left, top: handle.top, background: theme.toolbar.panel, borderColor: theme.node.activeStroke, color: theme.node.text, touchAction: "none" }}
                     >
                         <Maximize2 className="size-2.5" />
@@ -423,13 +423,13 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
                 ) : null}
                 {liveLayer.text.trim() && !fontReady ? (
                     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                        <LoaderCircle className="size-5 animate-spin opacity-70" />
+                        <LoaderCircle className="size-5 animate-spin opacity-70 motion-reduce:animate-none" />
                     </div>
                 ) : null}
             </div>
             {!liveLayer.text.trim() ? (
                 <div
-                    className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-medium backdrop-blur"
+                    className="fd-micro pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-none border px-2.5 py-1"
                     data-text-layer-hint=""
                     style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                 >
@@ -438,11 +438,11 @@ function TextLayerContentImpl({ ctx }: CanvasNodeContentProps) {
             ) : null}
             {renderState.status === "loading" ? (
                 <div
-                    className="pointer-events-none absolute right-2 top-2 z-20 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[10px] font-medium backdrop-blur"
+                    className="fd-micro pointer-events-none absolute right-2 top-2 z-20 inline-flex items-center gap-1 rounded-none border px-2 py-1"
                     data-text-layer-rendering=""
                     style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                 >
-                    <LoaderCircle className="size-3 animate-spin" />Rendering…
+                    <LoaderCircle className="size-3 animate-spin motion-reduce:animate-none" />Rendering…
                 </div>
             ) : null}
         </div>
@@ -503,7 +503,7 @@ function TextLayerNumberField({ field, dataAttributes, formatValue = formatPerce
             : { "data-text-layer-size": "" });
     return (
         <div className="space-y-1">
-            <label htmlFor={id} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">{label}</label>
+            <label htmlFor={id} className="fd-micro block" style={{ color: theme.node.muted }}>{label}</label>
             <input
                 {...dataAttribute}
                 id={id}
@@ -512,7 +512,7 @@ function TextLayerNumberField({ field, dataAttributes, formatValue = formatPerce
                 autoComplete="off"
                 aria-label={ariaLabel}
                 value={focused ? draft ?? "" : formatValue(value)}
-                className="h-8 w-full rounded-lg border px-2 text-right text-xs tabular-nums outline-none"
+                className="fd-nums h-8 w-full rounded-none border px-2 text-right text-xs outline-none"
                 style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                 onFocus={() => {
                     dirtyRef.current = false;
@@ -620,7 +620,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
         <div
             data-canvas-no-zoom
             data-text-layer-panel=""
-            className="rounded-2xl border p-3 shadow-2xl backdrop-blur"
+            className="rounded-none border p-3"
             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
             onMouseDown={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
@@ -629,7 +629,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
             <div className="grid grid-cols-[minmax(0,1fr)_264px] gap-3">
                 <div className="min-w-0 space-y-2.5">
                     <div className="space-y-1">
-                        <label htmlFor={textId} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Text</label>
+                        <label htmlFor={textId} className="fd-micro block" style={{ color: theme.node.muted }}>Text</label>
                         <Textarea
                             id={textId}
                             value={layer.text}
@@ -644,7 +644,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                 </div>
                 <div className="min-w-0 space-y-2">
                     <div className="space-y-1">
-                        <label htmlFor={weightId} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Weight</label>
+                        <label htmlFor={weightId} className="fd-micro block" style={{ color: theme.node.muted }}>Weight</label>
                         <Select value={String(nearestFontWeight(selectedFont, layer.fontWeight))} onValueChange={(value) => applyLayerChange({ fontWeight: Number(value) }, "weight")}>
                             <SelectTrigger id={weightId} size="sm" aria-label="Font weight" className="h-8 w-full border text-xs" style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}>
                                 <SelectValue />
@@ -691,9 +691,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                         <div className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                            <div className="fd-micro flex items-center justify-between" style={{ color: theme.node.muted }}>
                                 <label htmlFor={sizeId}>Size</label>
-                                <span className="tabular-nums opacity-80">{Math.round(layer.fontSize * 100)}%</span>
+                                <span className="fd-nums">{Math.round(layer.fontSize * 100)}%</span>
                             </div>
                             <input
                                 id={sizeId}
@@ -708,9 +708,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                             />
                         </div>
                         <div className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                            <div className="fd-micro flex items-center justify-between" style={{ color: theme.node.muted }}>
                                 <label htmlFor={lineHeightId}>Line height</label>
-                                <span className="tabular-nums opacity-80">{layer.lineHeight.toFixed(2)}×</span>
+                                <span className="fd-nums">{layer.lineHeight.toFixed(2)}×</span>
                             </div>
                             <input
                                 id={lineHeightId}
@@ -727,14 +727,14 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                     </div>
                     <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-3">
                         <div className="space-y-1">
-                            <label htmlFor={colorId} className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Color</label>
+                            <label htmlFor={colorId} className="fd-micro block" style={{ color: theme.node.muted }}>Color</label>
                             <div className="flex h-8 items-center gap-2">
                                 <input
                                     id={colorId}
                                     type="color"
                                     value={layer.color}
                                     aria-label="Text color"
-                                    className="h-7 w-9 cursor-pointer rounded-lg border bg-transparent p-0.5"
+                                    className="h-7 w-9 cursor-pointer rounded-none border bg-transparent p-0.5"
                                     style={{ borderColor: theme.toolbar.border }}
                                     onChange={(event) => applyLayerChange({ color: event.currentTarget.value }, "color")}
                                 />
@@ -742,9 +742,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                             </div>
                         </div>
                         <div className="space-y-1">
-                            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                            <div className="fd-micro flex items-center justify-between" style={{ color: theme.node.muted }}>
                                 <label htmlFor={opacityId}>Opacity</label>
-                                <span className="tabular-nums opacity-80">{Math.round(layer.opacity * 100)}%</span>
+                                <span className="fd-nums">{Math.round(layer.opacity * 100)}%</span>
                             </div>
                             <input
                                 id={opacityId}
@@ -759,9 +759,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                             />
                         </div>
                     </div>
-                    <div className="space-y-2 rounded-xl border p-2" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
+                    <div className="space-y-2 rounded-none border p-2" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
                         <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Shadow</span>
+                            <span className="fd-micro" style={{ color: theme.node.muted }}>Shadow</span>
                             <Switch
                                 size="sm"
                                 checked={layer.shadowEnabled}
@@ -777,7 +777,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                         <div
                                             key={index}
                                             data-text-layer-shadow-row=""
-                                            className="space-y-1.5 rounded-lg border p-1.5"
+                                            className="space-y-1.5 rounded-none border p-1.5"
                                             style={{ borderColor: theme.toolbar.border, background: theme.toolbar.panel }}
                                         >
                                             <div className="flex items-center gap-1.5">
@@ -787,7 +787,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                                     value={shadow.color}
                                                     aria-label={`Shadow ${index + 1} color`}
                                                     data-text-layer-shadow-color=""
-                                                    className="h-6 w-8 cursor-pointer rounded-md border bg-transparent p-0.5"
+                                                    className="h-6 w-8 cursor-pointer rounded-none border bg-transparent p-0.5"
                                                     style={{ borderColor: theme.toolbar.border }}
                                                     onChange={(event) => updateShadow(index, { color: event.currentTarget.value }, "color")}
                                                 />
@@ -798,7 +798,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                                     aria-label={`Remove shadow ${index + 1}`}
                                                     title={layer.shadows.length <= 1 ? "At least one shadow is required" : "Remove shadow"}
                                                     disabled={layer.shadows.length <= 1}
-                                                    className="inline-flex size-6 items-center justify-center rounded-full border transition disabled:pointer-events-none disabled:opacity-35"
+                                                    className="fd-focus-visible inline-flex size-6 items-center justify-center rounded-none border transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) disabled:pointer-events-none disabled:opacity-35 motion-reduce:transition-none"
                                                     style={{ borderColor: theme.toolbar.border, color: theme.node.text }}
                                                     onClick={() => removeShadow(index)}
                                                 >
@@ -806,9 +806,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                                 </button>
                                             </div>
                                             <div className="space-y-1">
-                                                <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                                                <div className="fd-micro flex items-center justify-between" style={{ color: theme.node.muted }}>
                                                     <label htmlFor={`${shadowId}-${index}-alpha`}>Alpha</label>
-                                                    <span className="tabular-nums opacity-80">{Math.round(shadow.alpha * 100)}%</span>
+                                                    <span className="fd-nums">{Math.round(shadow.alpha * 100)}%</span>
                                                 </div>
                                                 <input
                                                     id={`${shadowId}-${index}-alpha`}
@@ -869,7 +869,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                     data-text-layer-shadow-add=""
                                     disabled={layer.shadows.length >= TEXT_LAYER_SHADOWS_MAX}
                                     title={layer.shadows.length >= TEXT_LAYER_SHADOWS_MAX ? `Up to ${TEXT_LAYER_SHADOWS_MAX} shadows` : "Add shadow"}
-                                    className="inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                                    className="fd-focus-visible inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                                     style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                                     onClick={addShadow}
                                 >
@@ -880,8 +880,8 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                     </div>
                     <div className="flex items-center justify-between gap-2">
                         <div className="space-y-1">
-                            <span className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Align</span>
-                            <div className="inline-flex items-center gap-0.5 rounded-full border p-0.5" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
+                            <span className="fd-micro block" style={{ color: theme.node.muted }}>Align</span>
+                            <div className="inline-flex items-center gap-0.5 rounded-none border p-0.5" style={{ borderColor: theme.toolbar.border, background: theme.node.panel }}>
                                 {ALIGN_OPTIONS.map(({ value, label, Icon }) => {
                                     const active = layer.align === value;
                                     return (
@@ -891,7 +891,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                                             aria-label={`Align ${label.toLowerCase()}`}
                                             title={`Align ${label.toLowerCase()}`}
                                             aria-pressed={active}
-                                            className="inline-flex size-7 items-center justify-center rounded-full transition"
+                                            className="fd-focus-visible inline-flex size-7 items-center justify-center rounded-none transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
                                             style={{ background: active ? theme.toolbar.activeBg : undefined, color: active ? theme.toolbar.activeText : theme.node.text }}
                                             onClick={() => applyLayerChange({ align: value }, "align")}
                                         >
@@ -902,7 +902,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                             </div>
                         </div>
                         <div className="space-y-1">
-                            <span className="block text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">Wrap</span>
+                            <span className="fd-micro block" style={{ color: theme.node.muted }}>Wrap</span>
                             <div className="flex h-8 items-center">
                                 <Switch
                                     size="sm"
@@ -914,9 +914,9 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                         </div>
                     </div>
                     <div className="space-y-1">
-                        <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.16em] opacity-60">
+                        <div className="fd-micro flex items-center justify-between" style={{ color: theme.node.muted }}>
                             <label htmlFor={maxWidthId}>Max width</label>
-                            <span className="tabular-nums opacity-80">{Math.round(layer.maxWidth * 100)}%</span>
+                            <span className="fd-nums">{Math.round(layer.maxWidth * 100)}%</span>
                         </div>
                         <input
                             id={maxWidthId}
@@ -935,7 +935,7 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                     <button
                         type="button"
                         disabled={layer.x === reset.x && layer.y === reset.y}
-                        className="inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                        className="fd-focus-visible inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                         style={{ background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                         onClick={() => { void update({ x: reset.x, y: reset.y }); }}
                     >
@@ -946,15 +946,15 @@ function TextLayerPanelImpl({ ctx }: CanvasNodePanelProps) {
                         data-text-layer-render=""
                         disabled={!canRender}
                         title={!source ? "Connect an image node first" : !layer.text.trim() ? "Add text first" : undefined}
-                        className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40"
+                        className="fd-focus-visible inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none"
                         style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }}
                         onClick={onRender}
                     >
-                        {loading ? <LoaderCircle className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />}
+                        {loading ? <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" /> : <ImagePlus className="size-3.5" />}
                         {loading ? "Rendering…" : outputConnected ? "Update image node" : "Render to image node"}
                     </button>
                     {renderError ? <div role="alert" className="text-[11px] leading-4" style={{ color: theme.status.error }} data-text-layer-error="">{renderError}</div> : null}
-                    <div className="min-h-[16px] truncate text-[10px] leading-4 opacity-55" title={statusText}>{statusText}</div>
+                    <div className="min-h-[16px] truncate text-[10px] leading-4" style={{ color: theme.node.muted }} title={statusText}>{statusText}</div>
                 </div>
             </div>
         </div>

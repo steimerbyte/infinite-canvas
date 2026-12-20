@@ -668,11 +668,11 @@ export function SketchContent({ ctx }: CanvasNodeContentProps) {
                 <div className="mt-5 flex items-center justify-end gap-2">
                     <Button type="button" variant="outline" className="h-8" data-cancel onClick={closeExportDialog}>Cancel</Button>
                     <Button type="button" className="h-8" disabled={exporting !== null} aria-busy={exporting === "png"} onClick={() => { void runExport("png"); }}>
-                        {exporting === "png" ? <LoaderCircle className="size-4 animate-spin" /> : null}
+                        {exporting === "png" ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : null}
                         Export PNG
                     </Button>
                     <Button type="button" className="h-8" disabled={exporting !== null} aria-busy={exporting === "svg"} onClick={() => { void runExport("svg"); }}>
-                        {exporting === "svg" ? <LoaderCircle className="size-4 animate-spin" /> : null}
+                        {exporting === "svg" ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : null}
                         Export SVG
                     </Button>
                 </div>

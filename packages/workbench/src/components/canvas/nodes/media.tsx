@@ -1,6 +1,6 @@
 import { toast } from "sonner";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
-import { Music2, RefreshCw, Video } from "lucide-react";
+import { LoaderCircle, Music2, RefreshCw, Video } from "lucide-react";
 import type { CanvasNodeContentProps } from "@infinite-canvas/plugin-sdk";
 import type { CanvasTheme as WorkbenchCanvasTheme } from "@workbench/lib/canvas-theme";
 import { nodeRetry } from "@infinite-canvas/plugin-sdk/builtin";
@@ -14,8 +14,8 @@ export function MediaContent({ ctx }: CanvasNodeContentProps) {
     const theme = ctxTheme as WorkbenchCanvasTheme;
     if (node.metadata?.status === "loading") return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.activeStroke }}>
-            <div className="size-10 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} />
-            <span className="text-[10px] tracking-[0.2em]">Generating</span>
+            <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            <span className="fd-micro">Generating</span>
         </div>
     );
     if (node.metadata?.status === "error") return (
@@ -23,7 +23,7 @@ export function MediaContent({ ctx }: CanvasNodeContentProps) {
             <div className="text-xs leading-5" style={{ color: theme.status.error }}>{node.metadata.errorDetails || "Generation failed"}</div>
             <button
                 type="button"
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                className="fd-focus-visible inline-flex h-8 items-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
                 style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
                 onClick={(event) => {
                     event.stopPropagation();
@@ -48,7 +48,7 @@ export function MediaContent({ ctx }: CanvasNodeContentProps) {
     );
     const source = { kind: resource.kind, storageKey: resource.storageKey, url: resource.url, signal: resource.signal };
     const canvas = { projectId: ctx.getSnapshot().projectId, nodeId: node.id, contributionId: resource.contributionId };
-    if (resource.kind === "video") return <MediaPlayer source={source} read={ctx.media.read} canvas={canvas} className="h-full w-full rounded-[18px] bg-black object-contain" />;
+    if (resource.kind === "video") return <MediaPlayer source={source} read={ctx.media.read} canvas={canvas} className="h-full w-full rounded-none bg-well object-contain" />;
     return (
         <div className="flex h-full w-full flex-col justify-center gap-3 px-4" style={{ background: theme.node.fill, color: theme.node.text }}>
             <div className="flex min-w-0 items-center gap-2 text-sm opacity-70">

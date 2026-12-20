@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Download, FileUp, LoaderCircle, Plus } from "lucide-react";
 
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
 import { CanvasDeleteProjectsDialog } from "@workbench/components/canvas/canvas-delete-projects-dialog";
 import { CanvasProjectCard } from "@workbench/components/canvas/canvas-project-card";
 import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
@@ -74,21 +75,21 @@ export default function CanvasPage() {
         });
     }, [agentQuery, createProject, hydrated, mode, navigate, projects, scope]);
 
-    if (hydrated && (mode === "new" || mode === "recent") && (!scope || failedAutoScope !== scope)) return <main className="flex h-full items-center justify-center bg-background text-sm text-muted-foreground">Opening canvas...</main>;
+    if (hydrated && (mode === "new" || mode === "recent") && (!scope || failedAutoScope !== scope)) return <main className="flex h-full items-center justify-center bg-transparent text-muted-foreground"><Eyebrow className="text-label">Opening canvas</Eyebrow></main>;
 
     return (
         <main
-            className="canvas-library generation-workspace-controls h-full overflow-auto bg-background text-foreground"
+            className="canvas-library h-full overflow-auto bg-transparent text-foreground"
             onDragEnter={handleDragEnter}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
         >
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-10">
+            <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-10">
                 <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
-                    <div>
-                        <p className="text-xs text-muted-foreground">Canvas library</p>
-                        <h1 className="mt-3 text-3xl font-semibold">Infinite Canvas</h1>
+                    <div className="min-w-0">
+                        <Eyebrow className="text-label">Canvas library</Eyebrow>
+                        <h1 className="fd-display mt-3 text-4xl leading-none text-foreground sm:text-5xl">Infinite Canvas</h1>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         {selectedIds.length ? (
@@ -116,17 +117,32 @@ export default function CanvasPage() {
                 </header>
 
                 {!hydrated ? (
-                    <section className="flex min-h-[360px] items-center justify-center border-y border-border text-sm text-muted-foreground">Loading canvases...</section>
+                    <section role="status" aria-label="Loading canvases" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        <span className="sr-only">Loading canvases…</span>
+                        {[0, 1, 2].map((index) => (
+                            <div key={index} className="flex min-h-44 flex-col justify-between border border-border bg-surface p-5" aria-hidden="true">
+                                <div className="space-y-3">
+                                    <div className="fd-skeleton h-5 w-2/3" />
+                                    <div className="fd-skeleton h-3 w-1/2" />
+                                </div>
+                                <div className="mt-8 flex items-center justify-between">
+                                    <div className="fd-skeleton h-3 w-24" />
+                                    <div className="fd-skeleton h-4 w-16" />
+                                </div>
+                            </div>
+                        ))}
+                    </section>
                 ) : projects.length ? (
-                    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         {projects.map((project) => (
                             <CanvasProjectCard key={project.id} project={project} />
                         ))}
                     </div>
                 ) : (
-                    <section className="flex min-h-[360px] flex-col items-center justify-center border-y border-border text-center">
-                        <h2 className="text-xl font-medium">No canvases yet</h2>
-                        <p className="mt-3 text-sm text-muted-foreground">Create a canvas to independently store its nodes, connections, and appearance.</p>
+                    <section className="flex min-h-[360px] flex-col items-center justify-center border-y border-border px-6 text-center">
+                        <Eyebrow className="text-label">Empty library</Eyebrow>
+                        <h2 className="fd-display mt-4 text-2xl leading-tight text-foreground">No canvases yet</h2>
+                        <p className="mt-3 max-w-md text-sm text-muted-foreground">Create a canvas to independently store its nodes, connections, and appearance.</p>
                         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
                             <Button disabled={creating} aria-busy={creating} onClick={createAndEnter}>
                                 {creating ? <LoaderCircle className="size-4 animate-spin" /> : <Plus className="size-4" />}New canvas
@@ -140,8 +156,10 @@ export default function CanvasPage() {
             </div>
 
             {dragging ? (
-                <div className="pointer-events-none fixed inset-0 z-[var(--z-dialog)] flex items-center justify-center bg-background/80 p-6">
-                    <div className="flex h-full w-full items-center justify-center rounded-2xl border-2 border-dashed border-primary text-base font-medium">Drop a .zip canvas package to import</div>
+                <div className="pointer-events-none fixed inset-0 z-[var(--z-dialog)] flex items-center justify-center bg-scrim p-6">
+                    <div className="flex border border-dashed border-highlight-border bg-popover px-8 py-5 text-center">
+                        <span className="fd-eyebrow text-highlight">Drop a .zip canvas package to import</span>
+                    </div>
                 </div>
             ) : null}
             <input ref={inputRef} type="file" accept={CANVAS_IMPORT_ACCEPT} className="hidden" onChange={(event) => void importCanvas(event.target.files?.[0])} />

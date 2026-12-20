@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { AlertDialog } from "radix-ui";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@infinite-canvas/plugin-sdk/ui/alert-dialog";
 import { LoaderCircle, X } from "lucide-react";
 
 import { useCanvasStore } from "@workbench/stores/canvas/use-canvas-store";
@@ -23,35 +23,34 @@ export function CanvasDeleteProjectsDialog() {
     };
 
     return (
-        <AlertDialog.Root open={ids.length > 0} onOpenChange={(open) => {
+        <AlertDialog open={ids.length > 0} onOpenChange={(open) => {
             if (open) return;
             if (deleting) return;
             setDeleteIds([]);
         }}>
-            <AlertDialog.Portal>
-                <AlertDialog.Overlay className="fixed inset-0 z-[var(--z-dialog)] bg-black/45" onClick={() => { if (!deleting) setDeleteIds([]); }} />
-                <AlertDialog.Content className="workbench-dialog generation-workspace-controls fixed left-1/2 top-1/2 z-[var(--z-dialog)] w-[calc(100%_-_16px)] max-w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-(--workbench-elevated-panel) px-6 py-5 text-(--workbench-elevated-text) outline-none"
-                    onEscapeKeyDown={(event) => { if (deleting) event.preventDefault(); }}
-                    onOpenAutoFocus={() => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
-                    onCloseAutoFocus={(event) => {
-                        event.preventDefault();
-                        if (opener.current?.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) opener.current.focus({ preventScroll: true });
-                    }}>
-                    <button type="button" aria-label="Close" disabled={deleting} className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded text-current/50 hover:bg-muted hover:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50" onClick={() => { if (!deleting) setDeleteIds([]); }}>
-                        <X aria-hidden className="size-5" strokeWidth={1.7} />
-                    </button>
-                    <AlertDialog.Title className="mb-2 pr-8 text-base font-semibold leading-6">Delete canvases?</AlertDialog.Title>
-                    <AlertDialog.Description className="text-sm text-muted-foreground">
-                        {failed ? "Some canvases were not deleted. Please try again." : `This will delete ${ids.length} canvas${ids.length === 1 ? "" : "es"}. Nodes, connections, and chat history will also be removed. Ongoing chats will stop.`}
-                    </AlertDialog.Description>
-                    <footer className="mt-3 flex justify-end gap-2">
-                        <AlertDialog.Cancel asChild><Button variant="outline" disabled={deleting} aria-label={deleting || failed ? "Close" : "Cancel"}>{deleting || failed ? "Close" : "Cancel"}</Button></AlertDialog.Cancel>
-                        <Button variant="destructive" className="bg-(--workbench-message-error) enabled:text-white! hover:bg-(--workbench-message-error)" aria-label={failed ? "Retry delete" : "Delete"} aria-busy={deleting} disabled={deleting} onClick={confirm}>
-                            {deleting && <LoaderCircle aria-hidden className="size-4 animate-spin" />}{failed ? "Retry delete" : "Delete"}
-                        </Button>
-                    </footer>
-                </AlertDialog.Content>
-            </AlertDialog.Portal>
-        </AlertDialog.Root>
+            <AlertDialogContent size="default"
+                style={{ maxWidth: 520 }}
+                className="w-[calc(100%_-_16px)] gap-0 px-6 py-5"
+                onEscapeKeyDown={(event) => { if (deleting) event.preventDefault(); }}
+                onOpenAutoFocus={() => { opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; }}
+                onCloseAutoFocus={(event) => {
+                    event.preventDefault();
+                    if (opener.current?.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) opener.current.focus({ preventScroll: true });
+                }}>
+                <button type="button" aria-label="Close" disabled={deleting} className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded-none border border-transparent text-muted-foreground transition-colors duration-200 ease-[var(--ease-terminal)] hover:border-border hover:bg-(--fd-hover) hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring) disabled:cursor-not-allowed disabled:opacity-40" onClick={() => { if (!deleting) setDeleteIds([]); }}>
+                    <X aria-hidden className="size-5" strokeWidth={1.7} />
+                </button>
+                <AlertDialogTitle className="mb-2 pr-8">Delete canvases?</AlertDialogTitle>
+                <AlertDialogDescription className="leading-6">
+                    {failed ? "Some canvases were not deleted. Please try again." : `This will delete ${ids.length} canvas${ids.length === 1 ? "" : "es"}. Nodes, connections, and chat history will also be removed. Ongoing chats will stop.`}
+                </AlertDialogDescription>
+                <footer className="mt-3 flex justify-end gap-2">
+                    <AlertDialogCancel variant="outline" disabled={deleting} aria-label={deleting || failed ? "Close" : "Cancel"}>{deleting || failed ? "Close" : "Cancel"}</AlertDialogCancel>
+                    <Button variant="destructive" aria-label={failed ? "Retry delete" : "Delete"} aria-busy={deleting} disabled={deleting} onClick={confirm}>
+                        {deleting && <LoaderCircle aria-hidden className="size-4 animate-spin" />}{failed ? "Retry delete" : "Delete"}
+                    </Button>
+                </footer>
+            </AlertDialogContent>
+        </AlertDialog>
     );
 }

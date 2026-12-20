@@ -233,94 +233,94 @@ export function CanvasImageExportDialog({ nodeId, scope, dataUrl, image, open, o
 
     return (
         <CanvasDialog title="Export Image" open={open} onClose={closeDialog} width={560}>
-            <div className="generation-workspace-controls space-y-4">
+            <div className="space-y-4">
                 <div className="flex gap-4">
-                    <div className="flex h-[180px] w-[220px] shrink-0 items-center justify-center rounded-md border bg-muted/40">
+                    <div className="flex h-[180px] w-[220px] shrink-0 items-center justify-center rounded-none border border-border bg-well">
                         {dataUrl && previewBox ? (
                             <div className="relative overflow-hidden" style={{ width: previewBox.width, height: previewBox.height }}>
                                 <OrientedImage src={dataUrl} alt="" draggable={false} decoding="async" transform={transform} box={previewBox} className="size-full object-contain" />
                             </div>
-                        ) : <ImageIcon className="size-8 opacity-40" aria-hidden="true" />}
+                        ) : <ImageIcon className="size-8 text-muted-foreground" aria-hidden="true" />}
                     </div>
                     <div className="min-w-0 flex-1 space-y-1 py-0.5">
-                        <div className="truncate text-sm font-medium">{title || "Image"}</div>
-                        <div className="text-xs opacity-60">{hasSource ? `${sourceWidth} × ${sourceHeight} px` : "Dimensions unavailable"}</div>
-                        <div className="text-xs opacity-60">Source: {sourceFormatLabel}</div>
-                        {transform ? <div className="text-xs opacity-60">Active rotation/flip is applied to the export.</div> : null}
+                        <div className="truncate text-sm font-medium text-foreground">{title || "Image"}</div>
+                        <div className="text-xs fd-nums text-muted-foreground">{hasSource ? `${sourceWidth} × ${sourceHeight} px` : "Dimensions unavailable"}</div>
+                        <div className="text-xs text-muted-foreground">Source: {sourceFormatLabel}</div>
+                        {transform ? <div className="text-xs text-muted-foreground">Active rotation/flip is applied to the export.</div> : null}
                     </div>
                 </div>
 
                 <div className="grid grid-cols-[110px_1fr] items-center gap-3">
-                    <span className="text-sm opacity-75">Format</span>
+                    <span className="text-sm text-label">Format</span>
                     <CanvasSegments label="Format" value={format} options={formatOptions} onChange={setFormat} block />
                 </div>
 
                 {format !== "png" ? (
                     <div className="grid grid-cols-[110px_1fr] items-center gap-3">
-                        <span className="text-sm opacity-75">Quality</span>
+                        <span className="text-sm text-label">Quality</span>
                         <div className="flex items-center gap-3">
                             <Slider.Root className="relative flex h-4 flex-1 touch-none select-none items-center" min={10} max={100} step={1} value={[qualityPct]} onValueChange={([next]) => { if (next !== undefined) setQualityPct(next); }}>
-                                <Slider.Track className="relative h-1 w-full rounded-full bg-muted"><Slider.Range className="absolute h-full rounded-full bg-(--generation-primary)" /></Slider.Track>
-                                <Slider.Thumb aria-label="Quality" aria-valuetext={`${qualityPct}%`} className="block size-3 rounded-full border-2 border-(--generation-primary) bg-(--generation-control) focus-visible:outline-2 focus-visible:outline-(--workbench-button-focus)" />
+                                <Slider.Track className="relative h-px w-full bg-border-strong"><Slider.Range className="absolute h-px bg-highlight" /></Slider.Track>
+                                <Slider.Thumb aria-label="Quality" aria-valuetext={`${qualityPct}%`} className="block size-3 rounded-none border border-highlight bg-surface focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)" />
                             </Slider.Root>
-                            <span className="w-10 text-right text-sm font-semibold">{qualityPct}%</span>
+                            <span className="w-10 text-right font-mono text-sm fd-nums text-foreground">{qualityPct}%</span>
                         </div>
                     </div>
                 ) : null}
 
                 <div className="grid grid-cols-[110px_1fr] items-center gap-3">
-                    <span className="text-sm opacity-75">Scale</span>
+                    <span className="text-sm text-label">Scale</span>
                     <CanvasSegments label="Scale" value={scaleMode} options={scaleOptions} onChange={changeScaleMode} block />
                 </div>
 
                 {scaleMode === "custom" ? (
                     <div className="flex flex-wrap items-center gap-2 pl-[122px]">
                         <Input aria-label="Output width" type="number" min={1} step={1} value={customWidth} onChange={(event) => changeCustomWidth(event.target.value)} className="h-8 w-24" />
-                        <span className="text-sm opacity-60">×</span>
+                        <span className="text-sm text-muted-foreground">×</span>
                         <Input aria-label="Output height" type="number" min={1} step={1} value={customHeight} onChange={(event) => changeCustomHeight(event.target.value)} className="h-8 w-24" />
-                        <span className="text-xs opacity-60">px · aspect ratio locked</span>
+                        <span className="text-xs text-muted-foreground">px · aspect ratio locked</span>
                     </div>
                 ) : null}
 
                 <div className="grid grid-cols-[110px_1fr] items-center gap-3">
-                    <span className="text-sm opacity-75">Output</span>
+                    <span className="text-sm text-label">Output</span>
                     <div className="space-y-0.5">
-                        <div className="text-sm font-semibold">{requestedSize ? `${requestedSize.width} × ${requestedSize.height} px` : "—"}</div>
-                        <div className="text-xs opacity-60">Limit: {IMAGE_EXPORT_MAX_EDGE} px edge / {Math.round(IMAGE_EXPORT_MAX_PIXELS / 1_000_000)} MP</div>
+                        <div className="font-mono text-sm fd-nums text-foreground">{requestedSize ? `${requestedSize.width} × ${requestedSize.height} px` : "—"}</div>
+                        <div className="text-xs fd-nums text-muted-foreground">Limit: {IMAGE_EXPORT_MAX_EDGE} px edge / {Math.round(IMAGE_EXPORT_MAX_PIXELS / 1_000_000)} MP</div>
                     </div>
                 </div>
 
                 {showBackground ? (
                     <div className="grid grid-cols-[110px_1fr] items-start gap-3">
-                        <span className="pt-1.5 text-sm opacity-75">Background</span>
+                        <span className="pt-1.5 text-sm text-label">Background</span>
                         <div className="space-y-1.5">
                             <div className="flex items-center gap-2">
-                                <input type="color" aria-label="Background color" value={background} onChange={(event) => setBackground(event.target.value)} className="h-8 w-10 cursor-pointer rounded border bg-transparent p-0.5" />
-                                <span className="font-mono text-xs uppercase opacity-70">{background}</span>
+                                <input type="color" aria-label="Background color" value={background} onChange={(event) => setBackground(event.target.value)} className="h-8 w-10 cursor-pointer rounded-none border border-border bg-transparent p-0.5" />
+                                <span className="font-mono text-xs uppercase fd-nums text-label">{background}</span>
                             </div>
-                            <p role="note" className="text-xs leading-5 opacity-70">This image has transparency. JPEG does not support transparency, so transparent areas will be filled with the selected background color.</p>
+                            <p role="note" className="text-xs leading-5 text-muted-foreground">This image has transparency. JPEG does not support transparency, so transparent areas will be filled with the selected background color.</p>
                         </div>
                     </div>
                 ) : null}
 
                 <div className="grid grid-cols-[110px_1fr] items-center gap-3">
-                    <span className="text-sm opacity-75">Filename</span>
+                    <span className="text-sm text-label">Filename</span>
                     <div className="min-w-0 space-y-1">
                         <Input aria-label="Filename" value={filename} onChange={(event) => setFilename(event.target.value)} className="h-8" />
-                        <div className="truncate text-xs opacity-60">{finalFilename ?? "Filename preview unavailable"}</div>
+                        <div className="truncate font-mono text-xs fd-nums text-muted-foreground">{finalFilename ?? "Filename preview unavailable"}</div>
                     </div>
                 </div>
 
-                <div className="min-h-5 text-xs opacity-70" aria-live="polite">
+                <div className="min-h-5 font-mono text-xs fd-nums text-muted-foreground" aria-live="polite">
                     {estimating ? <span className="inline-flex items-center gap-1.5"><LoaderCircle className="size-3.5 animate-spin" aria-hidden="true" />Estimating size…</span> : estimate ? `Estimated size: ${formatBytes(estimate.bytes)}` : null}
                 </div>
 
-                {dimensionError ? <p role="alert" className="text-xs leading-5 text-destructive">{dimensionError}</p> : null}
-                {error ? <p role="alert" className="text-xs leading-5 text-destructive">{error}</p> : null}
+                {dimensionError ? <p role="alert" className="text-xs leading-5 text-error">{dimensionError}</p> : null}
+                {error ? <p role="alert" className="text-xs leading-5 text-error">{error}</p> : null}
 
                 <div className="flex items-center justify-end gap-2">
-                    <Button type="button" variant="outline" className="h-8" data-cancel onClick={closeDialog}>Cancel</Button>
-                    <Button type="button" className="h-8" disabled={exporting || Boolean(dimensionError) || !hasSource} aria-busy={exporting} onClick={() => { void confirmExport(); }}>
+                    <Button type="button" variant="outline" size="sm" data-cancel onClick={closeDialog}>Cancel</Button>
+                    <Button type="button" size="sm" disabled={exporting || Boolean(dimensionError) || !hasSource} aria-busy={exporting} onClick={() => { void confirmExport(); }}>
                         {exporting ? <LoaderCircle className="size-4 animate-spin" /> : <Download className="size-4" />}
                         {exporting ? "Exporting…" : "Export"}
                     </Button>

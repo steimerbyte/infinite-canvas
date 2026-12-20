@@ -16,7 +16,6 @@ import { CanvasNodeType, type CanvasNodeData, type Position } from "@infinite-ca
 import type { CanvasNodeAppearance, CanvasNodeContext, CanvasPluginHost } from "@infinite-canvas/plugin-sdk";
 
 type ResizeCorner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
-const selectionColor = "var(--canvas-node-activeStroke, #2f80ff)";
 
 type CanvasNodeProps = {
     data: CanvasNodeData;
@@ -78,6 +77,7 @@ export const CanvasNode = React.memo(function CanvasNode({
     onContextMenu,
 }: CanvasNodeProps) {
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
+    const selectionColor = theme.node.activeStroke;
 
     const [hovered, setHovered] = useState(false);
     const registryVersion = useNodeRegistryVersion((state) => state.version);
@@ -225,12 +225,11 @@ export const CanvasNode = React.memo(function CanvasNode({
     return (
         <div
             data-node-id={data.id}
-            className={`node-element group/node absolute flex select-none flex-col transition-shadow duration-200 ${isGroup ? "z-[var(--z-node-group)]" : isSelected ? "z-[var(--z-node-selected)]" : "z-[var(--z-node)]"} ${referenceSelectionState === "available" ? "cursor-pointer" : referenceSelectionState ? "cursor-not-allowed" : ""}`}
+            className={`node-element group/node absolute flex select-none flex-col ${isGroup ? "z-[var(--z-node-group)]" : isSelected ? "z-[var(--z-node-selected)]" : "z-[var(--z-node)]"} ${referenceSelectionState === "available" ? "cursor-pointer" : referenceSelectionState ? "cursor-not-allowed" : ""}`}
             style={{
                 transform: `translate(${data.position.x}px, ${data.position.y}px)`,
                 width: data.width,
                 height: data.height,
-                transition: "box-shadow 200ms ease",
                 contain: "layout style",
             }}
             onMouseEnter={() => {
@@ -271,7 +270,7 @@ export const CanvasNode = React.memo(function CanvasNode({
                     ) : (
                         <button
                             type="button"
-                            className="block max-w-full truncate border-b border-dashed border-transparent px-0 py-0.5 text-left text-xs font-medium opacity-75 transition hover:border-current hover:opacity-100"
+                            className="fd-focus-visible block max-w-full truncate border-b border-dashed border-transparent px-0 py-0.5 text-left text-xs font-medium opacity-75 transition-colors duration-200 ease-[var(--ease-terminal)] hover:border-current hover:opacity-100 motion-reduce:transition-none"
                             style={{ color: theme.node.text }}
                             title="Double-click to rename node"
                             onDoubleClick={(event) => {
@@ -286,12 +285,11 @@ export const CanvasNode = React.memo(function CanvasNode({
             )}
 
             <div
-                className="relative h-full w-full overflow-visible rounded-3xl border-2"
+                className="relative h-full w-full overflow-visible rounded-none border transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
                 style={{
-                    background,
+                    background: isGroupDropTarget ? `color-mix(in srgb, ${selectionColor} 8%, transparent)` : background,
                     borderColor: isGroup ? (isGroupDropTarget || isActive ? selectionColor : theme.node.stroke) : isActive ? selectionColor : isRelated ? theme.node.muted : appearance.border === "none" ? "transparent" : theme.node.stroke,
                     borderStyle: isGroup ? "dashed" : "solid",
-                    boxShadow: isGroupDropTarget ? `0 0 0 2px color-mix(in srgb, ${selectionColor} 40%, transparent), inset 0 0 0 999px color-mix(in srgb, ${selectionColor} 6%, transparent)` : isActive ? `0 0 0 1px color-mix(in srgb, ${selectionColor} 33%, transparent)` : isRelated ? `0 0 0 1px color-mix(in srgb, ${theme.node.muted} 33%, transparent), 0 18px 48px rgba(0,0,0,.14)` : undefined,
                 }}
                 onMouseDown={(event) => {
                     if (!referenceSelectionState) onMouseDown(event, data.id);
@@ -317,7 +315,7 @@ export const CanvasNode = React.memo(function CanvasNode({
                 }}
             >
                 <div
-                    className={`relative flex h-full w-full items-center justify-center rounded-[inherit] ${definition?.contentOverflow === "visible" ? "overflow-visible" : "overflow-hidden"}`}
+                    className={`relative flex h-full w-full items-center justify-center ${definition?.contentOverflow === "visible" ? "overflow-visible" : "overflow-hidden"}`}
                     style={{
                             background,
                             pointerEvents: contentInteractive ? undefined : "none",
@@ -333,7 +331,7 @@ export const CanvasNode = React.memo(function CanvasNode({
 
                 {supportsInteractionToggle && hasResource && !forceInteractive && contentInteractive ? (
                     // In interactive mode the content captures the mouse; keep a grab strip at the top so the node can still be selected, dragged, and bring up the toolbar.
-                    <div aria-hidden="true" className="absolute inset-x-0 top-0 z-[55] flex h-5 cursor-move items-center justify-center rounded-t-[inherit] opacity-0 transition-opacity duration-150 group-hover/node:opacity-100" style={{ background: `linear-gradient(to bottom, color-mix(in srgb, ${theme.canvas.background} 70%, transparent), transparent)`, color: theme.node.muted }}>
+                    <div aria-hidden="true" className="absolute inset-x-0 top-0 z-[55] flex h-5 cursor-move items-center justify-center opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] group-hover/node:opacity-100 motion-reduce:transition-none" style={{ background: `linear-gradient(to bottom, color-mix(in srgb, ${theme.canvas.background} 70%, transparent), transparent)`, color: theme.node.muted }}>
                         <GripHorizontal className="size-4" />
                     </div>
                 ) : null}
@@ -342,8 +340,8 @@ export const CanvasNode = React.memo(function CanvasNode({
 
                 {referenceSelectionState && (referenceSelectionState !== "available" || hovered) ? (
                     // In the available picker state the overlay catches clicks over interactive content (e.g. Tags field/buttons) and lets them bubble to the card onMouseDown; target/disabled stay click-through.
-                    <div className={`${referenceSelectionState === "available" ? "pointer-events-auto" : "pointer-events-none"} absolute inset-0 z-[60] grid place-items-center rounded-[inherit]`} style={{ background: `color-mix(in srgb, ${theme.canvas.background} ${referenceSelectionState === "target" ? 78 : referenceSelectionState === "disabled" ? 60 : 34}%, transparent)`, boxShadow: referenceSelectionState === "available" ? `inset 0 0 0 2px ${selectionColor}` : undefined }}>
-                        {referenceSelectionState !== "disabled" ? <span className="rounded-lg px-3 py-2 text-sm font-medium shadow-sm" style={{ background: theme.toolbar.panel, color: theme.node.text }}>{(referenceSelectionState === "target" ? "Adding reference" : "Select")}</span> : null}
+                    <div className={`${referenceSelectionState === "available" ? "pointer-events-auto" : "pointer-events-none"} absolute inset-0 z-[60] grid place-items-center`} style={{ background: `color-mix(in srgb, ${theme.canvas.background} ${referenceSelectionState === "target" ? 78 : referenceSelectionState === "disabled" ? 60 : 34}%, transparent)`, border: referenceSelectionState === "available" ? `1px solid ${selectionColor}` : undefined }}>
+                        {referenceSelectionState !== "disabled" ? <span className="rounded-none border px-3 py-2 text-xs font-medium" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}>{(referenceSelectionState === "target" ? "Adding reference" : "Select")}</span> : null}
                     </div>
                 ) : null}
 
@@ -402,12 +400,12 @@ function ConnectionHandleDot({ side, visible, onMouseDown }: { side: "left" | "r
 
     return (
         <div
-            className={`absolute top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-crosshair items-center justify-center transition-opacity duration-150 ${
+            className={`absolute top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-crosshair items-center justify-center transition-opacity duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none ${
                 side === "left" ? "-left-6" : "-right-6"
             } ${visible ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}`}
             onMouseDown={onMouseDown}
         >
-            <div className="size-3 rounded-full border-2 transition-all hover:scale-125" style={{ background: theme.node.panel, borderColor: theme.node.muted }} />
+            <div className="size-2.5 rounded-none border transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.node.panel, borderColor: theme.node.muted }} />
         </div>
     );
 }

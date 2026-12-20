@@ -40,18 +40,18 @@ export function CanvasNodeAngleDialog({ nodeId, scope, dataUrl, loadingPreview, 
 
     return (
         <CanvasDialog title="AI Multi-Angle" hideTitle open={open} onClose={onClose} width={860}>
-            <div className="generation-workspace-controls space-y-5">
+            <div className="space-y-5">
                 <div>
-                    <h2 className="text-xl font-semibold">AI Multi-Angle</h2>
-                    <p className="mt-1 text-sm opacity-60">The left side only previews the angle; results are regenerated from the original image</p>
+                    <h2 className="fd-display text-xl">AI Multi-Angle</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">The left side only previews the angle; results are regenerated from the original image</p>
                 </div>
                 <div className="grid gap-6 md:grid-cols-[minmax(260px,1fr)_360px]">
-                    <div className="relative flex min-h-[300px] flex-col justify-between rounded-xl border p-4">
+                    <div className="relative flex min-h-[300px] flex-col justify-between rounded-none border border-border bg-surface-2 p-4">
                         <div className="grid flex-1 place-items-center">
                             {hasPreview ? <div className="relative">
-                                <img src={dataUrl} alt="" className="size-48 rounded-2xl object-cover shadow-2xl" draggable={false} style={{ transform: previewTransform(params) }} onError={() => setFailedPreview(dataUrl)} />
-                                <div className="absolute -bottom-6 left-1/2 h-10 w-24 -translate-x-1/2 rounded-full border bg-black/20 backdrop-blur" />
-                            </div> : <Button variant="outline" aria-busy={loadingPreview} disabled={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Load image preview</Button>}
+                                <img src={dataUrl} alt="" className="size-48 rounded-none border border-border object-cover" draggable={false} style={{ transform: previewTransform(params) }} onError={() => setFailedPreview(dataUrl)} />
+                                <div className="absolute -bottom-5 left-1/2 h-px w-24 -translate-x-1/2 bg-border-strong" />
+                            </div> : <Button variant="outline" aria-busy={loadingPreview} disabled={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />}Load image preview</Button>}
                         </div>
                         <Button variant="outline" className="w-fit" disabled={!stageReady} onClick={() => setParams(defaultParams)}>
                             <RotateCcw className="size-4" />Reset
@@ -63,7 +63,7 @@ export function CanvasNodeAngleDialog({ nodeId, scope, dataUrl, loadingPreview, 
                         <AngleSlider label="Pitch angle" value={params.pitchAngle} min={-45} max={45} step={1} suffix="deg" onChange={(value) => update("pitchAngle", value)} />
                         <AngleSlider label="Camera distance" value={params.cameraDistance} min={1} max={10} step={0.1} onChange={(value) => update("cameraDistance", value)} />
                         <div className="grid grid-cols-[88px_1fr_72px] items-center gap-4">
-                            <span className="font-medium opacity-75">Wide-angle lens</span>
+                            <span className="fd-micro text-label">Wide-angle lens</span>
                             <CanvasSegments label="Wide-angle lens"
                                 value={params.wideAngle ? "wide" : "standard"}
                                 options={[
@@ -77,7 +77,7 @@ export function CanvasNodeAngleDialog({ nodeId, scope, dataUrl, loadingPreview, 
                 </div>
                 <div className="flex justify-end">
                     <Button size="lg" aria-busy={submitting} disabled={submitting || !stageReady || !hasPreview} onClick={() => { void confirm(); }}>
-                        {submitting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <WandSparkles className="size-4" />}AI Generate
+                        {submitting ? <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <WandSparkles className="size-4" />}AI Generate
                     </Button>
                 </div>
             </div>
@@ -88,12 +88,12 @@ export function CanvasNodeAngleDialog({ nodeId, scope, dataUrl, loadingPreview, 
 function AngleSlider({ label, value, min, max, step, suffix = "", onChange }: { label: string; value: number; min: number; max: number; step: number; suffix?: string; onChange: (value: number) => void }) {
     return (
         <div className="grid grid-cols-[88px_1fr_72px] items-center gap-4">
-            <span className="font-medium opacity-75">{label}</span>
+            <span className="fd-micro text-label">{label}</span>
             <Slider.Root className="relative flex h-4 touch-none select-none items-center" min={min} max={max} step={step} value={[value]} onValueChange={([next]) => onChange(next)}>
-                <Slider.Track className="relative h-1 w-full rounded-full bg-muted"><Slider.Range className="absolute h-full rounded-full bg-(--generation-primary)" /></Slider.Track>
-                <Slider.Thumb aria-label={label} aria-valuetext={`${value}${suffix}`} className="block size-3 rounded-full border-2 border-(--generation-primary) bg-(--generation-control) focus-visible:outline-2 focus-visible:outline-(--workbench-button-focus)" />
+                <Slider.Track className="relative h-px w-full bg-border-strong"><Slider.Range className="absolute h-full bg-highlight" /></Slider.Track>
+                <Slider.Thumb aria-label={label} aria-valuetext={`${value}${suffix}`} className="block size-3 rounded-none border border-highlight bg-background focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ring" />
             </Slider.Root>
-            <span className="whitespace-nowrap text-right font-semibold">
+            <span className="fd-nums whitespace-nowrap text-right text-xs font-medium">
                 {Number.isInteger(value) ? value : value.toFixed(1)}
                 {suffix}
             </span>

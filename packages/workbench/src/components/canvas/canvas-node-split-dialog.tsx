@@ -164,25 +164,25 @@ export function CanvasNodeSplitDialog({ nodeId, scope, dataUrl, image, loadingPr
         <CanvasDialog title="Split Image" hideTitle open={open} onClose={onClose} width={780}>
             <div className="space-y-5" data-canvas-no-zoom>
                 <div>
-                    <h2 className="text-xl font-semibold">Split Image</h2>
-                    <p className="mt-1 text-sm opacity-60">{`Generate ${total} child image node${total === 1 ? "" : "s"}, arranged by the original grid to the right of the canvas`}</p>
-                    <p className="mt-2 text-xs leading-5 opacity-55">Scroll to zoom · Middle-click or Space + left-drag to pan · Delete to remove selected line · Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</p>
+                    <h2 className="fd-display text-xl">Split Image</h2>
+                    <p className="mt-1 text-sm text-muted-foreground">{`Generate ${total} child image node${total === 1 ? "" : "s"}, arranged by the original grid to the right of the canvas`}</p>
+                    <p className="mt-2 text-xs leading-5 text-muted-foreground">Scroll to zoom · Middle-click or Space + left-drag to pan · Delete to remove selected line · Ctrl/Cmd+Z to undo · Ctrl/Cmd+Shift+Z to redo</p>
                 </div>
                 <div className="grid gap-6 md:grid-cols-[minmax(260px,1fr)_280px]">
-                    <div className="rounded-xl border p-4">
+                    <div className="rounded-none border border-border p-4">
                         <div
                             ref={viewport.viewportRef}
                             {...viewport.panHandlers}
-                            className={`relative isolate h-[340px] min-h-[300px] rounded-lg bg-black/5 ${viewport.scrollClassName} ${viewport.isPanning ? "cursor-grabbing" : viewport.spacePressed ? "cursor-grab" : ""}`}
+                            className={`relative isolate h-[340px] min-h-[300px] rounded-none bg-surface-2 ${viewport.scrollClassName} ${viewport.isPanning ? "cursor-grabbing" : viewport.spacePressed ? "cursor-grab" : ""}`}
                         >
                             {hasPreview ? <div className="relative" style={viewport.contentStyle}>
-                                <div ref={previewRef} className="absolute isolate overflow-hidden rounded-lg bg-black [backface-visibility:hidden] [contain:layout_paint] [transform:translateZ(0)]" style={viewport.stageStyle}>
+                                <div ref={previewRef} className="absolute isolate overflow-hidden rounded-none bg-well [backface-visibility:hidden] [contain:layout_paint] [transform:translateZ(0)]" style={viewport.stageStyle}>
                                     <div className="absolute left-0 top-0 [backface-visibility:hidden]" style={viewport.mediaStyle}>
                                         <img src={dataUrl} alt="" className="block h-full w-full object-contain" draggable={false} onError={() => setFailedPreview(dataUrl)} />
                                     </div>
                                     <SplitGrid horizontalLines={horizontalLines} verticalLines={verticalLines} active={active} onPointerDown={startDrag} />
                                 </div>
-                            </div> : <div className="grid h-full min-h-[300px] place-items-center"><Button type="button" variant="outline" disabled={loadingPreview} aria-busy={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Load image preview</Button></div>}
+                            </div> : <div className="grid h-full min-h-[300px] place-items-center"><Button type="button" variant="outline" disabled={loadingPreview} aria-busy={loadingPreview} onClick={onLoadPreview}>{loadingPreview && <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />}Load image preview</Button></div>}
                             <ImageStageOverlay active={!stageReady} error={stageError} onRetry={onLoadPreview} />
                         </div>
                         <div className="mt-3 flex items-center justify-between text-sm">
@@ -190,12 +190,12 @@ export function CanvasNodeSplitDialog({ nodeId, scope, dataUrl, image, loadingPr
                                 <ImageEditorAction label="Undo split adjustments" hint="Undo split adjustments (Ctrl/Cmd+Z)" disabled={!stageReady || !historySize} onClick={undoSplit}><Undo2 aria-hidden className="size-4" /></ImageEditorAction>
                                 <ImageEditorAction label="Redo split adjustments" hint="Redo split adjustments (Ctrl/Cmd+Shift+Z)" disabled={!stageReady || !redoSize} onClick={redoSplit}><Redo2 aria-hidden className="size-4" /></ImageEditorAction>
                                 <ImageEditorAction label="Zoom out" disabled={!stageReady || !viewport.canZoomOut} onClick={viewport.zoomOut}><ZoomOut aria-hidden className="size-4" /></ImageEditorAction>
-                                <button type="button" disabled={!stageReady} className="min-w-14 text-center text-xs font-semibold tabular-nums opacity-70 disabled:pointer-events-none disabled:opacity-40" onClick={viewport.resetZoom}>
+                                <button type="button" disabled={!stageReady} className="fd-focus-visible fd-nums min-w-14 text-center text-xs font-medium text-label transition-colors duration-200 ease-[var(--ease-terminal)] hover:text-foreground disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none" onClick={viewport.resetZoom}>
                                     {Math.round(viewport.zoom * 100)}%
                                 </button>
                                 <ImageEditorAction label="Zoom in" disabled={!stageReady || !viewport.canZoomIn} onClick={viewport.zoomIn}><ZoomIn aria-hidden className="size-4" /></ImageEditorAction>
                             </div></TooltipProvider>
-                            <span className="font-semibold">{image ? `${image.width} x ${image.height} px` : "Loading"}</span>
+                            <span className="fd-nums text-xs font-medium text-muted-foreground">{image ? `${image.width} x ${image.height} px` : "Loading"}</span>
                         </div>
                     </div>
                     <div inert={!stageReady} className={`space-y-5 py-2 ${stageReady ? "" : "pointer-events-none opacity-60"}`}>
@@ -215,18 +215,18 @@ export function CanvasNodeSplitDialog({ nodeId, scope, dataUrl, image, loadingPr
                                 <ListRestart aria-hidden className="size-4" />Reset lines
                             </Button>
                         </div>
-                        <div className="rounded-xl border px-4 py-3 text-sm">
+                        <div className="rounded-none border border-border px-4 py-3 text-sm">
                             <div className="flex items-center justify-between">
-                                <span className="opacity-60">Slice count</span>
-                                <span className="font-semibold">{`${total}`}</span>
+                                <span className="text-muted-foreground">Slice count</span>
+                                <span className="fd-nums font-medium">{`${total}`}</span>
                             </div>
                             <div className="mt-2 flex items-center justify-between">
-                                <span className="opacity-60">Approx. average</span>
-                                <span className="font-semibold">{pieceSize ? `${pieceSize.width} x ${pieceSize.height}` : "Unknown"}</span>
+                                <span className="text-muted-foreground">Approx. average</span>
+                                <span className="fd-nums font-medium">{pieceSize ? `${pieceSize.width} x ${pieceSize.height}` : "Unknown"}</span>
                             </div>
                         </div>
                         <Button type="button" size="lg" className="w-full" aria-busy={submitting} disabled={!hasPreview || submitting || !stageReady} onClick={() => { void confirm(); }}>
-                            {submitting ? <LoaderCircle aria-hidden className="size-4 animate-spin" /> : <Grid2x2 aria-hidden className="size-4" />}Generate Child Nodes
+                            {submitting ? <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" /> : <Grid2x2 aria-hidden className="size-4" />}Generate Child Nodes
                         </Button>
                     </div>
                 </div>
@@ -239,7 +239,7 @@ function NumberField({ label, value, onChange }: { label: string; value: number;
     const [draft, setDraft] = useState<string | null>(null);
     return (
         <label className="block space-y-2">
-            <span className="font-medium opacity-75">{label}</span>
+            <span className="fd-micro block text-label">{label}</span>
             <Input type="number" className="w-full" min={1} max={maxGridSize} step={1} value={draft ?? value} onChange={(event) => {
                 setDraft(event.target.value);
                 if (event.target.value !== "") onChange(event.target.valueAsNumber);
@@ -253,12 +253,12 @@ function SplitGrid({ horizontalLines, verticalLines, active, onPointerDown }: { 
         <div className="pointer-events-none absolute inset-0">
             {verticalLines.map((line, index) => (
                 <div key={`column-${index}`} className="pointer-events-auto absolute inset-y-0 -ml-2 w-4 cursor-ew-resize" style={{ left: `${line * 100}%` }} onPointerDown={(event) => onPointerDown("vertical", index, event)}>
-                    <div className={`absolute left-1/2 top-0 h-full border-l shadow-[0_0_0_1px_rgba(0,0,0,.35)] ${active?.axis === "vertical" && active.index === index ? "border-amber-300" : "border-white/90"}`} />
+                    <div className={`absolute left-1/2 top-0 h-full border-l ${active?.axis === "vertical" && active.index === index ? "border-highlight" : "border-foreground"}`} />
                 </div>
             ))}
             {horizontalLines.map((line, index) => (
                 <div key={`row-${index}`} className="pointer-events-auto absolute inset-x-0 -mt-2 h-4 cursor-ns-resize" style={{ top: `${line * 100}%` }} onPointerDown={(event) => onPointerDown("horizontal", index, event)}>
-                    <div className={`absolute left-0 top-1/2 w-full border-t shadow-[0_0_0_1px_rgba(0,0,0,.35)] ${active?.axis === "horizontal" && active.index === index ? "border-amber-300" : "border-white/90"}`} />
+                    <div className={`absolute left-0 top-1/2 w-full border-t ${active?.axis === "horizontal" && active.index === index ? "border-highlight" : "border-foreground"}`} />
                 </div>
             ))}
         </div>

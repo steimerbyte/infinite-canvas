@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { CSSProperties } from "react";
 import { toast } from "sonner";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
-import { ChevronRight, Copy, Download, Image as ImageIcon, RefreshCw, Star, Trash2 } from "lucide-react";
+import { ChevronRight, Copy, Download, Image as ImageIcon, LoaderCircle, RefreshCw, Star, Trash2 } from "lucide-react";
+import { useReducedMotion } from "motion/react";
 import { nanoid } from "nanoid";
 import type { CanvasNodeContentProps, ReadonlyCanvasNode } from "@infinite-canvas/plugin-sdk";
 import type { ScopeBinding } from "@infinite-canvas/plugin-sdk/runtime";
@@ -22,7 +23,6 @@ import { OrientedImage, nodeImageTransform } from "../oriented-image";
 import { buildImageSlotCopy, buildImageSlotRemoval, buildImageSlotSelection } from "./image-transactions";
 
 type ImageSlot = NonNullable<NonNullable<ReadonlyCanvasNode["metadata"]>["images"]>[number];
-const selectionColor = "var(--canvas-node-activeStroke, #2f80ff)";
 
 export function ImageContent({ ctx }: CanvasNodeContentProps) {
     const { node, theme: ctxTheme, expanded: batchExpanded } = ctx;
@@ -40,8 +40,8 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
     const isBatchRoot = batchCount > 1;
     const transform = nodeImageTransform(node);
     const orientedNatural = naturalWidth && naturalHeight ? transformDimensions(naturalWidth, naturalHeight, transform) : undefined;
-    // Node frame border-2 consumes 4px per axis; rotated layers must fit the padded content box.
-    const imageBox = { width: Math.max(1, node.width - 4), height: Math.max(1, node.height - 4) };
+    // Node frame hairline border consumes 2px per axis; rotated layers must fit the padded content box.
+    const imageBox = { width: Math.max(1, node.width - 2), height: Math.max(1, node.height - 2) };
     const display = useImageDisplaySource({
         storageKey: hasImage ? resource.storageKey : undefined,
         enabled: hasImage,
@@ -89,21 +89,21 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
     let content;
     if (!isBatchRoot && node.metadata?.status === "loading") content = (
         <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.activeStroke }}>
-            <div className="size-10 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} />
-            <span className="text-[10px] tracking-[0.2em]">Generating</span>
+            <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            <span className="fd-micro">Generating</span>
         </div>
     );
     else if (!isBatchRoot && node.metadata?.status === "error") content = (
         <div className="flex h-full w-full min-w-0 flex-col items-center justify-center gap-2 overflow-hidden px-3 py-2 text-center">
             <div className="max-h-full min-h-0 w-full max-w-[260px] min-w-0 overflow-y-auto break-words text-xs leading-5 [overflow-wrap:anywhere]" style={{ color: theme.status.error }}>{formatGenerationErrorDetails(node.metadata.errorDetails) || "Generation failed"}</div>
-            <button type="button" className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => { event.stopPropagation(); onRetryBatchImage(); }} onMouseDown={(event) => event.stopPropagation()}>
+            <button type="button" className="fd-focus-visible inline-flex h-8 shrink-0 items-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => { event.stopPropagation(); onRetryBatchImage(); }} onMouseDown={(event) => event.stopPropagation()}>
                 <RefreshCw className="size-3.5 shrink-0" />{node.metadata.tasks?.length ? "Check original task" : "Retry"}
             </button>
         </div>
     );
     else if (!isBatchRoot && !hasImage) content = <div className="flex h-full w-full flex-col items-center justify-center gap-3" style={{ color: theme.node.placeholder }}>
-        <div className="flex size-14 items-center justify-center rounded-2xl" style={{ background: theme.toolbar.activeBg }}><ImageIcon className="size-6 opacity-30" /></div>
-        <span className="text-[10px] tracking-[0.18em] opacity-50">Empty image node</span>
+        <div className="flex size-14 items-center justify-center rounded-none border" style={{ background: theme.toolbar.activeBg, borderColor: theme.toolbar.border }}><ImageIcon className="size-6 opacity-30" /></div>
+        <span className="fd-micro opacity-50">Empty image node</span>
     </div>;
 
     else content = (
@@ -113,7 +113,7 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
                       .filter((image) => image.id !== primaryImageId)
                       .map((image, index) => <ExpandedImageCard key={image.id} node={node} image={image} index={index} scope={ctx.scope} onView={() => onViewBatchImage(image.id)} onSetPrimary={() => onSetBatchPrimary(image.id)} onDuplicate={() => onDuplicateBatchImage(image.id)} onDownload={() => onDownloadBatchImage(image.id)} onRetry={() => onRetryBatchImage(image.id)} onDelete={() => onDeleteBatchImage(image.id)} />)
                 : null}
-            <div className="relative h-full w-full overflow-hidden rounded-3xl">
+            <div className="relative h-full w-full overflow-hidden rounded-none">
                 {primarySource && primarySource !== failedPreview ? (
                     <OrientedImage
                         src={primarySource}
@@ -153,7 +153,7 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
                     {primaryImage && (hasImage || primaryImage.status === "error") ? (
                         <div className="pointer-events-none flex min-w-[80px] flex-1 flex-wrap items-center gap-1.5">
                             {hasImage ? (
-                                <button type="button" className="pointer-events-none flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border px-2 text-[10px] font-medium opacity-0 shadow-[0_6px_18px_rgba(15,23,42,.16)] backdrop-blur-md transition hover:scale-[1.02] focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current group-hover/node:pointer-events-auto group-hover/node:opacity-100" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Download" onClick={(event) => (event.stopPropagation(), onDownloadBatchImage(primaryImage.id, true))}>
+                                <button type="button" className="fd-focus-visible pointer-events-none flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-none border px-2 opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover/node:pointer-events-auto group-hover/node:opacity-100 motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Download" onClick={(event) => (event.stopPropagation(), onDownloadBatchImage(primaryImage.id, true))}>
                                     <Download className="size-3 shrink-0" />
                                     Download
                                 </button>
@@ -164,7 +164,7 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
                     {isBatchRoot ? (
                         <button
                             type="button"
-                            className="pointer-events-auto ml-auto flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-xs font-semibold shadow-[0_6px_18px_rgba(28,25,23,.16)] backdrop-blur-md transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                            className="fd-focus-visible fd-nums pointer-events-auto ml-auto flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none"
                             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }}
                             aria-label={batchExpanded ? "Image group expanded" : "Image group collapsed"}
                             onClick={(event) => {
@@ -175,7 +175,7 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
                             onPointerDown={(event) => event.stopPropagation()}
                         >
                             <span className="leading-none">{`${batchCount} image${batchCount === 1 ? "" : "s"}`}</span>
-                            <ChevronRight className={`size-3.5 opacity-80 transition-transform ${batchExpanded ? "rotate-90" : ""}`} />
+                            <ChevronRight className={`size-3.5 opacity-80 transition-transform duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none ${batchExpanded ? "rotate-90" : ""}`} />
                         </button>
                     ) : null}
                 </div>
@@ -190,6 +190,7 @@ export function ImageContent({ ctx }: CanvasNodeContentProps) {
 
 function ExpandedImageCard({ node, image, index, scope, onView, onSetPrimary, onDuplicate, onDownload, onRetry, onDelete }: { node: ReadonlyCanvasNode; image: ImageSlot; index: number; scope: ScopeBinding; onView: () => void; onSetPrimary: () => void; onDuplicate: () => void; onDownload: () => void; onRetry: () => void; onDelete: () => void }) {
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
+    const reduceMotion = useThemeStore((state) => state.reduceMotion) || Boolean(useReducedMotion());
     const resource = readNodeResource(node, "render", scope, image.id);
     const hasImage = resource?.kind === "image";
     const [failedPreview, setFailedPreview] = useState<string>();
@@ -208,7 +209,7 @@ function ExpandedImageCard({ node, image, index, scope, onView, onSetPrimary, on
 
     return (
         <div
-            className={`absolute z-20 overflow-hidden rounded-3xl ${hasImage ? "" : "border shadow-[0_18px_50px_rgba(28,25,23,.18)]"}`}
+            className={`absolute z-20 overflow-hidden rounded-none ${hasImage ? "" : "border"}`}
             style={{
                     left: x,
                     top: y,
@@ -219,7 +220,7 @@ function ExpandedImageCard({ node, image, index, scope, onView, onSetPrimary, on
                     "--batch-from-x": `${-x}px`,
                     "--batch-from-y": `${-y}px`,
                     "--batch-from-rotate": `${4 + index * 2}deg`,
-                    animation: `canvas-batch-child-in 320ms ${index * 35}ms cubic-bezier(.2,.85,.18,1) both`,
+                    animation: reduceMotion ? undefined : `canvas-batch-child-in 320ms ${index * 35}ms var(--ease-terminal) both`,
                 } as CSSProperties}
             onMouseDown={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
@@ -234,17 +235,17 @@ function ExpandedImageCard({ node, image, index, scope, onView, onSetPrimary, on
                 <div className="pointer-events-none absolute inset-x-2 top-2 z-30 flex flex-col items-stretch gap-1.5">
                     {image.status === "error" ? <BatchImageFailureActions placement="end" onRetry={onRetry} onDelete={onDelete} /> : null}
                     {hasImage ? (
-                        <div className="pointer-events-none flex items-center gap-1 opacity-0 transition-opacity duration-150 group-hover/node:pointer-events-auto group-hover/node:opacity-100">
-                            <button type="button" className="flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border px-1.5 text-[10px] font-medium shadow-[0_6px_18px_rgba(15,23,42,.16)] backdrop-blur-md transition hover:scale-[1.02]" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Download" onClick={(event) => (event.stopPropagation(), onDownload())}>
+                        <div className="pointer-events-none flex items-center gap-1 opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] group-hover/node:pointer-events-auto group-hover/node:opacity-100 motion-reduce:transition-none">
+                            <button type="button" className="fd-focus-visible fd-micro flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-none border px-1.5 transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Download" onClick={(event) => (event.stopPropagation(), onDownload())}>
                                 <Download className="size-3 shrink-0" />
                                 <span className="truncate">Download</span>
                             </button>
-                            <button type="button" className="flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border px-1.5 text-[10px] font-medium shadow-[0_6px_18px_rgba(15,23,42,.16)] backdrop-blur-md transition hover:scale-[1.02]" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Create copy" onClick={(event) => (event.stopPropagation(), onDuplicate())}>
+                            <button type="button" className="fd-focus-visible fd-micro flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-none border px-1.5 transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Create copy" onClick={(event) => (event.stopPropagation(), onDuplicate())}>
                                 <Copy className="size-3 shrink-0" />
                                 <span className="truncate">Create copy</span>
                             </button>
-                            <button type="button" className="flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border px-1.5 text-[10px] font-medium shadow-[0_6px_18px_rgba(15,23,42,.16)] backdrop-blur-md transition hover:scale-[1.02]" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Set as primary image" onClick={(event) => (event.stopPropagation(), onSetPrimary())}>
-                                <Star className="size-3 shrink-0" style={{ color: selectionColor }} />
+                            <button type="button" className="fd-focus-visible fd-micro flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-none border px-1.5 transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.toolbar.activeText }} title="Set as primary image" onClick={(event) => (event.stopPropagation(), onSetPrimary())}>
+                                <Star className="size-3 shrink-0" style={{ color: theme.node.activeStroke }} />
                                 <span className="truncate">Set as primary</span>
                             </button>
                         </div>
@@ -260,11 +261,11 @@ function BatchImageFailureActions({ placement = "start", onRetry, onDelete }: { 
 
     return (
         <div className={`pointer-events-auto flex min-w-0 flex-wrap items-center gap-1.5 ${placement === "end" ? "self-end" : ""}`}>
-            <button type="button" title="Retry" className="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium shadow-sm transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => (event.stopPropagation(), onRetry())}>
+            <button type="button" title="Retry" className="fd-focus-visible flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-none border px-2.5 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => (event.stopPropagation(), onRetry())}>
                 <RefreshCw className="size-3.5 shrink-0" />
                 Retry
             </button>
-            <button type="button" className="grid size-8 shrink-0 place-items-center rounded-lg border shadow-sm transition hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => (event.stopPropagation(), onDelete())} aria-label="Delete" title="Delete">
+            <button type="button" className="fd-focus-visible grid size-8 shrink-0 place-items-center rounded-none border transition-colors duration-200 ease-[var(--ease-terminal)] motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }} onClick={(event) => (event.stopPropagation(), onDelete())} aria-label="Delete" title="Delete">
                 <Trash2 className="size-3.5" />
             </button>
         </div>
@@ -277,8 +278,8 @@ function ImageSlotStatus({ image }: { image?: ImageSlot }) {
     const failed = image?.status === "error";
     return (
         <div className="flex h-full w-full min-w-0 flex-col items-center justify-center gap-2 overflow-hidden px-3 py-2 text-center" style={{ background: theme.node.fill, color: failed ? theme.status.error : theme.node.activeStroke }}>
-            {failed ? <span className="max-h-full min-h-0 w-full max-w-[260px] min-w-0 overflow-y-auto break-words text-xs leading-5 [overflow-wrap:anywhere]">{formatGenerationErrorDetails(image?.errorDetails) || "Generation failed"}</span> : <div className="size-10 animate-spin rounded-full border-2" style={{ borderColor: theme.node.stroke, borderTopColor: theme.node.activeStroke }} />}
-            {!failed ? <span className="text-[10px] tracking-[0.2em]">Generating</span> : null}
+            {failed ? <span className="max-h-full min-h-0 w-full max-w-[260px] min-w-0 overflow-y-auto break-words text-xs leading-5 [overflow-wrap:anywhere]">{formatGenerationErrorDetails(image?.errorDetails) || "Generation failed"}</span> : <LoaderCircle className="size-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+            {!failed ? <span className="fd-micro">Generating</span> : null}
         </div>
     );
 }
@@ -290,7 +291,7 @@ function ImageInfoBar({ node }: { node: ReadonlyCanvasNode }) {
     const size = formatBytes(node.metadata?.bytes || 0);
     return (
         <div className="pointer-events-none absolute bottom-3 right-3 z-40 max-w-[calc(100%-24px)]">
-            <span className="max-w-full truncate rounded-md bg-black/55 px-2 py-1 text-[11px] font-medium leading-none text-white backdrop-blur-sm">
+            <span className="fd-nums max-w-full truncate rounded-none border border-border bg-popover px-2 py-1 text-[11px] font-medium leading-none text-popover-foreground">
                 {width} x {height}
                 {size ? ` · ${size}` : ""}
             </span>

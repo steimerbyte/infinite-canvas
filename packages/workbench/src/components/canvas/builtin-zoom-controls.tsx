@@ -34,8 +34,7 @@ function CanvasZoomScale({ ctx, canvas, theme, setZoom }: PluginMenuItemContentP
         </Tooltip>
         <button
             type="button"
-            className="w-10 cursor-pointer rounded px-1 text-right text-xs tabular-nums transition hover:bg-black/5 dark:hover:bg-white/10"
-            style={{ color: theme.node.muted }}
+            className="w-10 cursor-pointer rounded-none px-1 text-right font-mono text-xs fd-nums text-muted-foreground transition-colors duration-200 ease-[var(--ease-terminal)] hover:bg-(--fd-hover) hover:text-foreground focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-(--fd-ring)"
             aria-label="Reset zoom to 100%"
             title="Reset zoom to 100%"
             onClick={() => { try { setZoom(1); } catch (error) { failed(error); } }}

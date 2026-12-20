@@ -20,7 +20,7 @@ import { formatBytes } from "@workbench/lib/image-utils";
 import { getImagePreviewRevision, loadImagePreview, previewUrlFor, subscribeImagePreviews } from "@workbench/services/image-storage";
 
 const checkerboard = {
-    backgroundImage: "conic-gradient(#d1d5db 25%, #f8fafc 0 50%, #d1d5db 0 75%, #f8fafc 0)",
+    backgroundImage: "conic-gradient(color-mix(in srgb, var(--fd-border-strong) 35%, var(--fd-surface-2)) 25%, var(--fd-surface-2) 0 50%, color-mix(in srgb, var(--fd-border-strong) 35%, var(--fd-surface-2)) 0 75%, var(--fd-surface-2) 0)",
     backgroundSize: "16px 16px",
 };
 
@@ -41,15 +41,15 @@ export function SignatureContent({ ctx }: CanvasNodeContentProps) {
     );
     if (!hasImage) return (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 px-4 text-center" style={{ color: theme.node.placeholder }} data-signature-empty="">
-            <div className="flex size-12 items-center justify-center rounded-2xl" style={{ background: theme.toolbar.activeBg }}>
+            <div className="flex size-12 items-center justify-center rounded-none border" style={{ background: theme.toolbar.activeBg, borderColor: theme.toolbar.border }}>
                 <PenLine className="size-5 opacity-40" />
             </div>
-            <span className="text-[11px] font-medium opacity-75">Upload signature</span>
-            <span className="text-[10px] opacity-45">Uses a transparent PNG (handwritten signature)</span>
+            <span className="text-xs font-medium">Upload signature</span>
+            <span className="text-[10px]">Uses a transparent PNG (handwritten signature)</span>
         </div>
     );
     return (
-        <div className="relative h-full w-full overflow-hidden rounded-3xl">
+        <div className="relative h-full w-full overflow-hidden rounded-none">
             {source && source !== failed ? (
                 <img
                     src={source}
@@ -204,7 +204,7 @@ export function SignaturePanel({ ctx }: CanvasNodePanelProps) {
         void hostActions.nodeDownloadResource({ nodeId: node.id }, ctx.scope.signal).catch(showError);
     };
 
-    const buttonClass = "inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-medium transition hover:scale-[1.02] disabled:pointer-events-none disabled:opacity-40";
+    const buttonClass = "fd-focus-visible inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-none border px-3 text-xs font-medium transition-colors duration-200 ease-[var(--ease-terminal)] hover:opacity-80 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none";
     const buttonStyle = { background: theme.node.panel, borderColor: theme.toolbar.border, color: theme.node.text };
     const inlineError = uploadError ?? (node.metadata?.status === "error" ? node.metadata.errorDetails || SIGNATURE_ERRORS.generic : undefined);
 
@@ -212,7 +212,7 @@ export function SignaturePanel({ ctx }: CanvasNodePanelProps) {
         <div
             data-canvas-no-zoom
             data-signature-panel=""
-            className="rounded-2xl border p-3 shadow-2xl backdrop-blur"
+            className="rounded-none border p-3"
             style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border, color: theme.node.text }}
             onMouseDown={(event) => event.stopPropagation()}
             onPointerDown={(event) => event.stopPropagation()}
@@ -225,11 +225,11 @@ export function SignaturePanel({ ctx }: CanvasNodePanelProps) {
                 <div className="min-w-0 space-y-2">
                     <div
                         data-signature-dropzone=""
-                        className="flex min-h-[220px] max-h-[320px] items-center justify-center overflow-hidden rounded-xl border p-2"
+                        className="flex min-h-[220px] max-h-[320px] items-center justify-center overflow-hidden rounded-none border p-2"
                         style={{
                             ...checkerboard,
                             borderColor: dragging ? theme.toolbar.activeText : theme.toolbar.border,
-                            boxShadow: dragging ? `inset 0 0 0 2px ${theme.toolbar.activeText}` : undefined,
+                            boxShadow: dragging ? `inset 0 0 0 1px ${theme.toolbar.activeText}` : undefined,
                         }}
                     >
                         {hasImage && previewSource && previewSource !== failedPreview ? (
@@ -242,20 +242,20 @@ export function SignaturePanel({ ctx }: CanvasNodePanelProps) {
                                 className="block max-h-[300px] max-w-full object-contain"
                             />
                         ) : hasImage ? (
-                            <div className="flex flex-col items-center gap-2 text-xs opacity-60">
+                            <div className="flex flex-col items-center gap-2 text-xs" style={{ color: theme.node.muted }}>
                                 <PenLine className="size-6 opacity-50" />
                                 Preview unavailable
                             </div>
                         ) : (
-                            <div className="flex flex-col items-center gap-2 px-4 text-center text-xs opacity-70">
+                            <div className="flex flex-col items-center gap-2 px-4 text-center text-xs" style={{ color: theme.node.muted }}>
                                 <Upload className="size-6 opacity-60" />
-                                <span className="font-medium">Drop a transparent PNG here</span>
-                                <span className="opacity-70">or choose a file below</span>
+                                <span className="font-medium" style={{ color: theme.node.text }}>Drop a transparent PNG here</span>
+                                <span>or choose a file below</span>
                             </div>
                         )}
                     </div>
                     {hasImage ? (
-                        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-4 opacity-70" data-signature-meta="">
+                        <div className="fd-nums flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] leading-4" style={{ color: theme.node.muted }} data-signature-meta="">
                             {node.metadata?.naturalWidth && node.metadata?.naturalHeight ? <span>{node.metadata.naturalWidth} × {node.metadata.naturalHeight}</span> : null}
                             {node.metadata?.bytes ? <span>{formatBytes(node.metadata.bytes)}</span> : null}
                             <span>{node.metadata?.hasAlpha === false ? "No transparency detected" : "Transparent"}</span>
@@ -288,7 +288,7 @@ export function SignaturePanel({ ctx }: CanvasNodePanelProps) {
                             style={buttonStyle}
                             onClick={() => fileInputRef.current?.click()}
                         >
-                            {uploading ? <LoaderCircle className="size-3.5 animate-spin" /> : <Upload className="size-3.5" />}
+                            {uploading ? <LoaderCircle className="size-3.5 animate-spin motion-reduce:animate-none" /> : <Upload className="size-3.5" />}
                             {uploading ? "Uploading…" : hasImage ? "Replace PNG" : "Upload PNG"}
                         </button>
                         {inlineError ? <div className="text-[11px] leading-4" style={{ color: theme.status.error }} data-signature-error="">{inlineError}</div> : null}
@@ -308,13 +308,13 @@ export function SignaturePanel({ ctx }: CanvasNodePanelProps) {
                     ) : null}
                     <div className="min-h-[18px] text-[11px] leading-4">
                         {uploading ? (
-                            <span className="inline-flex items-center gap-1.5 opacity-75"><LoaderCircle className="size-3 animate-spin" />Uploading…</span>
+                            <span className="inline-flex items-center gap-1.5" style={{ color: theme.node.muted }}><LoaderCircle className="size-3 animate-spin motion-reduce:animate-none" />Uploading…</span>
                         ) : hasImage ? (
-                            <span className="opacity-70">
+                            <span className="fd-nums" style={{ color: theme.node.muted }}>
                                 Transparent PNG{node.metadata?.naturalWidth && node.metadata?.naturalHeight ? ` · ${node.metadata.naturalWidth} × ${node.metadata.naturalHeight}` : ""}{node.metadata?.bytes ? ` · ${formatBytes(node.metadata.bytes)}` : ""}
                             </span>
                         ) : (
-                            <span className="opacity-45">Upload a transparent PNG signature</span>
+                            <span style={{ color: theme.node.muted }}>Upload a transparent PNG signature</span>
                         )}
                     </div>
                 </div>

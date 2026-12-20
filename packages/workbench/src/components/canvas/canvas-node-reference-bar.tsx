@@ -23,10 +23,10 @@ export function CanvasNodeReferenceBar({ nodeId, scope, nodes, connectedNodes, o
     const references = connectedNodes.flatMap((sourceNode) => (sourceNode.type === CanvasNodeType.Group ? getGroupResourceNodes(sourceNode.id, nodes, "render", scope) : [sourceNode]).map((node) => ({ node, sourceNodeId: sourceNode.id })));
     return (
         <div className="mb-2">
-            <div className="mb-1.5 text-[11px] font-medium" style={{ color: theme.node.muted }}>References</div>
+            <div className="fd-micro mb-1.5" style={{ color: theme.node.muted }}>References</div>
             <div className="thin-scrollbar flex min-h-12 gap-2 overflow-x-auto pb-1">
                 {references.map(({ node, sourceNodeId }) => <ReferenceItem key={`${sourceNodeId}:${node.id}`} node={node} scope={scope} onRemove={() => onDisconnect?.(sourceNodeId, nodeId)} />)}
-                <button type="button" className="grid size-12 shrink-0 place-items-center rounded-xl border bg-transparent transition hover:opacity-70" style={{ borderColor: theme.toolbar.border, color: theme.node.muted }} title="Select reference node from canvas" onClick={() => onStartSelection?.(nodeId)}>
+                <button type="button" className="fd-focus-visible grid size-12 shrink-0 place-items-center rounded-none border bg-transparent transition-opacity duration-200 ease-[var(--ease-terminal)] hover:opacity-70 motion-reduce:transition-none" style={{ borderColor: theme.toolbar.border, color: theme.node.muted }} title="Select reference node from canvas" onClick={() => onStartSelection?.(nodeId)}>
                     <Plus className="size-4" />
                 </button>
             </div>
@@ -50,15 +50,15 @@ function ReferenceItem({ node, scope, onRemove }: { node: ReadonlyCanvasNode; sc
             if (open) { if (!popover) setPopover(new AbortController()); }
             else { popover?.abort(); setPopover(null); }
         }}>
-            <HoverCard.Trigger asChild><div ref={trigger} tabIndex={0} aria-label={node.title} className="group relative grid size-12 shrink-0 place-items-center rounded-xl border" style={{ background: theme.toolbar.activeBg, borderColor: theme.toolbar.border }}>
-                <span className="grid size-full place-items-center overflow-hidden rounded-[inherit]">
+            <HoverCard.Trigger asChild><div ref={trigger} tabIndex={0} aria-label={node.title} className="fd-focus-visible group relative grid size-12 shrink-0 place-items-center rounded-none border" style={{ background: theme.toolbar.activeBg, borderColor: theme.toolbar.border }}>
+                <span className="grid size-full place-items-center overflow-hidden">
                     {thumbnail && thumbnail !== failed ? <img src={thumbnail} alt="" onError={() => setFailed(thumbnail)} className="size-full object-cover" /> : <Icon className="size-4 opacity-65" />}
                 </span>
-                <button type="button" className="absolute right-0 top-0 grid size-5 place-items-center rounded-full border opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }} aria-label="Disconnect reference" title="Disconnect reference" onMouseDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); onRemove(); }}><X className="size-3" /></button>
+                <button type="button" className="fd-focus-visible absolute right-0 top-0 grid size-5 place-items-center rounded-none border opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none" style={{ background: theme.toolbar.panel, borderColor: theme.toolbar.border }} aria-label="Disconnect reference" title="Disconnect reference" onMouseDown={(event) => event.stopPropagation()} onClick={(event) => { event.stopPropagation(); onRemove(); }}><X className="size-3" /></button>
             </div></HoverCard.Trigger>
             <HoverCard.Portal container={trigger.current?.closest<HTMLElement>('[role="dialog"]')}>
                 <HoverCard.Content side="top" align="start" sideOffset={6} collisionPadding={8} data-canvas-shortcuts-ignore data-canvas-no-zoom
-                    className="workbench-dialog pointer-events-auto z-[var(--z-floating-dialog)] max-w-[calc(100vw-16px)] rounded-lg bg-(--workbench-elevated-panel) p-3 text-(--workbench-elevated-text)">
+                    className="workbench-dialog pointer-events-auto z-[var(--z-floating-dialog)] max-w-[calc(100vw-16px)] rounded-none border border-border bg-(--workbench-elevated-panel) p-3 text-(--workbench-elevated-text)">
                     {popover && <ReferencePreview node={node} resource={resource} scope={scope} signal={popover.signal} />}
                 </HoverCard.Content>
             </HoverCard.Portal>
@@ -72,13 +72,13 @@ function ReferencePreview({ node, resource, scope, signal }: { node: ReadonlyCan
     const playbackSignal = useMemo(() => resourceSignal ? AbortSignal.any([resourceSignal, scope.signal, signal]) : signal, [resourceSignal, scope.signal, signal]);
     const preview = resource?.kind === "image" ? previewUrlFor(resource.storageKey) : undefined;
     if (resource?.kind === "image") return <div className="w-72 space-y-2">
-        {preview && preview !== failed ? <img src={preview} alt={node.title} onError={() => setFailed(preview)} className="max-h-52 w-full rounded-lg object-contain" /> : <div className="grid h-32 place-items-center"><ImageIcon className="size-6 opacity-50" /></div>}
-        <button type="button" className="rounded-md px-2 py-1 text-xs hover:bg-black/5 dark:hover:bg-white/10" onClick={() => {
+        {preview && preview !== failed ? <img src={preview} alt={node.title} onError={() => setFailed(preview)} className="max-h-52 w-full rounded-none object-contain" /> : <div className="grid h-32 place-items-center"><ImageIcon className="size-6 opacity-50" /></div>}
+        <button type="button" className="fd-focus-visible rounded-none border border-transparent px-2 py-1 text-xs transition-colors duration-200 ease-[var(--ease-terminal)] hover:border-border hover:bg-(--fd-hover) motion-reduce:transition-none" onClick={() => {
             void executeCommand(nodePreviewImage, { nodeId: node.id }, { scope, signal: resource.signal }).catch((error) => {
                 if (!scope.signal.aborted && !resource.signal.aborted && !(error instanceof PluginError && ["PLUGIN_INACTIVE", "PLUGIN_SCOPE_CLOSED", "PLUGIN_PROJECT_CHANGED"].includes(error.code))) void toast.error(getPluginErrorMessage(error), workbenchMessageOptions.error);
             });
         }}>View original</button>
     </div>;
-    if ((resource?.kind === "video" || resource?.kind === "audio") && (resource.storageKey || resource.url)) return <MediaPlayer source={{ kind: resource.kind, storageKey: resource.storageKey, url: resource.url, signal: playbackSignal }} className={resource.kind === "video" ? "max-h-52 w-72 rounded-lg" : "w-72"} />;
+    if ((resource?.kind === "video" || resource?.kind === "audio") && (resource.storageKey || resource.url)) return <MediaPlayer source={{ kind: resource.kind, storageKey: resource.storageKey, url: resource.url, signal: playbackSignal }} className={resource.kind === "video" ? "max-h-52 w-72 rounded-none" : "w-72"} />;
     return <div className="max-h-52 w-72 overflow-auto whitespace-pre-wrap text-sm">{resource?.text || node.title || "No content"}</div>;
 }

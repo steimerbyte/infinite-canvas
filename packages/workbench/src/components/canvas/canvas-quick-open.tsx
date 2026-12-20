@@ -127,14 +127,14 @@ function QuickOpenBody({ onClose, nodes, commands, onSelectNode }: Omit<CanvasQu
                 role="option"
                 aria-selected={selected}
                 aria-disabled={disabled || undefined}
-                className={cn("flex cursor-pointer items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm", selected && "bg-muted", disabled && "cursor-default opacity-45")}
+                className={cn("flex cursor-pointer items-center justify-between gap-3 rounded-none border-l-2 border-transparent px-2 py-1.5 text-sm transition-colors duration-200 ease-[var(--ease-terminal)]", selected && "border-highlight bg-highlight-soft text-foreground", disabled && "cursor-default opacity-45")}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => execute(result)}
             >
                 {result.kind === "node" ? (
                     <>
                         <span className="line-clamp-1 min-w-0 flex-1">{result.node.title || "Untitled node"}</span>
-                        <span className="shrink-0 text-xs opacity-50">{nodeTypeLabel(result.node.type)}</span>
+                        <span className="shrink-0 font-mono text-[11px] fd-nums text-faint">{nodeTypeLabel(result.node.type)}</span>
                     </>
                 ) : <span className="line-clamp-1 min-w-0 flex-1">{result.command.title}</span>}
             </div>
@@ -147,7 +147,7 @@ function QuickOpenBody({ onClose, nodes, commands, onSelectNode }: Omit<CanvasQu
     return (
         <>
             <div className="mb-2 pr-12">
-                <h2 className="text-base font-semibold">Quick open</h2>
+                <h2 className="fd-display text-xl leading-tight text-foreground">Quick open</h2>
             </div>
             <div className="relative">
                 <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -171,17 +171,17 @@ function QuickOpenBody({ onClose, nodes, commands, onSelectNode }: Omit<CanvasQu
                 <div id={listboxId} role="listbox" aria-label="Quick open results" className="space-y-1">
                     {matchedNodes.length ? (
                         <div role="group" aria-label="Nodes">
-                            <div aria-hidden className="px-2 pb-1 pt-1 text-xs font-medium uppercase tracking-wide opacity-45">Nodes</div>
+                            <div aria-hidden className="px-2 pb-1 pt-1.5 fd-micro text-faint">Nodes</div>
                             {results.slice(0, nodeCount).map((result, index) => renderOption(result, index))}
                         </div>
                     ) : null}
                     {matchedCommands.length ? (
                         <div role="group" aria-label="Commands">
-                            <div aria-hidden className="px-2 pb-1 pt-1 text-xs font-medium uppercase tracking-wide opacity-45">Commands</div>
+                            <div aria-hidden className="px-2 pb-1 pt-1.5 fd-micro text-faint">Commands</div>
                             {results.slice(nodeCount).map((result, offset) => renderOption(result, nodeCount + offset))}
                         </div>
                     ) : null}
-                    {!hasResults ? <div className="px-2 py-6 text-center text-sm opacity-55">No matching nodes or commands</div> : null}
+                    {!hasResults ? <div className="px-2 py-6 text-center text-sm text-muted-foreground">No matching nodes or commands</div> : null}
                 </div>
             </div>
         </>

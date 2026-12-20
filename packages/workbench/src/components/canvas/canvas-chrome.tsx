@@ -2,8 +2,6 @@ import { useLayoutEffect } from "react";
 import type { CanvasSession } from "@workbench/lib/canvas/canvas-session";
 import type { CanvasViewController } from "@workbench/lib/canvas/canvas-view";
 import { bindHostActions } from "@workbench/lib/canvas/host-actions";
-import { canvasThemes } from "@workbench/lib/canvas-theme";
-import { useThemeStore } from "@workbench/stores/use-theme-store";
 import { CanvasDialog } from "./canvas-dialog";
 import { CanvasTopBar } from "./canvas-top-bar";
 
@@ -39,21 +37,20 @@ export function CanvasChrome({ session, view, shortcutsOpen, onShortcutsOpenChan
     shortcutsOpen: boolean;
     onShortcutsOpenChange: (open: boolean) => void;
 }) {
-    const theme = canvasThemes[useThemeStore((state) => state.theme)];
     useLayoutEffect(() => bindHostActions(session, { canvasOpenShortcuts: () => onShortcutsOpenChange(true) }), [session, onShortcutsOpenChange]);
 
     return <>
         <CanvasTopBar canvasScope={view.scope} />
         <CanvasDialog title="Shortcuts" width={520} open={shortcutsOpen} onClose={() => onShortcutsOpenChange(false)}>
-            <div className="thin-scrollbar max-h-[60vh] space-y-2 overflow-y-auto border-t pt-4 text-sm" style={{ borderColor: theme.node.stroke }}>
-                {shortcuts.map(({ keys, value }) => <div key={keys.join("+")} className="grid grid-cols-[minmax(0,1fr)_160px] items-center gap-6 rounded-lg px-1 py-1.5">
+            <div className="thin-scrollbar mt-2 max-h-[60vh] divide-y divide-border overflow-y-auto border-t border-border text-sm">
+                {shortcuts.map(({ keys, value }) => <div key={keys.join("+")} className="grid grid-cols-[minmax(0,1fr)_160px] items-center gap-6 py-2">
                     <span className="flex min-w-0 flex-wrap items-center gap-1.5">
                         {keys.map((key, index) => <span key={key} className="flex items-center gap-1.5">
-                            {index ? <span className="text-xs opacity-35">+</span> : null}
-                            <kbd className="min-w-9 rounded-md border px-2.5 py-1.5 text-center text-xs font-medium leading-none shadow-[inset_0_-1px_0_rgba(0,0,0,.08),0_1px_2px_rgba(0,0,0,.06)]" style={{ borderColor: theme.node.stroke, background: theme.toolbar.panel, color: theme.node.text }}>{key}</kbd>
+                            {index ? <span className="fd-micro text-faint">+</span> : null}
+                            <kbd className="min-w-9 border border-border bg-well px-2.5 py-1 text-center font-mono text-[11px] leading-none text-foreground">{key}</kbd>
                         </span>)}
                     </span>
-                    <span className="text-right text-sm opacity-55">{value}</span>
+                    <span className="text-right text-sm text-muted-foreground">{value}</span>
                 </div>)}
             </div>
         </CanvasDialog>

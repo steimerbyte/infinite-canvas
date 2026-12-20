@@ -8,7 +8,7 @@ export function CanvasNodeBatchFrame({ batchCount, expanded, children }: { batch
         {batchCount > 1 ? <div className="pointer-events-none absolute inset-0 overflow-visible">
             {Array.from({ length: Math.min(batchCount - 1, 3) }).map((_, index) => <div
                 key={index}
-                className="absolute rounded-[inherit] border shadow-[0_10px_24px_rgba(68,64,60,.12)] transition-all duration-300 group-hover/batch:translate-x-1"
+                className="absolute rounded-none border"
                 style={{ inset: 0, background: `linear-gradient(135deg, ${theme.node.panel}, ${theme.node.fill})`, borderColor: theme.node.stroke, opacity: expanded ? 0 : 1, transform: `translate(${10 + index * 6}px, ${4 + index * 3}px) rotate(${1.5 + index}deg)`, zIndex: -index - 1 }}
             />)}
         </div> : null}
