@@ -1,0 +1,4 @@
+{
+  "note": "Mock provider request log. Contains only request metadata, image dimensions/byte counts/SHA-256 hashes, outcome, and error text; no image bytes, headers, cookies, or API keys.",
+  "entries": []
+}

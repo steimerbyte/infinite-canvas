@@ -1,0 +1,359 @@
+{
+  "redaction": "Only URL, method, status, MIME type, resource type, and timing were captured; request/response headers, cookies, bodies, and credentials are not present. Sensitive URL query values are redacted. Dev-server module/Script requests are omitted; full raw capture stays under .omp/evidence/item101/browser/raw/.",
+  "entries": [
+    {
+      "timestamp": 1797798450480,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/canvas/item101-early-project",
+      "status": 200,
+      "mimeType": "text/html",
+      "resourceType": "Document"
+    },
+    {
+      "timestamp": 1797798450683,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/projects",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450692,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/workspace-config",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450693,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/logo.svg",
+      "status": 200,
+      "mimeType": "image/svg+xml",
+      "resourceType": "Other"
+    },
+    {
+      "timestamp": 1797798450816,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/scripts/state",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450817,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/channels",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450937,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/projects",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450943,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/scripts/state",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450955,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage-inspection/images",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450956,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage-inspection/previews",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450962,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/projects",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798450971,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-early-corrupt-bad",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451266,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/reference%3A2f2d124e-524d-424e-b5b6-a0da95bbc020",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451298,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/assets/previews/reference%3A2f2d124e-524d-424e-b5b6-a0da95bbc020",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451384,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/library/state",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451440,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/chats",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451627,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/plugins/config",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451744,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/plugins/index.json",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451751,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/state?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451812,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fbanana-prompt-quicker.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451866,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/plugin%3Aplugin-manager/development",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451869,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/reference%3Abc8bd1a2-59bf-4216-bf40-53a346d75e3d",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451973,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/plugins",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798451996,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/assets/previews/reference%3Abc8bd1a2-59bf-4216-bf40-53a346d75e3d",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452024,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fdavidwu-gpt-image2-prompts.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452150,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Ffreestylefly-gpt-image-2.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452363,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-extreme-248x3",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452366,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-valid-512",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452382,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-extreme-248x3",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452382,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-valid-512",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452723,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+      "status": null,
+      "mimeType": null,
+      "resourceType": "Fetch",
+      "failed": true,
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "timestamp": 1797798452728,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798452959,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/state?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798453061,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/211cb33b-4871-4cbf-a5e0-60a34c450625",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798453063,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/5616e13f-2765-41eb-895d-aa846bcf227b",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798453075,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fawesome-gpt-image.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798453093,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fawesome-gpt4o-image-prompts.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798453110,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fyoumind-gpt-image-2.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798453138,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fyoumind-nano-banana-pro.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798453441,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/activate?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798453441,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/activate?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798454244,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-early-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798454797,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-early-extreme-248x3",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798455450,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-early-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    }
+  ]
+}

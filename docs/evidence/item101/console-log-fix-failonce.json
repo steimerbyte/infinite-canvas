@@ -1,0 +1,45 @@
+{
+  "redaction": "No cookies, authorization headers, passwords, or API keys were captured. Stack traces, clientId query values, and sensitive URL query params are redacted.",
+  "summary": {
+    "totalEntries": 5,
+    "jsConsoleErrorCount": 1,
+    "pageExceptionCount": 0,
+    "browserNetworkLogErrorCount": 0,
+    "warningCount": 1,
+    "note": "JS console errors and page exceptions are counted separately from browser network log entries (log:network)."
+  },
+  "entries": [
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797798568884
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797798568907
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797798569567
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:17473/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797798569791,
+      "url": "http://127.0.0.1:17473/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[canvas] node generation ModelExecutionError: image[7]: invalid param: image height 91. (>=248x91, expected in [128, 8192]) (2013) [stack omitted]",
+      "timestamp": 1797798572572
+    }
+  ],
+  "pageErrors": []
+}

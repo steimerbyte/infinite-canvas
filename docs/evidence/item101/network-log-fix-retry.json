@@ -1,0 +1,767 @@
+{
+  "redaction": "Only URL, method, status, MIME type, resource type, and timing were captured; request/response headers, cookies, bodies, and credentials are not present. Sensitive URL query values are redacted. Dev-server module/Script requests are omitted; full raw capture stays under .omp/evidence/item101/browser/raw/.",
+  "entries": [
+    {
+      "timestamp": 1797798568779,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/canvas/item101-retry-project",
+      "status": 200,
+      "mimeType": "text/html",
+      "resourceType": "Document"
+    },
+    {
+      "timestamp": 1797798569000,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/projects",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569007,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/workspace-config",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569008,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/logo.svg",
+      "status": 200,
+      "mimeType": "image/svg+xml",
+      "resourceType": "Other"
+    },
+    {
+      "timestamp": 1797798569122,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/scripts/state",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569124,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/channels",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569234,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/projects",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569241,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/scripts/state",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569254,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage-inspection/images",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569255,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage-inspection/previews",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569260,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/projects",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569284,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/reference%3A8870c567-a2be-4b29-8600-cc5937da9dea",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569523,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/assets/previews/reference%3A8870c567-a2be-4b29-8600-cc5937da9dea",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569527,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-early-corrupt-bad",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569587,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/library/state",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569626,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/chats",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569786,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/plugins/config",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569881,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/plugins/index.json",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569885,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/state?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569918,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fbanana-prompt-quicker.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798569992,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/storage/plugin%3Aplugin-manager/development",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570079,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/plugins",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570169,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fdavidwu-gpt-image2-prompts.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570458,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-0-ref-0-1024x1024",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570460,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-1-ref-1-800x500",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570461,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-2-ref-2-512x512",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570462,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-3-ref-3-300x200",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570464,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-4-ref-4-128x128",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570465,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-5-ref-5-1024x1024",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570466,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-6-ref-6-512x512",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570468,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-7-problem-248x91",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570487,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-0-ref-0-1024x1024",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570489,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-1-ref-1-800x500",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570490,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-2-ref-2-512x512",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570490,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-3-ref-3-300x200",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570491,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-4-ref-4-128x128",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570492,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-5-ref-5-1024x1024",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570493,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-6-ref-6-512x512",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570494,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-ref-7-problem-248x91",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798570833,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+      "status": null,
+      "mimeType": null,
+      "resourceType": "Fetch",
+      "failed": true,
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "timestamp": 1797798570839,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbasketikun%2Finfinite-canvas%2Fmain%2FVERSION",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571047,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/state?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571067,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/activate?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571068,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/canvas/activate?clientId=%3Credacted%3E",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571122,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/199ad839-d9f2-4ece-8945-54dd854aee39",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571124,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/f35f5f44-4053-42e1-b210-cb38de04d756",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571125,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/0aafa7c7-b782-4947-8dcc-378e17f8b06d",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571128,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/9c6d0607-e1c4-40a7-85bd-fd8882aa8df9",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571130,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/fd9116f7-defa-4e79-8a8d-8d3cd37fa762",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571131,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/9fdded68-43f9-46ae-89bc-a8a20ef21bb0",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571134,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/5a8833c3-1de3-4d63-bdab-26b347ec4d12",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571137,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/59ca1523-9d61-4c6a-816c-9f89e521458a",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798571144,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Ffreestylefly-gpt-image-2.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571507,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fawesome-gpt-image.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571526,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fawesome-gpt4o-image-prompts.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571544,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fyoumind-gpt-image-2.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571572,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/network?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyukkcat%2Fimage-prompts%2Fmain%2Fdist%2Fsources%2Fyoumind-nano-banana-pro.json",
+      "status": 200,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798571865,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-retry-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572247,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-0-ref-0-1024x1024",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572276,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-1-ref-1-800x500",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572284,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-2-ref-2-512x512",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572293,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-3-ref-3-300x200",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572299,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-4-ref-4-128x128",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572305,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-5-ref-5-1024x1024",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572316,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-6-ref-6-512x512",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572323,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-7-problem-248x91",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572344,
+      "method": "GET",
+      "url": "[redacted data URL: image/png]",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Other"
+    },
+    {
+      "timestamp": 1797798572345,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/assets/images/reference%3A62c407fa-0386-420d-ab02-b3e43dc04640",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572449,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-retry-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572457,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/api/models/task",
+      "status": 202,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572467,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/models/task/82b09f69-08c1-4242-bd0c-2b6a108b1d68",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798572473,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/api/models/task/changes",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798573033,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-retry-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577689,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-0-ref-0-1024x1024",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577717,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-1-ref-1-800x500",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577725,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-2-ref-2-512x512",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577731,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-3-ref-3-300x200",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577735,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-4-ref-4-128x128",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577738,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-5-ref-5-1024x1024",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577749,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-6-ref-6-512x512",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577754,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3Aitem101-ref-7-problem-248x91",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577759,
+      "method": "GET",
+      "url": "[redacted data URL: image/png]",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Other"
+    },
+    {
+      "timestamp": 1797798577760,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/assets/images/reference%3Ae7be0767-e89a-4d40-bdb7-363079a0c12f",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577806,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-retry-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577811,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/api/models/task",
+      "status": 202,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577816,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/models/task/2ef0baed-74ad-4a89-b3d6-491e941f1588",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798577824,
+      "method": "POST",
+      "url": "http://127.0.0.1:17473/api/models/task/changes",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798579742,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3A717384a1-1f4e-4966-ba55-a9f262470030",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798579748,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/b76f5ce6-4249-4186-a109-00d7b5665bf3",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798579936,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3A717384a1-1f4e-4966-ba55-a9f262470030",
+      "status": 404,
+      "mimeType": "text/plain",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798580075,
+      "method": "PATCH",
+      "url": "http://127.0.0.1:17473/api/storage/library/state",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798580096,
+      "method": "GET",
+      "url": "http://127.0.0.1:17473/api/assets/images/image%3A717384a1-1f4e-4966-ba55-a9f262470030",
+      "status": 200,
+      "mimeType": "image/png",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798580156,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3A717384a1-1f4e-4966-ba55-a9f262470030",
+      "status": 200,
+      "mimeType": "application/json",
+      "resourceType": "Fetch"
+    },
+    {
+      "timestamp": 1797798580160,
+      "method": "GET",
+      "url": "blob:http://127.0.0.1:17473/4cbe7240-7cb6-4130-a2c3-f6c53aed6e35",
+      "status": 200,
+      "mimeType": "image/webp",
+      "resourceType": "Image"
+    },
+    {
+      "timestamp": 1797798580365,
+      "method": "PUT",
+      "url": "http://127.0.0.1:17473/api/storage/projects/item101-retry-project",
+      "status": 204,
+      "mimeType": "",
+      "resourceType": "Fetch"
+    }
+  ]
+}

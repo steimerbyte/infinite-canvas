@@ -1,0 +1,45 @@
+{
+  "redaction": "No cookies, authorization headers, passwords, or API keys were captured. Stack traces, clientId query values, and sensitive URL query params are redacted.",
+  "summary": {
+    "totalEntries": 5,
+    "jsConsoleErrorCount": 1,
+    "pageExceptionCount": 0,
+    "browserNetworkLogErrorCount": 0,
+    "warningCount": 1,
+    "note": "JS console errors and page exceptions are counted separately from browser network log entries (log:network)."
+  },
+  "entries": [
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797798450571
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797798450602
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797798451357
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:17473/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797798451632,
+      "url": "http://127.0.0.1:17473/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[canvas] node generation ModelExecutionError: Reference image 1 (image[0]) is 248x3 px and cannot fit the allowed 128-8192 px range without distortion. Resize or replace the image, then try again. [stack omitted]",
+      "timestamp": 1797798454818
+    }
+  ],
+  "pageErrors": []
+}

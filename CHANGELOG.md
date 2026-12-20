@@ -2,6 +2,7 @@
 
 ## Unreleased
 
++ [Fixed] Image generation automatically resizes out-of-range reference images to the supported 128–8192 px range before sending, keeps valid images unchanged, and shows actionable errors with working Retry when reference images cannot be normalized.
 + [Fixed] Text Layer keeps its image preview and text overlay visible after focus loss, deselection, preview eviction or failed thumbnail loads, and recovers automatically or via Retry image.
 + [Added] Text Layer supports configurable text shadows (toggle, up to 8 shadow layers with color, alpha, offset X/Y and blur in source-image pixels) rendered identically in the preview and PNG output.
 + [Added] The CLI local server accepts additional LAN or reverse-proxy Host names/IPs configured through `allowedHosts` in `~/.infinite-canvas/canvas-mcp.json`, `--allowed-hosts` or `INFINITE_CANVAS_ALLOWED_HOSTS`, while localhost remains allowed.

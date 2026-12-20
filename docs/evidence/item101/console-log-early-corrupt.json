@@ -1,0 +1,87 @@
+{
+  "redaction": "No cookies, authorization headers, passwords, or API keys were captured. Stack traces, clientId query values, and sensitive URL query params are redacted.",
+  "summary": {
+    "totalEntries": 11,
+    "jsConsoleErrorCount": 1,
+    "pageExceptionCount": 0,
+    "browserNetworkLogErrorCount": 6,
+    "warningCount": 1,
+    "note": "JS console errors and page exceptions are counted separately from browser network log entries (log:network)."
+  },
+  "entries": [
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797798485811
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797798485834
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797798486658
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:17473/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797798486963,
+      "url": "http://127.0.0.1:17473/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797798488321,
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-corrupt-bad"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797798488322,
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-corrupt-bad"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797798489347,
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-corrupt-bad"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797798489447,
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-corrupt-bad"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797798490273,
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-corrupt-bad"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[canvas] node generation ModelExecutionError: Reference image 1 (image[0]) could not be read or decoded; its pixel dimensions must be within 128-8192 px. Resize or replace the image, then try again. [stack omitted]",
+      "timestamp": 1797798490280
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797798491849,
+      "url": "http://127.0.0.1:17473/api/assets/previews/image%3Aitem101-early-corrupt-bad"
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,319 @@
+{
+  "note": "Mock provider request log for fixed flows (success with normalized ref image[7], forced provider error, successful Retry). Contains only request metadata, image dimensions/byte counts/SHA-256 hashes, outcome, and error text; no image bytes, headers, cookies, or API keys.",
+  "entries": [
+    {
+      "phase": "fix-success",
+      "ts": "2026-12-20T20:29:01.352Z",
+      "method": "POST",
+      "path": "/v1/images/edits",
+      "prompt": "Reference image numbers: Image 1, Image 2, Image 3, Image 4, Image 5, Image 6, Image 7, Image 8. Use these numbers to interpret image references in the prompt.\r\n\r\nCombine all references into one poster",
+      "model": "mock-image",
+      "size": "1024x1024",
+      "count": "1",
+      "imageCount": 8,
+      "images": [
+        {
+          "index": 0,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 305268,
+          "sha256": "b5fb0d5db16f20c70c6255c6f7be1fef84b59c7c37e4ca80c119ca46a9aba7cd",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "index": 1,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 219298,
+          "sha256": "d94b65b4e39e1ae25ae155e879126374210d296a2465f48df3a17bb0fbc93e3f",
+          "width": 800,
+          "height": 500,
+          "format": "png"
+        },
+        {
+          "index": 2,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 195852,
+          "sha256": "7b47a2fbca8b74c625d7643506a4abfed80c5a7237789ebf11ef55f192579f2f",
+          "width": 512,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "index": 3,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 145606,
+          "sha256": "206406b1fd5943b233727e9c5ac8d0f8026784e072c0485e7b8aa06a13c83a5b",
+          "width": 300,
+          "height": 200,
+          "format": "png"
+        },
+        {
+          "index": 4,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 44736,
+          "sha256": "3eff9e427e1aeea2f9764eb9c5d008f0e2152277bd6c475f5a8677c54571ec85",
+          "width": 128,
+          "height": 128,
+          "format": "png"
+        },
+        {
+          "index": 5,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 304930,
+          "sha256": "5dd3b15b92136a0a001ce9d74c569a7147d3e90f2a7cc6400f1432bd4c3d7b68",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "index": 6,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 195633,
+          "sha256": "44971e0444c07ffa57997195dcda81665cf8f00f090d3c3e63fe1372ff0d6d59",
+          "width": 512,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "index": 7,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 22241,
+          "sha256": "1bd4f60631a0388881968a1200644c9d9bbcb1559f4c774f4d71191b8032c992",
+          "width": 349,
+          "height": 128,
+          "format": "png"
+        }
+      ],
+      "outcome": "ok",
+      "status": 200,
+      "responseBytes": 20722,
+      "responseSha256": "36a102e8f7d6e9aeae1c3a2a97219a475e91db6342abd0cd9156d0ae57e89a67"
+    },
+    {
+      "phase": "fix-retry-forced-error",
+      "ts": "2026-12-20T20:29:32.562Z",
+      "method": "POST",
+      "path": "/v1/images/edits",
+      "prompt": "Reference image numbers: Image 1, Image 2, Image 3, Image 4, Image 5, Image 6, Image 7, Image 8. Use these numbers to interpret image references in the prompt.\r\n\r\nCombine all references into one poster",
+      "model": "mock-image",
+      "size": "1024x1024",
+      "count": "1",
+      "imageCount": 8,
+      "images": [
+        {
+          "index": 0,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 305268,
+          "sha256": "b5fb0d5db16f20c70c6255c6f7be1fef84b59c7c37e4ca80c119ca46a9aba7cd",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "index": 1,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 219298,
+          "sha256": "d94b65b4e39e1ae25ae155e879126374210d296a2465f48df3a17bb0fbc93e3f",
+          "width": 800,
+          "height": 500,
+          "format": "png"
+        },
+        {
+          "index": 2,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 195852,
+          "sha256": "7b47a2fbca8b74c625d7643506a4abfed80c5a7237789ebf11ef55f192579f2f",
+          "width": 512,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "index": 3,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 145606,
+          "sha256": "206406b1fd5943b233727e9c5ac8d0f8026784e072c0485e7b8aa06a13c83a5b",
+          "width": 300,
+          "height": 200,
+          "format": "png"
+        },
+        {
+          "index": 4,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 44736,
+          "sha256": "3eff9e427e1aeea2f9764eb9c5d008f0e2152277bd6c475f5a8677c54571ec85",
+          "width": 128,
+          "height": 128,
+          "format": "png"
+        },
+        {
+          "index": 5,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 304930,
+          "sha256": "5dd3b15b92136a0a001ce9d74c569a7147d3e90f2a7cc6400f1432bd4c3d7b68",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "index": 6,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 195633,
+          "sha256": "44971e0444c07ffa57997195dcda81665cf8f00f090d3c3e63fe1372ff0d6d59",
+          "width": 512,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "index": 7,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 22241,
+          "sha256": "1bd4f60631a0388881968a1200644c9d9bbcb1559f4c774f4d71191b8032c992",
+          "width": 349,
+          "height": 128,
+          "format": "png"
+        }
+      ],
+      "outcome": "forced_error",
+      "error": "image[7]: invalid param: image height 91. (>=248x91, expected in [128, 8192]) (2013)",
+      "status": 400
+    },
+    {
+      "phase": "fix-retry-success",
+      "ts": "2026-12-20T20:29:39.725Z",
+      "method": "POST",
+      "path": "/v1/images/edits",
+      "prompt": "Reference image numbers: Image 1, Image 2, Image 3, Image 4, Image 5, Image 6, Image 7, Image 8. Use these numbers to interpret image references in the prompt.\r\n\r\nCombine all references into one poster",
+      "model": "mock-image",
+      "size": "1024x1024",
+      "count": "1",
+      "imageCount": 8,
+      "images": [
+        {
+          "index": 0,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 305268,
+          "sha256": "b5fb0d5db16f20c70c6255c6f7be1fef84b59c7c37e4ca80c119ca46a9aba7cd",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "index": 1,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 219298,
+          "sha256": "d94b65b4e39e1ae25ae155e879126374210d296a2465f48df3a17bb0fbc93e3f",
+          "width": 800,
+          "height": 500,
+          "format": "png"
+        },
+        {
+          "index": 2,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 195852,
+          "sha256": "7b47a2fbca8b74c625d7643506a4abfed80c5a7237789ebf11ef55f192579f2f",
+          "width": 512,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "index": 3,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 145606,
+          "sha256": "206406b1fd5943b233727e9c5ac8d0f8026784e072c0485e7b8aa06a13c83a5b",
+          "width": 300,
+          "height": 200,
+          "format": "png"
+        },
+        {
+          "index": 4,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 44736,
+          "sha256": "3eff9e427e1aeea2f9764eb9c5d008f0e2152277bd6c475f5a8677c54571ec85",
+          "width": 128,
+          "height": 128,
+          "format": "png"
+        },
+        {
+          "index": 5,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 304930,
+          "sha256": "5dd3b15b92136a0a001ce9d74c569a7147d3e90f2a7cc6400f1432bd4c3d7b68",
+          "width": 1024,
+          "height": 1024,
+          "format": "png"
+        },
+        {
+          "index": 6,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 195633,
+          "sha256": "44971e0444c07ffa57997195dcda81665cf8f00f090d3c3e63fe1372ff0d6d59",
+          "width": 512,
+          "height": 512,
+          "format": "png"
+        },
+        {
+          "index": 7,
+          "field": "image[]",
+          "filename": "ref.png",
+          "contentType": "image/png",
+          "bytes": 22241,
+          "sha256": "1bd4f60631a0388881968a1200644c9d9bbcb1559f4c774f4d71191b8032c992",
+          "width": 349,
+          "height": 128,
+          "format": "png"
+        }
+      ],
+      "outcome": "ok",
+      "status": 200,
+      "responseBytes": 20722,
+      "responseSha256": "36a102e8f7d6e9aeae1c3a2a97219a475e91db6342abd0cd9156d0ae57e89a67"
+    }
+  ]
+}
