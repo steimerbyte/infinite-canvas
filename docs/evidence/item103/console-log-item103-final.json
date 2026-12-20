@@ -1,0 +1,2838 @@
+{
+  "redaction": "No cookies, authorization headers, passwords, request bodies or base64 data URLs are captured. Stack traces and sensitive query parameters are redacted.",
+  "summary": {
+    "totalEntries": 462,
+    "errorCount": 366,
+    "warningCount": 24,
+    "pageErrorCount": 0
+  },
+  "pageErrors": [],
+  "entries": [
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805599893
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805599900
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805602964
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805603187,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603462
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603472
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603490
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603497
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603506
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603511
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805603516
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604279
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805604356,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-crop-node"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604357
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604379
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604383
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604385
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604386
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805604388
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805605636
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805605652
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805606181
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805606309,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606576
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606606
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606622
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606624
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606628
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606637
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805606642
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607017
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607068
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607094
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607100
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607101
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607102
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805607103
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805607405
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805607412
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805607891
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805607973,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608219
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608236
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608239
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608245
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608255
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608264
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608275
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608685
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608757
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608778
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608779
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608780
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608784
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805608785
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805610029
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805610043
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805610518
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805610611,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610856
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610880
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610882
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610889
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610894
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610900
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805610905
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611227
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611285
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611309
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611316
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611317
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611318
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805611319
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805611553
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805611562
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805611953
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805612044,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612281
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612294
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612303
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612315
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612321
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612325
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612329
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612721
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612776
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612797
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612798
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612799
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612800
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805612801
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805613400
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805613412
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805613959
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805614046,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614346
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614377
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614386
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614391
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614397
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614400
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614404
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614873
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805614921,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805614928,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614928
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614953
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614954
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614955
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614957
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805614958
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805616035
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805616046
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805616516
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805616606,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616871
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616895
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616898
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616902
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616905
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616908
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805616911
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617233
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617291
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617315
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617317
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617318
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617319
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805617320
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805620791,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805620801,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805622677,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805622682,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805624630,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805624639,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805628737
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805628748
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805629222
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805629335,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629661
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629685
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629693
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629699
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629704
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629706
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805629708
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630106
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630113
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630115
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630116
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630117
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630118
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805630119
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805630882
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805630892
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805631390
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805631481,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631788
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631805
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631829
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631832
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631840
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631845
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805631853
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632230
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632285
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632313
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632323
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632324
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632325
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805632326
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805635016,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805635019,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805635021,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805635025,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805637096,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805637099,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805637101,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805637117,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805639886
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805639896
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805640352
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805640425,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640700
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640729
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640732
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640742
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640753
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640758
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805640776
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641170
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641174
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641175
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641176
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641176
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641177
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805641178
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805642255
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805642262
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805642656
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805642766,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643003
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643057
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643068
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643076
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643079
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643086
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643199
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "timestamp": 1797805643462,
+      "url": "http://127.0.0.1:39465/api/gallery?limit=24"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643517
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643525
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643527
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643528
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643529
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643530
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805643531
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805645836
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805645846
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805646298
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805646381,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646659
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646679
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646708
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646716
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646723
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646847
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805646849
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647065
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647081
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647082
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647083
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647085
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647086
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805647087
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805647504,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805647526,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805647636,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805647669,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805648799
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805648807
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805649199
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805649296,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649568
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649582
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649603
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649606
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649609
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649614
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805649734
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650001
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650068
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650082
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650089
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650090
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650091
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805650092
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805656730
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805656739
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805657182
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805657263,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657524
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657550
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657567
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657570
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657572
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657687
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657689
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805657975
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805658067
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805658088
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805658090
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805658091
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805658092
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805658093
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805660921
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805660929
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805661286
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805661382,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661666
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661694
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661698
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661700
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661822
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661838
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805661840
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662065
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662070
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662072
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662073
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662074
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662076
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805662077
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805662116,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805662119,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805662907,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805663563
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805663569
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805664028
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805664112,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664384
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664402
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664429
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664432
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664435
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664441
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664445
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664823
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664835
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664839
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664842
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664845
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664851
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805664854
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805664877,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805664885,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805665665,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-alpha-gen2b"
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805666329
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805666343
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805666891
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805666998,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667281
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667299
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667307
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667312
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667317
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667321
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667324
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667719
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667732
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667734
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667736
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667737
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667738
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805667739
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805667899,
+      "url": "http://127.0.0.1:39465/api/assets/previews/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "log:network",
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "timestamp": 1797805667906,
+      "url": "http://127.0.0.1:39465/api/assets/images/image%3Aitem103-library-broken"
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805669841
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805669852
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805670273
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805670383,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670648
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670670
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670693
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670701
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670710
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670714
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805670719
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671088
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671104
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671108
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671119
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671128
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671129
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805671131
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805673068
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805673083
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805673650
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805673759,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674059
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674087
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674091
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674098
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674101
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674104
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674112
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674578
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674663
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674692
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674694
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674695
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674696
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805674697
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805676710
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805676717
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805677136
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805677235,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677446
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677475
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677559
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677564
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677567
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677569
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677571
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677852
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677901
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677909
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677914
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677915
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677917
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805677918
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805679837
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805679847
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805680306
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805680401,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680703
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680731
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680756
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680873
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680874
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680878
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805680880
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681214
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681288
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681313
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681314
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681315
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681316
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805681317
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805681490
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805681501
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805681923
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805682028,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682337
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682364
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682369
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682371
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682476
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682478
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682480
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682814
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682879
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682914
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682915
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682916
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682918
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805682919
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805682977
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805682993
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805683405
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:39465/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805683494,
+      "url": "http://127.0.0.1:39465/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683810
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683832
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683837
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683842
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683844
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683941
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805683960
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684370
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684479
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684542
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684561
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684580
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684585
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805684587
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connecting...",
+      "timestamp": 1797805685116
+    },
+    {
+      "source": "console",
+      "level": "debug",
+      "text": "[vite] connected.",
+      "timestamp": 1797805685123
+    },
+    {
+      "source": "console",
+      "level": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+      "timestamp": 1797805688102
+    },
+    {
+      "source": "log:network",
+      "level": "warning",
+      "text": "WebSocket connection to 'ws://127.0.0.1:35809/events?clientId=<redacted>' failed: WebSocket is closed before the connection is established.",
+      "timestamp": 1797805688294,
+      "url": "http://127.0.0.1:35809/@fs/home/steimerbyte/src/infinite-canvas/packages/workbench/src/lib/local-socket.ts"
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688544
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688547
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688549
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688551
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688556
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688558
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805688561
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Banana Prompt Quicker\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689314
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"DavidWu GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689318
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Freestylefly GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689319
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT Image\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689320
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"Awesome GPT-4o\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689321
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind GPT Image 2\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689322
+    },
+    {
+      "source": "console",
+      "level": "error",
+      "text": "[prompts] refresh source Error: Failed to fetch \"YouMind Nano Banana Pro\": Failed to fetch [stack omitted]",
+      "timestamp": 1797805689323
+    }
+  ]
+}

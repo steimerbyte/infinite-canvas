@@ -1,0 +1,4812 @@
+{
+  "item": 104,
+  "startedAt": "2026-12-20T22:28:27.922Z",
+  "generatedAt": "2026-12-20T22:29:45.153Z",
+  "environment": {
+    "node": "v22.24.0",
+    "chrome": "~/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+    "blockedUrls": [
+      "*://linux.do/*",
+      "*://cdn.jsdelivr.net/*",
+      "*://raw.githubusercontent.com/*",
+      "*/api/network*"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "authServer": {
+      "port": 46037,
+      "dataDir": "/tmp/item104-final-auth-run-2iJacS/data",
+      "auth": true,
+      "skipPlugins": true,
+      "startupMs": 1870
+    },
+    "seededServer": {
+      "port": 34603,
+      "dataDir": "/tmp/item104-final-seed-run-y42iRP/data",
+      "auth": false,
+      "skipPlugins": true,
+      "startupMs": 2023
+    }
+  },
+  "fixture": {
+    "counts": {
+      "projectsLive": 4,
+      "projectsTombstone": 2,
+      "imageRecords": 5,
+      "libraryAssets": 10,
+      "assetOriginals": 21,
+      "assetPreviews": 12,
+      "otherBinaries": 4,
+      "seededNodes": 22,
+      "galleryItemsExpected": 23,
+      "galleryItemsReturned": 23,
+      "contractDetected": "v2-origin-source",
+      "excludedCases": 16
+    },
+    "galleryContract": "v2-origin-source",
+    "mtimesApplied": 21
+  },
+  "checks": [
+    {
+      "name": "seed fixture clean for seeded #104 server",
+      "pass": true,
+      "detail": {
+        "projectsLive": 4,
+        "projectsTombstone": 2,
+        "imageRecords": 5,
+        "libraryAssets": 10,
+        "assetOriginals": 21,
+        "assetPreviews": 12,
+        "otherBinaries": 4,
+        "seededNodes": 22,
+        "galleryItemsExpected": 23,
+        "galleryItemsReturned": 23,
+        "contractDetected": "v2-origin-source",
+        "excludedCases": 16
+      }
+    },
+    {
+      "name": "login redirect + autofocus + CSP meta",
+      "pass": true,
+      "detail": {
+        "loginHeaders": {
+          "status": 200,
+          "csp": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+          "referrerPolicy": "same-origin",
+          "xFrameOptions": "DENY",
+          "xContentTypeOptions": "nosniff",
+          "cacheControl": "no-store"
+        },
+        "pathname": "/login",
+        "autofocus": true,
+        "activeElementId": "password"
+      }
+    },
+    {
+      "name": "login page has no scripts, local-only resources, zero-radius functional style",
+      "pass": true,
+      "detail": {
+        "scriptCount": 0,
+        "styleCount": 1,
+        "resources": [
+          "http://127.0.0.1:46037/favicon.ico"
+        ],
+        "mainBorderRadius": "0px",
+        "inputRadius": "0px",
+        "buttonRadius": "0px",
+        "h1Font": "\"Stack Sans Notch Variable\", \"Stack Sans Notch\", Inter, Arial, sans-serif"
+      }
+    },
+    {
+      "name": "login page follows prefers-color-scheme dark/light",
+      "pass": true,
+      "detail": {
+        "dark": {
+          "colorScheme": "dark",
+          "bodyBg": "rgb(8, 9, 11)",
+          "mainBg": "rgb(26, 26, 26)",
+          "h1Color": "rgb(237, 237, 237)",
+          "buttonBg": "rgb(255, 255, 255)"
+        },
+        "light": {
+          "colorScheme": "light",
+          "bodyBg": "rgb(245, 245, 244)",
+          "mainBg": "rgb(255, 255, 255)",
+          "h1Color": "rgb(12, 10, 9)",
+          "buttonBg": "rgb(12, 10, 9)"
+        }
+      }
+    },
+    {
+      "name": "login mobile 390x844 fits without horizontal overflow (dark + light)",
+      "pass": true,
+      "detail": {
+        "dark": {
+          "rect": [
+            24,
+            259,
+            342,
+            325
+          ],
+          "scrollWidth": 390,
+          "innerWidth": 390
+        },
+        "light": {
+          "rect": [
+            24,
+            259,
+            342,
+            325
+          ],
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "name": "login wrong password shows role=alert error and stays on /login",
+      "pass": true,
+      "detail": {
+        "pathname": "/login",
+        "text": "Incorrect password.",
+        "role": "alert",
+        "color": "rgb(255, 107, 107)",
+        "bg": "rgba(255, 107, 107, 0.12)",
+        "borderRadius": "0px"
+      }
+    },
+    {
+      "name": "real login succeeds via POST /login and lands on app shell",
+      "pass": true,
+      "detail": {
+        "loginAfter": {
+          "pathname": "/",
+          "search": ""
+        },
+        "nonAppRequests": []
+      }
+    },
+    {
+      "name": "default app shell dark with ambient gradient and Home Create mode",
+      "pass": true,
+      "detail": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "modeButtons": [
+          {
+            "label": "Create",
+            "pressed": "true"
+          },
+          {
+            "label": "Canvas",
+            "pressed": "false"
+          },
+          {
+            "label": "Gallery",
+            "pressed": "false"
+          }
+        ],
+        "sidebarNavLinks": [
+          "Canvas",
+          "Create",
+          "Assets",
+          "Prompts"
+        ]
+      }
+    },
+    {
+      "name": "keyboard Tab reaches Settings trigger with visible 1px focus ring",
+      "pass": true,
+      "detail": {
+        "settingsFocused": {
+          "tag": "button",
+          "role": null,
+          "ariaLabel": "Settings",
+          "title": "Settings",
+          "text": "",
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        "tabOrderFirst": [
+          "Infinite Canvas",
+          "Collapse sidebar",
+          "Canvas",
+          "Create",
+          "Assets",
+          "Prompts"
+        ]
+      }
+    },
+    {
+      "name": "Settings dialog opens modal with tabs and Appearance controls",
+      "pass": true,
+      "detail": {
+        "dialogOpen": {
+          "role": "dialog",
+          "ariaModal": "true",
+          "label": null,
+          "labelledBy": "radix-_r_a_",
+          "text": "Settings Channels Agent settings Plugins Appearance Object storage Preferences Prompt sources Local storage Import Export Contains secrets; keep it safe Channels Default channel Channel name Server URL API Key List format /v1/models Fetch model list Sponsor channels Selecting one fills in the channe",
+          "activeInside": true
+        },
+        "tabs": [
+          "Channels",
+          "Agent settings",
+          "Plugins",
+          "Appearance",
+          "Object storage",
+          "Preferences",
+          "Prompt sources",
+          "Local storage"
+        ],
+        "modeButtons": [
+          {
+            "label": "Light",
+            "pressed": "false",
+            "outline": "none"
+          },
+          {
+            "label": "Dark",
+            "pressed": "true",
+            "outline": "none"
+          },
+          {
+            "label": "System",
+            "pressed": "false",
+            "outline": "none"
+          }
+        ],
+        "switches": [
+          {
+            "checked": "true",
+            "id": true,
+            "label": "Background gradient",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          },
+          {
+            "checked": "false",
+            "id": true,
+            "label": "Reduce motion",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          }
+        ],
+        "hasThemeEmpty": true,
+        "hasLayoutEmpty": true
+      }
+    },
+    {
+      "name": "Appearance Light button switches root theme + AmbientBackground stays available",
+      "pass": true,
+      "detail": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "modeButtons": [
+          {
+            "label": "Light",
+            "pressed": "true",
+            "outline": "none"
+          },
+          {
+            "label": "Dark",
+            "pressed": "false",
+            "outline": "none"
+          },
+          {
+            "label": "System",
+            "pressed": "false",
+            "outline": "none"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Esc closes Settings dialog and restores focus to Settings trigger",
+      "pass": true,
+      "detail": {
+        "focusAfterClose": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "ariaLabel": "Settings",
+          "label": "Settings",
+          "text": "",
+          "insideDialog": false,
+          "dialogRole": null,
+          "ariaModal": null
+        },
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "Background gradient switch removes ambient wash and updates root state",
+      "pass": true,
+      "detail": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "off",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": false,
+          "ambient": null
+        },
+        "switches": [
+          {
+            "checked": "false",
+            "id": true,
+            "label": "Background gradient",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          },
+          {
+            "checked": "false",
+            "id": true,
+            "label": "Reduce motion",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Background gradient switch back on restores ambient wash",
+      "pass": true,
+      "detail": {
+        "pathname": "/",
+        "search": "",
+        "darkClass": true,
+        "dataset": {
+          "theme": "dark",
+          "themeMode": "dark",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(8, 9, 11)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      }
+    },
+    {
+      "name": "Reduce motion switch toggles via keyboard Space and flips data-reduce-motion",
+      "pass": true,
+      "detail": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "on",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "switches": [
+          {
+            "checked": "true",
+            "id": true,
+            "label": "Background gradient",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          },
+          {
+            "checked": "true",
+            "id": true,
+            "label": "Reduce motion",
+            "outlineWidth": "1px",
+            "dataSlot": "switch"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reduce motion disables primitive transitions/animations and ambient field animation",
+      "pass": true,
+      "detail": {
+        "normal": {
+          "button": "0.3s",
+          "switch": "0.2s",
+          "dialog": "0s",
+          "overlay": "0s",
+          "plate": "0s",
+          "ambientField": {
+            "animationName": "fd-wafer-breathe",
+            "animationDuration": "26s",
+            "transform": "matrix(1.00001, 0, 0, 1.00001, 0, -0.00185014)"
+          }
+        },
+        "reduced": {
+          "reduceAttr": "on",
+          "button": "1e-05s",
+          "switch": "1e-05s",
+          "dialog": "1e-05s",
+          "overlay": "1e-05s",
+          "plate": "1e-05s",
+          "link": "1e-05s",
+          "ambientField": {
+            "animationName": "none",
+            "animationDuration": "0s",
+            "transform": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "Reduce motion disables sidebar nav link transition and skeleton animation (in-app)",
+      "pass": true,
+      "detail": {
+        "linkLabel": "Canvas",
+        "linkBefore": "0.2s",
+        "linkInApp": "1e-05s",
+        "linkInAppAnimationName": "none",
+        "skeletonBefore": {
+          "animationName": "fd-skeleton-sweep",
+          "animationDuration": "7s"
+        },
+        "skeletonInApp": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "ambientFieldInApp": "none"
+      }
+    },
+    {
+      "name": "Reduce motion toggles back off via keyboard Space",
+      "pass": true,
+      "detail": {
+        "pathname": "/",
+        "search": "",
+        "darkClass": true,
+        "dataset": {
+          "theme": "dark",
+          "themeMode": "dark",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(8, 9, 11)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      }
+    },
+    {
+      "name": "prefers-reduced-motion media emulation also disables primitives/ambient without store toggle",
+      "pass": true,
+      "detail": {
+        "mediaReduce": {
+          "reducedMotion": true,
+          "colorSchemeDark": false,
+          "colorSchemeLight": true
+        },
+        "reducedMedia": {
+          "reduceAttr": "off",
+          "button": "1e-05s",
+          "dialog": "1e-05s",
+          "overlay": "none",
+          "ambientField": "none"
+        }
+      }
+    },
+    {
+      "name": "prefers-reduced-motion media emulation disables sidebar nav link transition and skeleton animation",
+      "pass": true,
+      "detail": {
+        "linkLabel": "Canvas",
+        "linkBefore": "0.2s",
+        "linkMedia": "1e-05s",
+        "linkMediaAnimationName": "none",
+        "skeletonBefore": {
+          "animationName": "fd-skeleton-sweep",
+          "animationDuration": "7s"
+        },
+        "skeletonMedia": {
+          "animationName": "none",
+          "animationDuration": "0s"
+        },
+        "ambientFieldMedia": "none",
+        "reduceAttr": "off",
+        "prefersReducedMedia": true
+      }
+    },
+    {
+      "name": "System mode follows prefers-color-scheme live; fixed mode ignores it",
+      "pass": true,
+      "detail": {
+        "systemLight": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "system",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "systemDark": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "system",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "fixedDarkUnderLight": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "Appearance choices persist across reload (theme, gradient, reduce motion)",
+      "pass": true,
+      "detail": {
+        "before": {
+          "version": 1,
+          "themeMode": "light",
+          "baseTheme": "light",
+          "theme": "light",
+          "selection": null,
+          "backgroundGradient": false,
+          "reduceMotion": true
+        },
+        "after": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "off",
+            "reduceMotion": "on",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": false,
+          "ambient": null
+        },
+        "store": {
+          "version": 1,
+          "themeMode": "light",
+          "baseTheme": "light",
+          "theme": "light",
+          "selection": null,
+          "backgroundGradient": false,
+          "reduceMotion": true
+        },
+        "switches": [
+          {
+            "label": "Background gradient",
+            "checked": "false"
+          },
+          {
+            "label": "Reduce motion",
+            "checked": "true"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Appearance UI reset restores dark/gradient-on/reduce-off and persists",
+      "pass": true,
+      "detail": {
+        "pathname": "/",
+        "search": "",
+        "darkClass": true,
+        "dataset": {
+          "theme": "dark",
+          "themeMode": "dark",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(8, 9, 11)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      }
+    },
+    {
+      "name": "auth empty-workspace routes render with headings/main content",
+      "pass": true,
+      "detail": {
+        "routes": [
+          {
+            "route": "/create",
+            "headings": [
+              "CREATE CHATS",
+              "CANVASES",
+              "Good evening, what would you like to create today?",
+              "Assets"
+            ],
+            "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases ",
+            "load": {
+              "route": "/create",
+              "pathname": "/create",
+              "search": "",
+              "title": "Infinite Canvas · Local Workbench",
+              "headings": [
+                "CREATE CHATS",
+                "CANVASES",
+                "Good evening, what would you like to create today?",
+                "Assets"
+              ],
+              "rootChildren": 2,
+              "mainText": "// WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent mode Image creation Video creation Audio creation Select mo",
+              "scrollWidth": 1440,
+              "innerWidth": 1440,
+              "modeButtons": [
+                {
+                  "label": "Create",
+                  "pressed": "true"
+                },
+                {
+                  "label": "Canvas",
+                  "pressed": "false"
+                },
+                {
+                  "label": "Gallery",
+                  "pressed": "false"
+                }
+              ],
+              "buttons": [
+                "Create",
+                "Canvas",
+                "Gallery",
+                "Add reference image",
+                "Expand editor",
+                "Open Settings",
+                "Creation type",
+                "Agent mode",
+                "Image creation",
+                "Video creation",
+                "Audio creation",
+                "Select model",
+                "Agent settings",
+                "Prompt library",
+                "My assets",
+                "Generate"
+              ],
+              "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent mode Image creation Video creation Audio creation Select model Generate // MATERIALS /",
+              "shot": "15-create-empty-dark.png"
+            }
+          },
+          {
+            "route": "/create/history",
+            "headings": [
+              "CREATE CHATS",
+              "CANVASES",
+              "Conversation history"
+            ],
+            "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases ",
+            "load": {
+              "route": "/create/history",
+              "pathname": "/create/history",
+              "search": "",
+              "title": "Infinite Canvas · Local Workbench",
+              "headings": [
+                "CREATE CHATS",
+                "CANVASES",
+                "Conversation history"
+              ],
+              "rootChildren": 2,
+              "mainText": "// CREATE // Conversation history 0 CONVERSATION(S) New conversation // HISTORY // No creation conversations yet",
+              "scrollWidth": 1440,
+              "innerWidth": 1440,
+              "modeButtons": [],
+              "buttons": [
+                "New conversation"
+              ],
+              "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // CREATE // Conversation history 0 CONVERSATION(S) New conversation // HISTORY // No creation conversations yet",
+              "shot": "16-create-history-dark.png"
+            }
+          },
+          {
+            "route": "/assets",
+            "headings": [
+              "CREATE CHATS",
+              "CANVASES",
+              "My Assets"
+            ],
+            "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases ",
+            "load": {
+              "route": "/assets",
+              "pathname": "/assets",
+              "search": "",
+              "title": "Infinite Canvas · Local Workbench",
+              "headings": [
+                "CREATE CHATS",
+                "CANVASES",
+                "My Assets"
+              ],
+              "rootChildren": 2,
+              "mainText": "My Assets All types Recently added Batch select New folder Import assets // MY ASSETS // No assets yet Create a folder or import image, video, audio, or ZIP archive files to get started. Create folder Import assets",
+              "scrollWidth": 1440,
+              "innerWidth": 1440,
+              "modeButtons": [],
+              "buttons": [
+                "Asset type",
+                "Sort order",
+                "Batch select",
+                "New folder",
+                "Import assets",
+                "Create folder",
+                "Import assets"
+              ],
+              "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 My Assets All types Recently added Batch select New folder Import assets // MY ASSETS // No assets yet Create a folder or import image, video, audio, or ZIP archive files to get started. Create folder Import assets",
+              "shot": "17-assets-empty-dark.png"
+            }
+          },
+          {
+            "route": "/prompts",
+            "headings": [
+              "CREATE CHATS",
+              "CANVASES",
+              "Prompt Center"
+            ],
+            "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases ",
+            "load": {
+              "route": "/prompts",
+              "pathname": "/prompts",
+              "search": "",
+              "title": "Infinite Canvas · Local Workbench",
+              "headings": [
+                "CREATE CHATS",
+                "CANVASES",
+                "Prompt Center"
+              ],
+              "rootChildren": 2,
+              "mainText": "// PROMPT LIBRARY // Prompt Center 0 PROMPTS IN TOTAL CATEGORY ALL BANANA PROMPT QUICKER DAVIDWU GPT IMAGE 2 FREESTYLEFLY GPT IMAGE 2 AWESOME GPT IMAGE AWESOME GPT-4O YOUMIND GPT IMAGE 2 YOUMIND NANO BANANA PRO No matching prompts found",
+              "scrollWidth": 1440,
+              "innerWidth": 1440,
+              "modeButtons": [],
+              "buttons": [
+                "All",
+                "Banana Prompt Quicker",
+                "DavidWu GPT Image 2",
+                "Freestylefly GPT Image 2",
+                "Awesome GPT Image",
+                "Awesome GPT-4o",
+                "YouMind GPT Image 2",
+                "YouMind Nano Banana Pro"
+              ],
+              "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // PROMPT LIBRARY // Prompt Center 0 PROMPTS IN TOTAL CATEGORY ALL BANANA PROMPT QUICKER DAVIDWU GPT IMAGE 2 FREESTYLEFLY GPT IMAGE 2 AWESOME GPT IMAGE AWESOME GPT-4O YOUMIND GPT IMAGE 2 YOUMIND NANO BANANA PRO No matching prompts found",
+              "shot": "18-prompts-dark.png"
+            }
+          },
+          {
+            "route": "/canvas",
+            "headings": [
+              "CREATE CHATS",
+              "CANVASES",
+              "Infinite Canvas",
+              "No canvases yet"
+            ],
+            "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases ",
+            "load": {
+              "route": "/canvas",
+              "pathname": "/canvas",
+              "search": "",
+              "title": "Infinite Canvas · Local Workbench",
+              "headings": [
+                "CREATE CHATS",
+                "CANVASES",
+                "Infinite Canvas",
+                "No canvases yet"
+              ],
+              "rootChildren": 2,
+              "mainText": "// CANVAS LIBRARY // Infinite Canvas Import canvas New canvas // EMPTY LIBRARY // No canvases yet Create a canvas to independently store its nodes, connections, and appearance. New canvas Import canvas",
+              "scrollWidth": 1440,
+              "innerWidth": 1440,
+              "modeButtons": [],
+              "buttons": [
+                "Import canvas",
+                "New canvas",
+                "New canvas",
+                "Import canvas"
+              ],
+              "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // CANVAS LIBRARY // Infinite Canvas Import canvas New canvas // EMPTY LIBRARY // No canvases yet Create a canvas to independently store its nodes, connections, and appearance. New canvas Import canvas",
+              "shot": "19-canvas-library-empty-dark.png"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty canvas library shows Empty library / No canvases yet",
+      "pass": true,
+      "detail": {
+        "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // CANVAS LIBRARY // Infinite Canvas Import canvas New canvas // EMPTY LIBRARY // No canvases yet Create a canvas to independently store its nodes, connections, and ap"
+      }
+    },
+    {
+      "name": "unknown route renders NotFound with Back to home",
+      "pass": true,
+      "detail": {
+        "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // 404 / NOT FOUND // Page not found There is no page at this address; it may have been moved or merged into another entry point. Back to home",
+        "buttons": [
+          "Back to home"
+        ]
+      }
+    },
+    {
+      "name": "NotFound Back to home navigates to /",
+      "pass": true,
+      "detail": {
+        "pathname": "/",
+        "dialogCount": 0
+      }
+    },
+    {
+      "name": "extension route with --skip-plugins renders unavailable state",
+      "pass": true,
+      "detail": {
+        "snippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 PAGE UNAVAILABLE This page is unavailable Enable the corresponding plugin in Settings. Back to canvas"
+      }
+    },
+    {
+      "name": "seeded Home renders mode toggle, composer, assets/prompt tools, project sidebar",
+      "pass": true,
+      "detail": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "modeButtons": [
+          {
+            "label": "Create",
+            "pressed": "true"
+          },
+          {
+            "label": "Canvas",
+            "pressed": "false"
+          },
+          {
+            "label": "Gallery",
+            "pressed": "false"
+          }
+        ],
+        "sidebarProjects": [
+          "Botanical Atlas",
+          "Aurora Concept Board",
+          "Empty Board",
+          "Vintage Sketchbook"
+        ],
+        "hasComposer": true
+      }
+    },
+    {
+      "name": "My assets opens Select Assets modal with search/assets and Esc closes",
+      "pass": true,
+      "detail": {
+        "pickerRoot": {
+          "textSnippet": "Select Assets ALL TEXT IMAGE VIDEO AUDIO Default assets 10 items",
+          "buttons": [
+            "ALL",
+            "TEXT",
+            "IMAGE",
+            "VIDEO",
+            "AUDIO",
+            "Default assets 10 items",
+            "Close"
+          ],
+          "folderCount": 1
+        },
+        "role": "dialog",
+        "ariaModal": "true",
+        "title": "Select Assets",
+        "searchPresent": true,
+        "cardCount": 8,
+        "cardTitles": [
+          "Neon harbor at dusk IMAGE Insert",
+          "upload-reference.png IMAGE Insert",
+          "Copper fern sculpt IMAGE Insert",
+          "Library upload - marbled paper.png IMAGE Insert"
+        ],
+        "breadcrumb": true,
+        "buttons": [
+          "ALL",
+          "TEXT",
+          "IMAGE",
+          "VIDEO",
+          "AUDIO",
+          "All assets",
+          "Default assets",
+          "Neon harbor at dusk IMAGE Insert",
+          "upload-reference.png IMAGE Insert",
+          "Copper fern sculpt IMAGE Insert",
+          "Library upload - marbled paper.png IMAGE Insert",
+          "Library upload - missing original.png Library upload - missing original.png IMAGE Insert",
+          "Archived upload from deleted canvas.png IMAGE Insert",
+          "Side panel upload.png IMAGE Insert"
+        ],
+        "activeInside": true,
+        "textSnippet": "Select Assets ALL TEXT IMAGE VIDEO AUDIO All assets / Default assets Neon harbor at dusk IMAGE Insert upload-reference.png IMAGE Insert Copper fern sculpt IMAGE Insert Library upload - marbled paper.png IMAGE Insert Library upload - missing original.png Library upload - missing original.png IMAGE Insert Archived upload",
+        "pickerClosed": true
+      }
+    },
+    {
+      "name": "Home Gallery mode switches dark/light via header theme toggle",
+      "pass": true,
+      "detail": {
+        "dark": {
+          "pathname": "/",
+          "search": "?view=gallery",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "light": {
+          "pathname": "/",
+          "search": "?view=gallery",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "Copy prompt toast visible with zero-radius hairline styling",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "tag": "li",
+        "role": null,
+        "dataSlot": null,
+        "text": "Prompt copied",
+        "borderRadius": "0px",
+        "borderWidth": "1px",
+        "boxShadow": "rgba(12, 10, 9, 0.18) 0px 12px 32px -12px",
+        "bg": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "name": "canvas library lists 4 live projects and action buttons",
+      "pass": true,
+      "detail": {
+        "cards": [
+          "Botanical Atlas 6 nodes · 0 connections Updated 12/19, 12:45 PM",
+          "Aurora Concept Board 13 nodes · 0 connections Updated 12/18, 01:30 PM",
+          "Empty Board 0 nodes · 0 connections Updated 12/17, 09:00 AM",
+          "Vintage Sketchbook 1 nodes · 0 connections Updated 03/04, 07:30 AM"
+        ],
+        "buttons": [
+          "Delete all",
+          "Import canvas",
+          "New canvas"
+        ]
+      }
+    },
+    {
+      "name": "Delete all opens alertdialog with count copy; Cancel keeps all 4 projects",
+      "pass": true,
+      "detail": {
+        "dialog": [
+          {
+            "role": "alertdialog",
+            "ariaModal": null,
+            "label": null,
+            "labelledBy": "radix-_r_2i_",
+            "text": "Delete canvases? This will delete 4 canvases. Nodes, connections, and chat history will also be removed. Ongoing chats will stop. Cancel Delete",
+            "activeInside": true
+          }
+        ],
+        "focus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "ariaLabel": "Cancel",
+          "label": "Cancel",
+          "text": "Cancel",
+          "insideDialog": true,
+          "dialogRole": "alertdialog",
+          "ariaModal": null
+        },
+        "afterCancel": {
+          "cards": 4,
+          "dialogCount": 0,
+          "activeText": "Delete all"
+        }
+      }
+    },
+    {
+      "name": "canvas workspace renders 13 nodes, side-panel tabs, zoom controls and Agent toggle",
+      "pass": true,
+      "detail": {
+        "nodeCount": 13,
+        "tabs": [
+          {
+            "text": "Canvas",
+            "selected": "true"
+          },
+          {
+            "text": "Assets",
+            "selected": "false"
+          },
+          {
+            "text": "Prompt Library",
+            "selected": "false"
+          }
+        ],
+        "toolbar": [
+          "Collapse panel",
+          "Open canvas menu",
+          "Aurora Concept Board",
+          "Docs",
+          "Settings",
+          "Switch to light theme",
+          "v1.0.0",
+          "GitHub",
+          "Log out",
+          "Shortcuts",
+          "Agent"
+        ],
+        "zoom": [
+          "Reset zoom to 100%"
+        ],
+        "agentButton": true
+      }
+    },
+    {
+      "name": "selecting image node shows visible node toolbar with tools",
+      "pass": true,
+      "detail": {
+        "nodeRect": [
+          341,
+          100,
+          360,
+          240
+        ],
+        "hoverToolbar": {
+          "found": true,
+          "id": "01-neon-harbor",
+          "visibility": "visible",
+          "display": "flex",
+          "rect": [
+            289,
+            38,
+            1014,
+            48
+          ],
+          "tools": [
+            {
+              "title": null,
+              "ariaLabel": "View node info",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Remove node",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Rotate left 90°",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Rotate right 90°",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Flip horizontally",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Flip vertically",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Clear image",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Add to My Assets",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Download image",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Export image as PNG, JPEG, or WebP",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Copy prompt used to generate this image",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Create text node with reverse-engineered prompt",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Replace image",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Replace image from My Assets",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Add mask and edit locally",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Crop and generate new node",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Split image by rows and columns",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Upscale image resolution",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "View image details",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Apply LUT",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Generate tags",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Add text layer",
+              "text": ""
+            },
+            {
+              "title": null,
+              "ariaLabel": "Configure quick tools",
+              "text": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Agent panel toggles open/closed with CHAT/HISTORY/MCP tabs",
+      "pass": true,
+      "detail": {
+        "agentPanel": {
+          "id": "agent-panel",
+          "role": null,
+          "tabs": [
+            "CHAT",
+            "HISTORY",
+            "MCP"
+          ],
+          "rect": [
+            999,
+            0,
+            440,
+            900
+          ],
+          "textSnippet": "CHAT HISTORY MCP",
+          "agentExpanded": "true"
+        },
+        "agentPanelClosed": {
+          "panel": true,
+          "wrapperAriaHidden": "true",
+          "wrapperWidth": 0,
+          "expanded": "false"
+        }
+      }
+    },
+    {
+      "name": "canvas workspace light theme via topbar toggle",
+      "pass": true,
+      "detail": {
+        "pathname": "/canvas/item103-project-alpha",
+        "search": "",
+        "darkClass": false,
+        "dataset": {
+          "theme": "light",
+          "themeMode": "light",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "light",
+        "bodyBackground": "rgb(245, 245, 244)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      }
+    },
+    {
+      "name": "mobile canvas library + home fit 390px and show 4 projects/home modes",
+      "pass": true,
+      "detail": {
+        "library": {
+          "pathname": "/canvas",
+          "cards": [
+            "Botanical Atlas 6 nodes · 0 connections Updated 12/19, 12:45 PM",
+            "Aurora Concept Board 13 nodes · 0 connections Updated 12/18, 01:30 PM",
+            "Empty Board 0 nodes · 0 connections Updated 12/17, 09:00 AM",
+            "Vintage Sketchbook 1 nodes · 0 connections Updated 03/04, 07:30 AM"
+          ],
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "buttons": [
+            "Delete all",
+            "Import canvas",
+            "New canvas",
+            "Botanical Atlas6 nodes · 0 connections",
+            "Aurora Concept Board13 nodes · 0 connections",
+            "Empty Board0 nodes · 0 connections",
+            "Vintage Sketchbook1 nodes · 0 connections"
+          ]
+        },
+        "home": {
+          "state": {
+            "pathname": "/",
+            "search": "",
+            "darkClass": true,
+            "dataset": {
+              "theme": "dark",
+              "themeMode": "dark",
+              "backgroundGradient": "on",
+              "reduceMotion": "off",
+              "workbenchPalette": null
+            },
+            "colorScheme": "dark",
+            "bodyBackground": "rgb(8, 9, 11)",
+            "bodyBackgroundImage": "none",
+            "hasAmbientElement": true,
+            "ambient": {
+              "display": "block",
+              "visibility": "visible",
+              "opacity": "1",
+              "backgroundImage": "none"
+            }
+          },
+          "modeButtons": [
+            {
+              "label": "Create",
+              "pressed": "true"
+            },
+            {
+              "label": "Canvas",
+              "pressed": "false"
+            },
+            {
+              "label": "Gallery",
+              "pressed": "false"
+            }
+          ],
+          "scrollWidth": 390,
+          "innerWidth": 390,
+          "hasSidebarAside": false,
+          "hasComposer": true,
+          "bodySnippet": "Infinite Canvas Switch to light theme v1.0.0 // WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent Select model Generate // MATERIALS // Assets From the "
+        }
+      }
+    },
+    {
+      "name": "mobile canvas workspace keeps key nodes and toolbar usable (culled nodes documented)",
+      "pass": true,
+      "detail": {
+        "nodes": 9,
+        "nodeIds": [
+          "01-neon-harbor",
+          "02-mint-koi-edit",
+          "04-upload-reference",
+          "05-asset-insert-card",
+          "07-textlayer-output",
+          "08-crop-1x1",
+          "10-empty-slot-key",
+          "11-top-level-only",
+          "zz-duplicate-neon"
+        ],
+        "innerWidth": 390,
+        "tabs": [],
+        "toolbar": [
+          "Expand panel",
+          "Open canvas menu",
+          "Aurora Concept Board",
+          "Docs",
+          "Settings",
+          "Switch to light theme",
+          "v1.0.0",
+          "GitHub",
+          "Log out",
+          "Shortcuts",
+          "Agent"
+        ],
+        "zoom": [
+          "Reset zoom to 100%"
+        ],
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "mobile home light theme fits 390px",
+      "pass": true,
+      "detail": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "mobile Appearance dialog fits 390x844 with all controls visible",
+      "pass": true,
+      "detail": {
+        "layout": {
+          "rect": [
+            8,
+            33,
+            374,
+            779
+          ],
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "scrollWidth": 390,
+          "dialogScrollWidth": 372,
+          "dialogClientWidth": 372
+        },
+        "controls": {
+          "modeButtons": [
+            {
+              "label": "Light",
+              "pressed": "false",
+              "outline": "none"
+            },
+            {
+              "label": "Dark",
+              "pressed": "true",
+              "outline": "none"
+            },
+            {
+              "label": "System",
+              "pressed": "false",
+              "outline": "none"
+            }
+          ],
+          "switches": [
+            {
+              "label": "Background gradient",
+              "checked": "true"
+            },
+            {
+              "label": "Reduce motion",
+              "checked": "false"
+            }
+          ],
+          "tabs": [
+            "Channels",
+            "Agent settings",
+            "Plugins",
+            "Appearance",
+            "Object storage",
+            "Preferences",
+            "Prompt sources",
+            "Local storage"
+          ]
+        }
+      }
+    },
+    {
+      "name": "no uncaught page exceptions across #104 run",
+      "pass": true,
+      "detail": {
+        "totalEntries": 110,
+        "errorCount": 79,
+        "warningCount": 5,
+        "pageErrorCount": 0
+      }
+    },
+    {
+      "name": "all screenshots written",
+      "pass": true,
+      "detail": {
+        "count": 37,
+        "bad": []
+      }
+    },
+    {
+      "name": "cleanup: isolated servers stopped, profile + data dirs removed",
+      "pass": true,
+      "detail": {
+        "authStopped": true,
+        "seededStopped": true,
+        "profileRemoved": true,
+        "authDataDirRemoved": true,
+        "seededDataDirRemoved": true
+      }
+    }
+  ],
+  "observations": [],
+  "measurements": {
+    "surfaces": {
+      "/create": {
+        "route": "/create",
+        "pathname": "/create",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "Good evening, what would you like to create today?",
+          "Assets"
+        ],
+        "rootChildren": 2,
+        "mainText": "// WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent mode Image creation Video creation Audio creation Select mo",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [
+          {
+            "label": "Create",
+            "pressed": "true"
+          },
+          {
+            "label": "Canvas",
+            "pressed": "false"
+          },
+          {
+            "label": "Gallery",
+            "pressed": "false"
+          }
+        ],
+        "buttons": [
+          "Create",
+          "Canvas",
+          "Gallery",
+          "Add reference image",
+          "Expand editor",
+          "Open Settings",
+          "Creation type",
+          "Agent mode",
+          "Image creation",
+          "Video creation",
+          "Audio creation",
+          "Select model",
+          "Agent settings",
+          "Prompt library",
+          "My assets",
+          "Generate"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent mode Image creation Video creation Audio creation Select model Generate // MATERIALS /",
+        "shot": "15-create-empty-dark.png"
+      },
+      "/create/history": {
+        "route": "/create/history",
+        "pathname": "/create/history",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "Conversation history"
+        ],
+        "rootChildren": 2,
+        "mainText": "// CREATE // Conversation history 0 CONVERSATION(S) New conversation // HISTORY // No creation conversations yet",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [
+          "New conversation"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // CREATE // Conversation history 0 CONVERSATION(S) New conversation // HISTORY // No creation conversations yet",
+        "shot": "16-create-history-dark.png"
+      },
+      "/assets": {
+        "route": "/assets",
+        "pathname": "/assets",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "My Assets"
+        ],
+        "rootChildren": 2,
+        "mainText": "My Assets All types Recently added Batch select New folder Import assets // MY ASSETS // No assets yet Create a folder or import image, video, audio, or ZIP archive files to get started. Create folder Import assets",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [
+          "Asset type",
+          "Sort order",
+          "Batch select",
+          "New folder",
+          "Import assets",
+          "Create folder",
+          "Import assets"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 My Assets All types Recently added Batch select New folder Import assets // MY ASSETS // No assets yet Create a folder or import image, video, audio, or ZIP archive files to get started. Create folder Import assets",
+        "shot": "17-assets-empty-dark.png"
+      },
+      "/prompts": {
+        "route": "/prompts",
+        "pathname": "/prompts",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "Prompt Center"
+        ],
+        "rootChildren": 2,
+        "mainText": "// PROMPT LIBRARY // Prompt Center 0 PROMPTS IN TOTAL CATEGORY ALL BANANA PROMPT QUICKER DAVIDWU GPT IMAGE 2 FREESTYLEFLY GPT IMAGE 2 AWESOME GPT IMAGE AWESOME GPT-4O YOUMIND GPT IMAGE 2 YOUMIND NANO BANANA PRO No matching prompts found",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [
+          "All",
+          "Banana Prompt Quicker",
+          "DavidWu GPT Image 2",
+          "Freestylefly GPT Image 2",
+          "Awesome GPT Image",
+          "Awesome GPT-4o",
+          "YouMind GPT Image 2",
+          "YouMind Nano Banana Pro"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // PROMPT LIBRARY // Prompt Center 0 PROMPTS IN TOTAL CATEGORY ALL BANANA PROMPT QUICKER DAVIDWU GPT IMAGE 2 FREESTYLEFLY GPT IMAGE 2 AWESOME GPT IMAGE AWESOME GPT-4O YOUMIND GPT IMAGE 2 YOUMIND NANO BANANA PRO No matching prompts found",
+        "shot": "18-prompts-dark.png"
+      },
+      "/canvas": {
+        "route": "/canvas",
+        "pathname": "/canvas",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "Infinite Canvas",
+          "No canvases yet"
+        ],
+        "rootChildren": 2,
+        "mainText": "// CANVAS LIBRARY // Infinite Canvas Import canvas New canvas // EMPTY LIBRARY // No canvases yet Create a canvas to independently store its nodes, connections, and appearance. New canvas Import canvas",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [
+          "Import canvas",
+          "New canvas",
+          "New canvas",
+          "Import canvas"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // CANVAS LIBRARY // Infinite Canvas Import canvas New canvas // EMPTY LIBRARY // No canvases yet Create a canvas to independently store its nodes, connections, and appearance. New canvas Import canvas",
+        "shot": "19-canvas-library-empty-dark.png"
+      },
+      "/item104-missing-page": {
+        "route": "/item104-missing-page",
+        "pathname": "/item104-missing-page",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "Page not found"
+        ],
+        "rootChildren": 2,
+        "mainText": "// 404 / NOT FOUND // Page not found There is no page at this address; it may have been moved or merged into another entry point. Back to home",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [
+          "Back to home"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // 404 / NOT FOUND // Page not found There is no page at this address; it may have been moved or merged into another entry point. Back to home",
+        "shot": "20-notfound-dark.png"
+      },
+      "/extensions/item104-missing": {
+        "route": "/extensions/item104-missing",
+        "pathname": "/extensions/item104-missing",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "This page is unavailable"
+        ],
+        "rootChildren": 2,
+        "mainText": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 PAGE UNAVAILABLE This page is unavailable Enable the corresponding plugin in Settings. Back to canvas",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 PAGE UNAVAILABLE This page is unavailable Enable the corresponding plugin in Settings. Back to canvas",
+        "shot": "21-extension-unavailable-dark.png"
+      }
+    },
+    "login": {
+      "headers": {
+        "status": 200,
+        "csp": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+        "referrerPolicy": "same-origin",
+        "xFrameOptions": "DENY",
+        "xContentTypeOptions": "nosniff",
+        "cacheControl": "no-store"
+      },
+      "desktopDark": {
+        "pathname": "/login",
+        "title": "Sign in",
+        "h1": "Sign in to Infinite Canvas",
+        "lede": "Enter your password to open the workbench.",
+        "label": "Password",
+        "inputType": "password",
+        "autofocus": true,
+        "activeElementId": "password",
+        "activeTag": "input",
+        "scriptCount": 0,
+        "styleCount": 1,
+        "csrfPresent": true,
+        "formAction": "/login",
+        "colorScheme": "dark",
+        "bodyBg": "rgb(8, 9, 11)",
+        "mainBg": "rgb(26, 26, 26)",
+        "mainColor": "rgb(237, 237, 237)",
+        "mainBorderRadius": "0px",
+        "mainShadow": "rgba(255, 255, 255, 0.07) 0px 1px 0px 0px inset",
+        "h1Color": "rgb(237, 237, 237)",
+        "h1Font": "\"Stack Sans Notch Variable\", \"Stack Sans Notch\", Inter, Arial, sans-serif",
+        "inputBg": "rgb(12, 12, 12)",
+        "inputRadius": "0px",
+        "inputFont": "\"Geist Sans Variable\", \"Geist Sans\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "buttonBg": "rgb(255, 255, 255)",
+        "buttonColor": "rgb(8, 9, 11)",
+        "buttonRadius": "0px",
+        "buttonTransition": "0.2s, 0.2s",
+        "mainRect": [
+          520,
+          304,
+          400,
+          293
+        ],
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "resources": [
+          "http://127.0.0.1:46037/favicon.ico"
+        ],
+        "bodyText": "// SIGN IN // Sign in to Infinite Canvas Enter your password to open the workbench. PASSWORD Sign in"
+      },
+      "desktopLight": {
+        "pathname": "/login",
+        "title": "Sign in",
+        "h1": "Sign in to Infinite Canvas",
+        "lede": "Enter your password to open the workbench.",
+        "label": "Password",
+        "inputType": "password",
+        "autofocus": true,
+        "activeElementId": "password",
+        "activeTag": "input",
+        "scriptCount": 0,
+        "styleCount": 1,
+        "csrfPresent": true,
+        "formAction": "/login",
+        "colorScheme": "light",
+        "bodyBg": "rgb(245, 245, 244)",
+        "mainBg": "rgb(255, 255, 255)",
+        "mainColor": "rgb(12, 10, 9)",
+        "mainBorderRadius": "0px",
+        "mainShadow": "rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+        "h1Color": "rgb(12, 10, 9)",
+        "h1Font": "\"Stack Sans Notch Variable\", \"Stack Sans Notch\", Inter, Arial, sans-serif",
+        "inputBg": "rgb(236, 234, 231)",
+        "inputRadius": "0px",
+        "inputFont": "\"Geist Sans Variable\", \"Geist Sans\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "buttonBg": "rgb(12, 10, 9)",
+        "buttonColor": "rgb(250, 250, 249)",
+        "buttonRadius": "0px",
+        "buttonTransition": "0.2s, 0.2s",
+        "mainRect": [
+          520,
+          304,
+          400,
+          293
+        ],
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "resources": [
+          "http://127.0.0.1:46037/favicon.ico"
+        ],
+        "bodyText": "// SIGN IN // Sign in to Infinite Canvas Enter your password to open the workbench. PASSWORD Sign in"
+      },
+      "mobileDark": {
+        "pathname": "/login",
+        "title": "Sign in",
+        "h1": "Sign in to Infinite Canvas",
+        "lede": "Enter your password to open the workbench.",
+        "label": "Password",
+        "inputType": "password",
+        "autofocus": true,
+        "activeElementId": "password",
+        "activeTag": "input",
+        "scriptCount": 0,
+        "styleCount": 1,
+        "csrfPresent": true,
+        "formAction": "/login",
+        "colorScheme": "dark",
+        "bodyBg": "rgb(8, 9, 11)",
+        "mainBg": "rgb(26, 26, 26)",
+        "mainColor": "rgb(237, 237, 237)",
+        "mainBorderRadius": "0px",
+        "mainShadow": "rgba(255, 255, 255, 0.07) 0px 1px 0px 0px inset",
+        "h1Color": "rgb(237, 237, 237)",
+        "h1Font": "\"Stack Sans Notch Variable\", \"Stack Sans Notch\", Inter, Arial, sans-serif",
+        "inputBg": "rgb(12, 12, 12)",
+        "inputRadius": "0px",
+        "inputFont": "\"Geist Sans Variable\", \"Geist Sans\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "buttonBg": "rgb(255, 255, 255)",
+        "buttonColor": "rgb(8, 9, 11)",
+        "buttonRadius": "0px",
+        "buttonTransition": "0.2s, 0.2s",
+        "mainRect": [
+          24,
+          259,
+          342,
+          325
+        ],
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "resources": [
+          "http://127.0.0.1:46037/favicon.ico"
+        ],
+        "bodyText": "// SIGN IN // Sign in to Infinite Canvas Enter your password to open the workbench. PASSWORD Sign in"
+      },
+      "mobileLight": {
+        "pathname": "/login",
+        "title": "Sign in",
+        "h1": "Sign in to Infinite Canvas",
+        "lede": "Enter your password to open the workbench.",
+        "label": "Password",
+        "inputType": "password",
+        "autofocus": true,
+        "activeElementId": "password",
+        "activeTag": "input",
+        "scriptCount": 0,
+        "styleCount": 1,
+        "csrfPresent": true,
+        "formAction": "/login",
+        "colorScheme": "light",
+        "bodyBg": "rgb(245, 245, 244)",
+        "mainBg": "rgb(255, 255, 255)",
+        "mainColor": "rgb(12, 10, 9)",
+        "mainBorderRadius": "0px",
+        "mainShadow": "rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset",
+        "h1Color": "rgb(12, 10, 9)",
+        "h1Font": "\"Stack Sans Notch Variable\", \"Stack Sans Notch\", Inter, Arial, sans-serif",
+        "inputBg": "rgb(236, 234, 231)",
+        "inputRadius": "0px",
+        "inputFont": "\"Geist Sans Variable\", \"Geist Sans\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "buttonBg": "rgb(12, 10, 9)",
+        "buttonColor": "rgb(250, 250, 249)",
+        "buttonRadius": "0px",
+        "buttonTransition": "0.2s, 0.2s",
+        "mainRect": [
+          24,
+          259,
+          342,
+          325
+        ],
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "resources": [
+          "http://127.0.0.1:46037/favicon.ico"
+        ],
+        "bodyText": "// SIGN IN // Sign in to Infinite Canvas Enter your password to open the workbench. PASSWORD Sign in"
+      }
+    },
+    "loginClaims": {
+      "error": {
+        "pathname": "/login",
+        "text": "Incorrect password.",
+        "role": "alert",
+        "color": "rgb(255, 107, 107)",
+        "bg": "rgba(255, 107, 107, 0.12)",
+        "borderRadius": "0px"
+      }
+    },
+    "home": {
+      "dark": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "info": {
+          "pathname": "/",
+          "title": "Infinite Canvas · Local Workbench",
+          "headings": [
+            "CREATE CHATS",
+            "CANVASES",
+            "Good evening, what would you like to create today?",
+            "Assets"
+          ]
+        },
+        "modeButtons": [
+          {
+            "label": "Create",
+            "pressed": "true"
+          },
+          {
+            "label": "Canvas",
+            "pressed": "false"
+          },
+          {
+            "label": "Gallery",
+            "pressed": "false"
+          }
+        ],
+        "hasComposer": true,
+        "sidebarNavLinks": [
+          "Canvas",
+          "Create",
+          "Assets",
+          "Prompts"
+        ],
+        "statusButtons": [
+          "Docs",
+          "Settings",
+          "Switch to light theme",
+          "v1.0.0",
+          "GitHub",
+          "Log out"
+        ],
+        "openSettingsHint": true,
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent mode Image creation Video creation Audio creation Select model Generate // MATERIALS /"
+      }
+    },
+    "keyboard": {
+      "tabOrderToSettings": [
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": null,
+          "title": null,
+          "text": "Infinite Canvas",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "rgba(255, 255, 255, 0.7)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "button",
+          "role": null,
+          "ariaLabel": "Collapse sidebar",
+          "title": "Collapse sidebar",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": null,
+          "title": null,
+          "text": "Canvas",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.511768)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": null,
+          "title": null,
+          "text": "Create",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": null,
+          "title": null,
+          "text": "Assets",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.511455)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": null,
+          "title": null,
+          "text": "Prompts",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.357041)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": "View all Create chats",
+          "title": null,
+          "text": "All",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": "Start creating",
+          "title": "Start creating",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": "View all Canvases",
+          "title": null,
+          "text": "All",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.357041)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": "New canvas",
+          "title": "New canvas",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "a",
+          "role": null,
+          "ariaLabel": "Docs",
+          "title": "Docs",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.380848)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        },
+        {
+          "tag": "button",
+          "role": null,
+          "ariaLabel": "Settings",
+          "title": "Settings",
+          "text": "",
+          "outlineStyle": "solid",
+          "outlineWidth": "1px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "2px",
+          "dataSlot": null
+        }
+      ],
+      "settingsFocus": {
+        "tag": "button",
+        "role": null,
+        "ariaLabel": "Settings",
+        "title": "Settings",
+        "text": "",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "1px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "2px",
+        "dataSlot": null
+      }
+    },
+    "appearance": {
+      "initialDialog": {
+        "role": "dialog",
+        "ariaModal": "true",
+        "label": null,
+        "labelledBy": "radix-_r_a_",
+        "text": "Settings Channels Agent settings Plugins Appearance Object storage Preferences Prompt sources Local storage Import Export Contains secrets; keep it safe Channels Default channel Channel name Server URL API Key List format /v1/models Fetch model list Sponsor channels Selecting one fills in the channe",
+        "activeInside": true
+      },
+      "dark": {
+        "role": "dialog",
+        "ariaModal": "true",
+        "title": "Settings",
+        "activeInside": true,
+        "modeButtons": [
+          {
+            "label": "Light",
+            "pressed": "false",
+            "outline": "none"
+          },
+          {
+            "label": "Dark",
+            "pressed": "true",
+            "outline": "none"
+          },
+          {
+            "label": "System",
+            "pressed": "false",
+            "outline": "none"
+          }
+        ],
+        "switches": [
+          {
+            "checked": "true",
+            "id": true,
+            "label": "Background gradient",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          },
+          {
+            "checked": "false",
+            "id": true,
+            "label": "Reduce motion",
+            "outlineWidth": "3px",
+            "dataSlot": "switch"
+          }
+        ],
+        "tabs": [
+          {
+            "title": "Channels",
+            "text": "Channels",
+            "selected": "false"
+          },
+          {
+            "title": "Agent settings",
+            "text": "Agent settings",
+            "selected": "false"
+          },
+          {
+            "title": "Plugins",
+            "text": "Plugins",
+            "selected": "false"
+          },
+          {
+            "title": "Appearance",
+            "text": "Appearance",
+            "selected": "true"
+          },
+          {
+            "title": "Object storage",
+            "text": "Object storage",
+            "selected": "false"
+          },
+          {
+            "title": "Preferences",
+            "text": "Preferences",
+            "selected": "false"
+          },
+          {
+            "title": "Prompt sources",
+            "text": "Prompt sources",
+            "selected": "false"
+          },
+          {
+            "title": "Local storage",
+            "text": "Local storage",
+            "selected": "false"
+          }
+        ],
+        "headings": [
+          "Settings",
+          "Appearance",
+          "Theme",
+          "Page layout"
+        ],
+        "restore": [
+          {
+            "disabled": true
+          },
+          {
+            "disabled": true
+          }
+        ],
+        "hasThemeEmpty": true,
+        "hasLayoutEmpty": true,
+        "hasThemeModeCopy": true,
+        "hasGradientCopy": true,
+        "hasReduceCopy": true,
+        "textSnippet": "Settings Channels Agent settings Plugins Appearance Object storage Preferences Prompt sources Local storage Import Export Contains secrets; keep it safe Appearance // DISPLAY // Theme mode Choose a fixed appearance or follow your system setting. Light Dark System Background gradient Show the subtle theme-derived ambient wash behind the workbench. Reduce motion Disable decorative movement across the workbench and canv"
+      },
+      "light": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "controls": {
+          "role": "dialog",
+          "ariaModal": "true",
+          "title": "Settings",
+          "activeInside": true,
+          "modeButtons": [
+            {
+              "label": "Light",
+              "pressed": "true",
+              "outline": "none"
+            },
+            {
+              "label": "Dark",
+              "pressed": "false",
+              "outline": "none"
+            },
+            {
+              "label": "System",
+              "pressed": "false",
+              "outline": "none"
+            }
+          ],
+          "switches": [
+            {
+              "checked": "true",
+              "id": true,
+              "label": "Background gradient",
+              "outlineWidth": "3px",
+              "dataSlot": "switch"
+            },
+            {
+              "checked": "false",
+              "id": true,
+              "label": "Reduce motion",
+              "outlineWidth": "3px",
+              "dataSlot": "switch"
+            }
+          ],
+          "tabs": [
+            {
+              "title": "Channels",
+              "text": "Channels",
+              "selected": "false"
+            },
+            {
+              "title": "Agent settings",
+              "text": "Agent settings",
+              "selected": "false"
+            },
+            {
+              "title": "Plugins",
+              "text": "Plugins",
+              "selected": "false"
+            },
+            {
+              "title": "Appearance",
+              "text": "Appearance",
+              "selected": "true"
+            },
+            {
+              "title": "Object storage",
+              "text": "Object storage",
+              "selected": "false"
+            },
+            {
+              "title": "Preferences",
+              "text": "Preferences",
+              "selected": "false"
+            },
+            {
+              "title": "Prompt sources",
+              "text": "Prompt sources",
+              "selected": "false"
+            },
+            {
+              "title": "Local storage",
+              "text": "Local storage",
+              "selected": "false"
+            }
+          ],
+          "headings": [
+            "Settings",
+            "Appearance",
+            "Theme",
+            "Page layout"
+          ],
+          "restore": [
+            {
+              "disabled": true
+            },
+            {
+              "disabled": true
+            }
+          ],
+          "hasThemeEmpty": true,
+          "hasLayoutEmpty": true,
+          "hasThemeModeCopy": true,
+          "hasGradientCopy": true,
+          "hasReduceCopy": true,
+          "textSnippet": "Settings Channels Agent settings Plugins Appearance Object storage Preferences Prompt sources Local storage Import Export Contains secrets; keep it safe Appearance // DISPLAY // Theme mode Choose a fixed appearance or follow your system setting. Light Dark System Background gradient Show the subtle theme-derived ambient wash behind the workbench. Reduce motion Disable decorative movement across the workbench and canv"
+        }
+      },
+      "afterEsc": {
+        "focusAfterClose": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "ariaLabel": "Settings",
+          "label": "Settings",
+          "text": "",
+          "insideDialog": false,
+          "dialogRole": null,
+          "ariaModal": null
+        },
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "light",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "homeShot": "10-home-empty-light.png"
+      },
+      "gradient": {
+        "before": true,
+        "off": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "off",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": false,
+          "ambient": null
+        },
+        "on": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        }
+      },
+      "system": {
+        "light": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": false,
+          "dataset": {
+            "theme": "light",
+            "themeMode": "system",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "light",
+          "bodyBackground": "rgb(245, 245, 244)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "dark": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "system",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "fixedDarkUnderEmulatedLight": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        }
+      },
+      "persistence": {
+        "before": {
+          "state": {
+            "pathname": "/",
+            "search": "",
+            "darkClass": false,
+            "dataset": {
+              "theme": "light",
+              "themeMode": "light",
+              "backgroundGradient": "off",
+              "reduceMotion": "on",
+              "workbenchPalette": null
+            },
+            "colorScheme": "light",
+            "bodyBackground": "rgb(245, 245, 244)",
+            "bodyBackgroundImage": "none",
+            "hasAmbientElement": false,
+            "ambient": null
+          },
+          "store": {
+            "version": 1,
+            "themeMode": "light",
+            "baseTheme": "light",
+            "theme": "light",
+            "selection": null,
+            "backgroundGradient": false,
+            "reduceMotion": true
+          }
+        },
+        "after": {
+          "state": {
+            "pathname": "/",
+            "search": "",
+            "darkClass": false,
+            "dataset": {
+              "theme": "light",
+              "themeMode": "light",
+              "backgroundGradient": "off",
+              "reduceMotion": "on",
+              "workbenchPalette": null
+            },
+            "colorScheme": "light",
+            "bodyBackground": "rgb(245, 245, 244)",
+            "bodyBackgroundImage": "none",
+            "hasAmbientElement": false,
+            "ambient": null
+          },
+          "store": {
+            "version": 1,
+            "themeMode": "light",
+            "baseTheme": "light",
+            "theme": "light",
+            "selection": null,
+            "backgroundGradient": false,
+            "reduceMotion": true
+          }
+        },
+        "controls": {
+          "role": "dialog",
+          "ariaModal": "true",
+          "title": "Settings",
+          "activeInside": true,
+          "modeButtons": [
+            {
+              "label": "Light",
+              "pressed": "true",
+              "outline": "none"
+            },
+            {
+              "label": "Dark",
+              "pressed": "false",
+              "outline": "none"
+            },
+            {
+              "label": "System",
+              "pressed": "false",
+              "outline": "none"
+            }
+          ],
+          "switches": [
+            {
+              "checked": "false",
+              "id": true,
+              "label": "Background gradient",
+              "outlineWidth": "3px",
+              "dataSlot": "switch"
+            },
+            {
+              "checked": "true",
+              "id": true,
+              "label": "Reduce motion",
+              "outlineWidth": "3px",
+              "dataSlot": "switch"
+            }
+          ],
+          "tabs": [
+            {
+              "title": "Channels",
+              "text": "Channels",
+              "selected": "false"
+            },
+            {
+              "title": "Agent settings",
+              "text": "Agent settings",
+              "selected": "false"
+            },
+            {
+              "title": "Plugins",
+              "text": "Plugins",
+              "selected": "false"
+            },
+            {
+              "title": "Appearance",
+              "text": "Appearance",
+              "selected": "true"
+            },
+            {
+              "title": "Object storage",
+              "text": "Object storage",
+              "selected": "false"
+            },
+            {
+              "title": "Preferences",
+              "text": "Preferences",
+              "selected": "false"
+            },
+            {
+              "title": "Prompt sources",
+              "text": "Prompt sources",
+              "selected": "false"
+            },
+            {
+              "title": "Local storage",
+              "text": "Local storage",
+              "selected": "false"
+            }
+          ],
+          "headings": [
+            "Settings",
+            "Appearance",
+            "Theme",
+            "Page layout"
+          ],
+          "restore": [
+            {
+              "disabled": true
+            },
+            {
+              "disabled": true
+            }
+          ],
+          "hasThemeEmpty": true,
+          "hasLayoutEmpty": true,
+          "hasThemeModeCopy": true,
+          "hasGradientCopy": true,
+          "hasReduceCopy": true,
+          "textSnippet": "Settings Channels Agent settings Plugins Appearance Object storage Preferences Prompt sources Local storage Import Export Contains secrets; keep it safe Appearance // DISPLAY // Theme mode Choose a fixed appearance or follow your system setting. Light Dark System Background gradient Show the subtle theme-derived ambient wash behind the workbench. Reduce motion Disable decorative movement across the workbench and canv"
+        }
+      }
+    },
+    "motionLinkInApp": {
+      "linkLabel": "Canvas",
+      "normal": {
+        "name": "link",
+        "tag": "a",
+        "dataSlot": null,
+        "transitionDuration": "0.2s",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationIterationCount": "1",
+        "transform": "none",
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "reducedInApp": {
+        "name": "link",
+        "tag": "a",
+        "dataSlot": null,
+        "transitionDuration": "1e-05s",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "animationName": "none",
+        "animationDuration": "1e-05s",
+        "animationIterationCount": "1",
+        "transform": "none",
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "skeletonNormal": {
+        "name": "skeleton",
+        "tag": "div",
+        "dataSlot": null,
+        "transitionDuration": "0s",
+        "transitionProperty": "all",
+        "animationName": "fd-skeleton-sweep",
+        "animationDuration": "7s",
+        "animationIterationCount": "infinite",
+        "transform": "none",
+        "opacity": "0",
+        "display": "block",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "skeletonReducedInApp": {
+        "name": "skeleton",
+        "tag": "div",
+        "dataSlot": null,
+        "transitionDuration": "1e-05s",
+        "transitionProperty": "all",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationIterationCount": "1",
+        "transform": "none",
+        "opacity": "0",
+        "display": "block",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "pass": true
+    },
+    "motionLinkMedia": {
+      "linkLabel": "Canvas",
+      "normal": {
+        "name": "link",
+        "tag": "a",
+        "dataSlot": null,
+        "transitionDuration": "0.2s",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationIterationCount": "1",
+        "transform": "none",
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "reducedMedia": {
+        "name": "link",
+        "tag": "a",
+        "dataSlot": null,
+        "transitionDuration": "1e-05s",
+        "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+        "animationName": "none",
+        "animationDuration": "1e-05s",
+        "animationIterationCount": "1",
+        "transform": "none",
+        "opacity": "1",
+        "display": "flex",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "skeletonNormal": {
+        "name": "skeleton",
+        "tag": "div",
+        "dataSlot": null,
+        "transitionDuration": "0s",
+        "transitionProperty": "all",
+        "animationName": "fd-skeleton-sweep",
+        "animationDuration": "7s",
+        "animationIterationCount": "infinite",
+        "transform": "none",
+        "opacity": "0",
+        "display": "block",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "skeletonReducedMedia": {
+        "name": "skeleton",
+        "tag": "div",
+        "dataSlot": null,
+        "transitionDuration": "1e-05s",
+        "transitionProperty": "all",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "animationIterationCount": "1",
+        "transform": "none",
+        "opacity": "0",
+        "display": "block",
+        "visibility": "visible",
+        "borderRadius": "0px",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+        "outlineOffset": "0px"
+      },
+      "pass": true
+    },
+    "motion": {
+      "normal": {
+        "reduceMotionAttr": "off",
+        "themeAttr": "dark",
+        "prefersReducedMedia": false,
+        "prefersDarkMedia": true,
+        "ambientPresent": true,
+        "ambient": {
+          "name": "ambient",
+          "tag": "div",
+          "dataSlot": "ambient-background",
+          "transitionDuration": "0s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "ambientField": {
+          "name": "ambientField",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "0s",
+          "transitionProperty": "all",
+          "animationName": "fd-wafer-breathe",
+          "animationDuration": "26s",
+          "animationIterationCount": "infinite",
+          "transform": "matrix(1.00001, 0, 0, 1.00001, 0, -0.00185014)",
+          "opacity": "0.440012",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "dialogContent": {
+          "name": "dialogContent",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "0s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "dialogOverlay": {
+          "name": "dialogOverlay",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "0s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "button": {
+          "name": "button",
+          "tag": "button",
+          "dataSlot": "button",
+          "transitionDuration": "0.3s",
+          "transitionProperty": "background-color, border-color, color, opacity, box-shadow",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "switch": {
+          "name": "switch",
+          "tag": "button",
+          "dataSlot": "switch",
+          "transitionDuration": "0.2s",
+          "transitionProperty": "background-color, border-color",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "tab": {
+          "name": "tab",
+          "tag": "button",
+          "dataSlot": null,
+          "transitionDuration": "0.2s, 0.2s, 0.2s",
+          "transitionProperty": "background-color, border-color, color",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "plate": {
+          "name": "plate",
+          "tag": "section",
+          "dataSlot": "plate",
+          "transitionDuration": "0s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "link": {
+          "name": "link",
+          "tag": "a",
+          "dataSlot": null,
+          "transitionDuration": "0.2s",
+          "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "linkLabel": "Canvas",
+        "skeleton": {
+          "name": "skeleton",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "0s",
+          "transitionProperty": "all",
+          "animationName": "fd-skeleton-sweep",
+          "animationDuration": "7s",
+          "animationIterationCount": "infinite",
+          "transform": "none",
+          "opacity": "0",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "primaryButton": {
+          "name": "primaryButton",
+          "tag": "button",
+          "dataSlot": "button",
+          "transitionDuration": "0.3s",
+          "transitionProperty": "background-color, border-color, color, opacity, box-shadow",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "card": {
+          "name": "card",
+          "missing": true
+        }
+      },
+      "reducedInApp": {
+        "reduceMotionAttr": "on",
+        "themeAttr": "dark",
+        "prefersReducedMedia": false,
+        "prefersDarkMedia": true,
+        "ambientPresent": true,
+        "ambient": {
+          "name": "ambient",
+          "tag": "div",
+          "dataSlot": "ambient-background",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "ambientField": {
+          "name": "ambientField",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "0.5",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "dialogContent": {
+          "name": "dialogContent",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "dialogOverlay": {
+          "name": "dialogOverlay",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "button": {
+          "name": "button",
+          "tag": "button",
+          "dataSlot": "button",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color, color, opacity, box-shadow",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "switch": {
+          "name": "switch",
+          "tag": "button",
+          "dataSlot": "switch",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "tab": {
+          "name": "tab",
+          "tag": "button",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color, color",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "plate": {
+          "name": "plate",
+          "tag": "section",
+          "dataSlot": "plate",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "link": {
+          "name": "link",
+          "tag": "a",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "linkLabel": "Canvas",
+        "skeleton": {
+          "name": "skeleton",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "0",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "primaryButton": {
+          "name": "primaryButton",
+          "tag": "button",
+          "dataSlot": "button",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color, color, opacity, box-shadow",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "card": {
+          "name": "card",
+          "missing": true
+        }
+      },
+      "reducedMedia": {
+        "reduceMotionAttr": "off",
+        "themeAttr": "dark",
+        "prefersReducedMedia": true,
+        "prefersDarkMedia": false,
+        "ambientPresent": true,
+        "ambient": {
+          "name": "ambient",
+          "tag": "div",
+          "dataSlot": "ambient-background",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "ambientField": {
+          "name": "ambientField",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "0.5",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "dialogContent": {
+          "name": "dialogContent",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "dialogOverlay": {
+          "name": "dialogOverlay",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "button": {
+          "name": "button",
+          "tag": "button",
+          "dataSlot": "button",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color, color, opacity, box-shadow",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "switch": {
+          "name": "switch",
+          "tag": "button",
+          "dataSlot": "switch",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "tab": {
+          "name": "tab",
+          "tag": "button",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color, color",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "plate": {
+          "name": "plate",
+          "tag": "section",
+          "dataSlot": "plate",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "link": {
+          "name": "link",
+          "tag": "a",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "linkLabel": "Canvas",
+        "skeleton": {
+          "name": "skeleton",
+          "tag": "div",
+          "dataSlot": null,
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "all",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "0",
+          "display": "block",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "primaryButton": {
+          "name": "primaryButton",
+          "tag": "button",
+          "dataSlot": "button",
+          "transitionDuration": "1e-05s",
+          "transitionProperty": "background-color, border-color, color, opacity, box-shadow",
+          "animationName": "none",
+          "animationDuration": "1e-05s",
+          "animationIterationCount": "1",
+          "transform": "none",
+          "opacity": "1",
+          "display": "flex",
+          "visibility": "visible",
+          "borderRadius": "0px",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "oklab(0.999994 0.0000455678 0.0000200868 / 0.35098)",
+          "outlineOffset": "0px"
+        },
+        "card": {
+          "name": "card",
+          "missing": true
+        }
+      },
+      "mediaReduce": {
+        "reducedMotion": true,
+        "colorSchemeDark": false,
+        "colorSchemeLight": true
+      },
+      "mediaNormal": {
+        "reducedMotion": false,
+        "colorSchemeDark": false,
+        "colorSchemeLight": true
+      }
+    },
+    "notFound": {
+      "surface": {
+        "route": "/item104-missing-page",
+        "pathname": "/item104-missing-page",
+        "search": "",
+        "title": "Infinite Canvas · Local Workbench",
+        "headings": [
+          "CREATE CHATS",
+          "CANVASES",
+          "Page not found"
+        ],
+        "rootChildren": 2,
+        "mainText": "// 404 / NOT FOUND // Page not found There is no page at this address; it may have been moved or merged into another entry point. Back to home",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "modeButtons": [],
+        "buttons": [
+          "Back to home"
+        ],
+        "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 // 404 / NOT FOUND // Page not found There is no page at this address; it may have been moved or merged into another entry point. Back to home",
+        "shot": "20-notfound-dark.png"
+      },
+      "backHome": {
+        "pathname": "/",
+        "dialogCount": 0
+      }
+    },
+    "extension": {
+      "route": "/extensions/item104-missing",
+      "pathname": "/extensions/item104-missing",
+      "search": "",
+      "title": "Infinite Canvas · Local Workbench",
+      "headings": [
+        "CREATE CHATS",
+        "CANVASES",
+        "This page is unavailable"
+      ],
+      "rootChildren": 2,
+      "mainText": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 PAGE UNAVAILABLE This page is unavailable Enable the corresponding plugin in Settings. Back to canvas",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "modeButtons": [],
+      "buttons": [],
+      "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All No chats yet CANVASES All No canvases yet Switch to light theme v1.0.0 PAGE UNAVAILABLE This page is unavailable Enable the corresponding plugin in Settings. Back to canvas",
+      "shot": "21-extension-unavailable-dark.png"
+    },
+    "seededHome": {
+      "state": {
+        "pathname": "/",
+        "search": "",
+        "darkClass": true,
+        "dataset": {
+          "theme": "dark",
+          "themeMode": "dark",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(8, 9, 11)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      },
+      "modeButtons": [
+        {
+          "label": "Create",
+          "pressed": "true"
+        },
+        {
+          "label": "Canvas",
+          "pressed": "false"
+        },
+        {
+          "label": "Gallery",
+          "pressed": "false"
+        }
+      ],
+      "hasComposer": true,
+      "hasAssetsButton": true,
+      "hasPromptLibraryButton": true,
+      "hasOpenSettingsHint": true,
+      "sidebarProjects": [
+        "Botanical Atlas",
+        "Aurora Concept Board",
+        "Empty Board",
+        "Vintage Sketchbook"
+      ],
+      "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All Duplicate canvas n 1 Failed create gene 1 Remote hosted resu 1 Copper fern sculpt 1 Mint observatory u 1 CANVASES All Botanical Atlas Aurora Concept Board Empty Board Vintage Sketchbook Switch to light theme v1.0.0 // WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a cha"
+    },
+    "assetPicker": {
+      "root": {
+        "textSnippet": "Select Assets ALL TEXT IMAGE VIDEO AUDIO Default assets 10 items",
+        "buttons": [
+          "ALL",
+          "TEXT",
+          "IMAGE",
+          "VIDEO",
+          "AUDIO",
+          "Default assets 10 items",
+          "Close"
+        ],
+        "folderCount": 1
+      },
+      "role": "dialog",
+      "ariaModal": "true",
+      "title": "Select Assets",
+      "searchPresent": true,
+      "cardCount": 8,
+      "cardTitles": [
+        "Neon harbor at dusk IMAGE Insert",
+        "upload-reference.png IMAGE Insert",
+        "Copper fern sculpt IMAGE Insert",
+        "Library upload - marbled paper.png IMAGE Insert"
+      ],
+      "breadcrumb": true,
+      "buttons": [
+        "ALL",
+        "TEXT",
+        "IMAGE",
+        "VIDEO",
+        "AUDIO",
+        "All assets",
+        "Default assets",
+        "Neon harbor at dusk IMAGE Insert",
+        "upload-reference.png IMAGE Insert",
+        "Copper fern sculpt IMAGE Insert",
+        "Library upload - marbled paper.png IMAGE Insert",
+        "Library upload - missing original.png Library upload - missing original.png IMAGE Insert",
+        "Archived upload from deleted canvas.png IMAGE Insert",
+        "Side panel upload.png IMAGE Insert"
+      ],
+      "activeInside": true,
+      "textSnippet": "Select Assets ALL TEXT IMAGE VIDEO AUDIO All assets / Default assets Neon harbor at dusk IMAGE Insert upload-reference.png IMAGE Insert Copper fern sculpt IMAGE Insert Library upload - marbled paper.png IMAGE Insert Library upload - missing original.png Library upload - missing original.png IMAGE Insert Archived upload",
+      "pickerClosed": true
+    },
+    "gallery": {
+      "dark": {
+        "pathname": "/",
+        "search": "?view=gallery",
+        "darkClass": true,
+        "dataset": {
+          "theme": "dark",
+          "themeMode": "dark",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "dark",
+        "bodyBackground": "rgb(8, 9, 11)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      },
+      "light": {
+        "pathname": "/",
+        "search": "?view=gallery",
+        "darkClass": false,
+        "dataset": {
+          "theme": "light",
+          "themeMode": "light",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "light",
+        "bodyBackground": "rgb(245, 245, 244)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      },
+      "toast": {
+        "found": true,
+        "tag": "li",
+        "role": null,
+        "dataSlot": null,
+        "text": "Prompt copied",
+        "borderRadius": "0px",
+        "borderWidth": "1px",
+        "boxShadow": "rgba(12, 10, 9, 0.18) 0px 12px 32px -12px",
+        "bg": "rgb(255, 255, 255)"
+      }
+    },
+    "canvasLibrary": {
+      "pathname": "/canvas",
+      "cards": [
+        "Botanical Atlas 6 nodes · 0 connections Updated 12/19, 12:45 PM",
+        "Aurora Concept Board 13 nodes · 0 connections Updated 12/18, 01:30 PM",
+        "Empty Board 0 nodes · 0 connections Updated 12/17, 09:00 AM",
+        "Vintage Sketchbook 1 nodes · 0 connections Updated 03/04, 07:30 AM"
+      ],
+      "buttons": [
+        "Delete all",
+        "Import canvas",
+        "New canvas"
+      ],
+      "headings": [
+        "Infinite Canvas",
+        "Botanical Atlas",
+        "Aurora Concept Board",
+        "Empty Board",
+        "Vintage Sketchbook"
+      ],
+      "bodySnippet": "Infinite Canvas Canvas Create Assets Prompts CREATE CHATS All Duplicate canvas n 1 Failed create gene 1 Remote hosted resu 1 Copper fern sculpt 1 Mint observatory u 1 CANVASES All Botanical Atlas Aurora Concept Board Empty Board Vintage Sketchbook Switch to light theme v1.0.0 // CANVAS LIBRARY // Infinite Canvas Delete all Import canvas New canvas Botanical ",
+      "deleteDialog": {
+        "info": [
+          {
+            "role": "alertdialog",
+            "ariaModal": null,
+            "label": null,
+            "labelledBy": "radix-_r_2i_",
+            "text": "Delete canvases? This will delete 4 canvases. Nodes, connections, and chat history will also be removed. Ongoing chats will stop. Cancel Delete",
+            "activeInside": true
+          }
+        ],
+        "focus": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "ariaLabel": "Cancel",
+          "label": "Cancel",
+          "text": "Cancel",
+          "insideDialog": true,
+          "dialogRole": "alertdialog",
+          "ariaModal": null
+        },
+        "afterCancel": {
+          "cards": 4,
+          "dialogCount": 0,
+          "activeText": "Delete all"
+        }
+      }
+    },
+    "canvasWorkspace": {
+      "dark": {
+        "pathname": "/canvas/item103-project-alpha",
+        "nodeCount": 13,
+        "nodeIds": [
+          "01-neon-harbor",
+          "02-mint-koi-edit",
+          "03-signal-tower",
+          "04-upload-reference",
+          "05-asset-insert-card",
+          "06-processing-bake",
+          "07-textlayer-output",
+          "08-crop-1x1",
+          "09-failed-generation",
+          "10-empty-slot-key",
+          "11-top-level-only",
+          "12-legacy-model-prompt",
+          "zz-duplicate-neon"
+        ],
+        "nodeRects": [
+          {
+            "id": "01-neon-harbor",
+            "rect": [
+              341,
+              100,
+              360,
+              240
+            ]
+          },
+          {
+            "id": "02-mint-koi-edit",
+            "rect": [
+              741,
+              100,
+              320,
+              320
+            ]
+          },
+          {
+            "id": "03-signal-tower",
+            "rect": [
+              1101,
+              100,
+              320,
+              320
+            ]
+          },
+          {
+            "id": "04-upload-reference",
+            "rect": [
+              341,
+              420,
+              260,
+              180
+            ]
+          }
+        ],
+        "tabs": [
+          {
+            "text": "Canvas",
+            "selected": "true"
+          },
+          {
+            "text": "Assets",
+            "selected": "false"
+          },
+          {
+            "text": "Prompt Library",
+            "selected": "false"
+          }
+        ],
+        "toolbar": [
+          "Collapse panel",
+          "Open canvas menu",
+          "Aurora Concept Board",
+          "Docs",
+          "Settings",
+          "Switch to light theme",
+          "v1.0.0",
+          "GitHub",
+          "Log out",
+          "Shortcuts",
+          "Agent"
+        ],
+        "zoom": [
+          "Reset zoom to 100%"
+        ],
+        "agentButton": true,
+        "agentExpanded": "false",
+        "sidePanel": true,
+        "agentPanel": true,
+        "title": "Infinite Canvas · Local Workbench",
+        "topText": "Canvas Assets Prompt Library // CANVAS ELEMENTS // 13 Select All Neon harbor at dusk Image Mint koi study Image Signal tower Image upload-reference.png Image Asset Insert Card Image Processing output Image Text Layer render Image Crop 1:1 Image Failed generation Image Generation without key Image Top level only Image Legacy generation (no",
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "scrollWidth": 1440,
+        "themeClass": "dark"
+      },
+      "nodeRect": [
+        341,
+        100,
+        360,
+        240
+      ],
+      "hoverToolbar": {
+        "found": true,
+        "id": "01-neon-harbor",
+        "visibility": "visible",
+        "display": "flex",
+        "rect": [
+          289,
+          38,
+          1014,
+          48
+        ],
+        "tools": [
+          {
+            "title": null,
+            "ariaLabel": "View node info",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Remove node",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Rotate left 90°",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Rotate right 90°",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Flip horizontally",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Flip vertically",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Clear image",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Add to My Assets",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Download image",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Export image as PNG, JPEG, or WebP",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Copy prompt used to generate this image",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Create text node with reverse-engineered prompt",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Replace image",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Replace image from My Assets",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Add mask and edit locally",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Crop and generate new node",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Split image by rows and columns",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Upscale image resolution",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "View image details",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Apply LUT",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Generate tags",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Add text layer",
+            "text": ""
+          },
+          {
+            "title": null,
+            "ariaLabel": "Configure quick tools",
+            "text": ""
+          }
+        ]
+      },
+      "agentPanel": {
+        "id": "agent-panel",
+        "role": null,
+        "tabs": [
+          "CHAT",
+          "HISTORY",
+          "MCP"
+        ],
+        "rect": [
+          999,
+          0,
+          440,
+          900
+        ],
+        "textSnippet": "CHAT HISTORY MCP",
+        "agentExpanded": "true"
+      },
+      "agentPanelClosed": {
+        "panel": true,
+        "wrapperAriaHidden": "true",
+        "wrapperWidth": 0,
+        "expanded": "false"
+      },
+      "light": {
+        "pathname": "/canvas/item103-project-alpha",
+        "search": "",
+        "darkClass": false,
+        "dataset": {
+          "theme": "light",
+          "themeMode": "light",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "light",
+        "bodyBackground": "rgb(245, 245, 244)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      }
+    },
+    "mobile": {
+      "workspace": {
+        "pathname": "/canvas/item103-project-alpha",
+        "nodeCount": 9,
+        "nodeIds": [
+          "01-neon-harbor",
+          "02-mint-koi-edit",
+          "04-upload-reference",
+          "05-asset-insert-card",
+          "07-textlayer-output",
+          "08-crop-1x1",
+          "10-empty-slot-key",
+          "11-top-level-only",
+          "zz-duplicate-neon"
+        ],
+        "nodeRects": [
+          {
+            "id": "01-neon-harbor",
+            "rect": [
+              120,
+              100,
+              360,
+              240
+            ]
+          },
+          {
+            "id": "02-mint-koi-edit",
+            "rect": [
+              520,
+              100,
+              320,
+              320
+            ]
+          },
+          {
+            "id": "04-upload-reference",
+            "rect": [
+              120,
+              420,
+              260,
+              180
+            ]
+          },
+          {
+            "id": "05-asset-insert-card",
+            "rect": [
+              420,
+              420,
+              260,
+              180
+            ]
+          }
+        ],
+        "tabs": [],
+        "toolbar": [
+          "Expand panel",
+          "Open canvas menu",
+          "Aurora Concept Board",
+          "Docs",
+          "Settings",
+          "Switch to light theme",
+          "v1.0.0",
+          "GitHub",
+          "Log out",
+          "Shortcuts",
+          "Agent"
+        ],
+        "zoom": [
+          "Reset zoom to 100%"
+        ],
+        "agentButton": true,
+        "agentExpanded": "false",
+        "sidePanel": false,
+        "agentPanel": true,
+        "title": "Infinite Canvas · Local Workbench",
+        "topText": "Aurora Concept Board Saved Switch to light theme v1.0.0 Agent Download Download Download Download EMPTY IMAGE NODE Download 2 images 100% CHAT HISTORY MCP",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "scrollWidth": 390,
+        "themeClass": "dark"
+      },
+      "library": {
+        "pathname": "/canvas",
+        "cards": [
+          "Botanical Atlas 6 nodes · 0 connections Updated 12/19, 12:45 PM",
+          "Aurora Concept Board 13 nodes · 0 connections Updated 12/18, 01:30 PM",
+          "Empty Board 0 nodes · 0 connections Updated 12/17, 09:00 AM",
+          "Vintage Sketchbook 1 nodes · 0 connections Updated 03/04, 07:30 AM"
+        ],
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "buttons": [
+          "Delete all",
+          "Import canvas",
+          "New canvas",
+          "Botanical Atlas6 nodes · 0 connections",
+          "Aurora Concept Board13 nodes · 0 connections",
+          "Empty Board0 nodes · 0 connections",
+          "Vintage Sketchbook1 nodes · 0 connections"
+        ]
+      },
+      "homeDark": {
+        "state": {
+          "pathname": "/",
+          "search": "",
+          "darkClass": true,
+          "dataset": {
+            "theme": "dark",
+            "themeMode": "dark",
+            "backgroundGradient": "on",
+            "reduceMotion": "off",
+            "workbenchPalette": null
+          },
+          "colorScheme": "dark",
+          "bodyBackground": "rgb(8, 9, 11)",
+          "bodyBackgroundImage": "none",
+          "hasAmbientElement": true,
+          "ambient": {
+            "display": "block",
+            "visibility": "visible",
+            "opacity": "1",
+            "backgroundImage": "none"
+          }
+        },
+        "modeButtons": [
+          {
+            "label": "Create",
+            "pressed": "true"
+          },
+          {
+            "label": "Canvas",
+            "pressed": "false"
+          },
+          {
+            "label": "Gallery",
+            "pressed": "false"
+          }
+        ],
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "hasSidebarAside": false,
+        "hasComposer": true,
+        "bodySnippet": "Infinite Canvas Switch to light theme v1.0.0 // WORKSPACE // Good evening, what would you like to create today? Create Canvas Gallery Add reference image No model configured yet. Add a channel in Settings to start generating. Open Settings Agent Select model Generate // MATERIALS // Assets From the "
+      },
+      "homeLight": {
+        "pathname": "/",
+        "search": "",
+        "darkClass": false,
+        "dataset": {
+          "theme": "light",
+          "themeMode": "light",
+          "backgroundGradient": "on",
+          "reduceMotion": "off",
+          "workbenchPalette": null
+        },
+        "colorScheme": "light",
+        "bodyBackground": "rgb(245, 245, 244)",
+        "bodyBackgroundImage": "none",
+        "hasAmbientElement": true,
+        "ambient": {
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "backgroundImage": "none"
+        }
+      },
+      "appearance": {
+        "layout": {
+          "rect": [
+            8,
+            33,
+            374,
+            779
+          ],
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "scrollWidth": 390,
+          "dialogScrollWidth": 372,
+          "dialogClientWidth": 372
+        },
+        "controls": {
+          "role": "dialog",
+          "ariaModal": "true",
+          "title": "Settings",
+          "activeInside": true,
+          "modeButtons": [
+            {
+              "label": "Light",
+              "pressed": "false",
+              "outline": "none"
+            },
+            {
+              "label": "Dark",
+              "pressed": "true",
+              "outline": "none"
+            },
+            {
+              "label": "System",
+              "pressed": "false",
+              "outline": "none"
+            }
+          ],
+          "switches": [
+            {
+              "checked": "true",
+              "id": true,
+              "label": "Background gradient",
+              "outlineWidth": "3px",
+              "dataSlot": "switch"
+            },
+            {
+              "checked": "false",
+              "id": true,
+              "label": "Reduce motion",
+              "outlineWidth": "3px",
+              "dataSlot": "switch"
+            }
+          ],
+          "tabs": [
+            {
+              "title": "Channels",
+              "text": "Channels",
+              "selected": "false"
+            },
+            {
+              "title": "Agent settings",
+              "text": "Agent settings",
+              "selected": "false"
+            },
+            {
+              "title": "Plugins",
+              "text": "Plugins",
+              "selected": "false"
+            },
+            {
+              "title": "Appearance",
+              "text": "Appearance",
+              "selected": "true"
+            },
+            {
+              "title": "Object storage",
+              "text": "Object storage",
+              "selected": "false"
+            },
+            {
+              "title": "Preferences",
+              "text": "Preferences",
+              "selected": "false"
+            },
+            {
+              "title": "Prompt sources",
+              "text": "Prompt sources",
+              "selected": "false"
+            },
+            {
+              "title": "Local storage",
+              "text": "Local storage",
+              "selected": "false"
+            }
+          ],
+          "headings": [
+            "Settings",
+            "Appearance",
+            "Theme",
+            "Page layout"
+          ],
+          "restore": [
+            {
+              "disabled": true
+            },
+            {
+              "disabled": true
+            }
+          ],
+          "hasThemeEmpty": true,
+          "hasLayoutEmpty": true,
+          "hasThemeModeCopy": true,
+          "hasGradientCopy": true,
+          "hasReduceCopy": true,
+          "textSnippet": "Settings Channels Agent settings Plugins Appearance Object storage Preferences Prompt sources Local storage Contains secrets; keep it safe Appearance // DISPLAY // Theme mode Choose a fixed appearance or follow your system setting. Light Dark System Background gradient Show the subtle theme-derived ambient wash behind the workbench. Reduce motion Disable decorative movement across the workbench and canvas. Theme Rest"
+        },
+        "focusAfterClose": {
+          "tag": "button",
+          "id": null,
+          "role": null,
+          "ariaLabel": "Settings",
+          "label": "Settings",
+          "text": "",
+          "insideDialog": false,
+          "dialogRole": null,
+          "ariaModal": null
+        },
+        "settingsClicks": 1
+      }
+    },
+    "console": {
+      "totalEntries": 110,
+      "errorCount": 79,
+      "warningCount": 5,
+      "pageErrorCount": 0
+    },
+    "network": {
+      "total": 2793,
+      "failed": {
+        "blocked /api/network": 84,
+        "net::ERR_ABORTED": 2
+      },
+      "httpErrors": {
+        "401": 7,
+        "404": 2
+      }
+    },
+    "logs": {
+      "console": {
+        "totalEntries": 110,
+        "errorCount": 79,
+        "warningCount": 5,
+        "pageErrorCount": 0
+      },
+      "network": {
+        "requestCount": 384,
+        "failedCount": 86,
+        "httpErrorCount": 9
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "01-login-desktop-dark.png",
+      "bytes": 105956,
+      "width": 1440,
+      "height": 900,
+      "description": "Login page desktop dark (prefers-color-scheme: dark)"
+    },
+    {
+      "file": "02-login-desktop-light.png",
+      "bytes": 115273,
+      "width": 1440,
+      "height": 900,
+      "description": "Login page desktop light (prefers-color-scheme: light)"
+    },
+    {
+      "file": "03-login-mobile-dark.png",
+      "bytes": 47007,
+      "width": 390,
+      "height": 844,
+      "description": "Login page mobile 390x844 dark"
+    },
+    {
+      "file": "04-login-mobile-light.png",
+      "bytes": 49715,
+      "width": 390,
+      "height": 844,
+      "description": "Login page mobile 390x844 light"
+    },
+    {
+      "file": "05-login-error.png",
+      "bytes": 107079,
+      "width": 1440,
+      "height": 900,
+      "description": "Login page error state after one wrong password attempt"
+    },
+    {
+      "file": "06-home-empty-dark.png",
+      "bytes": 157746,
+      "width": 1440,
+      "height": 900,
+      "description": "Home (empty workspace) desktop dark shell, sidebar/topbar, Create mode"
+    },
+    {
+      "file": "07-focus-ring-settings.png",
+      "bytes": 157113,
+      "width": 1440,
+      "height": 900,
+      "description": "Visible 1px focus ring on Settings trigger reached by keyboard Tab"
+    },
+    {
+      "file": "08-appearance-dark.png",
+      "bytes": 77640,
+      "width": 1440,
+      "height": 900,
+      "description": "Settings → Appearance tab, dark theme, gradient on, reduce motion off"
+    },
+    {
+      "file": "09-appearance-light.png",
+      "bytes": 115693,
+      "width": 1440,
+      "height": 900,
+      "description": "Settings → Appearance, Light mode active (light theme)"
+    },
+    {
+      "file": "10-home-empty-light.png",
+      "bytes": 278727,
+      "width": 1440,
+      "height": 900,
+      "description": "Home empty workspace desktop light after closing Appearance"
+    },
+    {
+      "file": "11-appearance-gradient-off.png",
+      "bytes": 70315,
+      "width": 1440,
+      "height": 900,
+      "description": "Appearance with Background gradient off (ambient element removed)"
+    },
+    {
+      "file": "12-appearance-reduce-motion-on.png",
+      "bytes": 78856,
+      "width": 1440,
+      "height": 900,
+      "description": "Appearance with Reduce motion switched on via keyboard Space"
+    },
+    {
+      "file": "13-appearance-system-light.png",
+      "bytes": 116229,
+      "width": 1440,
+      "height": 900,
+      "description": "Appearance System mode following emulated light system preference"
+    },
+    {
+      "file": "14-appearance-persisted-light.png",
+      "bytes": 81432,
+      "width": 1440,
+      "height": 900,
+      "description": "Appearance after reload: persisted Light, gradient off, reduce motion on"
+    },
+    {
+      "file": "15-create-empty-dark.png",
+      "bytes": 150170,
+      "width": 1440,
+      "height": 900,
+      "description": "Create page desktop dark (empty workspace)",
+      "route": "/create"
+    },
+    {
+      "file": "16-create-history-dark.png",
+      "bytes": 122697,
+      "width": 1440,
+      "height": 900,
+      "description": "Create history page desktop dark (empty)",
+      "route": "/create/history"
+    },
+    {
+      "file": "17-assets-empty-dark.png",
+      "bytes": 120068,
+      "width": 1440,
+      "height": 900,
+      "description": "Assets page desktop dark (empty)",
+      "route": "/assets"
+    },
+    {
+      "file": "18-prompts-dark.png",
+      "bytes": 140260,
+      "width": 1440,
+      "height": 900,
+      "description": "Prompts page desktop dark",
+      "route": "/prompts"
+    },
+    {
+      "file": "19-canvas-library-empty-dark.png",
+      "bytes": 148936,
+      "width": 1440,
+      "height": 900,
+      "description": "Canvas library desktop dark empty state",
+      "route": "/canvas"
+    },
+    {
+      "file": "20-notfound-dark.png",
+      "bytes": 132406,
+      "width": 1440,
+      "height": 900,
+      "description": "NotFound page (404) desktop dark",
+      "route": "/item104-missing-page"
+    },
+    {
+      "file": "21-extension-unavailable-dark.png",
+      "bytes": 134572,
+      "width": 1440,
+      "height": 900,
+      "description": "Plugin extension page unavailable with --skip-plugins",
+      "route": "/extensions/item104-missing"
+    },
+    {
+      "file": "22-seeded-home-dark.png",
+      "bytes": 175673,
+      "width": 1440,
+      "height": 900,
+      "description": "Home with seeded workspace desktop dark (Create mode, sidebar projects)"
+    },
+    {
+      "file": "23-assets-picker-seeded-dark.png",
+      "bytes": 244234,
+      "width": 1440,
+      "height": 900,
+      "description": "Assets picker modal with Default assets folder opened (seeded assets)"
+    },
+    {
+      "file": "24-gallery-dark.png",
+      "bytes": 396124,
+      "width": 1440,
+      "height": 900,
+      "description": "Home Gallery mode with 23 seeded images, desktop dark"
+    },
+    {
+      "file": "25-gallery-light.png",
+      "bytes": 485791,
+      "width": 1440,
+      "height": 900,
+      "description": "Home Gallery mode, desktop light via theme toggle"
+    },
+    {
+      "file": "26-toast-prompt-copied.png",
+      "bytes": 119517,
+      "width": 1440,
+      "height": 900,
+      "description": "Light theme lightbox with Prompt copied toast (Sonner, functional style)"
+    },
+    {
+      "file": "27-canvas-library-dark.png",
+      "bytes": 163421,
+      "width": 1440,
+      "height": 900,
+      "description": "Canvas library with seeded projects, desktop dark"
+    },
+    {
+      "file": "28-delete-canvases-dialog.png",
+      "bytes": 106598,
+      "width": 1440,
+      "height": 900,
+      "description": "Delete canvases alert dialog opened from Delete all (cancel only)"
+    },
+    {
+      "file": "29-canvas-workspace-dark.png",
+      "bytes": 604572,
+      "width": 1440,
+      "height": 900,
+      "description": "Canvas workspace seeded project desktop dark (13 nodes, topbar, side panel tabs)"
+    },
+    {
+      "file": "30-canvas-hover-toolbar.png",
+      "bytes": 511781,
+      "width": 1440,
+      "height": 900,
+      "description": "Canvas node contextual toolbar after selecting seeded image node (01-neon-harbor)"
+    },
+    {
+      "file": "31-canvas-agent-panel.png",
+      "bytes": 392613,
+      "width": 1440,
+      "height": 900,
+      "description": "Canvas workspace Agent panel open (Chat/History/MCP tabs)"
+    },
+    {
+      "file": "32-canvas-workspace-light.png",
+      "bytes": 520234,
+      "width": 1440,
+      "height": 900,
+      "description": "Canvas workspace desktop light"
+    },
+    {
+      "file": "33-canvas-workspace-mobile-dark.png",
+      "bytes": 137774,
+      "width": 390,
+      "height": 844,
+      "description": "Canvas workspace mobile 390x844 dark (fresh load, side panel collapsed)"
+    },
+    {
+      "file": "34-canvas-library-mobile-dark.png",
+      "bytes": 54738,
+      "width": 390,
+      "height": 844,
+      "description": "Canvas library mobile 390x844 dark"
+    },
+    {
+      "file": "35-home-mobile-dark.png",
+      "bytes": 69558,
+      "width": 390,
+      "height": 844,
+      "description": "Home with seeded workspace mobile 390x844 dark"
+    },
+    {
+      "file": "36-home-mobile-light.png",
+      "bytes": 105748,
+      "width": 390,
+      "height": 844,
+      "description": "Home with seeded workspace mobile 390x844 light"
+    },
+    {
+      "file": "37-appearance-mobile-dark.png",
+      "bytes": 48261,
+      "width": 390,
+      "height": 844,
+      "description": "Settings → Appearance dialog mobile 390x844 dark"
+    }
+  ],
+  "redactionScan": [
+    {
+      "file": "console-log-item104-final.json",
+      "findings": []
+    },
+    {
+      "file": "network-log-item104-final.json",
+      "findings": []
+    },
+    {
+      "file": "raw-evidence.json",
+      "findings": []
+    }
+  ],
+  "cleanup": {
+    "authStopped": true,
+    "seededStopped": true,
+    "profileRemoved": true,
+    "authDataDirRemoved": true,
+    "seededDataDirRemoved": true
+  },
+  "limitations": [
+    "Auth server and seeded server run isolated dev servers (--skip-plugins, temp data dirs, no owner config/data). Plugin pages/extensions are unavailable with --skip-plugins.",
+    "Login page is server-rendered without scripts; dark/light follows emulated prefers-color-scheme. One wrong-password attempt was made, then the real login POST.",
+    "External prompt/network requests were blocked via Network.setBlockedURLs for determinism; console/network logs therefore include blocked /api/network and external asset messages unrelated to #104.",
+    "Stack Sans Notch and Geist Mono are not bundled locally; fonts fall back to Inter / JetBrains Mono (documented in FOUNDATION.md).",
+    "Noctalia integration is not implemented; Theme plugins list remains empty with --skip-plugins (empty-state copy shown).",
+    "Browser performance numbers reflect the Vite dev server and are not production build timings.",
+    "Reduced-motion runtime measurements include sidebar navigation links and a temporary .fd-skeleton style probe (attached and removed inside the measurement call) under both the in-app setting and prefers-reduced-motion media emulation."
+  ],
+  "ok": true
+}

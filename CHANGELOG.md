@@ -64,6 +64,8 @@
 + [Fixed] The workbench WebSocket uses `wss://` when the page is served over HTTPS.
 + [Added] Canvas adds a builtin Text Layer node that overlays editable text (content, font family and weight, color, opacity, size, line height, alignment, wrap, max width) on an upstream image with a live preview, draggable position and corner resize, numeric X/Y/size fields, and Render to create or update a connected output Image node in one undo step without overwriting its existing size or metadata.
 + [Added] Text Layer includes a searchable, category-filtered offline font library of 48 OFL/Apache 2.0 families (114 WOFF2 weights bundled locally) with live previews, lazy font loading, nearest-weight matching, and fallback to the default font.
++ [Added] The main page adds a Gallery view that lists every generated and uploaded image across the workspace, with source and project filters, search, sorting, loading more pages as you scroll, and a full-screen lightbox with metadata, prompt copy, download and a link to the source canvas.
++ [Changed] The workbench uses a flat, zero-radius functional design with local fonts, semantic light and dark tokens, an Appearance settings tab for theme mode, background gradient and reduced motion, and reduced-motion-aware animations.
 
 ## v1.0.0 - 2026-11-24
 

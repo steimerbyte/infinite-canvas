@@ -1,0 +1,610 @@
+{
+  "generatedAt": "2026-12-20T22:26:29.410Z",
+  "scope": {
+    "workbench": {
+      "files": 451,
+      "ts": 252,
+      "tsx": 177,
+      "css": 22
+    },
+    "pluginSdkUi": {
+      "files": 19,
+      "ts": 1,
+      "tsx": 18,
+      "css": 0
+    },
+    "login": [
+      "packages/server/src/server/auth.ts (renderLoginHtml inline CSS)"
+    ],
+    "excluded": [
+      "plugins/* studio UIs",
+      "apps/docs UI",
+      "unrouted apps/web/src/pages/home",
+      "Canvas document rendering/pixel data outside listed exceptions"
+    ]
+  },
+  "checks": {
+    "noLegacyPalette": true,
+    "zeroRadius": true,
+    "shadowsOnlyTokensOrInset": true,
+    "noTransitionAll": true,
+    "hardcodedColorsOnlyTokensOrApprovedRendering": true,
+    "fontsLocalOnly": true,
+    "reducedMotionRulesPresent": true,
+    "loginFunctionalCss": true
+  },
+  "patterns": {
+    "legacyPalette": {
+      "matches": 0,
+      "lines": 0,
+      "files": 0,
+      "hits": []
+    },
+    "radius": {
+      "roundedUtilityOccurrences": 400,
+      "roundedNoneOccurrences": 390,
+      "roundedSubsetNoneOccurrences": 10,
+      "roundedZeroBracketOccurrences": 0,
+      "roundedNonAllowed": [],
+      "bareWordRounded": [
+        {
+          "file": "packages/workbench/src/components/canvas/nodes/sketch.tsx",
+          "line": 429,
+          "matches": [
+            "rounded"
+          ],
+          "text": "const rounded = Math.round(clamp(percent, 0, 100));",
+          "note": "JS local variable `rounded`, not a CSS class"
+        },
+        {
+          "file": "packages/workbench/src/components/canvas/nodes/sketch.tsx",
+          "line": 430,
+          "matches": [
+            "rounded"
+          ],
+          "text": "if (Math.round(current.underlay.opacity * 100) === rounded) return;",
+          "note": "JS local variable `rounded`, not a CSS class"
+        },
+        {
+          "file": "packages/workbench/src/components/canvas/nodes/sketch.tsx",
+          "line": 431,
+          "matches": [
+            "rounded"
+          ],
+          "text": "applyUnderlay(setSketchUnderlayOpacity(current.underlay, rounded));",
+          "note": "JS local variable `rounded`, not a CSS class"
+        }
+      ],
+      "cssBorderRadiusDeclarations": 55,
+      "cssBorderRadiusNonZero": [],
+      "cssBorderRadiusValues": [
+        "0"
+      ],
+      "inlineBorderRadiusUnexpected": [],
+      "radiusTokenBase": [
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "line": 75,
+          "matches": [
+            "--radius: 0px"
+          ],
+          "text": "--radius: 0px;"
+        }
+      ],
+      "globalsRadiusAliases": 8,
+      "radiusTokenDefinitions": [
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "line": 75,
+          "matches": [
+            "--radius: 0px"
+          ],
+          "text": "--radius: 0px;"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 140,
+          "matches": [
+            "--radius-xs: var(--radius)"
+          ],
+          "text": "--radius-xs: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 141,
+          "matches": [
+            "--radius-sm: var(--radius)"
+          ],
+          "text": "--radius-sm: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 142,
+          "matches": [
+            "--radius-md: var(--radius)"
+          ],
+          "text": "--radius-md: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 143,
+          "matches": [
+            "--radius-lg: var(--radius)"
+          ],
+          "text": "--radius-lg: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 144,
+          "matches": [
+            "--radius-xl: var(--radius)"
+          ],
+          "text": "--radius-xl: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 145,
+          "matches": [
+            "--radius-2xl: var(--radius)"
+          ],
+          "text": "--radius-2xl: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 146,
+          "matches": [
+            "--radius-3xl: var(--radius)"
+          ],
+          "text": "--radius-3xl: var(--radius);"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 147,
+          "matches": [
+            "--radius-4xl: var(--radius)"
+          ],
+          "text": "--radius-4xl: var(--radius);"
+        }
+      ]
+    },
+    "shadow": {
+      "tailwindShadowUtilityOccurrences": 48,
+      "tailwindShadowAllowed": 48,
+      "tailwindShadowDisallowed": [],
+      "tailwindShadowTokens": [
+        "shadow-popup",
+        "shadow-none",
+        "shadow-dialog"
+      ],
+      "bareWordShadowOccurrences": 68,
+      "bareWordShadowNote": "All bare-word occurrences are identifiers/aria labels in text-layer feature code, not elevation classes.",
+      "cssBoxShadowDeclarations": 29,
+      "cssBoxShadowByKind": {
+        "popup-dialog-token": 7,
+        "inset-well-bevel-token": 13,
+        "none": 9
+      },
+      "cssBoxShadowOther": [],
+      "inlineBoxShadowOccurrences": 3,
+      "inlineBoxShadowAllowedNote": "1px inset selection/focus hairlines in sketch toolbar and signature drag state (theme/var tokens, not elevation).",
+      "inlineBoxShadowUnexpected": []
+    },
+    "transitionAll": {
+      "matches": 0,
+      "hits": []
+    },
+    "hardcodedColors": {
+      "filesWithLiterals": 7,
+      "totalLiteralLines": 109,
+      "byFile": [
+        {
+          "file": "packages/workbench/src/components/canvas/canvas-node-mask-edit-dialog.tsx",
+          "matches": 3,
+          "lines": 3,
+          "classification": "approved-exception",
+          "reason": "2D mask-canvas overlay/stroke colors (canvas pixel rendering, not DOM chrome)",
+          "sampleLines": [
+            {
+              "line": 21,
+              "matches": [
+                "#2563eb"
+              ]
+            },
+            {
+              "line": 386,
+              "matches": [
+                "#000"
+              ]
+            },
+            {
+              "line": 387,
+              "matches": [
+                "#000"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "packages/workbench/src/components/canvas/nodes/builtin-nodes.tsx",
+          "matches": 9,
+          "lines": 9,
+          "classification": "approved-exception",
+          "reason": "Minimap accent color per built-in node type (data for minimap rendering, not UI surface color)",
+          "sampleLines": [
+            {
+              "line": 34,
+              "matches": [
+                "#10b981"
+              ]
+            },
+            {
+              "line": 35,
+              "matches": [
+                "#f97316"
+              ]
+            },
+            {
+              "line": 36,
+              "matches": [
+                "#a855f7"
+              ]
+            },
+            {
+              "line": 37,
+              "matches": [
+                "#94a3b8"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "packages/workbench/src/components/canvas/nodes/sketch.tsx",
+          "matches": 7,
+          "lines": 7,
+          "classification": "approved-exception",
+          "reason": "Sketch document palette (fixed paper/ink underlay colors kept identical across light/dark for artwork fidelity)",
+          "sampleLines": [
+            {
+              "line": 530,
+              "matches": [
+                "#fbfaf7"
+              ]
+            },
+            {
+              "line": 531,
+              "matches": [
+                "rgba(68,64,60,.14)"
+              ]
+            },
+            {
+              "line": 624,
+              "matches": [
+                "#8a8479"
+              ]
+            },
+            {
+              "line": 625,
+              "matches": [
+                "#57534e"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "packages/workbench/src/lib/canvas/image-ops/encode.ts",
+          "matches": 1,
+          "lines": 1,
+          "classification": "approved-exception",
+          "reason": "JPEG encode white matte background (exported pixel data)",
+          "sampleLines": [
+            {
+              "line": 87,
+              "matches": [
+                "#ffffff"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "packages/workbench/src/lib/canvas/rendering/worker/image.worker.ts",
+          "matches": 1,
+          "lines": 1,
+          "classification": "approved-exception",
+          "reason": "Render-worker canvas matte color (exported pixel data)",
+          "sampleLines": [
+            {
+              "line": 633,
+              "matches": [
+                "#ffffff"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "packages/workbench/src/lib/plugins/ai-prompt.ts",
+          "matches": 8,
+          "lines": 8,
+          "classification": "approved-exception",
+          "reason": "Built-in plugin-author prompt example showing a sample palette config (documentation string, not rendered UI)",
+          "sampleLines": [
+            {
+              "line": 162,
+              "matches": [
+                "#0b1d2a"
+              ]
+            },
+            {
+              "line": 163,
+              "matches": [
+                "#102a3b"
+              ]
+            },
+            {
+              "line": 164,
+              "matches": [
+                "#16384d"
+              ]
+            },
+            {
+              "line": 165,
+              "matches": [
+                "#e6f1f7"
+              ]
+            }
+          ]
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "matches": 81,
+          "lines": 80,
+          "classification": "token-source",
+          "reason": "Functional Design token definitions (--fd-* light/dark tokens, shadows, scrim, ambient mixes)",
+          "sampleLines": [
+            {
+              "line": 84,
+              "matches": [
+                "#0c0a09",
+                "#08764f"
+              ]
+            },
+            {
+              "line": 87,
+              "matches": [
+                "#f5f5f4"
+              ]
+            },
+            {
+              "line": 88,
+              "matches": [
+                "#fafaf9"
+              ]
+            },
+            {
+              "line": 89,
+              "matches": [
+                "#ffffff"
+              ]
+            }
+          ]
+        }
+      ],
+      "tokenFileMatches": 81,
+      "unexpected": []
+    },
+    "loginCss": {
+      "styleBlockChars": 4251,
+      "colorLiteralLines": 16,
+      "colorLiteralMatches": 52,
+      "tokenDefinitionLines": 16,
+      "nonTokenColorLiteralLines": [],
+      "legacyBlueHexPresent": false,
+      "borderRadiusDeclarations": [
+        {
+          "line": 31,
+          "value": "0"
+        },
+        {
+          "line": 35,
+          "value": "0"
+        },
+        {
+          "line": 41,
+          "value": "0"
+        },
+        {
+          "line": 43,
+          "value": "0"
+        }
+      ],
+      "boxShadowDeclarations": [
+        {
+          "line": 31,
+          "value": "inset 0 1px 0 var(--fd-bevel)"
+        },
+        {
+          "line": 41,
+          "value": "inset 1px 1px 4px var(--fd-well-shadow),inset 0 -1px 0 var(--fd-bevel)"
+        }
+      ],
+      "boxShadowOutsideBevel": [],
+      "prefersColorSchemeLight": true,
+      "prefersReducedMotion": true,
+      "externalUrls": [],
+      "fontFace": false,
+      "fontFamiliesUseTokens": true,
+      "focusVisibleRule": true
+    },
+    "fonts": {
+      "fontFaceCount": 8,
+      "fontFaces": [
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"Inter\"",
+          "weight": "400",
+          "src": "url(\"../assets/fonts/inter-400.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"Inter\"",
+          "weight": "500",
+          "src": "url(\"../assets/fonts/inter-500.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"Inter\"",
+          "weight": "600",
+          "src": "url(\"../assets/fonts/inter-600.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"Inter\"",
+          "weight": "700",
+          "src": "url(\"../assets/fonts/inter-700.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"Inter\"",
+          "weight": "800",
+          "src": "url(\"../assets/fonts/inter-800.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"JetBrains Mono\"",
+          "weight": "400",
+          "src": "url(\"../assets/fonts/jetbrains-mono-400.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"JetBrains Mono\"",
+          "weight": "600",
+          "src": "url(\"../assets/fonts/jetbrains-mono-600.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "family": "\"JetBrains Mono\"",
+          "weight": "700",
+          "src": "url(\"../assets/fonts/jetbrains-mono-700.woff2\") format(\"woff2\")",
+          "localFile": true,
+          "exists": true
+        }
+      ],
+      "allLocalAndPresent": true,
+      "externalFontUrls": [],
+      "externalImports": [],
+      "stacks": {
+        "display": "Stack Sans Notch → Inter fallback (not bundled)",
+        "sans": "Inter (bundled 400–800)",
+        "mono": "Geist Mono → JetBrains Mono fallback (bundled 400/600/700)"
+      }
+    },
+    "reducedMotion": {
+      "prefersReducedMotionBlocks": [
+        {
+          "file": "packages/workbench/src/components/generation-workspace-controls.css",
+          "line": 167,
+          "matches": [
+            "@media (prefers-reduced-motion: reduce)"
+          ],
+          "text": "@media (prefers-reduced-motion: reduce) {"
+        },
+        {
+          "file": "packages/workbench/src/components/prompts/prompts.css",
+          "line": 118,
+          "matches": [
+            "@media (prefers-reduced-motion: reduce)"
+          ],
+          "text": "@media (prefers-reduced-motion: reduce) {"
+        },
+        {
+          "file": "packages/workbench/src/styles/functional-design.css",
+          "line": 404,
+          "matches": [
+            "@media (prefers-reduced-motion: reduce)"
+          ],
+          "text": "@media (prefers-reduced-motion: reduce) {"
+        },
+        {
+          "file": "packages/workbench/src/styles/globals.css",
+          "line": 385,
+          "matches": [
+            "@media (prefers-reduced-motion: reduce)"
+          ],
+          "text": "@media (prefers-reduced-motion: reduce) {"
+        }
+      ],
+      "dataReduceMotionRules": 35,
+      "dataReduceMotionFiles": [
+        "packages/workbench/src/components/generation-workspace-controls.css",
+        "packages/workbench/src/components/prompts/prompts.css",
+        "packages/workbench/src/styles/functional-design.css"
+      ],
+      "primitiveSlotSelectorsInReduceRule": 21,
+      "universalMediaSelector": true,
+      "universalInAppSelector": true,
+      "decorativeAnimationNoneRules": 2,
+      "motionTokens": [
+        "--ease-terminal: cubic-bezier(.16, 1, .3, 1)",
+        "--ease-default: cubic-bezier(.4, 0, .2, 1)",
+        "--dur-fast: 200ms",
+        "--dur-base: 300ms",
+        "--dur-enter: 850ms",
+        "--dur-ambient: 26s"
+      ],
+      "cssTransitionAll": [],
+      "observedRuntime": null
+    },
+    "semanticTokens": {
+      "fdVarReferences": 470,
+      "filesUsingFdTokens": 38,
+      "semanticAliasesInGlobals": 34
+    }
+  },
+  "exceptions": [
+    {
+      "file": "packages/workbench/src/components/canvas/nodes/builtin-nodes.tsx",
+      "reason": "Minimap accent color per built-in node type (data for minimap rendering, not UI surface color)",
+      "matches": 9
+    },
+    {
+      "file": "packages/workbench/src/lib/plugins/ai-prompt.ts",
+      "reason": "Built-in plugin-author prompt example showing a sample palette config (documentation string, not rendered UI)",
+      "matches": 8
+    },
+    {
+      "file": "packages/workbench/src/components/canvas/nodes/sketch.tsx",
+      "reason": "Sketch document palette (fixed paper/ink underlay colors kept identical across light/dark for artwork fidelity)",
+      "matches": 7
+    },
+    {
+      "file": "packages/workbench/src/components/canvas/canvas-node-mask-edit-dialog.tsx",
+      "reason": "2D mask-canvas overlay/stroke colors (canvas pixel rendering, not DOM chrome)",
+      "matches": 3
+    },
+    {
+      "file": "packages/workbench/src/lib/canvas/image-ops/encode.ts",
+      "reason": "JPEG encode white matte background (exported pixel data)",
+      "matches": 1
+    },
+    {
+      "file": "packages/workbench/src/lib/canvas/rendering/worker/image.worker.ts",
+      "reason": "Render-worker canvas matte color (exported pixel data)",
+      "matches": 1
+    }
+  ],
+  "findings": [],
+  "ok": true
+}
