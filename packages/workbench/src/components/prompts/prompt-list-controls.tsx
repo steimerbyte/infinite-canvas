@@ -17,7 +17,7 @@ type PromptFiltersProps = {
 
 export function FilterGroup({ label, options, selected, onChange }: { label: string; options: string[]; selected: string[]; onChange: (value: string) => void }) {
     return <div role="group" aria-label={label}>
-        <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-stone-400 dark:text-stone-500">{label}</div>
+        <div className="fd-micro mb-2 text-label">{label}</div>
         <div className="flex flex-wrap gap-1.5">
             {options.map((option) => {
                 const pressed = selected.includes(option);
@@ -41,15 +41,15 @@ export function PromptFilters({ categories, tags, selectedCategory, selectedTags
 }
 
 export function PromptSearch({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
-    return <label className="prompt-search flex h-10 shrink-0 items-center gap-1 rounded-[8px] border px-[11px]">
-        <Search aria-hidden className="size-4 shrink-0 text-stone-400" />
+    return <label className="prompt-search flex h-10 shrink-0 items-center gap-2 rounded-none border px-3">
+        <Search aria-hidden className="size-4 shrink-0 text-label" />
         <Input value={value} aria-label={placeholder} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} />
     </label>;
 }
 
 export function PromptLoading({ className, small = false }: { className: string; small?: boolean }) {
     return <div role="status" aria-label="Loading" className={cn("flex items-center justify-center", className)}>
-        <svg aria-hidden viewBox="0 0 20 20" className={cn("fill-current text-primary", small ? "size-3.5" : "size-5")}>
+        <svg aria-hidden viewBox="0 0 20 20" className={cn("fill-current text-label", small ? "size-3.5" : "size-5")}>
             <g className="origin-center animate-spin [animation-duration:1.2s] motion-reduce:animate-none">
                 <circle cx="5" cy="5" r="4" opacity=".3" /><circle cx="15" cy="5" r="4" opacity=".5" />
                 <circle cx="15" cy="15" r="4" opacity=".7" /><circle cx="5" cy="15" r="4" />
@@ -57,4 +57,3 @@ export function PromptLoading({ className, small = false }: { className: string;
         </svg>
     </div>;
 }
-

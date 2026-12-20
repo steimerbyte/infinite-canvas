@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 
+import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 import { normalizeAudioFormatValue, normalizeAudioSpeedValue, normalizeAudioVoiceValue } from "@workbench/lib/audio-generation";
 import { normalizeGenerationOptions, visibleOptions } from "@workbench/lib/generation-options";
 import { type CanvasTheme } from "@workbench/lib/canvas-theme";
@@ -15,7 +16,7 @@ type AudioSettingsPanelProps = {
     className?: string;
 };
 
-export function AudioSettingsPanel({ config, onConfigChange, theme, showTitle = true, className = "w-[320px] space-y-4 rounded-2xl px-1 py-0.5" }: AudioSettingsPanelProps) {
+export function AudioSettingsPanel({ config, onConfigChange, theme, showTitle = true, className = "w-[320px] space-y-4 px-1 py-0.5" }: AudioSettingsPanelProps) {
     const voice = normalizeAudioVoiceValue(config.audioVoice);
     const format = normalizeAudioFormatValue(config.audioFormat);
     const speed = normalizeAudioSpeedValue(config.audioSpeed);
@@ -26,29 +27,29 @@ export function AudioSettingsPanel({ config, onConfigChange, theme, showTitle = 
 
     return (
         <div className={className} style={{ color: theme.node.text }} onMouseDown={(event) => event.stopPropagation()}>
-            {showTitle ? <div className="text-lg font-semibold">Audio settings</div> : null}
-            <SettingGroup title="Voice" color={theme.node.muted}>
+            {showTitle ? <div className="fd-display text-lg">Audio settings</div> : null}
+            <SettingGroup title="Voice">
                 <div className="grid grid-cols-3 gap-2.5">
                     {voiceList.map((item) => (
-                        <OptionPill key={item.value} selected={voice === item.value} theme={theme} onClick={() => onConfigChange("audioVoice", item.value)}>
+                        <OptionPill key={item.value} selected={voice === item.value} onClick={() => onConfigChange("audioVoice", item.value)}>
                             {item.label}
                         </OptionPill>
                     ))}
                 </div>
             </SettingGroup>
-            <SettingGroup title="Format" color={theme.node.muted}>
+            <SettingGroup title="Format">
                 <div className="grid grid-cols-3 gap-2.5">
                     {formatList.map((item) => (
-                        <OptionPill key={item.value} selected={format === item.value} theme={theme} onClick={() => onConfigChange("audioFormat", item.value)}>
+                        <OptionPill key={item.value} selected={format === item.value} onClick={() => onConfigChange("audioFormat", item.value)}>
                             {item.label}
                         </OptionPill>
                     ))}
                 </div>
             </SettingGroup>
-            <SettingGroup title="Speed" color={theme.node.muted}>
+            <SettingGroup title="Speed">
                 <div className="grid grid-cols-4 gap-2.5">
                     {speedList.map((item) => (
-                        <OptionPill key={item.value} selected={speed === item.value} theme={theme} onClick={() => onConfigChange("audioSpeed", item.value)}>
+                        <OptionPill key={item.value} selected={speed === item.value} onClick={() => onConfigChange("audioSpeed", item.value)}>
                             {item.label}
                         </OptionPill>
                     ))}
@@ -58,20 +59,18 @@ export function AudioSettingsPanel({ config, onConfigChange, theme, showTitle = 
                     min={0.25}
                     max={4}
                     step={0.05}
-                    className="h-9 w-full rounded-full border bg-transparent px-3 text-center text-sm outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                    style={{ borderColor: theme.node.stroke, color: theme.node.text, WebkitTextFillColor: theme.node.text }}
+                    className="fd-well h-9 w-full rounded-none border border-border-strong bg-well px-3 text-center text-sm text-foreground outline-none transition-colors duration-200 ease-[var(--ease-default)] [appearance:textfield] focus:border-ring [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                     value={config.audioSpeed || "1"}
                     onChange={(event) => onConfigChange("audioSpeed", event.target.value)}
                     onBlur={(event) => onConfigChange("audioSpeed", normalizeAudioSpeedValue(event.target.value))}
                     onMouseDown={(event) => event.stopPropagation()}
                 />
             </SettingGroup>
-            <SettingGroup title="Voice instructions" color={theme.node.muted}>
+            <SettingGroup title="Voice instructions">
                 <textarea
                     value={config.audioInstructions || ""}
                     placeholder="e.g. natural, warm, suitable for narration."
-                    className="thin-scrollbar h-20 w-full resize-none rounded-xl border bg-transparent px-3 py-2 text-sm leading-5 outline-none"
-                    style={{ borderColor: theme.node.stroke, color: theme.node.text }}
+                    className="thin-scrollbar fd-well h-20 w-full resize-none rounded-none border border-border-strong bg-well px-3 py-2 text-sm leading-5 text-foreground outline-none transition-colors duration-200 ease-[var(--ease-default)] placeholder:text-muted-foreground focus:border-ring"
                     onChange={(event) => onConfigChange("audioInstructions", event.target.value)}
                     onMouseDown={(event) => event.stopPropagation()}
                 />
@@ -80,18 +79,21 @@ export function AudioSettingsPanel({ config, onConfigChange, theme, showTitle = 
     );
 }
 
-function OptionPill({ selected, theme, onClick, children }: { selected: boolean; theme: CanvasTheme; onClick: () => void; children: ReactNode }) {
+function OptionPill({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
     return (
-        <button type="button" className="h-9 cursor-pointer rounded-full border px-2 text-sm transition hover:opacity-80" style={{ background: "transparent", borderColor: selected ? theme.node.text : theme.node.stroke, color: theme.node.text }} onMouseDown={(event) => event.stopPropagation()} onClick={onClick}>
+        <button type="button" className={cn(
+            "h-9 cursor-pointer whitespace-nowrap rounded-none border px-2 text-sm transition-[background-color,border-color,color] duration-200 ease-[var(--ease-default)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+            selected ? "border-foreground bg-surface-2 text-foreground" : "border-border bg-transparent text-foreground hover:border-border-strong hover:bg-(--fd-hover)",
+        )} onMouseDown={(event) => event.stopPropagation()} onClick={onClick}>
             {children}
         </button>
     );
 }
 
-function SettingGroup({ title, color, children }: { title: string; color: string; children: ReactNode }) {
+function SettingGroup({ title, children }: { title: string; children: ReactNode }) {
     return (
         <div className="space-y-2.5">
-            <div className="text-xs font-medium" style={{ color }}>
+            <div className="fd-micro text-label">
                 {title}
             </div>
             {children}

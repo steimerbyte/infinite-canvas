@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Maximize2, X } from "lucide-react";
-import { Dialog } from "radix-ui";
+import { Maximize2 } from "lucide-react";
 
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@infinite-canvas/plugin-sdk/ui/dialog";
 import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 import { imageReferenceLabel } from "@workbench/lib/image-reference-prompt";
 import { loadImagePreview, previewUrlFor } from "@workbench/services/image-storage";
@@ -95,7 +95,7 @@ export function CreationPromptEditor({ value, references, placeholder, onChange,
         token.contentEditable = "false";
         token.dataset.referenceId = item.id;
         token.dataset.mention = `@${label}`;
-        token.className = "mx-1 inline-flex size-5 items-center overflow-hidden rounded-sm border bg-muted align-[-0.2em] text-[10px]";
+        token.className = "mx-1 inline-flex size-5 items-center overflow-hidden rounded-none border border-border bg-surface-2 align-[-0.2em] text-[10px]";
         token.title = `@${label} · ${item.name}`;
         const source = item.dataUrl || previewUrlFor(item.storageKey);
         if (source) {
@@ -149,19 +149,19 @@ export function CreationPromptEditor({ value, references, placeholder, onChange,
     return (
         <div className="relative">
             {mention && options.length ? (
-                <div className="absolute bottom-full left-0 mb-2 max-h-52 w-72 overflow-y-auto rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg">
+                <div className="absolute bottom-full left-0 mb-2 max-h-52 w-72 overflow-y-auto rounded-none border border-border bg-popover p-1 text-popover-foreground [box-shadow:var(--fd-shadow-popup)]">
                     {options.map(({ item, label }, index) => (
                         <button
                             key={item.id}
                             type="button"
-                            className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm hover:bg-accent hover:text-accent-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
+                            className="flex w-full items-center gap-2 rounded-none px-2 py-2 text-left text-sm transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) data-[active=true]:bg-(--fd-active) focus-visible:outline-none"
                             data-active={index === activeIndex || undefined}
                             onMouseDown={(event) => {
                                 event.preventDefault();
                                 selectMention(item, label);
                             }}
                         >
-                            {item.dataUrl || previewUrlFor(item.storageKey) ? <img src={item.dataUrl || previewUrlFor(item.storageKey)} alt="" className="size-9 rounded-md bg-muted object-cover" /> : null}
+                            {item.dataUrl || previewUrlFor(item.storageKey) ? <img src={item.dataUrl || previewUrlFor(item.storageKey)} alt="" className="size-9 rounded-none border border-border bg-well object-cover" /> : null}
                             <span className="min-w-0">
                                 <span className="block font-medium">@{label}</span>
                                 <span className="block truncate text-xs text-muted-foreground">{item.name}</span>
@@ -179,7 +179,7 @@ export function CreationPromptEditor({ value, references, placeholder, onChange,
                 data-placeholder={placeholder}
                 className={cn(
                     "whitespace-pre-wrap overflow-y-auto text-base leading-6 outline-none empty:before:pointer-events-none empty:before:text-muted-foreground empty:before:content-[attr(data-placeholder)]",
-                    dialog ? "h-[52dvh] min-h-64 rounded-xl border p-4" : "max-h-48 min-h-24 rounded-lg py-1 pr-10",
+                    dialog ? "fd-well h-[52dvh] min-h-64 rounded-none border border-border-strong p-4 transition-colors duration-200 ease-[var(--ease-default)] focus:border-ring" : "max-h-48 min-h-24 rounded-none py-1 pr-10",
                 )}
                 onInput={(event) => {
                     if (composing.current) return;
@@ -208,36 +208,28 @@ export function CreationPromptEditor({ value, references, placeholder, onChange,
                 }}
             />
             {dialog ? null : <>
-                <Button type="button" variant="ghost" size="icon-xs" className="absolute right-0 top-1 rounded-full text-muted-foreground" onClick={() => setExpanded(true)} aria-label="Expand editor" title="Expand editor">
+                <Button type="button" variant="ghost" size="icon-xs" className="absolute right-0 top-1 text-muted-foreground" onClick={() => setExpanded(true)} aria-label="Expand editor" title="Expand editor">
                     <Maximize2 className="size-4" />
                 </Button>
-                <Dialog.Root open={expanded} onOpenChange={setExpanded}>
-                    <Dialog.Portal>
-                        <Dialog.Overlay className="fixed inset-0 z-[1100] bg-black/45" />
-                        <Dialog.Content className="fixed left-1/2 top-1/2 z-[1100] w-[min(760px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-2xl border bg-card p-5 shadow-2xl" onOpenAutoFocus={(event) => event.preventDefault()}>
-                            <div className="flex items-center justify-between gap-2">
-                                <Dialog.Title className="text-base font-semibold">Edit prompt</Dialog.Title>
-                                <Dialog.Close asChild>
-                                    <Button type="button" variant="ghost" size="icon-sm" aria-label="Close"><X className="size-4" /></Button>
-                                </Dialog.Close>
-                            </div>
-                            <Dialog.Description className="sr-only">Edit the prompt in a larger input; type @ to reference reference images.</Dialog.Description>
-                            <div className="mt-3">
-                                <CreationPromptEditor
-                                    dialog
-                                    value={value}
-                                    references={references}
-                                    placeholder={placeholder}
-                                    onChange={onChange}
-                                    onSubmit={() => {
-                                        setExpanded(false);
-                                        onSubmit();
-                                    }}
-                                />
-                            </div>
-                        </Dialog.Content>
-                    </Dialog.Portal>
-                </Dialog.Root>
+                <Dialog open={expanded} onOpenChange={setExpanded}>
+                    <DialogContent aria-describedby="prompt-editor-dialog-description"
+                        className="w-[min(760px,calc(100vw-2rem))] gap-3 p-5 sm:max-w-[760px]"
+                        onOpenAutoFocus={(event) => event.preventDefault()}>
+                        <DialogTitle className="pr-8">Edit prompt</DialogTitle>
+                        <DialogDescription id="prompt-editor-dialog-description" className="sr-only">Edit the prompt in a larger input; type @ to reference reference images.</DialogDescription>
+                        <CreationPromptEditor
+                            dialog
+                            value={value}
+                            references={references}
+                            placeholder={placeholder}
+                            onChange={onChange}
+                            onSubmit={() => {
+                                setExpanded(false);
+                                onSubmit();
+                            }}
+                        />
+                    </DialogContent>
+                </Dialog>
             </>}
         </div>
     );

@@ -3,11 +3,13 @@ import { Check, CircleAlert, Copy, Download, Folder, FolderPlus, ListChecks, Loa
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from "react";
 import { toast } from "sonner";
 import { saveAs } from "file-saver";
-import { Dialog, DropdownMenu } from "radix-ui";
+import { DropdownMenu } from "radix-ui";
 import { Button as AssetButton } from "@infinite-canvas/plugin-sdk/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@infinite-canvas/plugin-sdk/ui/dialog";
 import { Input } from "@infinite-canvas/plugin-sdk/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@infinite-canvas/plugin-sdk/ui/select";
 import { ListEmpty } from "@workbench/components/ui/list-empty";
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
 import { AssetEditor } from "./asset-editor";
 import { AssetDialog } from "./asset-dialog";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
@@ -399,8 +401,8 @@ export default function AssetsPage() {
     };
 
     return (
-        <div className="flex h-full flex-col overflow-hidden bg-background text-foreground">
-            <main className="min-h-0 flex-1 overflow-y-auto bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] px-6 py-6 [background-size:16px_16px] dark:bg-[radial-gradient(rgba(245,245,244,.14)_1px,transparent_1px)]"
+        <div className="flex h-full flex-col overflow-hidden text-foreground">
+            <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6"
                 onContextMenu={(event) => {
                     if (event.target instanceof Element && event.target.closest("header, [data-asset-card], [data-folder-card]")) return;
                     openContextMenu(event, { kind: "blank" });
@@ -451,7 +453,7 @@ export default function AssetsPage() {
                     </div> : null}
 
                     {selecting ? <div className="asset-batch-bar">
-                        <span className="text-sm">{selected.size} selected</span>
+                        <span className="fd-micro fd-nums text-label">{selected.size} selected</span>
                         <AssetButton type="button" variant="outline" size="sm" disabled={!selected.size} onClick={() => setMoving({ kind: "assets", assets: selectedAssets })}><MoveRight className="size-3.5" />Move to…</AssetButton>
                         <AssetButton type="button" variant="outline" size="sm" className="asset-delete" disabled={!selected.size} onClick={() => setBatchDeletion(true)}><Trash2 className="size-3.5" />Delete</AssetButton>
                         <AssetButton type="button" variant="outline" size="sm" disabled={!filteredAssets.length} onClick={toggleSelectAll}>{allFilteredSelected ? "Deselect all" : "Select all"}</AssetButton>
@@ -461,8 +463,8 @@ export default function AssetsPage() {
 
                     <div className="mt-6 flex flex-col gap-5">
                         {loadError ? (
-                            <div role="alert" className="mx-auto flex w-full max-w-lg flex-col items-center gap-3 rounded-lg border border-border bg-muted/40 px-6 py-8 text-center">
-                                <CircleAlert aria-hidden className="size-5 text-destructive" />
+                            <div role="alert" className="mx-auto flex w-full max-w-lg flex-col items-center gap-3 rounded-none border border-error-border bg-error-soft px-6 py-8 text-center">
+                                <CircleAlert aria-hidden className="size-5 text-error" />
                                 <div className="space-y-1">
                                     <p className="text-sm font-medium text-foreground">Could not load assets</p>
                                     <p className="text-sm text-muted-foreground">{loadError}</p>
@@ -494,9 +496,10 @@ export default function AssetsPage() {
                                 ))}
                             </div> : null}
 
-                            {rootEmpty ? <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border bg-muted/40 px-6 py-8 text-center">
-                                <div className="space-y-1">
-                                    <p className="text-sm font-medium text-foreground">No assets yet</p>
+                            {rootEmpty ? <div className="flex flex-col items-center gap-4 rounded-none border border-dashed border-border bg-well px-6 py-10 text-center">
+                                <div className="space-y-2">
+                                    <Eyebrow className="justify-center">My assets</Eyebrow>
+                                    <p className="fd-display text-2xl">No assets yet</p>
                                     <p className="text-sm text-muted-foreground">Create a folder or import image, video, audio, or ZIP archive files to get started.</p>
                                 </div>
                                 <div className="flex flex-wrap justify-center gap-2">
@@ -507,7 +510,7 @@ export default function AssetsPage() {
 
                             {!rootEmpty && !visibleFolders.length && !visibleAssets.length && <ListEmpty className="py-24" text={keyword.trim() ? "No assets found" : kindFilter === "folder" ? "No folders found" : currentFolder === allAssetsFolderId ? "No assets yet. Upload files or create a folder to get started." : "This folder has no assets yet"} />}
 
-                            {!rootEmpty && (visibleFolders.length || filteredAssets.length) ? <p className="text-center text-[13px] text-muted-foreground">
+                            {!rootEmpty && (visibleFolders.length || filteredAssets.length) ? <p className="fd-micro fd-nums text-center text-label">
                                 {hasMoreAssets ? `${filteredAssets.length + visibleFolders.length} items in total` : `Showing all ${filteredAssets.length + visibleFolders.length} items`}
                             </p> : null}
 
@@ -564,7 +567,7 @@ function FolderCard({ folder, count, age, onOpen, onContextMenu }: {
         <button type="button" className="asset-folder-card-icon" aria-label={`Open ${folder.name}`} onClick={onOpen}><Folder aria-hidden strokeWidth={1.2} /></button>
         <div className="flex flex-wrap gap-2">
             <span className="asset-tag">Folder</span>
-            <span className="asset-tag">{count} items{count && age ? ` · ${age}` : ""}</span>
+            <span className="asset-tag fd-nums">{count} items{count && age ? ` · ${age}` : ""}</span>
         </div>
     </article>;
 }
@@ -607,14 +610,14 @@ function AssetCard({ asset, selecting, selected, onSelect, onOpen, menuItems, on
                 ) : cover && cover !== failedCover ? (
                     <img src={cover} alt={asset.title} onError={() => setFailedCover(cover)} className="aspect-[4/3] w-full object-cover" />
                 ) : (
-                    <div className="flex aspect-[4/3] items-center justify-center bg-muted p-5 text-center text-sm leading-6 text-muted-foreground">
+                    <div className="flex aspect-[4/3] items-center justify-center bg-well p-5 text-center text-sm leading-6 text-muted-foreground">
                         {asset.kind === "audio" ? "Audio file" : "No cover"}
                     </div>
                 )}
             </button>
             <button type="button" className="block w-full text-left" onClick={activate}>
                 <div className="flex items-center gap-2 px-3 py-2.5">
-                    <h2 className="line-clamp-1 min-w-0 flex-1 text-sm font-semibold text-foreground">{asset.title}</h2>
+                    <h2 className="line-clamp-1 min-w-0 flex-1 text-sm font-medium text-foreground">{asset.title}</h2>
                     <span className="asset-tag shrink-0">{assetKindLabels[asset.kind]}</span>
                 </div>
             </button>
@@ -656,37 +659,33 @@ function AssetDetailDialog({ asset, onClose, onCopy, onDownload }: { asset: Asse
         : asset.kind === "audio"
             ? `${formatBytes(asset.data.bytes)} · ${asset.data.mimeType}`
             : `${asset.data.width} × ${asset.data.height} · ${formatBytes(asset.data.bytes)} · ${asset.data.mimeType}`;
-    return <Dialog.Root open={Boolean(asset)} onOpenChange={(open) => { if (!open) onClose(); }}>
-        <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-[1000] bg-black/45" />
-            <Dialog.Content aria-describedby={undefined}
-                className="asset-detail workbench-dialog fixed top-1/2 left-1/2 z-[1000] w-[calc(100%-24px)] max-w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-lg bg-(--workbench-elevated-panel) p-5 text-(--workbench-elevated-text) outline-none">
-                <Dialog.Close aria-label="Close" className="absolute right-3 top-3 grid size-8 place-items-center rounded text-current/50 hover:bg-muted hover:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><X aria-hidden className="size-5" /></Dialog.Close>
-                {asset ? <div className="flex h-[min(520px,68vh)] flex-col gap-3">
-                    <Dialog.Title className="shrink-0 pr-8 text-base font-semibold">{asset.title}</Dialog.Title>
-                    <div className={`flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-lg border border-stone-200 dark:border-stone-800 ${asset.kind === "text" ? "bg-background" : "bg-stone-950"}`}>
-                        {asset.kind === "image" ? (
-                            originalUrl ? <img src={originalUrl} alt={asset.title} className="mx-auto block max-h-full max-w-full object-contain" />
-                                : originalError ? <div className="grid min-h-48 place-items-center text-sm text-stone-400">Could not read the original image right now</div>
-                                    : <div className="grid min-h-48 place-items-center text-sm text-stone-400">Loading original image…</div>
-                        ) : asset.kind === "video" ? (
-                            <MediaPlayer key={asset.id} source={{ kind: "video", storageKey: asset.data.storageKey, url: asset.data.url }} className="max-h-full w-full" />
-                        ) : asset.kind === "audio" ? (
-                            <MediaPlayer key={asset.id} source={{ kind: "audio", storageKey: asset.data.storageKey, url: asset.data.url }} className="w-full p-3" />
-                        ) : (
-                            <div className="h-full w-full overflow-y-auto whitespace-pre-wrap p-4 text-sm leading-6">{asset.data.content}</div>
-                        )}
-                    </div>
-                    <div className="flex shrink-0 flex-wrap items-center gap-2">
-                        <span className="asset-tag">{assetKindLabels[asset.kind]}</span>
-                        <span className="text-xs text-(--asset-secondary)">{meta}</span>
-                        {asset.kind === "text" ? <AssetButton type="button" size="sm" variant="outline" onClick={() => onCopy(asset)}><Copy className="size-4" />Copy text</AssetButton> : null}
-                        {asset.kind !== "text" ? <AssetButton type="button" size="sm" variant="outline" onClick={() => onDownload(asset)}><Download className="size-4" />Download</AssetButton> : null}
-                    </div>
-                </div> : null}
-            </Dialog.Content>
-        </Dialog.Portal>
-    </Dialog.Root>;
+    return <Dialog open={Boolean(asset)} onOpenChange={(open) => { if (!open) onClose(); }}>
+        <DialogContent aria-describedby={undefined}
+            className="asset-detail w-[calc(100%-24px)] max-w-[760px] gap-3 p-5 sm:max-w-[760px]">
+            {asset ? <div className="flex h-[min(520px,68vh)] flex-col gap-3">
+                <DialogTitle className="shrink-0 pr-9">{asset.title}</DialogTitle>
+                <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-none border border-border bg-well">
+                    {asset.kind === "image" ? (
+                        originalUrl ? <img src={originalUrl} alt={asset.title} className="mx-auto block max-h-full max-w-full object-contain" />
+                            : originalError ? <div className="grid min-h-48 place-items-center text-sm text-muted-foreground">Could not read the original image right now</div>
+                                : <div className="grid min-h-48 place-items-center text-sm text-muted-foreground">Loading original image…</div>
+                    ) : asset.kind === "video" ? (
+                        <MediaPlayer key={asset.id} source={{ kind: "video", storageKey: asset.data.storageKey, url: asset.data.url }} className="max-h-full w-full" />
+                    ) : asset.kind === "audio" ? (
+                        <MediaPlayer key={asset.id} source={{ kind: "audio", storageKey: asset.data.storageKey, url: asset.data.url }} className="w-full p-3" />
+                    ) : (
+                        <div className="h-full w-full overflow-y-auto whitespace-pre-wrap p-4 text-sm leading-6">{asset.data.content}</div>
+                    )}
+                </div>
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <span className="asset-tag">{assetKindLabels[asset.kind]}</span>
+                    <span className="fd-nums text-xs text-(--asset-secondary)">{meta}</span>
+                    {asset.kind === "text" ? <AssetButton type="button" size="sm" variant="outline" onClick={() => onCopy(asset)}><Copy className="size-4" />Copy text</AssetButton> : null}
+                    {asset.kind !== "text" ? <AssetButton type="button" size="sm" variant="outline" onClick={() => onDownload(asset)}><Download className="size-4" />Download</AssetButton> : null}
+                </div>
+            </div> : null}
+        </DialogContent>
+    </Dialog>;
 }
 
 function folderAge(assets: Asset[], folders: AssetFolder[], folder: AssetFolder) {

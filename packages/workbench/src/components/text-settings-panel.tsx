@@ -1,6 +1,7 @@
 import { generationLevelLabels } from "@workbench/constant/labels";
 import { type ReactNode } from "react";
 
+import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 import { type CanvasTheme } from "@workbench/lib/canvas-theme";
 import type { AiConfig } from "@workbench/stores/use-config-store";
 import type { ReasoningEffort } from "@infinite-canvas/shared/model-execution";
@@ -17,14 +18,14 @@ type TextSettingsPanelProps = {
 export function TextSettingsPanel({ config, onConfigChange, theme, className = "space-y-4" }: TextSettingsPanelProps) {
     return (
         <div className={className} style={{ color: theme.node.text }} onMouseDown={(event) => event.stopPropagation()}>
-            <div className="text-lg font-semibold">Text settings</div>
+            <div className="fd-display text-lg">Text settings</div>
             <div className="space-y-2.5">
-                <div className="text-sm font-medium" style={{ color: theme.node.muted }}>
+                <div className="fd-micro text-label">
                     Reasoning effort
                 </div>
                 <div className="grid grid-cols-5 gap-2">
                     {reasoningEffortOptions.map((value) => (
-                        <OptionPill key={value} selected={config.reasoningEffort === value} theme={theme} onClick={() => onConfigChange("reasoningEffort", value)}>
+                        <OptionPill key={value} selected={config.reasoningEffort === value} onClick={() => onConfigChange("reasoningEffort", value)}>
                             {generationLevelLabels[value]}
                         </OptionPill>
                     ))}
@@ -38,12 +39,14 @@ export function reasoningEffortLabel(value: ReasoningEffort) {
     return reasoningEffortOptions.includes(value) ? generationLevelLabels[value] : value;
 }
 
-function OptionPill({ selected, theme, onClick, children }: { selected: boolean; theme: CanvasTheme; onClick: () => void; children: ReactNode }) {
+function OptionPill({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
     return (
         <button
             type="button"
-            className="h-9 cursor-pointer rounded-full border px-2 text-sm transition hover:opacity-80"
-            style={{ background: "transparent", borderColor: selected ? theme.node.text : theme.node.stroke, color: theme.node.text }}
+            className={cn(
+                "h-9 cursor-pointer whitespace-nowrap rounded-none border px-2 text-sm transition-[background-color,border-color,color] duration-200 ease-[var(--ease-default)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                selected ? "border-foreground bg-surface-2 text-foreground" : "border-border bg-transparent text-foreground hover:border-border-strong hover:bg-(--fd-hover)",
+            )}
             onMouseDown={(event) => event.stopPropagation()}
             onClick={onClick}
         >

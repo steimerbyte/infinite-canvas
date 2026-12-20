@@ -9,6 +9,7 @@ import type { CanvasAssetInput } from "@infinite-canvas/plugin-sdk";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import type { StoredOutputAudio, StoredOutputImage, StoredOutputVideo } from "@infinite-canvas/shared/sync-records";
 import { GenerationWorkspaceSheet } from "@workbench/components/generation-history";
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
 import { ImagePreviewGroup } from "@workbench/components/ui/image-preview-group";
 import { PromptSelectDialog } from "@workbench/components/prompts/prompt-select-dialog";
@@ -473,15 +474,16 @@ export default function CreatePage() {
     const composer = <CreateComposer {...composerProps} />;
 
     return (
-        <main className="flex h-full min-w-0 overflow-hidden bg-background text-foreground">
-            <section className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-background bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] dark:bg-[radial-gradient(rgba(245,245,244,.16)_1px,transparent_1px)]">
+        <main className="flex h-full min-w-0 overflow-hidden text-foreground">
+            <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
                 {blank ? <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-10">
                     <Button type="button" variant="ghost" size="sm" className="absolute right-4 top-4 lg:hidden" onClick={() => setHistoryOpen(true)}><History data-icon="inline-start" />Creation history</Button>
-                    <h2 className="text-balance text-center text-3xl font-semibold tracking-tight sm:text-[38px]">{greeting()}, what would you like to create today?</h2>
+                    <Eyebrow className="mb-4">Create</Eyebrow>
+                    <h2 className="fd-display text-balance text-center text-3xl leading-[1.1] sm:text-[38px]">{greeting()}, what would you like to create today?</h2>
                     <div className="mt-6 flex w-full max-w-[900px] flex-wrap items-center justify-center gap-2">
                         {PRESET_PROMPTS.map((preset) => (
                             <button key={preset} type="button" title="Click to fill the input" aria-label={`Fill prompt: ${preset}`} onClick={() => setPrompt(preset)}
-                                className="rounded-full border border-border/70 bg-card px-4 py-2 text-sm text-muted-foreground shadow-sm transition-colors hover:border-foreground/20 hover:text-foreground">
+                                className="rounded-none border border-border bg-surface px-4 py-2 text-sm text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border-strong hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                                 {preset}
                             </button>
                         ))}
@@ -491,7 +493,7 @@ export default function CreatePage() {
                     <div ref={feed} className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-6 pb-72 pt-8 lg:px-10 lg:pt-10">
                         <div className="mx-auto w-full max-w-[1000px]">
                             <div className="mb-10 flex items-center justify-between gap-4">
-                                <h2 className="min-w-0 truncate text-[26px] font-semibold tracking-[-0.03em]">{session?.title || "New conversation"}</h2>
+                                <h2 className="fd-display min-w-0 truncate text-[26px] leading-tight">{session?.title || "New conversation"}</h2>
                                 <div className="flex shrink-0 items-center gap-2">
                                     <Button variant="outline" size="sm" onClick={createSession}><Plus data-icon="inline-start" />New conversation</Button>
                                     <Button variant="outline" size="sm" onClick={() => setHistoryOpen(true)}><History data-icon="inline-start" />Creation history</Button>

@@ -27,12 +27,12 @@ const kindMeta: Record<GenerationKind, { label: string; icon: typeof ImageIcon; 
 };
 
 const statusMeta = {
-    running: { label: "Preparing…", className: "border-border bg-background text-muted-foreground", icon: LoaderCircle, spin: true },
-    waiting: { label: "Awaiting confirmation", className: "border-amber-600/30 bg-amber-500/10 text-amber-700 dark:text-amber-400", icon: Clock3, spin: false },
-    generating: { label: "Generating…", className: "border-border bg-background text-muted-foreground", icon: LoaderCircle, spin: true },
-    done: { label: "Completed", className: "border-emerald-600/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400", icon: CheckCircle2, spin: false },
-    failed: { label: "Failed", className: "border-destructive/30 bg-destructive/10 text-destructive", icon: XCircle, spin: false },
-    rejected: { label: "Rejected", className: "border-border bg-background text-muted-foreground", icon: XCircle, spin: false },
+    running: { label: "Preparing…", className: "border-border bg-surface-2 text-muted-foreground", icon: LoaderCircle, spin: true },
+    waiting: { label: "Awaiting confirmation", className: "border-warning-border bg-warning-soft text-warning", icon: Clock3, spin: false },
+    generating: { label: "Generating…", className: "border-border bg-surface-2 text-muted-foreground", icon: LoaderCircle, spin: true },
+    done: { label: "Completed", className: "border-highlight-border bg-highlight-soft text-highlight", icon: CheckCircle2, spin: false },
+    failed: { label: "Failed", className: "border-error-border bg-error-soft text-error", icon: XCircle, spin: false },
+    rejected: { label: "Rejected", className: "border-border bg-surface-2 text-muted-foreground", icon: XCircle, spin: false },
 } as const;
 
 function kindOf(toolName: string): GenerationKind | null {
@@ -109,24 +109,24 @@ export function CreateAgentGenerationCard({ item, config, log, actions, onConfir
 
     return (
         <div className="space-y-4">
-        <section className="not-prose w-full overflow-hidden rounded-xl border bg-card">
-            <div className="flex items-center justify-between gap-3 border-b bg-muted/30 px-3 py-2">
+        <section className="not-prose w-full overflow-hidden rounded-none border border-border bg-surface">
+            <div className="flex items-center justify-between gap-3 border-b border-border bg-well px-3 py-2">
                 <div className="flex min-w-0 items-center gap-2">
                     <Icon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                     <span className="truncate text-sm font-medium">{meta.label}</span>
-                    <span className="shrink-0 text-xs text-muted-foreground">Initiated by Agent</span>
+                    <span className="fd-micro shrink-0 text-label">Initiated by Agent</span>
                 </div>
-                <span className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-5 ${status.className}`}>
-                    <StatusIcon className={`size-3${status.spin ? " animate-spin" : ""}`} aria-hidden="true" />
+                <span className={`fd-micro inline-flex shrink-0 items-center gap-1 rounded-none border px-1.5 py-0.5 ${status.className}`}>
+                    <StatusIcon className={`size-3${status.spin ? " animate-spin motion-reduce:animate-none" : ""}`} aria-hidden="true" />
                     {status.label}
                 </span>
             </div>
             <div className={compact ? "space-y-2 p-3" : "space-y-3 p-3"}>
                 {prompt ? (compact
-                    ? <div className="rounded-lg bg-muted/40 px-3 py-2"><p className="line-clamp-2 overflow-hidden break-words text-sm leading-6 text-muted-foreground" style={{ maxHeight: "3rem" }} title={prompt}>{prompt.replace(/\s+/g, " ")}</p></div>
-                    : <p className="whitespace-pre-wrap break-words rounded-lg bg-muted/40 px-3 py-2 text-sm leading-6">{prompt}</p>) : null}
+                    ? <div className="rounded-none border border-border bg-well px-3 py-2"><p className="line-clamp-2 overflow-hidden break-words text-sm leading-6 text-muted-foreground" style={{ maxHeight: "3rem" }} title={prompt}>{prompt.replace(/\s+/g, " ")}</p></div>
+                    : <p className="whitespace-pre-wrap break-words rounded-none border border-border bg-well px-3 py-2 text-sm leading-6">{prompt}</p>) : null}
                 {item.references?.length ? <div className="flex flex-wrap items-center gap-2">
-                    {item.references.map((reference) => <div key={reference.id} className={`${compact ? "size-10" : "size-12"} shrink-0 overflow-hidden rounded-lg border bg-muted`} title={reference.name}>
+                    {item.references.map((reference) => <div key={reference.id} className={`${compact ? "size-10" : "size-12"} shrink-0 overflow-hidden rounded-none border border-border bg-well`} title={reference.name}>
                         {reference.storageKey ? <ImageThumbnail storageKey={reference.storageKey} alt={reference.name} className="size-full" /> : reference.url || reference.dataUrl ? <img src={reference.url || reference.dataUrl} alt={reference.name} className="size-full object-cover" /> : null}
                     </div>)}
                 </div> : null}
@@ -136,7 +136,7 @@ export function CreateAgentGenerationCard({ item, config, log, actions, onConfir
                         onChange={(model) => update(meta.modelKey, model)} onMissingConfig={() => openConfigDialog(true, "builtin:channels")} />
                     <Popover>
                         <PopoverTrigger asChild>
-                            <Button type="button" variant="outline" className="h-8 min-w-0 rounded-full px-3 font-normal">
+                            <Button type="button" variant="outline" className="h-8 min-w-0 px-3 font-normal">
                                 <SlidersHorizontal data-icon="inline-start" />
                                 <span className="truncate">{summary(kind, panelConfig)}</span>
                             </Button>
@@ -155,7 +155,7 @@ export function CreateAgentGenerationCard({ item, config, log, actions, onConfir
                             setBusy(true);
                             try { await onConfirm(values); } finally { setBusy(false); }
                         }}>
-                            {disabled ? <LoaderCircle className="size-4 animate-spin" /> : null}
+                            {disabled ? <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" /> : null}
                             {item.status === "generating" ? "Generating…" : "Confirm generation"}
                         </Button>
                     </div>

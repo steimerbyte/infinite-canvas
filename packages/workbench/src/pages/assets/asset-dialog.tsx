@@ -1,6 +1,5 @@
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
-import { X } from "lucide-react";
-import { Dialog } from "radix-ui";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@infinite-canvas/plugin-sdk/ui/dialog";
 import { type ReactNode, useRef } from "react";
 
 type AssetDialogProps = {
@@ -18,34 +17,30 @@ type AssetDialogProps = {
 };
 
 export function AssetDialog({ open, title, width, trigger, descriptionId, onDismiss, onClosed, onEscapeKeyDown, action, leadingAction, children }: AssetDialogProps) {
-    const closeButton = useRef<HTMLButtonElement>(null);
     const opener = useRef<HTMLElement | null>(null);
-    return <Dialog.Root open={open} onOpenChange={(next) => { if (!next) onDismiss(); }}>
-        <Dialog.Portal>
-            <Dialog.Overlay className="asset-dialog-overlay fixed inset-0 z-[1000] overflow-y-auto bg-black/45">
-                <Dialog.Content aria-describedby={descriptionId} className="asset-dialog-body workbench-dialog relative mx-auto rounded-[8px] bg-(--workbench-elevated-panel) px-6 py-5 outline-none" style={{ maxWidth: width }}
-                    onEscapeKeyDown={onEscapeKeyDown}
-                    onOpenAutoFocus={(event) => {
-                        event.preventDefault();
-                        opener.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
-                        closeButton.current?.focus({ preventScroll: true });
-                    }}
-                    onCloseAutoFocus={(event) => {
-                        event.preventDefault();
-                        if (open) return;
-                        if (opener.current?.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) opener.current.focus({ preventScroll: true });
-                        onClosed?.();
-                    }}>
-                    <Dialog.Close ref={closeButton} aria-label="Close" className="absolute right-3 top-3 grid size-8 cursor-pointer place-items-center rounded text-current/50 hover:bg-muted hover:text-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"><X aria-hidden className="size-5" strokeWidth={1.7} /></Dialog.Close>
-                    <Dialog.Title className="mb-2 text-base font-semibold leading-6">{title}</Dialog.Title>
-                    {children}
-                    <footer className="mt-3 flex items-center gap-2">
-                        {leadingAction ? <div className="mr-auto flex gap-2">{leadingAction}</div> : null}
-                        <Dialog.Close asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></Dialog.Close>
-                        {action}
-                    </footer>
-                </Dialog.Content>
-            </Dialog.Overlay>
-        </Dialog.Portal>
-    </Dialog.Root>;
+    return <Dialog open={open} onOpenChange={(next) => { if (!next) onDismiss(); }}>
+        <DialogContent aria-describedby={descriptionId}
+            className="asset-dialog-body top-[100px] max-h-[calc(100dvh-120px)] w-[calc(100%-16px)] max-w-none translate-y-0 gap-0 overflow-y-auto px-6 py-5 max-sm:top-[108px] sm:max-w-none"
+            style={{ maxWidth: width }}
+            onEscapeKeyDown={onEscapeKeyDown}
+            onOpenAutoFocus={(event) => {
+                event.preventDefault();
+                opener.current = trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+                if (event.currentTarget instanceof HTMLElement) event.currentTarget.querySelector<HTMLButtonElement>('button[aria-label="Close"]')?.focus({ preventScroll: true });
+            }}
+            onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                if (open) return;
+                if (opener.current?.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) opener.current.focus({ preventScroll: true });
+                onClosed?.();
+            }}>
+            <DialogTitle className="mb-2 pr-9">{title}</DialogTitle>
+            {children}
+            <footer className="mt-3 flex items-center gap-2">
+                {leadingAction ? <div className="mr-auto flex gap-2">{leadingAction}</div> : null}
+                <DialogClose asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></DialogClose>
+                {action}
+            </footer>
+        </DialogContent>
+    </Dialog>;
 }

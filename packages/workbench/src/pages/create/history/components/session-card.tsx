@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Check, Pencil, Trash2, X } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Input } from "@infinite-canvas/plugin-sdk/ui/input";
+import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 import type { CreateSession } from "@workbench/services/create/logs";
 
 export function SessionCard({ session, selected, onToggle, onRename, onDelete }: {
@@ -31,14 +32,17 @@ export function SessionCard({ session, selected, onToggle, onRename, onDelete }:
         setSaving(false);
     };
 
-    return <article className="group flex min-h-44 cursor-pointer flex-col justify-between rounded-2xl bg-[#f1eee8] p-5 transition hover:bg-[#ebe6dc] dark:bg-white/5 dark:hover:bg-white/10" onClick={open}>
+    return <article className={cn(
+        "group flex min-h-44 cursor-pointer flex-col justify-between rounded-none border p-5 transition-colors duration-200 ease-[var(--ease-default)]",
+        selected ? "border-highlight-border bg-highlight-soft" : "border-border bg-surface hover:border-border-strong hover:bg-surface-2",
+    )} onClick={open}>
         <div className="flex items-start gap-3">
             <input
                 type="checkbox"
                 checked={selected}
                 onClick={(event) => event.stopPropagation()}
                 onChange={(event) => onToggle(session.id, event.target.checked)}
-                className="mt-2 size-4 accent-stone-950 dark:accent-stone-100"
+                className="mt-2 size-4 cursor-pointer accent-(--fd-highlight)"
                 aria-label={`Select ${session.title || "New conversation"}`}
             />
             <div className="min-w-0 flex-1">
@@ -46,19 +50,19 @@ export function SessionCard({ session, selected, onToggle, onRename, onDelete }:
                     onKeyDown={(event) => {
                         if (event.key === "Enter" && !event.nativeEvent.isComposing) void save();
                         if (event.key === "Escape") cancel();
-                    }} /> : <h2 className="truncate text-xl font-semibold">{session.title || "New conversation"}</h2>}
-                <p className="mt-3 text-sm leading-6 text-stone-600 dark:text-stone-400">{session.count} records</p>
+                    }} /> : <h2 className="fd-display truncate text-2xl">{session.title || "New conversation"}</h2>}
+                <p className="fd-nums mt-3 text-sm leading-6 text-muted-foreground">{session.count} records</p>
             </div>
         </div>
         <div className="mt-8 flex items-end justify-between gap-3">
-            <p className="text-xs text-stone-500">{`Updated ${formatTime(session.updatedAt)}`}</p>
+            <p className="fd-micro fd-nums text-label">{`Updated ${formatTime(session.updatedAt)}`}</p>
             <div className="flex items-center gap-1" onClick={(event) => event.stopPropagation()}>
                 {editing ? <>
                     <Button variant="ghost" size="icon-xs" disabled={saving || !title.trim()} onClick={() => void save()} aria-label="Save name"><Check className="size-4" /></Button>
                     <Button variant="ghost" size="icon-xs" disabled={saving} onClick={cancel} aria-label="Cancel rename"><X className="size-4" /></Button>
                 </> : <>
                     <Button variant="ghost" size="icon-xs" onClick={startEditing} aria-label="Rename"><Pencil className="size-4" /></Button>
-                    <Button variant="ghost" size="icon-xs" onClick={() => onDelete(session)} aria-label="Delete"><Trash2 className="size-4" /></Button>
+                    <Button variant="ghost" size="icon-xs" onClick={() => onDelete(session)} aria-label="Delete" className="text-muted-foreground hover:text-error"><Trash2 className="size-4" /></Button>
                 </>}
             </div>
         </div>

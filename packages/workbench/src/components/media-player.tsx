@@ -94,13 +94,13 @@ export function MediaPlayer({ source, read, canvas, className }: { source: Sourc
 
     return <>
         {kind === "video" ? <video ref={video} controls playsInline preload="none" poster={poster} className={cn(className, phase !== "ready" && "hidden")} data-canvas-video={canvas?.nodeId} data-canvas-no-zoom /> : <audio ref={audio} controls preload="none" className={cn(className, phase !== "ready" && "hidden")} data-canvas-no-zoom />}
-        {phase !== "ready" ? <button type="button" data-canvas-no-zoom className={cn(className, "relative flex min-h-9 items-center justify-center bg-transparent bg-contain bg-center bg-no-repeat text-sm hover:opacity-75")} style={poster ? { backgroundImage: `url("${poster}")` } : undefined} onMouseDown={(event) => event.stopPropagation()} onClick={(event) => {
+        {phase !== "ready" ? <button type="button" data-canvas-no-zoom className={cn(className, "relative flex min-h-9 items-center justify-center bg-transparent bg-contain bg-center bg-no-repeat text-sm transition-opacity duration-200 ease-[var(--ease-terminal)] hover:opacity-90")} style={poster ? { backgroundImage: `url("${poster}")` } : undefined} onMouseDown={(event) => event.stopPropagation()} onClick={(event) => {
             event.stopPropagation();
             if (phase === "loading") current.current?.();
             else void start();
         }}>
             {remotePoster ? <video src={remotePoster} muted playsInline preload="metadata" onLoadedMetadata={(event) => { event.currentTarget.currentTime = Math.min(0.1, event.currentTarget.duration / 2); }} onError={(event) => console.error("[media] poster", event.currentTarget.error)} className="pointer-events-none absolute inset-0 size-full object-contain" /> : null}
-            <span className={cn("relative flex items-center gap-2", (poster || remotePoster) && "rounded-full bg-black/55 px-3 py-1.5 text-white")}>
+            <span className={cn("relative flex items-center gap-2", (poster || remotePoster) && "rounded-none border border-border bg-surface/95 px-3 py-1.5 text-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-surface-2")}>
                 {phase === "loading" ? <><X className="size-4" />Cancel loading</> : <><Play className="size-4" />{kind === "video" ? "Play video" : "Play audio"}</>}
             </span>
         </button> : null}

@@ -1,7 +1,7 @@
-import { Plus, Trash2, X } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
-import { Dialog } from "radix-ui";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@infinite-canvas/plugin-sdk/ui/dialog";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@infinite-canvas/plugin-sdk/ui/tooltip";
 import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 import type { CreateSession } from "@workbench/services/create/logs";
@@ -20,9 +20,9 @@ export function CreateHistory({ sessions, activeId, onSelect, onCreate, onDelete
 
     return (
         <TooltipProvider>
-            <aside className={cn("flex h-full min-h-0 flex-col bg-foreground/[0.025] px-3 py-4", className)}>
+            <aside className={cn("flex h-full min-h-0 flex-col px-3 py-4", className)}>
                 <div className="flex h-10 items-center justify-between px-2">
-                    <h1 className="text-[15px] font-semibold tracking-tight">Creation history</h1>
+                    <h1 className="font-heading text-[15px] font-normal tracking-tight">Creation history</h1>
                     <Tooltip>
                         <TooltipTrigger asChild>
                             <Button variant="ghost" size="icon-sm" aria-label="New conversation" onClick={onCreate}><Plus /></Button>
@@ -36,19 +36,19 @@ export function CreateHistory({ sessions, activeId, onSelect, onCreate, onDelete
                             <button
                                 type="button"
                                 className={cn(
-                                    "flex h-11 w-full items-center gap-2 rounded-lg px-3 pr-9 text-left text-muted-foreground transition hover:bg-foreground/[0.045] hover:text-foreground",
-                                    session.id === activeId && "bg-foreground/[0.07] text-foreground",
+                                    "flex h-11 w-full items-center gap-2 rounded-none px-3 pr-9 text-left text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:bg-(--fd-hover) hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset",
+                                    session.id === activeId && "bg-(--fd-selected) text-foreground",
                                 )}
                                 onClick={() => onSelect(session.id)}
                             >
-                                {session.id === activeId ? <span className="absolute inset-y-3 left-0 w-0.5 rounded-full bg-foreground" /> : null}
+                                {session.id === activeId ? <span className="absolute inset-y-3 left-0 w-0.5 bg-highlight" aria-hidden="true" /> : null}
                                 <span className="min-w-0 flex-1 truncate text-sm font-medium">{session.title || "New conversation"}</span>
-                                <span className="text-[11px] tabular-nums text-muted-foreground group-hover:invisible group-focus-within:invisible">{session.count}</span>
+                                <span className="fd-micro fd-nums text-label group-hover:invisible group-focus-within:invisible">{session.count}</span>
                             </button>
                             <Button
                                 variant="ghost"
                                 size="icon-xs"
-                                className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100"
+                                className="absolute right-2 top-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100"
                                 aria-label={`Delete ${session.title || "New conversation"}`}
                                 onClick={(event) => {
                                     trigger.current = event.currentTarget;
@@ -61,29 +61,25 @@ export function CreateHistory({ sessions, activeId, onSelect, onCreate, onDelete
                     ))}
                 </div>
             </aside>
-            <Dialog.Root open={Boolean(deleteId)} onOpenChange={(open) => { if (!open) setDeleteId(null); }}>
-                <Dialog.Portal>
-                    <Dialog.Overlay className="fixed inset-0 z-[1100] bg-black/45" />
-                    <Dialog.Content
-                        className="fixed left-1/2 top-1/2 z-[1100] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-popover p-5 text-popover-foreground shadow-xl outline-none"
-                        onCloseAutoFocus={(event) => {
-                            event.preventDefault();
-                            if (trigger.current?.isConnected) trigger.current.focus({ preventScroll: true });
-                        }}
-                    >
-                        <Dialog.Close aria-label="Close" className="absolute right-3 top-3 grid size-8 place-items-center rounded text-muted-foreground hover:bg-accent hover:text-accent-foreground"><X className="size-4" /></Dialog.Close>
-                        <Dialog.Title className="text-base font-semibold">Delete creation history?</Dialog.Title>
-                        <Dialog.Description className="mt-2 text-sm text-muted-foreground">{`"${target?.title || "New conversation"}" and all its generation records will be permanently deleted. This action cannot be undone.`}</Dialog.Description>
-                        <footer className="mt-5 flex justify-end gap-2">
-                            <Dialog.Close asChild><Button type="button" variant="outline">Cancel</Button></Dialog.Close>
-                            <Button type="button" variant="destructive" onClick={() => {
-                                if (deleteId) onDelete(deleteId);
-                                setDeleteId(null);
-                            }}>Confirm delete</Button>
-                        </footer>
-                    </Dialog.Content>
-                </Dialog.Portal>
-            </Dialog.Root>
+            <Dialog open={Boolean(deleteId)} onOpenChange={(open) => { if (!open) setDeleteId(null); }}>
+                <DialogContent
+                    className="w-[calc(100%-32px)] max-w-[420px] sm:max-w-[420px]"
+                    onCloseAutoFocus={(event) => {
+                        event.preventDefault();
+                        if (trigger.current?.isConnected) trigger.current.focus({ preventScroll: true });
+                    }}
+                >
+                    <DialogTitle>Delete creation history?</DialogTitle>
+                    <DialogDescription>{`"${target?.title || "New conversation"}" and all its generation records will be permanently deleted. This action cannot be undone.`}</DialogDescription>
+                    <footer className="mt-2 flex justify-end gap-2">
+                        <DialogClose asChild><Button type="button" variant="outline">Cancel</Button></DialogClose>
+                        <Button type="button" variant="destructive" onClick={() => {
+                            if (deleteId) onDelete(deleteId);
+                            setDeleteId(null);
+                        }}>Confirm delete</Button>
+                    </footer>
+                </DialogContent>
+            </Dialog>
         </TooltipProvider>
     );
 }

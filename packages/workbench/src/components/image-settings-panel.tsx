@@ -1,6 +1,7 @@
 import { generationLevelLabels } from "@workbench/constant/labels";
 import { type ReactNode, useState } from "react";
 import { Switch } from "@infinite-canvas/plugin-sdk/ui/switch";
+import { cn } from "@infinite-canvas/plugin-sdk/ui/utils";
 
 import { type CanvasTheme } from "@workbench/lib/canvas-theme";
 import { declaredScriptOptions, resolveCallScript, resolveScriptOptionValues, scriptOptionValue } from "@workbench/lib/call-script-options";
@@ -34,7 +35,7 @@ type ImageSettingsPanelProps = {
     fixedRatio?: string;
 };
 
-export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = true, fixedRatio, className = "w-[320px] space-y-4 rounded-2xl px-1 py-0.5" }: ImageSettingsPanelProps) {
+export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = true, fixedRatio, className = "w-[320px] space-y-4 px-1 py-0.5" }: ImageSettingsPanelProps) {
     const [snapDimensionToStep, setSnapDimensionToStep] = useState(true);
     const quality = config.quality || "auto";
     const count = Math.max(1, Math.floor(Math.abs(Number(config.count)) || 1));
@@ -82,15 +83,15 @@ export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = 
                 if (document.activeElement instanceof HTMLInputElement && event.currentTarget.contains(document.activeElement)) document.activeElement.blur();
             }}
         >
-            {showTitle ? <div className="text-lg font-semibold">Image settings</div> : null}
+            {showTitle ? <div className="fd-display text-lg">Image settings</div> : null}
             {declaredOptions.length ? declaredOptions.map((option) => (
-                <ScriptOptionField key={option.key} option={option} value={scriptValues[option.key]} theme={theme} onChange={(value) => setScriptOption(option.key, value)} />
+                <ScriptOptionField key={option.key} option={option} value={scriptValues[option.key]} onChange={(value) => setScriptOption(option.key, value)} />
             )) : <>
             <div className="space-y-2.5">
-                <SettingTitle color={theme.node.muted}>Quality</SettingTitle>
+                <SettingTitle>Quality</SettingTitle>
                 <div className="grid grid-cols-3 gap-2.5 @min-[22rem]:grid-cols-6">
                     {qualityList.map((item) => (
-                        <OptionPill key={item.value} selected={quality === item.value} theme={theme} onClick={() => onConfigChange("quality", item.value)}>
+                        <OptionPill key={item.value} selected={quality === item.value} onClick={() => onConfigChange("quality", item.value)}>
                             {item.label}
                         </OptionPill>
                     ))}
@@ -98,9 +99,9 @@ export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = 
             </div>
             {fixedRatio ? null : <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-3">
-                        <SettingTitle color={theme.node.muted}>Dimensions</SettingTitle>
+                        <SettingTitle>Dimensions</SettingTitle>
                         <div className="flex items-center gap-2">
-                            <span className="text-xs font-medium" style={{ color: theme.node.muted }}>
+                            <span className="text-xs text-muted-foreground">
                                 Align to multiples of 16
                             </span>
                             <span title="Automatically round up to a multiple of 16 after input" onMouseDown={(event) => event.stopPropagation()}>
@@ -109,42 +110,44 @@ export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = 
                         </div>
                     </div>
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
-                        <DimensionInput prefix="W" value={dimensions.width} disabled={selectedRatio === "auto"} theme={theme} alignToStep={snapDimensionToStep} onChange={(value) => updateDimension("width", value)} />
-                        <ArrowLeftRight className="size-4 opacity-45" aria-hidden="true" />
-                        <DimensionInput prefix="H" value={dimensions.height} disabled={selectedRatio === "auto"} theme={theme} alignToStep={snapDimensionToStep} onChange={(value) => updateDimension("height", value)} />
+                        <DimensionInput prefix="W" value={dimensions.width} disabled={selectedRatio === "auto"} alignToStep={snapDimensionToStep} onChange={(value) => updateDimension("width", value)} />
+                        <ArrowLeftRight className="size-4 text-faint" aria-hidden="true" />
+                        <DimensionInput prefix="H" value={dimensions.height} disabled={selectedRatio === "auto"} alignToStep={snapDimensionToStep} onChange={(value) => updateDimension("height", value)} />
                     </div>
                 </div>}
             <div className="space-y-2.5">
-                <SettingTitle color={theme.node.muted}>Resolution</SettingTitle>
+                <SettingTitle>Resolution</SettingTitle>
                 <div className="grid grid-cols-4 gap-2.5">
                     {scaleList.map((item) => (
-                        <OptionPill key={item.value} selected={selectedScale === item.value} theme={theme} onClick={() => selectScale(item.value)}>
+                        <OptionPill key={item.value} selected={selectedScale === item.value} onClick={() => selectScale(item.value)}>
                             {item.label}
                         </OptionPill>
                     ))}
                 </div>
             </div>
             {fixedRatio ? null : <div className="space-y-2.5">
-                    <SettingTitle color={theme.node.muted}>Aspect ratio</SettingTitle>
+                    <SettingTitle>Aspect ratio</SettingTitle>
                     <div className="grid grid-cols-4 gap-2.5 @min-[22rem]:grid-cols-5">
                         {ratioList.map((item) => (
                             <button
                                 key={item.value}
                                 type="button"
-                                className="flex h-[72px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border bg-transparent text-sm transition hover:opacity-80"
-                                style={{ borderColor: selectedRatio === item.value ? theme.node.text : theme.node.stroke, background: "transparent", color: theme.node.text }}
+                                className={cn(
+                                    "flex h-[72px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-none border bg-transparent text-sm transition-colors duration-200 ease-[var(--ease-default)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                                    selectedRatio === item.value ? "border-foreground bg-surface-2 text-foreground" : "border-border text-foreground hover:border-border-strong hover:bg-(--fd-hover)",
+                                )}
                                 onMouseDown={(event) => event.stopPropagation()}
                                 onClick={() => selectRatio(item.value)}
                             >
-                                <AspectIcon width={item.width} height={item.height} color={theme.node.text} />
+                                <AspectIcon width={item.width} height={item.height} />
                                 <span>{item.value === "auto" ? "Auto" : item.value}</span>
                             </button>
                         ))}
                     </div>
                 </div>}
             <div className="flex items-center gap-3">
-                <div className="shrink-0"><SettingTitle color={theme.node.muted}>Transparent background</SettingTitle></div>
-                <span className="min-w-0 flex-1 text-xs @min-[22rem]:truncate" style={{ color: theme.node.muted, opacity: 0.75 }}>
+                <div className="shrink-0"><SettingTitle>Transparent background</SettingTitle></div>
+                <span className="min-w-0 flex-1 text-xs text-muted-foreground @min-[22rem]:truncate">
                     Generates images with a transparent background (only available on some models)
                 </span>
                 <span className="shrink-0" onMouseDown={(event) => event.stopPropagation()}>
@@ -153,10 +156,10 @@ export function ImageSettingsPanel({ config, onConfigChange, theme, showTitle = 
             </div>
             </>}
             {fixedRatio ? null : <div className="space-y-2.5">
-                    <SettingTitle color={theme.node.muted}>Image count</SettingTitle>
+                    <SettingTitle>Image count</SettingTitle>
                     <div className="grid grid-cols-4 gap-2.5 @min-[22rem]:grid-cols-6">
                         {countList.map((item) => (
-                            <OptionPill key={item.value} selected={count === Number(item.value)} theme={theme} onClick={() => onConfigChange("count", item.value)}>
+                            <OptionPill key={item.value} selected={count === Number(item.value)} onClick={() => onConfigChange("count", item.value)}>
                                 {item.label}
                             </OptionPill>
                         ))}
@@ -186,12 +189,14 @@ export function imageSizeLabel(size: string) {
     return `${scale} · ${ratio}`;
 }
 
-function OptionPill({ selected, theme, onClick, children }: { selected: boolean; theme: CanvasTheme; onClick: () => void; children: ReactNode }) {
+function OptionPill({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
     return (
         <button
             type="button"
-            className="h-9 cursor-pointer whitespace-nowrap rounded-full border px-2 text-sm transition hover:opacity-80"
-            style={{ background: "transparent", borderColor: selected ? theme.node.text : theme.node.stroke, color: theme.node.text }}
+            className={cn(
+                "h-9 cursor-pointer whitespace-nowrap rounded-none border px-2 text-sm transition-[background-color,border-color,color] duration-200 ease-[var(--ease-default)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                selected ? "border-foreground bg-surface-2 text-foreground" : "border-border bg-transparent text-foreground hover:border-border-strong hover:bg-(--fd-hover)",
+            )}
             onMouseDown={(event) => event.stopPropagation()}
             onClick={onClick}
         >
@@ -200,7 +205,7 @@ function OptionPill({ selected, theme, onClick, children }: { selected: boolean;
     );
 }
 
-function DimensionInput({ prefix, value, disabled, theme, alignToStep, onChange }: { prefix: string; value: number; disabled: boolean; theme: CanvasTheme; alignToStep: boolean; onChange: (value: number | null) => void }) {
+function DimensionInput({ prefix, value, disabled, alignToStep, onChange }: { prefix: string; value: number; disabled: boolean; alignToStep: boolean; onChange: (value: number | null) => void }) {
     const commit = (input: HTMLInputElement) => {
         const next = alignDimension(Math.max(1, Math.floor(Number(input.value) || value || 1024)), alignToStep);
         input.value = String(next);
@@ -208,8 +213,8 @@ function DimensionInput({ prefix, value, disabled, theme, alignToStep, onChange 
     };
 
     return (
-        <label className="flex h-9 overflow-hidden rounded-xl text-sm" style={{ background: theme.node.fill, color: theme.node.text, opacity: disabled ? 0.55 : 1 }}>
-            <span className="grid w-9 place-items-center" style={{ color: theme.node.muted }}>
+        <label className={cn("fd-well flex h-9 overflow-hidden rounded-none border border-border-strong text-sm transition-colors duration-200 ease-[var(--ease-default)] focus-within:border-ring", disabled && "opacity-55")}>
+            <span className="fd-micro grid w-9 place-items-center text-label">
                 {prefix}
             </span>
             <input
@@ -229,21 +234,21 @@ function DimensionInput({ prefix, value, disabled, theme, alignToStep, onChange 
     );
 }
 
-function AspectIcon({ width, height, color }: { width: number; height: number; color: string }) {
+function AspectIcon({ width, height }: { width: number; height: number }) {
     if (!width || !height) return null;
     const ratio = width / height;
     const boxWidth = ratio >= 1 ? 24 : Math.max(10, 24 * ratio);
     const boxHeight = ratio >= 1 ? Math.max(10, 24 / ratio) : 24;
     return (
         <span className="grid h-7 w-9 place-items-center">
-            <span className="border-2" style={{ width: boxWidth, height: boxHeight, borderColor: color }} />
+            <span className="border-2 border-current" style={{ width: boxWidth, height: boxHeight }} />
         </span>
     );
 }
 
-function SettingTitle({ children, color }: { children: string; color: string }) {
+function SettingTitle({ children }: { children: string }) {
     return (
-        <div className="text-xs font-medium" style={{ color }}>
+        <div className="fd-micro text-label">
             {children}
         </div>
     );
@@ -254,12 +259,12 @@ function alignDimension(value: number, enabled: boolean) {
 }
 
 /** One control for a parameter the selected model's call script declares. */
-function ScriptOptionField({ option, value, theme, onChange }: { option: CallScriptOption; value: CallScriptOptionValue; theme: CanvasTheme; onChange: (value: CallScriptOptionValue) => void }) {
+function ScriptOptionField({ option, value, onChange }: { option: CallScriptOption; value: CallScriptOptionValue; onChange: (value: CallScriptOptionValue) => void }) {
     if (option.type === "toggle") {
         return (
             <div className="flex items-center gap-3">
-                <div className="shrink-0"><SettingTitle color={theme.node.muted}>{option.label}</SettingTitle></div>
-                <span className="min-w-0 flex-1 text-xs @min-[22rem]:truncate" style={{ color: theme.node.muted, opacity: 0.75 }}>{option.help}</span>
+                <div className="shrink-0"><SettingTitle>{option.label}</SettingTitle></div>
+                <span className="min-w-0 flex-1 text-xs text-muted-foreground @min-[22rem]:truncate">{option.help}</span>
                 <span className="shrink-0" onMouseDown={(event) => event.stopPropagation()}>
                     <ParameterSwitch label={option.label} checked={value === true} onChange={onChange} />
                 </span>
@@ -268,22 +273,22 @@ function ScriptOptionField({ option, value, theme, onChange }: { option: CallScr
     }
     return (
         <div className="space-y-2.5">
-            <SettingTitle color={theme.node.muted}>{option.label}</SettingTitle>
+            <SettingTitle>{option.label}</SettingTitle>
             {option.type === "select" ? (
                 <div className="grid grid-cols-3 gap-2.5 @min-[22rem]:grid-cols-4">
                     {option.values.filter((item) => item && typeof item.value === "string").map((item) => (
-                        <OptionPill key={item.value} selected={value === item.value} theme={theme} onClick={() => onChange(item.value)}>
+                        <OptionPill key={item.value} selected={value === item.value} onClick={() => onChange(item.value)}>
                             {item.label || item.value}
                         </OptionPill>
                     ))}
                 </div>
             ) : option.type === "number" ? (
-                <ScriptNumberInput option={option} value={Number(value)} theme={theme} onChange={onChange} />
+                <ScriptNumberInput option={option} value={Number(value)} onChange={onChange} />
             ) : (
-                <label className="flex h-9 overflow-hidden rounded-xl text-sm" style={{ background: theme.node.fill, color: theme.node.text }}>
+                <label className="fd-well flex h-9 overflow-hidden rounded-none border border-border-strong text-sm transition-colors duration-200 ease-[var(--ease-default)] focus-within:border-ring">
                     <input
                         type="text"
-                        className="min-w-0 flex-1 bg-transparent px-3 outline-none"
+                        className="min-w-0 flex-1 bg-transparent px-3 outline-none placeholder:text-muted-foreground"
                         placeholder={option.placeholder}
                         value={String(value)}
                         onChange={(event) => onChange(event.target.value)}
@@ -291,13 +296,13 @@ function ScriptOptionField({ option, value, theme, onChange }: { option: CallScr
                     />
                 </label>
             )}
-            {option.help ? <p className="text-xs leading-4" style={{ color: theme.node.muted, opacity: 0.75 }}>{option.help}</p> : null}
+            {option.help ? <p className="text-xs leading-4 text-muted-foreground">{option.help}</p> : null}
         </div>
     );
 }
 
 /** Numeric option; committed on blur so out-of-range input falls back to the declared default instead of fighting typing. */
-function ScriptNumberInput({ option, value, theme, onChange }: { option: Extract<CallScriptOption, { type: "number" }>; value: number; theme: CanvasTheme; onChange: (value: number) => void }) {
+function ScriptNumberInput({ option, value, onChange }: { option: Extract<CallScriptOption, { type: "number" }>; value: number; onChange: (value: number) => void }) {
     const commit = (input: HTMLInputElement) => {
         const next = Number(scriptOptionValue(option, input.value.trim() === "" ? undefined : Number(input.value)));
         input.value = String(next);
@@ -305,7 +310,7 @@ function ScriptNumberInput({ option, value, theme, onChange }: { option: Extract
     };
 
     return (
-        <label className="flex h-9 overflow-hidden rounded-xl text-sm" style={{ background: theme.node.fill, color: theme.node.text }}>
+        <label className="fd-well flex h-9 overflow-hidden rounded-none border border-border-strong text-sm transition-colors duration-200 ease-[var(--ease-default)] focus-within:border-ring">
             <input
                 type="number"
                 min={option.min}

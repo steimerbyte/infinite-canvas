@@ -31,11 +31,11 @@ export function AssetFolderNameDialog({ open, title, initialName, onClose, onSub
         onSubmit(name.trim());
     };
     return <AssetDialog open={open} title={title} width={460} descriptionId={id} onDismiss={onClose} action={<Button type="button" onClick={submit}>OK</Button>}>
-        <label htmlFor={`${id}-name`} className="mb-1 block text-sm">Folder name</label>
+        <label htmlFor={`${id}-name`} className="fd-micro mb-1 block text-label">Folder name</label>
         <Input id={`${id}-name`} value={name} autoFocus aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined}
             onChange={(event) => { setName(event.target.value); if (error) setError(""); }}
             onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing) { event.preventDefault(); submit(); } }} />
-        {error ? <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-destructive">{error}</p> : null}
+        {error ? <p id={`${id}-error`} role="alert" className="mt-1 text-xs text-error">{error}</p> : null}
     </AssetDialog>;
 }
 

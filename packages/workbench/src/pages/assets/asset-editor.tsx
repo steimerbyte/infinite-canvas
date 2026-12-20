@@ -51,18 +51,18 @@ export function AssetEditor({ asset, trigger, onClosed }: { asset: Asset; trigge
 
     return <AssetDialog open={open} title="Edit asset" width={760} trigger={trigger} onClosed={onClosed}
         onDismiss={() => { if (!saving) setOpen(false); }}
-        action={<Button type="button" aria-label="Save" aria-busy={saving} disabled={saving} onClick={() => void save()}>{saving && <LoaderCircle aria-hidden className="size-4 animate-spin" />}Save</Button>}>
+        action={<Button type="button" aria-label="Save" aria-busy={saving} disabled={saving} onClick={() => void save()}>{saving && <LoaderCircle aria-hidden className="size-4 animate-spin motion-reduce:animate-none" />}Save</Button>}>
         <div className="asset-editor-body flex h-[min(520px,68vh)] flex-col gap-5 pt-1">
             <div className="asset-field shrink-0">
-                <label htmlFor={`${id}-title`} className="block pb-2">Title</label>
+                <label htmlFor={`${id}-title`} className="fd-micro block pb-2 text-label">Title</label>
                 <Input id={`${id}-title`} value={title} autoFocus aria-required aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-title-error` : undefined} className="asset-input-large"
                     onChange={(event) => { setTitle(event.target.value); if (error) setError(""); }} />
-                {error ? <p id={`${id}-title-error`} role="alert" className="mt-1 text-xs text-destructive">{error}</p> : null}
+                {error ? <p id={`${id}-title-error`} role="alert" className="mt-1 text-xs text-error">{error}</p> : null}
             </div>
             {asset.kind === "text" ? <div className="asset-field flex min-h-0 flex-1 flex-col">
-                <label htmlFor={`${id}-content`} className="block shrink-0 pb-2">Text content</label>
+                <label htmlFor={`${id}-content`} className="fd-micro block shrink-0 pb-2 text-label">Text content</label>
                 <Textarea id={`${id}-content`} value={content} aria-required className="asset-editor-textarea" onChange={(event) => setContent(event.target.value)} />
-            </div> : <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-lg border border-border bg-stone-950">
+            </div> : <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-none border border-border bg-well">
                 {asset.kind === "image" ? (
                     preview && preview !== failedPreview
                         ? <img src={preview} alt="" onError={() => setFailedPreview(preview)} className="mx-auto block max-h-full max-w-full object-contain" />

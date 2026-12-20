@@ -86,7 +86,7 @@ function AgentItem({ item, logs, config, actions, onConfirmGeneration, onRejectG
     if (item.role === "user") return <Message from="user" className="max-w-[85%]"><MessageContent className="whitespace-pre-wrap break-words text-[15px] leading-7">{item.text}</MessageContent></Message>;
     if (item.role === "error") return <p role="status" className="text-sm leading-6 text-muted-foreground">{item.text}</p>;
     if (item.role === "notice") return (
-        <div className="rounded-lg border border-dashed px-3 py-2 text-xs leading-5 text-muted-foreground">
+        <div className="rounded-none border border-dashed border-border bg-well px-3 py-2 text-xs leading-5 text-muted-foreground">
             <p className="flex items-center gap-1.5"><Sparkles className="size-3.5" aria-hidden="true" />{item.text}</p>
             {item.usage ? <UsageLine usage={item.usage} /> : null}
         </div>
@@ -171,14 +171,14 @@ function PromptSearchItem({ item }: { item: Extract<CreateAgentItem, { role: "to
                     {result ? ` · ${result.total} result(s)` : ""}
                 </p>
                 {result?.items.length ? <ul className="space-y-1.5">
-                    {result.items.slice(0, 5).map((row, index) => <li key={`${index}-${row.title}`} className="rounded-md bg-muted/40 px-2.5 py-2">
+                    {result.items.slice(0, 5).map((row, index) => <li key={`${index}-${row.title}`} className="rounded-none border border-border bg-well px-2.5 py-2">
                         <div className="flex items-center justify-between gap-2">
                             <span className="truncate text-sm font-medium">{row.title}</span>
-                            {row.category ? <span className="shrink-0 text-[11px] text-muted-foreground">{row.category}</span> : null}
+                            {row.category ? <span className="fd-micro shrink-0 text-label">{row.category}</span> : null}
                         </div>
                         {row.prompt ? <p className="mt-0.5 line-clamp-2 break-words text-xs leading-5 text-muted-foreground">{row.prompt}</p> : null}
                     </li>)}
-                    {result.items.length > 5 ? <li className="px-1 text-[11px] text-muted-foreground">{result.items.length - 5} more result(s) not shown</li> : null}
+                    {result.items.length > 5 ? <li className="fd-micro px-1 text-label">{result.items.length - 5} more result(s) not shown</li> : null}
                 </ul> : <p className="text-xs text-muted-foreground">{result ? "No matching prompts found." : item.status === "running" ? "Searching…" : item.output ? "Results are long; check the Agent's summary." : "This search returned no results."}</p>}
             </ToolContent>
         </Tool>
@@ -195,10 +195,10 @@ function PlanItem({ item }: { item: Extract<CreateAgentItem, { role: "tool" }> }
                 <ol className="space-y-2">
                     {steps.map((step, index) => <li key={`${index}-${step.title}`} className="flex items-start gap-2 text-sm leading-6">
                         {step.status === "completed"
-                            ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                            ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-highlight" aria-hidden="true" />
                             : step.status === "in_progress"
                                 ? <CircleDot className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                                : <Circle className="mt-0.5 size-4 shrink-0 text-muted-foreground/50" aria-hidden="true" />}
+                                : <Circle className="mt-0.5 size-4 shrink-0 text-faint" aria-hidden="true" />}
                         <span className={cn("min-w-0 break-words", step.status === "completed" ? "text-muted-foreground line-through" : step.status === "in_progress" ? "font-medium" : "")}>{step.title}</span>
                     </li>)}
                 </ol>
@@ -218,7 +218,7 @@ function UsageStatsRow({ stats, className, children }: { stats: UsageStats; clas
     ].filter((item) => item.text !== undefined);
     if (!items.length && !children) return null;
     return (
-        <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] leading-5 tabular-nums text-muted-foreground", className)}>
+        <p className={cn("fd-micro fd-nums flex flex-wrap items-center gap-x-3 gap-y-0.5 text-label", className)}>
             {items.map(({ label, icon: Icon, text }) => <span key={label} title={label} aria-label={`${label} ${text}`} className="inline-flex items-center gap-1"><Icon className="size-3" aria-hidden="true" />{text}</span>)}
             {children}
         </p>
@@ -231,7 +231,7 @@ function UsageLine({ usage }: { usage: NonNullable<Extract<CreateAgentItem, { ro
 
 function UsageSummary({ usage, contextTokens, contextWindow }: { usage: ReturnType<typeof getAgentUsage>; contextTokens?: number; contextWindow?: number }) {
     return (
-        <UsageStatsRow className="border-t pt-3" stats={{ ...usage, cacheRate: usage.cacheHitRate }}>
+        <UsageStatsRow className="border-t border-border pt-3" stats={{ ...usage, cacheRate: usage.cacheHitRate }}>
             {contextTokens === undefined ? null : (
                 <span title={contextWindow ? `Context limit ${numberFormat.format(contextWindow)} tokens; auto-compacts at 80%` : "Model context limit not set"} aria-label="Context" className="inline-flex items-center gap-1">
                     <Gauge className="size-3" aria-hidden="true" />{contextWindow ? `${(contextTokens / contextWindow * 100).toFixed(1)}%` : numberFormat.format(contextTokens)}

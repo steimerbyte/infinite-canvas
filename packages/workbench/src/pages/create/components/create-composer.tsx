@@ -1,6 +1,6 @@
 import { AlertCircle, BookOpen, FolderPlus, LoaderCircle, Plus, Send, Settings2, SlidersHorizontal, Square, X } from "lucide-react";
 import { useId, useRef, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@infinite-canvas/plugin-sdk/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@infinite-canvas/plugin-sdk/ui/select";
@@ -46,6 +46,7 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
     const fileInput = useRef<HTMLInputElement>(null);
     // The composer moves between the blank page and the bottom; scope the sliding indicator per instance to avoid flying across positions.
     const typeIndicatorId = useId();
+    const reducedMotion = useReducedMotion();
     const theme = canvasThemes[useThemeStore((state) => state.theme)];
     const disabled = !prompt || running;
     const summary = type === "agent" ? "" : type === "image"
@@ -57,8 +58,8 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
     const capability = type === "agent" ? "text" : type;
     const needsConfig = config.channelMode === "local" && selectableModelsByCapability(config, capability).length === 0;
     return (
-        <div className={inline ? "relative w-full" : "pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background to-transparent px-3 pb-3 pt-12 sm:px-6 sm:pb-5"}>
-            <div className="pointer-events-auto mx-auto max-w-[1000px] rounded-[24px] border bg-card px-3 pb-3 pt-3 sm:px-4 shadow-[0_16px_50px_rgba(0,0,0,0.09)]">
+        <div className={inline ? "relative w-full" : "pointer-events-none absolute inset-x-0 bottom-0 px-3 pb-3 pt-12 sm:px-6 sm:pb-5"}>
+            <div className="fd-plate pointer-events-auto mx-auto max-w-[1000px] rounded-none bg-surface px-3 pb-3 pt-3 sm:px-4">
                 <div
                     className="flex min-h-[84px] items-center gap-3 overflow-x-auto px-1 py-2"
                     onDragOver={(event) => event.preventDefault()}
@@ -69,7 +70,7 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                 >
                     <button
                         type="button"
-                        className="grid h-[72px] w-14 shrink-0 -rotate-6 place-items-center rounded-sm border border-dashed bg-muted/60 text-muted-foreground transition hover:rotate-0 hover:bg-muted hover:text-foreground"
+                        className="grid h-[72px] w-14 shrink-0 place-items-center rounded-none border border-dashed border-border bg-well text-muted-foreground transition-colors duration-200 ease-[var(--ease-default)] hover:border-border-strong hover:bg-(--fd-hover) hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         onClick={() => fileInput.current?.click()}
                     >
                         <Plus className="size-5" />
@@ -79,20 +80,20 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                         {references.map((item, index) => (
                             <Tooltip key={item.id}>
                                 <TooltipTrigger asChild>
-                                    <div className="group relative h-[72px] w-14 shrink-0 overflow-hidden rounded-sm border">
+                                    <div className="group relative h-[72px] w-14 shrink-0 overflow-hidden rounded-none border border-border bg-well">
                                         <button type="button" className="block size-full cursor-zoom-in" aria-label={`View ${item.name}`} onClick={() => onPreviewReference(item, references)}>
                                             {item.storageKey
                                                 ? <ImageThumbnail storageKey={item.storageKey} alt={item.name} className="size-full" />
                                                 : item.url || item.dataUrl ? <img src={item.url || item.dataUrl} alt={item.name} className="size-full object-cover" /> : null}
                                         </button>
-                                        <button type="button" className="absolute right-1 top-1 rounded-full bg-background/90 p-1 text-foreground opacity-0 shadow-sm transition group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100" onClick={() => onRemoveReference(item.id)}>
+                                        <button type="button" aria-label="Remove reference image" className="absolute right-1 top-1 grid size-5 place-items-center rounded-none border border-border bg-surface text-foreground opacity-0 transition-opacity duration-200 ease-[var(--ease-terminal)] group-focus-within:opacity-100 group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" onClick={() => onRemoveReference(item.id)}>
                                             <X className="size-3" />
                                             <span className="sr-only">Remove reference image</span>
                                         </button>
                                     </div>
                                 </TooltipTrigger>
-                                <TooltipContent side="top" sideOffset={8} className="border-0 bg-transparent p-0 text-inherit shadow-none [&>svg]:hidden">
-                                    <div className="overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl">
+                                <TooltipContent side="top" sideOffset={8} className="border-0 bg-transparent p-0 text-inherit [box-shadow:none] [&>svg]:hidden">
+                                    <div className="overflow-hidden rounded-none border border-border bg-popover text-popover-foreground">
                                         {item.storageKey
                                             ? <ImageThumbnail storageKey={item.storageKey} alt={item.name} className="size-32" />
                                             : item.url || item.dataUrl ? <img src={item.url || item.dataUrl} alt={item.name} className="size-32 object-cover" /> : null}
@@ -111,25 +112,21 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                     onSubmit={onGenerate}
                 />
                 {needsConfig ? (
-                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
-                        <AlertCircle aria-hidden className="size-4 shrink-0 text-(--canvas-status-warning)" />
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-none border border-warning-border bg-warning-soft px-3 py-2 text-sm text-foreground">
+                        <AlertCircle aria-hidden className="size-4 shrink-0 text-warning" />
                         <p className="min-w-0 flex-1 basis-48">No model configured yet. Add a channel in Settings to start generating.</p>
-                        <button
-                            type="button"
-                            onClick={() => openConfigDialog(false)}
-                            className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-                        >
+                        <Button type="button" variant="outline" size="xs" onClick={() => openConfigDialog(false)}>
                             <Settings2 aria-hidden className="size-3.5" />
                             Open Settings
-                        </button>
+                        </Button>
                     </div>
                 ) : null}
                 <div className="mt-1.5 flex items-center gap-1.5 sm:flex-wrap sm:gap-2">
                     <Select value={type} onValueChange={(value) => onTypeChange(value as CreateMode)}>
-                        <SelectTrigger size="sm" aria-label="Creation type" className="shrink-0 rounded-full sm:hidden"><SelectValue /></SelectTrigger>
+                        <SelectTrigger size="sm" aria-label="Creation type" className="h-8 shrink-0 sm:hidden"><SelectValue /></SelectTrigger>
                         <SelectContent>{createTypes.map(([value, , short]) => <SelectItem key={value} value={value}>{short}</SelectItem>)}</SelectContent>
                     </Select>
-                    <div className="relative hidden shrink-0 sm:flex items-center rounded-full border bg-muted/60 p-0.5" role="tablist" aria-label="Creation type">
+                    <div className="relative hidden shrink-0 items-center rounded-none border border-border bg-well p-0.5 sm:flex" role="tablist" aria-label="Creation type">
                         {createTypes.map(([value, label]) => (
                             <button
                                 key={value}
@@ -137,12 +134,12 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                                 role="tab"
                                 aria-selected={type === value}
                                 className={cn(
-                                    "relative h-7 rounded-full px-3 text-sm transition-colors",
+                                    "relative h-7 rounded-none px-3 text-sm transition-colors duration-200 ease-[var(--ease-default)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                                     type === value ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                                 )}
                                 onClick={() => onTypeChange(value)}
                             >
-                                {type === value ? <motion.span layoutId={typeIndicatorId} className="absolute inset-0 rounded-full bg-background shadow-sm dark:bg-input/80" transition={{ type: "spring", stiffness: 500, damping: 34 }} /> : null}
+                                {type === value ? <motion.span layoutId={typeIndicatorId} className="absolute inset-0 rounded-none border border-border-strong bg-surface" transition={reducedMotion ? { duration: 0 } : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }} /> : null}
                                 <span className="relative">{label}</span>
                             </button>
                         ))}
@@ -157,9 +154,9 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                     />
                     {type === "agent" ? <CreateAgentSettings /> : <Popover>
                         <PopoverTrigger asChild>
-                            <Button type="button" variant="outline" aria-label="Generation settings" className="h-8 shrink-0 rounded-full px-2.5 font-normal sm:px-3">
+                            <Button type="button" variant="outline" aria-label="Generation settings" className="h-8 shrink-0 px-2.5 font-normal sm:px-3">
                                 <SlidersHorizontal data-icon="inline-start" />
-                                <span className="hidden truncate sm:inline">{summary}</span>
+                                <span className="fd-nums hidden truncate sm:inline">{summary}</span>
                             </Button>
                         </PopoverTrigger>
                         <PopoverContent align="start" side="top" collisionPadding={12} onOpenAutoFocus={(event) => event.preventDefault()}
@@ -175,8 +172,8 @@ export function CreateComposer({ type, onTypeChange, prompt, onPromptChange, ref
                         <ComposerTool label="Prompt library" icon={<BookOpen className="size-4" />} onClick={onOpenPrompts} />
                         <ComposerTool label="My assets" icon={<FolderPlus className="size-4" />} onClick={onOpenAssets} />
                     </TooltipProvider>
-                    <Button type="button" size="icon" className="ml-auto shrink-0 rounded-full" disabled={running ? !onStop : disabled} aria-busy={running} onClick={running && onStop ? onStop : onGenerate}>
-                        {running && onStop ? <Square className="size-4 fill-current" /> : running ? <LoaderCircle className="animate-spin" /> : <Send />}
+                    <Button type="button" size="icon" className="ml-auto shrink-0" disabled={running ? !onStop : disabled} aria-busy={running} onClick={running && onStop ? onStop : onGenerate}>
+                        {running && onStop ? <Square className="size-4 fill-current" /> : running ? <LoaderCircle className="motion-reduce:animate-none animate-spin" /> : <Send />}
                         <span className="sr-only">{running && onStop ? "Stop" : "Generate"}</span>
                     </Button>
                 </div>

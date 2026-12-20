@@ -65,7 +65,7 @@ export function CreateAgentSettings() {
                         onBlur={(event) => commit(event.currentTarget)}
                         onKeyDown={(event) => { if (event.key === "Enter") commit(event.currentTarget); }}
                     />
-                    <p className="text-[11px] leading-5 text-muted-foreground">When 80% of the limit is reached, earlier conversation is compacted automatically and the last two turns are kept verbatim; tokens from the compaction request are also recorded in the session.</p>
+                    <p className="text-xs leading-5 text-muted-foreground">When 80% of the limit is reached, earlier conversation is compacted automatically and the last two turns are kept verbatim; tokens from the compaction request are also recorded in the session.</p>
                 </div>
                 <div className="flex items-center justify-between gap-3 text-sm">
                     <label htmlFor="create-agent-reasoning-effort">Reasoning effort</label>
@@ -76,7 +76,7 @@ export function CreateAgentSettings() {
                         </SelectContent>
                     </Select>
                 </div>
-                <p className="text-[11px] leading-5 text-muted-foreground">Choosing a specific level requests the model's reasoning summary; "Auto" does not force sending reasoning, staying compatible with gateways that do not support the parameter.</p>
+                <p className="text-xs leading-5 text-muted-foreground">Choosing a specific level requests the model's reasoning summary; "Auto" does not force sending reasoning, staying compatible with gateways that do not support the parameter.</p>
                 <label className="flex items-center justify-between gap-3 text-sm">
                     Auto-compact
                     <Switch

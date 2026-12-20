@@ -84,7 +84,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                     ref={triggerRef}
                     type="button"
                     className={cn(
-                        "flex h-8 max-w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-2.5 text-sm font-normal transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 data-[state=open]:border-ring data-[state=open]:ring-2 data-[state=open]:ring-ring/20 dark:bg-input/30 dark:hover:bg-input/50 [&_svg]:shrink-0",
+                        "fd-well flex h-8 max-w-full items-center justify-between gap-2 rounded-none border border-border px-2.5 text-sm font-normal text-foreground transition-colors duration-200 ease-[var(--ease-default)] outline-none select-none hover:border-border-strong focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=open]:border-ring disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0",
                         fullWidth ? "w-full min-w-0" : "w-fit min-w-[9rem]",
                         className,
                     )}
@@ -99,7 +99,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
             </PopoverTrigger>
             <PopoverContent
                 data-canvas-no-zoom
-                className="z-[1200] max-w-[calc(100vw-24px)] overflow-hidden rounded-md border bg-popover p-0 shadow-md"
+                className="z-[1200] max-w-[calc(100vw-24px)] overflow-hidden rounded-none border-border bg-popover p-0"
                 style={{ width: "max(20rem, var(--radix-popover-trigger-width))" }}
                 align={align}
                 side={side}
@@ -112,7 +112,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                 onPointerDown={(event) => event.stopPropagation()}
                 onMouseDown={(event) => event.stopPropagation()}
             >
-                <div className="border-b border-border/60 p-1.5">
+                <div className="border-b border-border p-1.5">
                     <Input
                         ref={searchInput}
                         value={search}
@@ -135,7 +135,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                         }}
                         aria-label="Search models or channels"
                         placeholder="Search models or channels"
-                        className="h-8 border-0 bg-transparent px-2 shadow-none focus-visible:ring-0 dark:bg-transparent"
+                        className="h-8 rounded-none border-0 bg-transparent px-2 [box-shadow:none] focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                 </div>
                 <div ref={list} role="listbox" aria-label="Model list" className="thin-scrollbar max-h-[min(18rem,calc(var(--radix-popover-content-available-height)_-_3rem))] overflow-y-auto overscroll-contain p-1">
@@ -145,7 +145,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                             type="button"
                             role="option"
                             aria-selected={model === current}
-                            className={cn("flex w-full items-center gap-2 rounded-md px-1.5 py-1.5 text-left text-sm outline-none", index === activeIndex ? "bg-accent text-accent-foreground" : "hover:bg-accent hover:text-accent-foreground")}
+                            className={cn("flex w-full items-center gap-2 rounded-none px-1.5 py-1.5 text-left text-sm outline-none transition-colors duration-200 ease-[var(--ease-default)]", index === activeIndex ? "bg-(--fd-hover) text-foreground" : "hover:bg-(--fd-hover)", model === current && "text-foreground")}
                             onMouseEnter={() => setActiveIndex(index)}
                             onClick={() => choose(model)}
                         >
@@ -154,7 +154,7 @@ export function ModelPicker({ id, config, value, onChange, capability, className
                                 <span className="block truncate">{modelOptionName(model)}</span>
                                 {modelProviderLabel(config, model) ? <span className="block truncate text-xs text-muted-foreground">{modelProviderLabel(config, model)}</span> : null}
                             </span>
-                            {model === current ? <CheckIcon className="size-4 shrink-0" /> : null}
+                            {model === current ? <CheckIcon className="size-4 shrink-0 text-highlight" /> : null}
                         </button>
                     ))}
                     {visibleOptions.length ? null : <div className="px-2 py-3 text-sm text-muted-foreground">{options.length ? "No matching models" : emptyModelLabel(config, capability)}</div>}

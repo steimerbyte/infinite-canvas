@@ -1,7 +1,7 @@
 import { type ReactNode, type RefObject, useRef } from "react";
-import { Dialog } from "radix-ui";
 import { CheckSquare, Plus, Trash2, X } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@infinite-canvas/plugin-sdk/ui/dialog";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "@workbench/components/ui/sheet";
 import "./generation-history.css";
 
@@ -24,8 +24,8 @@ export function GenerationHistory<T extends { id: string; title: string; status:
     return (
         <div className="generation-workspace-controls">
             <div className="mb-3 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold">Generation history</h2>
-                <span className="generation-history-tag">{logs.length}</span>
+                <h2 className="fd-display text-lg">Generation history</h2>
+                <span className="generation-history-tag fd-nums">{logs.length}</span>
             </div>
             <div className="mb-4 flex flex-wrap gap-2">
                 <Button type="button" variant="outline" size="xs" onClick={onCreateSession}><Plus className="size-3.5" />New</Button>
@@ -36,13 +36,13 @@ export function GenerationHistory<T extends { id: string; title: string; status:
                 {logs.map((log) => (
                     <div key={log.id} className="relative">
                         <button type="button" aria-current={activeLogId === log.id || undefined} onClick={() => onPreviewLog(log)}
-                            className={`block w-full rounded-lg border p-2 text-left transition focus-visible:outline-2 focus-visible:outline-ring ${activeLogId === log.id ? "border-stone-900 bg-blue-50 dark:border-stone-100 dark:bg-blue-950/20" : "border-stone-200 bg-background hover:bg-stone-50 dark:border-stone-800 dark:hover:bg-stone-900"}`}>
+                            className={`block w-full rounded-none border p-2 text-left transition-colors duration-200 ease-[var(--ease-default)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover ${activeLogId === log.id ? "border-highlight-border bg-highlight-soft" : "border-border bg-surface hover:border-border-strong hover:bg-(--fd-hover)"}`}>
                             {renderLog(log)}
                         </button>
                         <input type="checkbox" className="workbench-checkbox absolute top-3 left-[9px] size-4" aria-label={`Select record: ${log.title}`} checked={selectedLogIds.includes(log.id)} disabled={log.status === "pending"} onChange={(event) => onSelectedLogIdsChange(event.target.checked ? [...selectedLogIds, log.id] : selectedLogIds.filter((id) => id !== log.id))} />
                     </div>
                 ))}
-                {!logs.length ? <div className="flex min-h-48 items-center justify-center rounded-lg border border-dashed border-stone-300 text-center text-sm text-stone-500 dark:border-stone-700">No generation history yet</div> : null}
+                {!logs.length ? <div className="flex min-h-48 items-center justify-center rounded-none border border-dashed border-border bg-well text-center text-sm text-muted-foreground">No generation history yet</div> : null}
             </div>
         </div>
     );
@@ -53,8 +53,7 @@ export function GenerationWorkspaceSheet({ title, open, height, onOpenChange, on
     const panel = useRef<HTMLDivElement>(null);
     return <Sheet open={open} onOpenChange={onOpenChange}>
         <SheetContent side="bottom" ref={panel} tabIndex={-1} style={{ height }} showCloseButton={false} aria-describedby={undefined}
-            overlayClassName="bg-black/45 supports-backdrop-filter:backdrop-blur-none"
-            className="generation-history-sheet gap-0 bg-(--workbench-elevated-panel) text-(--workbench-elevated-text) outline-none data-[side=bottom]:border-0"
+            className="generation-history-sheet gap-0 outline-none"
             onOpenAutoFocus={(event) => {
                 event.preventDefault();
                 trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -67,9 +66,11 @@ export function GenerationWorkspaceSheet({ title, open, height, onOpenChange, on
                 }
                 onClosed?.();
             }}>
-            <SheetHeader className="h-[57px] shrink-0 flex-row items-center gap-2 border-b px-6 py-4">
-                <SheetClose aria-label="Close" className="grid size-6 place-items-center rounded text-current/50 hover:bg-muted hover:text-current"><X className="size-4" /></SheetClose>
-                <SheetTitle className="text-base font-semibold text-inherit">{title}</SheetTitle>
+            <SheetHeader className="h-[57px] shrink-0 flex-row items-center gap-2 border-b border-border px-6 py-4">
+                <SheetClose asChild>
+                    <Button type="button" variant="ghost" size="icon-xs" aria-label="Close"><X className="size-4" /></Button>
+                </SheetClose>
+                <SheetTitle className="fd-display text-lg">{title}</SheetTitle>
             </SheetHeader>
             <div className="min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
         </SheetContent>
@@ -78,27 +79,22 @@ export function GenerationWorkspaceSheet({ title, open, height, onOpenChange, on
 
 export function DeleteGenerationDialog({ open, count, busy, trigger, onClose, onConfirm }: { open: boolean; count: number; busy: boolean; trigger: RefObject<HTMLButtonElement | null>; onClose: () => void; onConfirm: () => void }) {
     return (
-        <Dialog.Root open={open} onOpenChange={(open) => { if (!open) onClose(); }}>
-            <Dialog.Portal>
-                <Dialog.Overlay className="generation-history-overlay fixed inset-0 z-[1100] overflow-y-auto bg-black/45">
-                    <Dialog.Content className="generation-workspace-controls workbench-dialog generation-history-confirm relative mx-auto w-[calc(100%_-_16px)] max-w-[520px] rounded-[8px] bg-(--workbench-elevated-panel) px-6 py-5 text-(--workbench-elevated-text) outline-none"
-                        onCloseAutoFocus={(event) => {
-                            event.preventDefault();
-                            const opener = trigger.current;
-                            if (opener?.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) {
-                                (opener.disabled ? opener.parentElement?.querySelector("button") : opener)?.focus({ preventScroll: true });
-                            }
-                        }}>
-                        <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-8 place-items-center rounded text-current/50 hover:bg-muted hover:text-current"><X className="size-5" strokeWidth={1.7} /></Dialog.Close>
-                        <Dialog.Title className="mb-2 text-base font-semibold leading-6">Delete generation history</Dialog.Title>
-                        <Dialog.Description className="text-sm leading-[22px]">{count === 1 ? "Delete the selected generation record?" : `Delete the ${count} selected generation records?`}</Dialog.Description>
-                        <footer className="mt-3 flex justify-end gap-2">
-                            <Dialog.Close asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></Dialog.Close>
-                            <Button type="button" variant="destructive" aria-label="Delete" disabled={busy} onClick={onConfirm}>Delete</Button>
-                        </footer>
-                    </Dialog.Content>
-                </Dialog.Overlay>
-            </Dialog.Portal>
-        </Dialog.Root>
+        <Dialog open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
+            <DialogContent className="w-[calc(100%-32px)] max-w-[520px] sm:max-w-[520px]"
+                onCloseAutoFocus={(event) => {
+                    event.preventDefault();
+                    const opener = trigger.current;
+                    if (opener?.isConnected && (document.activeElement === document.body || event.currentTarget instanceof HTMLElement && event.currentTarget.contains(document.activeElement))) {
+                        (opener.disabled ? opener.parentElement?.querySelector("button") : opener)?.focus({ preventScroll: true });
+                    }
+                }}>
+                <DialogTitle>Delete generation history</DialogTitle>
+                <DialogDescription>{count === 1 ? "Delete the selected generation record?" : `Delete the ${count} selected generation records?`}</DialogDescription>
+                <footer className="mt-2 flex justify-end gap-2">
+                    <DialogClose asChild><Button type="button" variant="outline" aria-label="Cancel">Cancel</Button></DialogClose>
+                    <Button type="button" variant="destructive" aria-label="Delete" disabled={busy} onClick={onConfirm}>Delete</Button>
+                </footer>
+            </DialogContent>
+        </Dialog>
     );
 }

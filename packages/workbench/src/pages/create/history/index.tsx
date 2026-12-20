@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Dialog } from "radix-ui";
 import { Plus } from "lucide-react";
 import { Button } from "@infinite-canvas/plugin-sdk/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@infinite-canvas/plugin-sdk/ui/dialog";
+import { Eyebrow } from "@workbench/components/ui/functional/primitives";
 import { toast } from "sonner";
 import { workbenchMessageOptions } from "@workbench/components/ui/sonner";
 import { useCreateSessionStore } from "@workbench/stores/use-create-session-store";
@@ -51,13 +52,13 @@ export default function CreateHistoryPage() {
         }
     };
 
-    return <main className="h-full overflow-y-auto bg-background text-foreground">
+    return <main className="h-full overflow-y-auto text-foreground">
         <div className="mx-auto w-full max-w-6xl px-6 py-10">
             <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
                 <div>
-                    <p className="text-xs text-muted-foreground">Create</p>
-                    <h1 className="mt-2 text-2xl font-semibold tracking-tight">Conversation history</h1>
-                    <p className="mt-2 text-sm text-muted-foreground">{hydrated ? `${sessions.length} conversation(s)` : "Loading conversations..."}</p>
+                    <Eyebrow>Create</Eyebrow>
+                    <h1 className="fd-display mt-2 text-3xl leading-tight">Conversation history</h1>
+                    <p className="fd-micro fd-nums mt-2 text-label">{hydrated ? `${sessions.length} conversation(s)` : "Loading conversations..."}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                     {selectedIds.length ? <Button type="button" size="sm" variant="outline" onClick={() => setDeleteIds(selectedIds)}>Delete selected</Button> : null}
@@ -67,20 +68,20 @@ export default function CreateHistoryPage() {
             </header>
             {hydrated && sessions.length ? <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {sessions.map((session) => <SessionCard key={session.id} session={session} selected={selectedIds.includes(session.id)} onToggle={toggleSelected} onRename={rename} onDelete={(item) => setDeleteIds([item.id])} />)}
-            </div> : hydrated ? <div className="mt-6 rounded-xl border border-dashed border-border px-6 py-16 text-center text-sm text-muted-foreground">No creation conversations yet</div> : null}
+            </div> : hydrated ? <div className="mt-6 border border-dashed border-border bg-well px-6 py-16 text-center">
+                <Eyebrow className="justify-center">History</Eyebrow>
+                <p className="fd-display mt-2 text-xl">No creation conversations yet</p>
+            </div> : null}
         </div>
-        <Dialog.Root open={deleteIds.length > 0} onOpenChange={(open) => { if (!open) closeDelete(); }}>
-            <Dialog.Portal>
-                <Dialog.Overlay className="fixed inset-0 z-[1100] bg-black/45" />
-                <Dialog.Content className="fixed left-1/2 top-1/2 z-[1100] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-xl border bg-popover p-5 text-popover-foreground shadow-xl outline-none">
-                    <Dialog.Title className="text-base font-semibold">Delete conversations?</Dialog.Title>
-                    <Dialog.Description className="mt-2 text-sm text-muted-foreground">{deleteIds.length > 1 ? `This will delete ${deleteIds.length} conversations and all their records. This action cannot be undone.` : `"${target?.title || "New conversation"}" and all its records will be permanently deleted. This action cannot be undone.`}</Dialog.Description>
-                    <footer className="mt-5 flex justify-end gap-2">
-                        <Button type="button" variant="outline" disabled={removing} onClick={closeDelete}>Cancel</Button>
-                        <Button type="button" variant="destructive" disabled={removing} aria-busy={removing} onClick={() => void confirmRemove()}>{removing ? "Deleting…" : "Confirm delete"}</Button>
-                    </footer>
-                </Dialog.Content>
-            </Dialog.Portal>
-        </Dialog.Root>
+        <Dialog open={deleteIds.length > 0} onOpenChange={(open) => { if (!open) closeDelete(); }}>
+            <DialogContent className="w-[calc(100%-32px)] max-w-[420px] sm:max-w-[420px]">
+                <DialogTitle>Delete conversations?</DialogTitle>
+                <DialogDescription>{deleteIds.length > 1 ? `This will delete ${deleteIds.length} conversations and all their records. This action cannot be undone.` : `"${target?.title || "New conversation"}" and all its records will be permanently deleted. This action cannot be undone.`}</DialogDescription>
+                <footer className="mt-2 flex justify-end gap-2">
+                    <Button type="button" variant="outline" disabled={removing} onClick={closeDelete}>Cancel</Button>
+                    <Button type="button" variant="destructive" disabled={removing} aria-busy={removing} onClick={() => void confirmRemove()}>{removing ? "Deleting…" : "Confirm delete"}</Button>
+                </footer>
+            </DialogContent>
+        </Dialog>
     </main>;
 }
