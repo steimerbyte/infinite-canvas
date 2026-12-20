@@ -31,7 +31,7 @@ if (images.length) {
     for (const source of images) {
         references.push({
             type: "image_url",
-            url: source.startsWith("blob:") ? await utils.toDataUrl(source) : source,
+            url: /^https?:\/\//i.test(source) ? source : await utils.toDataUrl(source),
         });
     }
     if (references.length === 1) {

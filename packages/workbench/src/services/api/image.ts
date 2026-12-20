@@ -8,6 +8,8 @@ import type { AiTextMessage, ImageModelRequest } from "@infinite-canvas/shared/m
 import { buildImageReferencePromptText } from "@workbench/lib/image-reference-prompt";
 import { declaredScriptOptions, resolveScriptOptionValues } from "@workbench/lib/call-script-options";
 import { imageSizePresets } from "@workbench/lib/media-size";
+import { normalizeReferenceImages } from "@workbench/lib/image-request-limits";
+import { browserImageRequestDeps } from "@workbench/lib/image-request-resize";
 import type { ReferenceImage } from "@workbench/types/image";
 
 const DEFAULT_IMAGE_SHORT_SIDE = 1024;
@@ -73,10 +75,12 @@ export async function requestGeneration(config: AiConfig, prompt: string, option
     // Options the script declares win over the generic ones; the generic options are still sent unchanged.
     const declared = declaredScriptOptions(listCallScripts().find((item) => item.id === requestConfig.scriptId));
     const scriptOptions = resolveScriptOptionValues(declared, config.scriptOptions?.[requestConfig.scriptId]);
+    // Normalize reference images before the adapter runs, so browser and local HTTP image requests send the same valid pixels.
+    const normalizedReferences = await normalizeReferenceImages(references, browserImageRequestDeps, { signal: options?.signal });
     const result = await models.generateImages({
         call: requestConfig,
         prompt: config.systemPrompt ? `${config.systemPrompt}\n\n${prompt}` : prompt,
-        images: references.map((image) => ({ url: image.url || image.dataUrl, storageKey: image.storageKey })),
+        images: normalizedReferences.map((image) => ({ url: image.url || image.dataUrl, storageKey: image.storageKey })),
         options: {
             size: resolveRequestSize(config.size),
             ratio,

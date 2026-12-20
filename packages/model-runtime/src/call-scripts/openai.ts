@@ -354,7 +354,7 @@ const content = [
     ...(await Promise.all(
         images.map(async (url) => ({
             type: "image_url",
-            image_url: { url: url.startsWith("blob:") ? await utils.toDataUrl(url) : url },
+            image_url: { url: /^https?:\/\//i.test(url) ? url : await utils.toDataUrl(url) },
         })),
     )),
 ];
@@ -441,7 +441,7 @@ const content = [
     ...(await Promise.all(
         images.map(async (url) => ({
             type: "input_image",
-            image_url: url.startsWith("blob:") ? await utils.toDataUrl(url) : url,
+            image_url: /^https?:\/\//i.test(url) ? url : await utils.toDataUrl(url),
         })),
     )),
 ];

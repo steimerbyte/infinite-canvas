@@ -10,6 +10,8 @@ export const modelErrorMessages = {
     MODEL_LIST_FAILED: "Unable to fetch the model list right now. Check the channel URL and list format, then try again.",
     MODEL_CONFIG_MISSING: "The selected model configuration is no longer available. Check the channel, key, and call method, then try again.",
     MODEL_REFERENCE_MISSING: "Unable to read the reference asset. Select the asset again and retry.",
+    MODEL_IMAGE_SIZE_INVALID: "A reference image cannot fit the allowed 128-8192 px range without distortion. Resize or replace the image, then try again.",
+    MODEL_IMAGE_UNREADABLE: "Unable to read or decode a reference image. Resize or replace it with a valid image within 128-8192 px, then try again.",
     MODEL_FAILED: "Generation did not complete. Check the model configuration or try again later.",
     MODEL_AUTH: "Authentication failed. Check the API Key, plan permissions, or model permissions.",
     MODEL_INVALID_KEY: "Invalid token. Check whether the API Key is correct.",

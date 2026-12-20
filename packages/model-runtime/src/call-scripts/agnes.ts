@@ -24,7 +24,7 @@ const body = {
               extra_body: {
                   image: await Promise.all(
                       images.map((image) =>
-                          image.startsWith("blob:") ? utils.toDataUrl(image) : image,
+                          /^https?:\/\//i.test(image) ? image : utils.toDataUrl(image),
                       ),
                   ),
                   response_format: "b64_json",
